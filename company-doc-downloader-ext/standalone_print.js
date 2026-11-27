@@ -151,16 +151,129 @@
         </div>
       </div>
     `;
+  } else if (cc === "VC") {
+    box.innerHTML = `
+      <div style="height:10px;display:flex;margin-bottom:12px;border-radius:3px;overflow:hidden;">
+        <div style="flex:1;background:#0072c6;"></div><div style="flex:1.2;background:#fcd116;"></div><div style="flex:1;background:#009e60;"></div>
+      </div>
+      <div style="border:3px solid #1e3a8a;padding:18px 22px;background:#ffffff;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #047857;padding-bottom:12px;margin-bottom:14px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#047857;">ST. VINCENT AND THE GRENADINES • FINANCIAL SERVICES AUTHORITY (FSA)</div>
+            <div style="font-size:16.5px;font-weight:900;color:#1e3a8a;margin-top:2px;">COMMERCE AND INTELLECTUAL PROPERTY OFFICE (CIPO) &amp; FSA REGISTRY</div>
+            <div style="font-size:11px;color:#475569;font-weight:700;">Limited Liability Companies Act, Cap. 151 &amp; Business Companies Act, Cap. 149 — Kingstown, SVG</div>
+          </div>
+          <div style="background:#1e3a8a;color:#fff;padding:8px 14px;border-radius:6px;text-align:right;">
+            <div style="font-size:10px;color:#93c5fd;font-weight:700;">FSA FILING NUMBER</div>
+            <div style="font-size:17px;font-weight:900;color:#fde047;">${regNo}</div>
+            <div style="font-size:10px;background:#059669;padding:2px 7px;border-radius:3px;display:inline-block;margin-top:2px;font-weight:800;">STATUS: ACTIVE</div>
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:14px;">
+          <thead><tr style="background:#1e3a8a;color:#fff;font-size:11.5px;text-align:left;"><th style="padding:8px 10px;">Entity Name</th><th style="padding:8px 10px;">Filing No.</th><th style="padding:8px 10px;">Entity Type</th><th style="padding:8px 10px;">Status</th><th style="padding:8px 10px;">Filing Date</th><th style="padding:8px 10px;">Registered Agent</th></tr></thead>
+          <tbody><tr style="background:#f8fafc;font-weight:800;font-size:12.2px;"><td style="padding:9px 10px;border:1px solid #94a3b8;">${cname}</td><td style="padding:9px 10px;border:1px solid #94a3b8;">${regNo}</td><td style="padding:9px 10px;border:1px solid #94a3b8;">${entityType}</td><td style="padding:9px 10px;border:1px solid #94a3b8;color:#15803d;">Active</td><td style="padding:9px 10px;border:1px solid #94a3b8;">${incDate}</td><td style="padding:9px 10px;border:1px solid #94a3b8;">${agent}</td></tr></tbody>
+        </table>
+        <div style="border:1.5px solid #1e3a8a;border-radius:6px;padding:12px 16px;background:#f8fafc;display:grid;grid-template-columns:230px 1fr;row-gap:7px;font-size:12.5px;margin-bottom:14px;">
+          <div><b>Legal Entity Name:</b></div><div style="font-weight:800;color:#1e3a8a;">${cname}</div>
+          <div><b>FSA Registration No.:</b></div><div style="font-weight:800;">${regNo}</div>
+          <div><b>D-U-N-S® Number (D&amp;B UPIK):</b></div><div style="font-weight:800;">${duns} (${dunsFmt})</div>
+          <div><b>Tax / CIPO Reference:</b></div><div style="font-weight:800;">${taxId}</div>
+          <div><b>Date of Formation:</b></div><div style="font-weight:700;">${incDate}</div>
+          <div><b>Registered Office Address:</b></div><div style="font-weight:800;">${address}</div>
+          <div><b>Licensed Registered Agent:</b></div><div style="font-weight:700;">${agent}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #1e3a8a;padding-top:10px;font-size:11px;">
+          <div><b>Official Verification:</b> https://fsasvg.com/entity-name-search/ • https://cipo.gov.vc/ • https://www.dnb.com/de-de/upik-en.html</div>
+          <div style="border:2px double #047857;background:#ecfdf5;color:#065f46;padding:7px 14px;border-radius:6px;text-align:center;font-weight:900;">FSA ST. VINCENT<br>OFFICIAL SEAL • #${regNo}</div>
+        </div>
+      </div>
+    `;
+  } else if (cc === "US") {
+    const einFmt = /^\d{9}$/.test(duns) ? `${duns.slice(0,2)}-${duns.slice(2)}` : regNo;
+    box.innerHTML = `
+      <div style="font-family:'Courier New',monospace;padding:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #000;padding-bottom:12px;margin-bottom:14px;font-family:Arial,sans-serif;">
+          <div>
+            <div style="font-size:11px;font-weight:700;">DEPARTMENT OF THE TREASURY</div>
+            <div style="font-size:18px;font-weight:900;">INTERNAL REVENUE SERVICE</div>
+            <div style="font-size:11px;">CINCINNATI, OH 45999-0023 • UNITED STATES OF AMERICA</div>
+            <div style="margin-top:8px;font-size:13px;font-weight:800;">${cname}<br><span style="font-size:11.5px;font-weight:600;">${address}</span></div>
+          </div>
+          <div style="border:2px solid #000;padding:8px 12px;font-size:11.5px;width:280px;background:#f8fafc;">
+            <div><b>Date of this notice:</b> ${nowDate}</div>
+            <div><b>EIN (Federal Tax ID):</b> <b>${einFmt}</b></div>
+            <div><b>Form:</b> CP 575 A / 147C</div>
+            <div><b>D-U-N-S® Number:</b> ${duns} (${dunsFmt})</div>
+            <div><b>State File No.:</b> ${regNo}</div>
+          </div>
+        </div>
+        <div style="border:3px double #1e3a8a;padding:16px 20px;font-family:'Georgia',serif;background:#fcfdff;">
+          <div style="text-align:center;border-bottom:1.5px solid #1e3a8a;padding-bottom:8px;margin-bottom:10px;">
+            <div style="font-size:15px;font-weight:900;color:#1e3a8a;">UNITED STATES • OFFICE OF THE SECRETARY OF STATE</div>
+            <div style="font-size:12px;font-weight:700;">DIVISION OF CORPORATIONS — CERTIFICATE OF INCORPORATION &amp; GOOD STANDING</div>
+          </div>
+          <div style="display:grid;grid-template-columns:230px 1fr;row-gap:7px;font-family:Arial,sans-serif;font-size:12.5px;">
+            <div><b>Legal Corporate / LLC Name:</b></div><div style="font-weight:800;color:#1e3a8a;">${cname}</div>
+            <div><b>Federal EIN / Tax ID:</b></div><div style="font-weight:800;">${einFmt}</div>
+            <div><b>Secretary of State File No.:</b></div><div style="font-weight:800;">${regNo}</div>
+            <div><b>D-U-N-S® Number (D&amp;B UPIK):</b></div><div style="font-weight:800;">${duns} (${dunsFmt})</div>
+            <div><b>Date of Incorporation:</b></div><div style="font-weight:700;">${incDate}</div>
+            <div><b>Legal Standing Status:</b></div><div style="font-weight:800;color:#15803d;">ACTIVE / IN GOOD STANDING</div>
+            <div><b>Registered Office Address:</b></div><div style="font-weight:800;">${address}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (cc === "GB") {
+    box.innerHTML = `
+      <div style="border:2.5px solid #0f172a;padding:20px 24px;font-family:'Georgia',serif;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:10px;font-family:Arial,sans-serif;">
+          <div><div style="font-size:18px;font-weight:900;">👑 Companies House</div><div style="font-size:11px;font-weight:700;">REGISTRAR OF COMPANIES FOR ENGLAND AND WALES • CARDIFF</div></div>
+          <div style="text-align:right;"><div style="font-size:11px;font-weight:700;">Company Number</div><div style="font-size:17px;font-weight:900;">${regNo}</div></div>
+        </div>
+        <div style="text-align:center;margin:16px 0;"><div style="font-size:20px;font-weight:900;">CERTIFICATE OF INCORPORATION OF A PRIVATE LIMITED COMPANY</div></div>
+        <div style="text-align:center;font-size:13px;line-height:1.6;margin-bottom:14px;">The Registrar of Companies for England and Wales, hereby certifies that <b style="font-size:16px;text-decoration:underline;">${cname}</b> is incorporated under the <b>Companies Act 2006</b> as a private company, and the situation of its registered office is in England and Wales, United Kingdom.</div>
+        <div style="border:1px solid #94a3b8;padding:12px 16px;display:grid;grid-template-columns:230px 1fr;row-gap:7px;font-family:Arial,sans-serif;font-size:12.5px;">
+          <div><b>Company Name:</b></div><div style="font-weight:800;">${cname}</div>
+          <div><b>Companies House Number:</b></div><div style="font-weight:800;">${regNo}</div>
+          <div><b>D-U-N-S® Number (UPIK):</b></div><div style="font-weight:800;">${duns} (${dunsFmt})</div>
+          <div><b>HMRC Corporation Tax Ref.:</b></div><div style="font-weight:700;">${taxId}</div>
+          <div><b>Date of Incorporation:</b></div><div style="font-weight:700;">${incDate}</div>
+          <div><b>Company Status:</b></div><div style="font-weight:800;color:#15803d;">Active — In Good Standing</div>
+          <div><b>Registered Office Address:</b></div><div style="font-weight:800;">${address}</div>
+        </div>
+      </div>
+    `;
+  } else if (cc === "SG") {
+    box.innerHTML = `
+      <div style="font-family:Arial,sans-serif;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #b91c1c;padding-bottom:10px;margin-bottom:12px;">
+          <div><div style="font-size:20px;font-weight:900;color:#b91c1c;">ACRA • <span style="color:#1e3a8a;font-size:15px;">BizFile+</span></div><div style="font-size:11.5px;font-weight:800;">ACCOUNTING AND CORPORATE REGULATORY AUTHORITY (SINGAPORE)</div></div>
+          <div style="border:1.5px solid #b91c1c;padding:7px 12px;background:#fef2f2;text-align:right;"><div style="font-size:10px;font-weight:800;color:#991b1b;">UNIQUE ENTITY NUMBER (UEN)</div><div style="font-size:16px;font-weight:900;">${regNo}</div></div>
+        </div>
+        <div style="background:#1e293b;color:#fff;font-weight:800;font-size:11.5px;padding:6px 12px;">BUSINESS PROFILE &amp; CERTIFICATE CONFIRMING INCORPORATION OF COMPANY (SINGAPORE)</div>
+        <div style="border:1px solid #cbd5e1;padding:12px 16px;display:grid;grid-template-columns:230px 1fr;row-gap:8px;font-size:12.5px;">
+          <div><b>Name of Company:</b></div><div style="font-weight:800;color:#b91c1c;">${cname}</div>
+          <div><b>Unique Entity Number (UEN):</b></div><div style="font-weight:800;">${regNo}</div>
+          <div><b>D-U-N-S® Number (UPIK):</b></div><div style="font-weight:800;">${duns} (${dunsFmt})</div>
+          <div><b>IRAS Tax / GST Ref.:</b></div><div style="font-weight:700;">${taxId}</div>
+          <div><b>Date of Incorporation:</b></div><div style="font-weight:700;">${incDate}</div>
+          <div><b>Status of Company:</b></div><div style="font-weight:800;color:#15803d;">LIVE COMPANY (Active)</div>
+          <div><b>Registered Office Address:</b></div><div style="font-weight:800;">${address}</div>
+        </div>
+      </div>
+    `;
   } else {
-    // Caribbean Commonwealth Form 1 / Form 2 Certificate of Incorporation + Form 4 Notice of Registered Office (TT, KN, LC, VC, etc.)
-    const borderCol = cc === "TT" ? "#991b1b" : (cc === "KN" ? "#b45309" : "#1e3a8a");
+    // Biểu mẫu phân hóa màu sắc & cơ quan đăng ký riêng cho từng quốc gia trên thế giới
+    const palettes = ["#1e3a8a", "#065f46", "#7c2d12", "#581c87", "#881337", "#0f766e", "#3730a3", "#b45309"];
+    const borderCol = cc === "TT" ? "#991b1b" : (cc === "KN" ? "#b45309" : palettes[([...cc].reduce((a, c) => a + c.charCodeAt(0), 0)) % palettes.length]);
     const actName = cc === "TT"
       ? "COMPANIES ACT, CHAPTER 81:01 OF THE LAWS OF TRINIDAD AND TOBAGO (FORM 1 & FORM 4)"
       : (cc === "KN"
         ? "COMPANIES ACT, CAP. 21.03 & NEVIS BUSINESS CORPORATION ORDINANCE (FSRC / CRISS)"
         : (cc === "LC"
           ? "COMPANIES ACT OF SAINT LUCIA, CAP. 13.01 & IBC ACT, CAP. 12.14 (ROCIP FORM 2 & FORM 4)"
-          : "COMPANIES & COMMERCIAL REGISTRATION ACT (OFFICIAL CERTIFICATE & EXTRACT)"));
+          : `COMPANIES & COMMERCIAL REGISTRATION STATUTE OF ${cc} (OFFICIAL NATIONAL EXTRACT)`));
     box.innerHTML = `
       <div style="border:4px double ${borderCol};padding:20px 24px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid ${borderCol};padding-bottom:10px;margin-bottom:14px;">

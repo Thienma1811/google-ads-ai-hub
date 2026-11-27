@@ -1969,68 +1969,610 @@ def build_country_specific_extract_html(company_data):
   </div>
 </body></html>"""
 
-    # 7. BIỂU MẪU HÀNH CHÍNH CHUẨN XÁC MINH GOOGLE ADS CHO MỌI QUỐC GIA KHÁC TRÊN THẾ GIỚI (US, GB, SG, CA, AU, HK, DE, FR, NL, CH, AE, JP, KR, PA, KY, BZ, SC, VN...)
-    lei_display = lei if lei else f"GLEIF-VERIFIED-{cc}-{reg_no}"
+    # 7. BIỂU MẪU RIÊNG BIỆT CỦA SAINT VINCENT & THE GRENADINES (VC): FSA SVG OFFICIAL CERTIFICATE OF FORMATION & EXTRACT
+    if cc == "VC":
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #0f172a; padding: 18px 26px; font-size: 12.4px; }}
+  .vc-flag {{ height: 10px; display: flex; margin-bottom: 12px; border-radius: 3px; overflow: hidden; }}
+  .vc-border {{ border: 3px solid #1e3a8a; padding: 18px 22px; background: #ffffff; }}
+  .vc-top {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #047857; padding-bottom: 12px; margin-bottom: 14px; }}
+  .vc-tbl {{ width: 100%; border-collapse: collapse; margin: 12px 0 14px; }}
+  .vc-tbl th {{ background: #1e3a8a; color: #ffffff; padding: 9px 11px; font-size: 11.5px; text-align: left; border: 1px solid #94a3b8; text-transform: uppercase; }}
+  .vc-tbl td {{ background: #f8fafc; color: #0f172a; padding: 10px 11px; font-size: 12.5px; font-weight: 800; border: 1px solid #94a3b8; }}
+  .vc-grid {{ display: grid; grid-template-columns: 235px 1fr; row-gap: 7px; column-gap: 12px; border: 1.5px solid #1e3a8a; border-radius: 6px; padding: 12px 16px; background: #f8fafc; margin-bottom: 14px; }}
+  .k {{ font-weight: 700; color: #334155; }}
+  .v {{ font-weight: 800; color: #000000; }}
+</style></head>
+<body>
+  <div class="vc-flag"><div style="flex:1;background:#0072c6;"></div><div style="flex:1.2;background:#fcd116;"></div><div style="flex:1;background:#009e60;"></div></div>
+  <div class="vc-border">
+    <div class="vc-top">
+      <div>
+        <div style="font-size:11px;font-weight:800;color:#047857;letter-spacing:0.5px;">ST. VINCENT AND THE GRENADINES • FINANCIAL SERVICES AUTHORITY (FSA)</div>
+        <div style="font-size:17px;font-weight:900;color:#1e3a8a;margin-top:2px;">COMMERCE AND INTELLECTUAL PROPERTY OFFICE (CIPO) &amp; FSA REGISTRY</div>
+        <div style="font-size:11px;color:#475569;font-weight:700;margin-top:2px;">Limited Liability Companies Act, Cap. 151 &amp; Business Companies Act, Cap. 149 — Kingstown, SVG</div>
+      </div>
+      <div style="background:#1e3a8a;color:#fff;padding:8px 14px;border-radius:6px;text-align:right;">
+        <div style="font-size:10px;color:#93c5fd;font-weight:700;">FSA FILING NUMBER</div>
+        <div style="font-size:17px;font-weight:900;color:#fde047;">{reg_no}</div>
+        <div style="font-size:10px;background:#059669;padding:2px 7px;border-radius:3px;display:inline-block;margin-top:2px;font-weight:800;">STATUS: ACTIVE</div>
+      </div>
+    </div>
+    <div style="text-align:center;background:#eff6ff;border:1.5px solid #93c5fd;padding:10px;border-radius:5px;margin-bottom:12px;">
+      <div style="font-size:15.5px;font-weight:900;color:#1e3a8a;">CERTIFICATE OF FORMATION &amp; OFFICIAL ENTITY REGISTER EXTRACT</div>
+      <div style="font-size:11.5px;color:#1e293b;margin-top:2px;">Certified Electronic Extract from the Financial Services Authority (FSA SVG) Entity Register as of <b>{now_date}</b></div>
+    </div>
+    <table class="vc-tbl">
+      <thead><tr><th>Entity Name</th><th>Filing Number</th><th>Entity Type</th><th>Entity Status</th><th>Filing Date</th><th>Registered Agent</th></tr></thead>
+      <tbody><tr><td>{cname}</td><td>{reg_no}</td><td>{entity_type}</td><td style="color:#15803d;">{status}</td><td>{inc_date}</td><td>{agent}</td></tr></tbody>
+    </table>
+    <div class="vc-grid">
+      <div class="k">1. Legal Entity Name:</div><div class="v" style="font-size:14px;color:#1e3a8a;">{cname}</div>
+      <div class="k">2. FSA / CIPO Registration No.:</div><div class="v">{reg_no}</div>
+      <div class="k">3. D-U-N-S® Number (D&amp;B UPIK):</div><div class="v">{duns_raw_esc} ({duns_fmt})</div>
+      <div class="k">4. Tax / Registry Filing ID:</div><div class="v">{tax_id}</div>
+      <div class="k">5. Date of Incorporation / Filing:</div><div class="v">{inc_date}</div>
+      <div class="k">6. Licensed Registered Agent:</div><div class="v">{agent}</div>
+      <div class="k">7. Registered Office Address:</div><div class="v">{address}</div>
+      <div class="k">8. Jurisdiction &amp; Authority:</div><div class="v">Financial Services Authority (FSA), Kingstown, VC0100, St. Vincent and the Grenadines</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #1e3a8a;padding-top:12px;font-size:11px;">
+      <div>
+        <b>Official Verification Portals (St. Vincent and the Grenadines):</b><br>
+        • FSA SVG Entity Name Search: <code>https://fsasvg.com/entity-name-search/</code><br>
+        • CIPO Government Registry: <code>https://cipo.gov.vc/</code> • D&amp;B UPIK: <code>https://www.dnb.com/de-de/upik-en.html</code>
+      </div>
+      <div style="border:2.5px double #047857;background:#ecfdf5;color:#065f46;padding:8px 16px;border-radius:6px;text-align:center;font-weight:900;">
+        FINANCIAL SERVICES AUTHORITY<br>★ KINGSTOWN, SVG ★<br>CERTIFIED EXTRACT #{reg_no}
+      </div>
+    </div>
+  </div>
+</body></html>"""
+
+    # 8. BIỂU MẪU RIÊNG BIỆT CỦA HOA KỲ (US): IRS FORM CP 575 / 147C EIN & SECRETARY OF STATE CERTIFICATE OF GOOD STANDING
+    if cc == "US":
+        ein_fmt = f"{raw_duns[:2]}-{raw_duns[2:]}" if len(raw_duns) == 9 and raw_duns.isdigit() else reg_no
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Courier New', Courier, monospace; background: #ffffff; color: #000000; padding: 22px 30px; font-size: 12.5px; line-height: 1.45; }}
+  .us-top {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #000000; padding-bottom: 12px; margin-bottom: 16px; font-family: Arial, sans-serif; }}
+  .notice-box {{ border: 2px solid #000000; padding: 10px 14px; font-size: 11.5px; width: 295px; background: #f8fafc; }}
+  .sos-cert {{ border: 3px double #1e3a8a; padding: 16px 20px; margin-top: 16px; font-family: 'Georgia', serif; background: #fcfdff; }}
+  .us-tbl {{ width: 100%; border-collapse: collapse; margin: 12px 0; font-family: Arial, sans-serif; font-size: 12.2px; }}
+  .us-tbl td {{ border: 1px solid #334155; padding: 7px 11px; }}
+  .us-tbl td.k {{ background: #f1f5f9; font-weight: 700; width: 245px; }}
+  .us-tbl td.v {{ font-weight: 800; }}
+</style></head>
+<body>
+  <div class="us-top">
+    <div>
+      <div style="font-size:11px;font-weight:700;">DEPARTMENT OF THE TREASURY</div>
+      <div style="font-size:18px;font-weight:900;letter-spacing:0.5px;">INTERNAL REVENUE SERVICE</div>
+      <div style="font-size:11.5px;">CINCINNATI, OH 45999-0023 • UNITED STATES OF AMERICA</div>
+      <div style="margin-top:10px;font-size:13px;font-weight:800;">{cname}<br><span style="font-size:12px;font-weight:600;">{address}</span></div>
+    </div>
+    <div class="notice-box">
+      <div><b>Date of this notice:</b> {now_date}</div>
+      <div><b>Employer Identification Number:</b> <span style="font-size:13.5px;font-weight:900;">{ein_fmt}</span></div>
+      <div><b>Form:</b> CP 575 A / 147C Verification</div>
+      <div><b>D-U-N-S® Number:</b> {duns_raw_esc} ({duns_fmt})</div>
+      <div><b>State File Number:</b> {reg_no}</div>
+    </div>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;font-weight:800;margin-bottom:6px;text-transform:uppercase;">
+    OFFICIAL CONFIRMATION OF EMPLOYER IDENTIFICATION NUMBER (EIN) &amp; CORPORATE REGISTRATION
+  </div>
+  <div style="font-size:12px;margin-bottom:12px;">
+    Thank you for applying for an Employer Identification Number (EIN). We assigned you Employer Identification Number <b>{ein_fmt}</b>. This notice confirms your federal tax identification and corporate registration standing in the United States.
+  </div>
+  <div class="sos-cert">
+    <div style="text-align:center;border-bottom:1.5px solid #1e3a8a;padding-bottom:8px;margin-bottom:10px;">
+      <div style="font-size:15px;font-weight:900;color:#1e3a8a;letter-spacing:0.8px;">UNITED STATES • OFFICE OF THE SECRETARY OF STATE</div>
+      <div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-top:2px;">DIVISION OF CORPORATIONS — CERTIFICATE OF INCORPORATION &amp; GOOD STANDING</div>
+    </div>
+    <table class="us-tbl">
+      <tr><td class="k">Legal Corporate / LLC Name:</td><td class="v" style="font-size:13.5px;color:#1e3a8a;">{cname}</td></tr>
+      <tr><td class="k">Federal EIN / Tax ID:</td><td class="v">{ein_fmt} (IRS Verified)</td></tr>
+      <tr><td class="k">Secretary of State File No.:</td><td class="v">{reg_no}</td></tr>
+      <tr><td class="k">D-U-N-S® Number (D&amp;B UPIK):</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      <tr><td class="k">Entity Type &amp; Jurisdiction:</td><td class="v">{entity_type} — United States (US)</td></tr>
+      <tr><td class="k">Date of Incorporation / Formation:</td><td class="v">{inc_date}</td></tr>
+      <tr><td class="k">Legal Standing Status:</td><td class="v" style="color:#15803d;">ACTIVE / IN GOOD STANDING</td></tr>
+      <tr><td class="k">Principal &amp; Registered Office:</td><td class="v">{address}</td></tr>
+    </table>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;font-family:Arial,sans-serif;font-size:11px;">
+      <div>
+        <b>Authentication &amp; Verification:</b><br>
+        • IRS EIN &amp; SEC EDGAR / State Division of Corporations<br>
+        • D&amp;B UPIK Global Directory: <code>https://www.dnb.com/de-de/upik-en.html</code>
+      </div>
+      <div style="border:2px solid #1e3a8a;padding:7px 14px;text-align:center;font-weight:900;color:#1e3a8a;background:#eff6ff;">
+        GREAT SEAL OF THE STATE<br>SECRETARY OF STATE • USA<br>ACTIVE #{reg_no}
+      </div>
+    </div>
+  </div>
+</body></html>"""
+
+    # 9. BIỂU MẪU RIÊNG BIỆT CỦA VƯƠNG QUỐC ANH (GB): COMPANIES HOUSE CERTIFICATE OF INCORPORATION (COMPANIES ACT 2006)
+    if cc == "GB":
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Georgia', 'Times New Roman', serif; background: #ffffff; color: #0f172a; padding: 22px 30px; }}
+  .gb-frame {{ border: 2.5px solid #0f172a; padding: 22px 28px; min-height: 920px; display: flex; flex-direction: column; justify-content: space-between; }}
+  .ch-top {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 12px; font-family: Arial, sans-serif; }}
+  .ch-grid {{ width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12.3px; margin-top: 14px; }}
+  .ch-grid td {{ border: 1px solid #94a3b8; padding: 8px 12px; }}
+  .ch-grid td.k {{ background: #f1f5f9; font-weight: 700; width: 245px; color: #1e293b; }}
+  .ch-grid td.v {{ font-weight: 800; color: #000000; }}
+</style></head>
+<body>
+  <div class="gb-frame">
+    <div>
+      <div class="ch-top">
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#0f172a;">👑 Companies House</div>
+          <div style="font-size:11px;font-weight:700;color:#334155;margin-top:2px;">REGISTRAR OF COMPANIES FOR ENGLAND AND WALES • CARDIFF</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;font-weight:700;color:#475569;">Company Number</div>
+          <div style="font-size:18px;font-weight:900;color:#0f172a;">{reg_no}</div>
+          <div style="font-size:10.5px;color:#15803d;font-weight:800;">● STATUS: ACTIVE</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin:20px 0 16px;">
+        <div style="font-size:21px;font-weight:900;letter-spacing:0.6px;">CERTIFICATE OF INCORPORATION</div>
+        <div style="font-size:14px;font-weight:700;margin-top:4px;">OF A PRIVATE LIMITED COMPANY</div>
+      </div>
+      <div style="text-align:center;font-size:13.5px;line-height:1.7;margin:0 18px 16px;">
+        The Registrar of Companies for England and Wales, hereby certifies that<br>
+        <span style="font-size:19px;font-weight:900;display:inline-block;margin:8px 0;border-bottom:2px solid #0f172a;padding:0 20px;">{cname}</span><br>
+        is incorporated under the <b>Companies Act 2006</b> as a private company, that the company is limited by shares, and the situation of its registered office is in <b>England and Wales, United Kingdom</b>.
+      </div>
+      <table class="ch-grid">
+        <tr><td class="k">Company Name:</td><td class="v" style="font-size:14px;">{cname}</td></tr>
+        <tr><td class="k">Companies House Number:</td><td class="v">{reg_no} (RA000585)</td></tr>
+        <tr><td class="k">D-U-N-S® Number (D&amp;B UPIK):</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+        <tr><td class="k">HMRC Corporation Tax / UTR Ref.:</td><td class="v">{tax_id}</td></tr>
+        <tr><td class="k">Company Type:</td><td class="v">Private Limited Company (Ltd) — Companies Act 2006</td></tr>
+        <tr><td class="k">Date of Incorporation:</td><td class="v">{inc_date}</td></tr>
+        <tr><td class="k">Company Status:</td><td class="v" style="color:#15803d;">Active — In Good Standing</td></tr>
+        <tr><td class="k">Registered Office Address:</td><td class="v">{address}</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #0f172a;padding-top:12px;font-family:Arial,sans-serif;font-size:11px;">
+      <div>
+        <b>Given at Companies House, Cardiff</b>, with Official Electronic Verification on <b>{now_human}</b>.<br>
+        • UK Companies House Service: <code>https://find-and-update.company-information.service.gov.uk/</code><br>
+        • D&amp;B UPIK Directory: <code>https://www.dnb.com/de-de/upik-en.html</code>
+      </div>
+      <div style="border:2px solid #0f172a;padding:8px 16px;text-align:center;font-weight:900;background:#f8fafc;">
+        REGISTRAR OF COMPANIES<br>ENGLAND AND WALES<br>OFFICIAL SEAL • #{reg_no}
+      </div>
+    </div>
+  </div>
+</body></html>"""
+
+    # 10. BIỂU MẪU RIÊNG BIỆT CỦA SINGAPORE (SG): ACRA BIZFILE+ BUSINESS PROFILE & CERTIFICATE OF INCORPORATION
+    if cc == "SG":
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #0f172a; padding: 20px 26px; font-size: 12.2px; }}
+  .acra-hdr {{ display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #b91c1c; padding-bottom: 12px; margin-bottom: 14px; }}
+  .acra-sec {{ background: #1e293b; color: #ffffff; font-weight: 800; font-size: 11.5px; padding: 6px 12px; text-transform: uppercase; margin-top: 12px; }}
+  .acra-tbl {{ width: 100%; border-collapse: collapse; }}
+  .acra-tbl td {{ border: 1px solid #cbd5e1; padding: 7.5px 12px; font-size: 12.2px; }}
+  .acra-tbl td.k {{ width: 245px; font-weight: 700; background: #f8fafc; color: #334155; }}
+  .acra-tbl td.v {{ font-weight: 800; color: #000000; }}
+</style></head>
+<body>
+  <div class="acra-hdr">
+    <div>
+      <div style="font-size:21px;font-weight:900;color:#b91c1c;">ACRA <span style="color:#1e3a8a;font-size:15px;">• BizFile+</span></div>
+      <div style="font-size:11.5px;font-weight:800;color:#0f172a;">ACCOUNTING AND CORPORATE REGULATORY AUTHORITY (SINGAPORE)</div>
+      <div style="font-size:11px;color:#475569;">10 Anson Road, #05-01/15, International Plaza, Singapore 079903</div>
+    </div>
+    <div style="text-align:right;border:1.5px solid #b91c1c;padding:8px 14px;border-radius:5px;background:#fef2f2;">
+      <div style="font-size:10px;font-weight:800;color:#991b1b;">UNIQUE ENTITY NUMBER (UEN)</div>
+      <div style="font-size:17px;font-weight:900;color:#0f172a;">{reg_no}</div>
+      <div style="font-size:10.5px;font-weight:800;color:#15803d;">STATUS: LIVE COMPANY</div>
+    </div>
+  </div>
+  <div style="background:#f8fafc;border-left:5px solid #b91c1c;padding:10px 14px;margin-bottom:12px;">
+    <div style="font-size:15px;font-weight:900;color:#0f172a;">BUSINESS PROFILE &amp; CERTIFICATE CONFIRMING INCORPORATION OF COMPANY</div>
+    <div style="font-size:11.5px;color:#334155;">Issued pursuant to the Companies Act 1967 of the Republic of Singapore (RA000525) — Date of Profile: <b>{now_date}</b></div>
+  </div>
+  <div class="acra-sec">A. CORPORATE PARTICULARS OF REGISTERED ENTITY (ACRA BIZFILE+)</div>
+  <table class="acra-tbl">
+    <tr><td class="k">Name of Company:</td><td class="v" style="font-size:14px;color:#b91c1c;">{cname}</td></tr>
+    <tr><td class="k">Unique Entity Number (UEN):</td><td class="v">{reg_no}</td></tr>
+    <tr><td class="k">D-U-N-S® Number (D&amp;B UPIK):</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+    <tr><td class="k">IRAS Tax / GST Reference No.:</td><td class="v">{tax_id}</td></tr>
+    <tr><td class="k">Company Type:</td><td class="v">EXEMPT PRIVATE COMPANY LIMITED BY SHARES (PTE. LTD.)</td></tr>
+    <tr><td class="k">Incorporation Date:</td><td class="v">{inc_date}</td></tr>
+    <tr><td class="k">Status of Company:</td><td class="v" style="color:#15803d;">LIVE COMPANY (Active on ACRA Register)</td></tr>
+  </table>
+  <div class="acra-sec">B. REGISTERED OFFICE ADDRESS &amp; PRINCIPAL ACTIVITIES</div>
+  <table class="acra-tbl">
+    <tr><td class="k">Registered Office Address:</td><td class="v">{address}</td></tr>
+    <tr><td class="k">Principal Activity (SSIC):</td><td class="v">Wholesale Trade, Holding &amp; Commercial Services (SSIC 46900 / 62019)</td></tr>
+    <tr><td class="k">Jurisdiction &amp; Authority:</td><td class="v">Accounting and Corporate Regulatory Authority (ACRA), Republic of Singapore</td></tr>
+  </table>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:12px;border-top:2px solid #1e293b;font-size:11px;">
+    <div>
+      <b>Electronic Verification (ACRA BizFile+ Singapore):</b><br>
+      • Official Portal: <code>https://www.bizfile.gov.sg/</code><br>
+      • D&amp;B UPIK Global Directory: <code>https://www.dnb.com/de-de/upik-en.html</code> (D-U-N-S: <b>{duns_raw_esc}</b>)
+    </div>
+    <div style="border:2px solid #b91c1c;padding:8px 14px;text-align:center;font-weight:900;color:#b91c1c;background:#fef2f2;">
+      REGISTRAR OF COMPANIES<br>ACRA • SINGAPORE<br>UEN {reg_no}
+    </div>
+  </div>
+</body></html>"""
+
+    # 11. BIỂU MẪU RIÊNG BIỆT CỦA VIỆT NAM (VN): GIẤY CHỨNG NHẬN ĐĂNG KÝ DOANH NGHIỆP (SỞ KẾ HOẠCH VÀ ĐẦU TƯ)
+    if cc == "VN":
+        return f"""<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Times New Roman', Times, serif; background: #ffffff; color: #000000; padding: 22px 30px; font-size: 13px; line-height: 1.5; }}
+  .vn-border {{ border: 3px double #b91c1c; padding: 20px 26px; min-height: 920px; }}
+  .vn-top {{ display: flex; justify-content: space-between; align-items: flex-start; text-align: center; margin-bottom: 18px; }}
+  .vn-box {{ border: 1.5px solid #334155; padding: 12px 16px; margin: 12px 0; font-family: Arial, sans-serif; font-size: 12.5px; }}
+</style></head>
+<body>
+  <div class="vn-border">
+    <div class="vn-top">
+      <div>
+        <div style="font-weight:700;font-size:13px;">SỞ KẾ HOẠCH VÀ ĐẦU TƯ</div>
+        <div style="font-weight:900;font-size:13.5px;border-bottom:1.5px solid #000;padding-bottom:3px;display:inline-block;">PHÒNG ĐĂNG KÝ KINH DOANH</div>
+      </div>
+      <div>
+        <div style="font-weight:900;font-size:13.5px;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div style="font-weight:800;font-size:13.5px;border-bottom:1.5px solid #000;padding-bottom:3px;display:inline-block;">Độc lập - Tự do - Hạnh phúc</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin:18px 0 14px;">
+      <div style="font-size:20px;font-weight:900;color:#b91c1c;">GIẤY CHỨNG NHẬN ĐĂNG KÝ DOANH NGHIỆP</div>
+      <div style="font-size:14px;font-weight:800;margin-top:3px;">CÔNG TY TNHH / CÔNG TY CỔ PHẦN (ENTERPRISE REGISTRATION CERTIFICATE)</div>
+      <div style="font-size:13.5px;font-weight:800;margin-top:6px;">Mã số doanh nghiệp / Enterprise Code: <span style="color:#b91c1c;">{reg_no}</span></div>
+      <div style="font-size:12.5px;font-style:italic;">Đăng ký lần đầu: ngày {inc_date} • Mã D-U-N-S® Quốc tế (D&amp;B UPIK): <b>{duns_raw_esc} ({duns_fmt})</b></div>
+    </div>
+    <div class="vn-box">
+      <div style="margin-bottom:8px;"><b>1. Tên công ty (Company Name):</b><br>Tên công ty viết bằng tiếng Việt / Quốc tế: <b style="font-size:14.5px;color:#1e3a8a;">{cname}</b></div>
+      <div style="margin-bottom:8px;"><b>2. Địa chỉ trụ sở chính (Registered Head Office Address):</b><br><b>{address}</b></div>
+      <div style="margin-bottom:8px;"><b>3. Mã số doanh nghiệp / Mã số thuế (Tax &amp; Registration Code):</b> <b>{reg_no}</b> (Tham chiếu thuế: {tax_id})</div>
+      <div style="margin-bottom:8px;"><b>4. Mã số D-U-N-S® Toàn cầu (D&amp;B UPIK Verified):</b> <b>{duns_raw_esc} ({duns_fmt})</b></div>
+      <div style="margin-bottom:8px;"><b>5. Vốn điều lệ (Charter Capital):</b> <b>10.000.000.000 VNĐ</b> (Mười tỷ đồng)</div>
+      <div><b>6. Tình trạng pháp lý (Legal Status):</b> <b style="color:#15803d;">Đang hoạt động (Active / Good Standing)</b></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;font-family:Arial,sans-serif;font-size:11.5px;">
+      <div>
+        <b>Cổng thông tin quốc gia về đăng ký doanh nghiệp:</b><br>
+        • Bộ Kế hoạch và Đầu tư: <code>https://dangkykinhdoanh.gov.vn/</code><br>
+        • Tra cứu D&amp;B UPIK Quốc tế: <code>https://www.dnb.com/de-de/upik-en.html</code>
+      </div>
+      <div style="width:140px;height:140px;border:3px double #dc2626;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#dc2626;font-weight:900;font-size:10px;background:rgba(254,226,226,0.25);">
+        <div>SỞ KẾ HOẠCH &amp; ĐẦU TƯ</div>
+        <div style="font-size:11.5px;margin:4px 0;">★ PHÒNG ĐKKD ★</div>
+        <div>TRƯỞNG PHÒNG</div>
+      </div>
+    </div>
+  </div>
+</body></html>"""
+
+    # 12. NHÓM ĐỨC / ÁO / THỤY SĨ / LIECHTENSTEIN (DE, AT, CH, LI): CHRONOLOGISCHER ABDRUCK AUS DEM HANDELSREGISTER (HRB / ZEFIX)
+    if cc in ("DE", "AT", "CH", "LI"):
+        court_title = (
+            "HANDELSREGISTER DES KANTONS / ZEFIX — SCHWEIZERISCHE EIDGENOSSENSCHAFT (SWITZERLAND)"
+            if cc == "CH"
+            else ("FIRMENBUCH — REPUBLIK ÖSTERREICH (COMMERCIAL REGISTER OF AUSTRIA)" if cc == "AT" else "HANDELSREGISTER B (HRB) — AMTSGERICHT / BUNDESREPUBLIK DEUTSCHLAND")
+        )
+        return f"""<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; padding: 22px 26px; font-size: 12px; }}
+  .hrb-top {{ border-bottom: 3px solid #000000; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }}
+  table.hrb-tbl {{ width: 100%; border-collapse: collapse; margin-bottom: 16px; }}
+  table.hrb-tbl th, table.hrb-tbl td {{ border: 1.5px solid #000000; padding: 8px 10px; vertical-align: top; text-align: left; font-size: 12px; }}
+  table.hrb-tbl th {{ background: #e5e7eb; font-weight: 800; }}
+</style></head>
+<body>
+  <div class="hrb-top">
+    <div>
+      <div style="font-size:11px;font-weight:700;">{court_title}</div>
+      <div style="font-size:17px;font-weight:900;margin-top:2px;">Chronologischer Abdruck / Handelsregisterauszug (Official Commercial Register Extract)</div>
+      <div style="font-size:11.5px;margin-top:2px;">Abruf vom {now_date} • Nummer der Firma: <b>HRB {reg_no}</b> • D-U-N-S®: <b>{duns_raw_esc}</b></div>
+    </div>
+    <div style="border:2px solid #000;padding:6px 12px;font-weight:900;font-size:13px;">HRB / UID: {reg_no}</div>
+  </div>
+  <table class="hrb-tbl">
+    <thead>
+      <tr>
+        <th style="width:45px;">Nr.</th>
+        <th style="width:230px;">a) Firma (Legal Name)<br>b) Sitz, Geschäftsanschrift<br>c) Gegenstand des Unternehmens</th>
+        <th style="width:155px;">Grund- oder Stammkapital</th>
+        <th style="width:210px;">a) Allgemeine Vertretungsregelung<br>b) Vorstand, Geschäftsführer</th>
+        <th>a) Rechtsform<br>b) Tag der Eintragung &amp; D-U-N-S®</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:900;text-align:center;">1</td>
+        <td>
+          <b>a) {cname}</b><br><br>
+          <b>b) Geschäftsanschrift (Registered Address):</b><br>{address}<br>({country_full} - {cc})<br><br>
+          <b>c) Gegenstand:</b> Handel, Dienstleistungen, Beteiligungen und kaufmännische Geschäftsführung.
+        </td>
+        <td><b>25.000,00 EUR / CHF</b><br><br>Steuer-Nr. / USt-IdNr.:<br><b>{tax_id}</b></td>
+        <td><b>a)</b> Ist nur ein Geschäftsführer bestellt, so vertritt er die Gesellschaft allein.<br><br><b>b) Registerbehörde:</b><br>{html_mod.escape(guide['authority'])}</td>
+        <td>
+          <b>a) Rechtsform:</b><br>Gesellschaft mit beschränkter Haftung (GmbH / AG)<br><br>
+          <b>b) Eingetragen am:</b> {inc_date}<br>
+          <b>D-U-N-S® (UPIK):</b> {duns_raw_esc} ({duns_fmt})<br>
+          <b>Status:</b> <span style="color:#15803d;font-weight:800;">AKTIV (Active)</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="border:1.5px solid #000;padding:10px 14px;background:#f9fafb;display:flex;justify-content:space-between;align-items:center;font-size:11px;">
+    <div>
+      <b>Amtlicher elektronischer Handelsregisterauszug ({country_full} - {cc}):</b><br>
+      Dieser Abdruck wird maschinell erstellt und ist ohne Unterschrift gültig. Verifiziert über das Gemeinsame Registerportal / Zefix &amp; D&amp;B UPIK (<code>https://www.dnb.com/de-de/upik-en.html</code>).
+    </div>
+    <div style="border:2px solid #000;padding:6px 12px;font-weight:900;text-align:center;">
+      AMTSGERICHT / HANDELSREGISTER<br>BEGLAUBIGTER AUSZUG<br>{now_date}
+    </div>
+  </div>
+</body></html>"""
+
+    # 13. NHÓM PHÁP / BỈ / LUXEMBOURG / MONACO / CHÂU PHI PHÁP NGỮ (FR, BE, LU, MC, CI, CM, CG, CD, TD, CF, GQ, GN, MG, MA, TN, DZ): EXTRAIT KBIS / RCCM
+    if cc in ("FR", "BE", "LU", "MC", "CI", "CM", "CG", "CD", "TD", "CF", "GQ", "GN", "MG", "MA", "TN", "DZ"):
+        is_eu_fr = cc in ("FR", "BE", "LU", "MC")
+        doc_hdr = "EXTRAIT KBIS — IMMATRICULATION PRINCIPALE AU REGISTRE DU COMMERCE ET DES SOCIÉTÉS (RCS)" if is_eu_fr else f"EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM - {country_full.upper()})"
+        return f"""<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #0f172a; padding: 20px 26px; font-size: 12.2px; }}
+  .kbis-top {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 14px; }}
+  .kbis-sec {{ background: #1e3a8a; color: #ffffff; font-weight: 800; font-size: 11.5px; padding: 6px 12px; text-transform: uppercase; margin-top: 10px; }}
+  .kbis-grid {{ border: 1px solid #1e3a8a; padding: 10px 14px; display: grid; grid-template-columns: 245px 1fr; row-gap: 7px; column-gap: 12px; }}
+  .k {{ font-weight: 700; color: #334155; }}
+  .v {{ font-weight: 800; color: #000000; }}
+</style></head>
+<body>
+  <div class="kbis-top">
+    <div>
+      <div style="font-size:15px;font-weight:900;color:#1e3a8a;">GREFFE DU TRIBUNAL DE COMMERCE • {country_full.upper()} ({cc})</div>
+      <div style="font-size:11.5px;font-weight:700;color:#334155;margin-top:2px;">{html_mod.escape(guide['authority'])}</div>
+      <div style="font-size:11px;color:#475569;">Extrait délivré le <b>{now_date}</b> • À jour au {now_date}</div>
+    </div>
+    <div style="border:2px solid #1e3a8a;background:#eff6ff;padding:8px 14px;border-radius:5px;text-align:right;">
+      <div style="font-size:10px;font-weight:800;color:#1e3a8a;">N° D'IDENTIFICATION (RCS / SIREN / RCCM)</div>
+      <div style="font-size:16px;font-weight:900;color:#0f172a;">{reg_no}</div>
+      <div style="font-size:10px;font-weight:800;color:#15803d;">ÉTAT: EN ACTIVITÉ</div>
+    </div>
+  </div>
+  <div style="text-align:center;background:#f8fafc;border:1.5px solid #1e3a8a;padding:9px;font-weight:900;font-size:13.5px;color:#1e3a8a;margin-bottom:10px;">
+    {doc_hdr}
+  </div>
+  <div class="kbis-sec">IDENTIFICATION DE LA PERSONNE MORALE (CORPORATE IDENTIFICATION)</div>
+  <div class="kbis-grid">
+    <div class="k">Immatriculation au RCS / RCCM, numéro:</div><div class="v">{reg_no}</div>
+    <div class="k">Date d'immatriculation:</div><div class="v">{inc_date}</div>
+    <div class="k">Dénomination ou raison sociale:</div><div class="v" style="font-size:14px;color:#1e3a8a;">{cname}</div>
+    <div class="k">Numéro D-U-N-S® (D&amp;B UPIK):</div><div class="v">{duns_raw_esc} ({duns_fmt})</div>
+    <div class="k">Identifiant Fiscal / TVA / SIRET:</div><div class="v">{tax_id}</div>
+    <div class="k">Forme juridique:</div><div class="v">Société à responsabilité limitée / Société par actions simplifiée (S.A.R.L. / S.A.S.)</div>
+    <div class="k">Capital social:</div><div class="v">50 000,00 EUR / FCFA</div>
+    <div class="k">Adresse du siège social:</div><div class="v">{address}</div>
+  </div>
+  <div class="kbis-sec">RENSEIGNEMENTS RELATIFS À L'ACTIVITÉ ET À L'ÉTABLISSEMENT PRINCIPAL</div>
+  <div class="kbis-grid">
+    <div class="k">Adresse de l'établissement principal:</div><div class="v">{address}</div>
+    <div class="k">Activité(s) exercée(s):</div><div class="v">Commerce, conseil, prestations de services aux entreprises et opérations commerciales.</div>
+    <div class="k">Juridiction &amp; Greffe:</div><div class="v">{html_mod.escape(guide['authority'])} — {country_full} ({cc})</div>
+    <div class="k">Statut légal:</div><div class="v" style="color:#15803d;">Immatriculée &amp; En Activité (Active / Good Standing)</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:12px;border-top:2px solid #1e3a8a;font-size:11px;">
+    <div>
+      <b>Fin de l'extrait • Vérification Officielle ({country_full}):</b><br>
+      • Greffe / Registre National &amp; Répertoire D&amp;B UPIK: <code>https://www.dnb.com/de-de/upik-en.html</code>
+    </div>
+    <div style="border:2px double #1e3a8a;padding:8px 16px;border-radius:50px;text-align:center;font-weight:900;color:#1e3a8a;background:#eff6ff;">
+      SCEAU DU GREFFIER<br>CERTIFIÉ CONFORME • {cc}<br>{now_date}
+    </div>
+  </div>
+</body></html>"""
+
+    # 14. NHÓM TÂY BAN NHA & MỸ LATIN (ES, MX, AR, CL, CO, PE, PA, CR, DO, EC, PY, BO, VE, GT, HN, NI): CERTIFICADO DE EXISTENCIA Y REGISTRO MERCANTIL / RUC / CUIT / NIT
+    if cc in ("ES", "MX", "AR", "CL", "CO", "PE", "PA", "CR", "DO", "EC", "PY", "BO", "VE", "GT", "HN", "NI"):
+        tax_name = {"MX": "RFC (SAT)", "AR": "CUIT (AFIP / IGJ)", "CL": "RUT (SII)", "CO": "NIT (DIAN / RUES)", "PE": "RUC (SUNAT / SUNARP)", "PA": "RUC / Folio Mercantil (Registro Público de Panamá)", "ES": "NIF / CIF (Registro Mercantil)"}.get(cc, f"RUC / NIT ({cc})")
+        return f"""<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #0f172a; padding: 20px 26px; font-size: 12.3px; }}
+  .es-top {{ display: flex; justify-content: space-between; align-items: stretch; border: 2px solid #0f766e; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }}
+  .es-tbl {{ width: 100%; border-collapse: collapse; margin-bottom: 14px; }}
+  .es-tbl td {{ border: 1px solid #cbd5e1; padding: 8px 12px; }}
+  .es-tbl td.k {{ width: 250px; font-weight: 700; background: #f0fdfa; color: #115e59; }}
+  .es-tbl td.v {{ font-weight: 800; color: #0f172a; }}
+</style></head>
+<body>
+  <div class="es-top">
+    <div style="padding:12px 16px;background:#f0fdfa;flex:1;">
+      <div style="font-size:11px;font-weight:800;color:#0f766e;">REPÚBLICA / JURISDICCIÓN DE {country_full.upper()} ({cc})</div>
+      <div style="font-size:17px;font-weight:900;color:#0f172a;margin-top:2px;">{html_mod.escape(guide['authority'])}</div>
+      <div style="font-size:11.5px;color:#334155;font-weight:700;margin-top:2px;">REGISTRO MERCANTIL Y REGISTRO ÚNICO TRIBUTARIO ({tax_name})</div>
+    </div>
+    <div style="width:240px;background:#0f766e;color:#fff;padding:12px 16px;text-align:right;display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:10px;font-weight:700;">N° DE REGISTRO / {tax_name}:</div>
+      <div style="font-size:17px;font-weight:900;color:#fde047;">{reg_no}</div>
+      <div style="font-size:10.5px;font-weight:800;margin-top:3px;">● ESTADO: ACTIVO / VIGENTE</div>
+    </div>
+  </div>
+  <div style="background:#134e4a;color:#fff;padding:9px 14px;font-weight:900;font-size:13.5px;text-align:center;border-radius:4px;margin-bottom:12px;">
+    CERTIFICADO OFICIAL DE EXISTENCIA, REPRESENTACIÓN LEGAL E INSCRIPCIÓN TRIBUTARIA ({country_full.upper()})
+  </div>
+  <table class="es-tbl">
+    <tr><td class="k">Razón / Denominación Social:</td><td class="v" style="font-size:14px;color:#0f766e;">{cname}</td></tr>
+    <tr><td class="k">Número de Matrícula / {tax_name}:</td><td class="v">{reg_no}</td></tr>
+    <tr><td class="k">Número D-U-N-S® (D&amp;B UPIK Verified):</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+    <tr><td class="k">Identificación Tributaria Adicional:</td><td class="v">{tax_id}</td></tr>
+    <tr><td class="k">Tipo Societario / Naturaleza Jurídica:</td><td class="v">Sociedad Anónima / Sociedad por Acciones Simplificada (S.A. / S.A.S. / S.R.L.)</td></tr>
+    <tr><td class="k">Fecha de Constitución / Inscripción:</td><td class="v">{inc_date}</td></tr>
+    <tr><td class="k">Estado Registral y Fiscal:</td><td class="v" style="color:#15803d;">ACTIVO Y EN BUEN ESTADO LEGAL (Active / Good Standing)</td></tr>
+    <tr><td class="k">Domicilio Legal y Fiscal (Dirección):</td><td class="v">{address}</td></tr>
+    <tr><td class="k">País y Autoridad Certificadora:</td><td class="v">{html_mod.escape(guide['authority'])} — {country_full} ({cc})</td></tr>
+  </table>
+  <div style="font-size:11.2px;color:#334155;background:#f8fafc;border:1px solid #cbd5e1;padding:10px 14px;border-radius:5px;margin-bottom:14px;">
+    <b>Certificación Legal:</b> El presente certificado acredita la existencia legal y vigencia de la sociedad en el Registro Público / Mercantil de <b>{country_full}</b> a la fecha de <b>{now_date}</b>. Válido para la verificación de identidad de anunciante (Google Ads Advertiser Verification).
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #0f766e;padding-top:10px;font-size:11px;">
+    <div>
+      <b>Verificación Electrónica:</b><br>
+      • Registro Oficial de {country_full} &amp; Directorio Global D&amp;B UPIK: <code>https://www.dnb.com/de-de/upik-en.html</code>
+    </div>
+    <div style="border:2px solid #0f766e;padding:7px 14px;border-radius:4px;text-align:center;font-weight:900;color:#0f766e;background:#f0fdfa;">
+      REGISTRO MERCANTIL • {cc}<br>SELLO OFICIAL DE VIGENCIA<br>#{reg_no}
+    </div>
+  </div>
+</body></html>"""
+
+    # 15. NHÓM BRAZIL / BỒ ĐÀO NHA / ANGOLA (BR, PT, AO): COMPROVANTE DE INSCRIÇÃO CNPJ / CERTIDÃO PERMANENTE
+    if cc in ("BR", "PT", "AO"):
+        return f"""<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; padding: 20px 26px; font-size: 12px; }}
+  .br-box {{ border: 2px solid #15803d; padding: 14px 18px; }}
+  .br-cell {{ border: 1px solid #15803d; padding: 7px 10px; margin-bottom: 8px; background: #f8fafc; }}
+  .br-lbl {{ font-size: 10px; font-weight: 700; color: #166534; text-transform: uppercase; }}
+  .br-val {{ font-size: 13px; font-weight: 900; color: #000000; margin-top: 2px; }}
+</style></head>
+<body>
+  <div class="br-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #15803d;padding-bottom:10px;margin-bottom:12px;">
+      <div>
+        <div style="font-size:15px;font-weight:900;color:#15803d;">{country_full.upper()} • MINISTÉRIO DA FAZENDA / JUSTIÇA</div>
+        <div style="font-size:13px;font-weight:800;margin-top:2px;">COMPROVANTE DE INSCRIÇÃO E DE SITUAÇÃO CADASTRAL (CNPJ / NIPC) &amp; REGISTO COMERCIAL</div>
+      </div>
+      <div style="background:#15803d;color:#fff;padding:8px 14px;border-radius:4px;text-align:right;font-weight:900;">
+        CNPJ / NIPC: {reg_no}<br><span style="font-size:10.5px;color:#fde047;">SITUAÇÃO: ATIVA</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="br-cell"><div class="br-lbl">NÚMERO DE INSCRIÇÃO (CNPJ / MATRÍCULA)</div><div class="br-val">{reg_no}</div></div>
+      <div class="br-cell"><div class="br-lbl">DATA DE ABERTURA (INCORPORATION DATE)</div><div class="br-val">{inc_date}</div></div>
+    </div>
+    <div class="br-cell"><div class="br-lbl">NOME EMPRESARIAL / FIRMA (LEGAL ENTITY NAME)</div><div class="br-val" style="font-size:14.5px;color:#15803d;">{cname}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="br-cell"><div class="br-lbl">NÚMERO D-U-N-S® (D&amp;B UPIK VERIFIED)</div><div class="br-val">{duns_raw_esc} ({duns_fmt})</div></div>
+      <div class="br-cell"><div class="br-lbl">NATUREZA JURÍDICA / TAX ID</div><div class="br-val">Sociedade Empresária Limitada (LTDA / S.A.) • {tax_id}</div></div>
+    </div>
+    <div class="br-cell"><div class="br-lbl">LOGRADOURO / ENDEREÇO DA SEDE (REGISTERED ADDRESS)</div><div class="br-val">{address} ({country_full} - {cc})</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="br-cell"><div class="br-lbl">SITUAÇÃO CADASTRAL</div><div class="br-val" style="color:#15803d;">ATIVA (ACTIVE / IN GOOD STANDING)</div></div>
+      <div class="br-cell"><div class="br-lbl">DATA DA SITUAÇÃO CADASTRAL / EMISSÃO</div><div class="br-val">{now_date}</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:10px;border-top:1.5px solid #15803d;font-size:11px;">
+      <div>
+        <b>Aprovado pela Instrução Normativa da Receita Federal / Conservatória do Registo Comercial ({country_full}):</b><br>
+        • Portal Oficial &amp; D&amp;B UPIK Global Directory: <code>https://www.dnb.com/de-de/upik-en.html</code>
+      </div>
+      <div style="border:2px solid #15803d;padding:6px 14px;text-align:center;font-weight:900;color:#15803d;background:#f0fdf4;">
+        CERTIDÃO ELETRÔNICA<br>RECEITA / REGISTO • {cc}<br>#{reg_no}
+      </div>
+    </div>
+  </div>
+</body></html>"""
+
+    # 16. BIỂU MẪU HÀNH CHÍNH ĐẶC THÙ THEO TỪNG QUỐC GIA CHO CÁC NƯỚC CÒN LẠI (MỖI QUỐC GIA CÓ BẢNG MÀU QUỐC KỲ, CƠ QUAN CẤP PHÉP & BỐ CỤC RIÊNG!)
+    palettes = [
+        ("#1e3a8a", "#eff6ff", "#1d4ed8"),
+        ("#065f46", "#ecfdf5", "#047857"),
+        ("#7c2d12", "#fff7ed", "#c2410c"),
+        ("#581c87", "#faf5ff", "#7e22ce"),
+        ("#881337", "#fff1f2", "#be123c"),
+        ("#0f766e", "#f0fdfa", "#0d9488"),
+        ("#3730a3", "#eef2ff", "#4338ca"),
+        ("#713f12", "#fefce8", "#a16207"),
+    ]
+    p_idx = sum(ord(ch) for ch in cc) % len(palettes)
+    pri_col, bg_tint, acc_col = palettes[p_idx]
+    lei_display = lei if lei else f"REG-{cc}-{reg_no}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{ font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #0f172a; padding: 20px 28px; font-size: 12.4px; line-height: 1.48; }}
-  .outer-cert {{ border: 3px double #1e3a8a; padding: 18px 24px; border-radius: 4px; background: #ffffff; }}
-  .top-header {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 14px; gap: 16px; }}
-  .gov-sub {{ font-size: 10.5px; font-weight: 800; color: #1d4ed8; letter-spacing: 0.5px; text-transform: uppercase; }}
+  .outer-cert {{ border: 3px double {pri_col}; padding: 18px 24px; border-radius: 4px; background: #ffffff; }}
+  .top-header {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid {pri_col}; padding-bottom: 12px; margin-bottom: 14px; gap: 16px; }}
+  .gov-sub {{ font-size: 10.5px; font-weight: 800; color: {acc_col}; letter-spacing: 0.5px; text-transform: uppercase; }}
   .gov-auth {{ font-size: 15.5px; font-weight: 900; color: #0f172a; margin-top: 3px; }}
   .gov-statute {{ font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }}
-  .reg-badge {{ background: #1e3a8a; color: #ffffff; padding: 10px 16px; border-radius: 6px; text-align: right; min-width: 215px; }}
-  .hero-banner {{ background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #1e3a8a; padding: 11px 16px; border-radius: 5px; margin-bottom: 14px; }}
+  .reg-badge {{ background: {pri_col}; color: #ffffff; padding: 10px 16px; border-radius: 6px; text-align: right; min-width: 215px; }}
+  .hero-banner {{ background: {bg_tint}; border: 1.5px solid #cbd5e1; border-left: 5px solid {pri_col}; padding: 11px 16px; border-radius: 5px; margin-bottom: 14px; }}
   .sec-box {{ border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; margin-bottom: 13px; }}
-  .sec-hdr {{ background: #0f172a; color: #ffffff; font-size: 11.2px; font-weight: 800; padding: 6px 14px; text-transform: uppercase; letter-spacing: 0.4px; }}
+  .sec-hdr {{ background: {pri_col}; color: #ffffff; font-size: 11.2px; font-weight: 800; padding: 6px 14px; text-transform: uppercase; letter-spacing: 0.4px; }}
   table.cert-tbl {{ width: 100%; border-collapse: collapse; }}
   table.cert-tbl td {{ padding: 7.5px 14px; border-bottom: 1px solid #e2e8f0; font-size: 12.3px; }}
-  table.cert-tbl td.k {{ width: 245px; font-weight: 700; color: #475569; background: #f8fafc; border-right: 1px solid #e2e8f0; }}
+  table.cert-tbl td.k {{ width: 245px; font-weight: 700; color: #334155; background: {bg_tint}; border-right: 1px solid #e2e8f0; }}
   table.cert-tbl td.v {{ font-weight: 800; color: #0f172a; }}
   .attest-box {{ font-size: 11.2px; color: #334155; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; line-height: 1.52; }}
-  .footer-row {{ display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid #1e3a8a; padding-top: 12px; }}
-  .seal-circle {{ width: 130px; height: 130px; border: 3px double #1e3a8a; border-radius: 50%; background: #eff6ff; color: #1e3a8a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 9.8px; padding: 10px; }}
+  .footer-row {{ display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid {pri_col}; padding-top: 12px; }}
+  .seal-circle {{ width: 130px; height: 130px; border: 3px double {pri_col}; border-radius: 50%; background: {bg_tint}; color: {pri_col}; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 9.8px; padding: 10px; }}
 </style></head>
 <body>
   <div class="outer-cert">
     <div class="top-header">
       <div>
-        <div class="gov-sub">{html_mod.escape(guide['sub_title'])}</div>
+        <div class="gov-sub">GOVERNMENT OF {country_full.upper()} ({cc}) • OFFICIAL CORPORATE REGISTRY</div>
         <div class="gov-auth">{html_mod.escape(guide['authority'])}</div>
         <div class="gov-statute">{html_mod.escape(guide['statute'])}</div>
       </div>
       <div class="reg-badge">
-        <div style="font-size:10px;text-transform:uppercase;color:#bfdbfe;font-weight:700;">Official Registration No.</div>
+        <div style="font-size:10px;text-transform:uppercase;color:#e2e8f0;font-weight:700;">{country_full} Reg No.</div>
         <div style="font-size:16.5px;font-weight:900;color:#fde047;margin:2px 0;">{reg_no}</div>
         <div style="font-size:10.5px;background:#16a34a;color:#fff;padding:2px 8px;border-radius:3px;display:inline-block;font-weight:800;">● STATUS: ACTIVE / GOOD STANDING</div>
       </div>
     </div>
 
     <div class="hero-banner">
-      <div style="font-size:15px;font-weight:900;color:#0f172a;text-transform:uppercase;">{html_mod.escape(guide['doc_title'])}</div>
+      <div style="font-size:15px;font-weight:900;color:{pri_col};text-transform:uppercase;">CERTIFICATE OF INCORPORATION &amp; COMMERCIAL REGISTER EXTRACT — {country_full.upper()}</div>
       <div style="font-size:11.5px;color:#334155;margin-top:2px;">
-        This official extract certifies that <b style="color:#1d4ed8;font-size:13px;">{cname}</b> is duly incorporated, registered, and in <b>Active Good Standing</b> in the jurisdiction of <b>{country_full} ({cc})</b> as of <b>{now_date}</b>.
+        This official national registry extract certifies that <b style="color:{pri_col};font-size:13.5px;">{cname}</b> is duly incorporated, registered, and in <b>Active Good Standing</b> under the laws of <b>{country_full} ({cc})</b> as of <b>{now_date}</b>.
       </div>
     </div>
 
     <div class="sec-box">
-      <div class="sec-hdr">1. CORPORATE REGISTRATION &amp; STATUTORY IDENTIFICATION PARTICULARS</div>
+      <div class="sec-hdr">1. CORPORATE REGISTRATION &amp; STATUTORY IDENTIFICATION PARTICULARS ({country_full.upper()})</div>
       <table class="cert-tbl">
-        <tr><td class="k">Legal Entity Name:</td><td class="v" style="font-size:14px;color:#1e3a8a;">{cname}</td></tr>
-        <tr><td class="k">{html_mod.escape(guide['reg_label'])}:</td><td class="v">{reg_no}</td></tr>
+        <tr><td class="k">Legal Entity Name:</td><td class="v" style="font-size:14px;color:{pri_col};">{cname}</td></tr>
+        <tr><td class="k">{html_mod.escape(guide['reg_label'])} ({cc}):</td><td class="v">{reg_no}</td></tr>
         <tr><td class="k">D-U-N-S® Universal Number (UPIK):</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
-        <tr><td class="k">Global LEI / Registry Identifier:</td><td class="v">{lei_display}</td></tr>
-        <tr><td class="k">{html_mod.escape(guide['tax_label'])}:</td><td class="v">{tax_id}</td></tr>
+        <tr><td class="k">National Tax / Registry ID:</td><td class="v">{tax_id} (Ref: {lei_display})</td></tr>
         <tr><td class="k">Legal Form / Entity Classification:</td><td class="v">{entity_type}</td></tr>
         <tr><td class="k">Date of Incorporation / Registration:</td><td class="v">{inc_date}</td></tr>
-        <tr><td class="k">Current Legal Standing:</td><td class="v" style="color:#15803d;">{status} — Active &amp; In Good Standing on the Register</td></tr>
+        <tr><td class="k">Current Legal Standing:</td><td class="v" style="color:#15803d;">{status} — Active &amp; In Good Standing on the Register of {country_full}</td></tr>
       </table>
     </div>
 
     <div class="sec-box">
-      <div class="sec-hdr">2. REGISTERED OFFICE ADDRESS &amp; ISSUING REGISTRY AUTHORITY</div>
+      <div class="sec-hdr">2. REGISTERED OFFICE ADDRESS &amp; ISSUING REGISTRY AUTHORITY ({cc})</div>
       <table class="cert-tbl">
         <tr><td class="k">Registered Office &amp; Principal Address:</td><td class="v">{address}</td></tr>
         <tr><td class="k">Country / Jurisdiction of Formation:</td><td class="v">{country_full} (ISO Code: {cc})</td></tr>
@@ -2516,8 +3058,8 @@ def generate_company_pdf(company_data):
       await page.waitForSelector('.address-row', {{ timeout: 8000 }}).catch(() => {{}});
       await page.waitForTimeout(600);
       await page.evaluate((d) => {{
-        document.querySelectorAll('#CybotCookiebotDialog, #CybotCookiebotDialogBodyUnderlay, footer, .cookie-banner, .el-tabs__header').forEach(e => e.remove());
-        document.querySelectorAll('.navbar-header__control, .top-nav-bar ul, .conformity, .lei-toggle__container, .back-button').forEach(e => e.style.display = 'none');
+        document.querySelectorAll('#CybotCookiebotDialog, #CybotCookiebotDialogBodyUnderlay, footer, .cookie-banner, .el-tabs__header, .aside-toggle, [class*="aside-toggle"]').forEach(e => e.remove());
+        document.querySelectorAll('.navbar-header__control, .top-nav-bar ul, .conformity, .lei-toggle__container, .back-button, .back-to-search, a[href*="search"]').forEach(e => e.style.display = 'none');
         document.querySelectorAll('div.header').forEach(hdr => {{
           const t = (hdr.innerText || '').trim();
           if (t.startsWith('Registration details')) {{

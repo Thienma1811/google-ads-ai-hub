@@ -618,8 +618,8 @@ async function standaloneDebuggerGeneratePdf(company) {
               table.parentElement.appendChild(infoDiv);
             }
           } else {
-            document.querySelectorAll("#CybotCookiebotDialog, #CybotCookiebotDialogBodyUnderlay, footer, .cookie-banner, .el-tabs__header").forEach(e => e.remove());
-            document.querySelectorAll(".navbar-header__control, .top-nav-bar ul, .conformity, .lei-toggle__container, .back-button").forEach(e => (e.style.display = "none"));
+            document.querySelectorAll("#CybotCookiebotDialog, #CybotCookiebotDialogBodyUnderlay, footer, .cookie-banner, .el-tabs__header, .aside-toggle, [class*='aside-toggle']").forEach(e => e.remove());
+            document.querySelectorAll(".navbar-header__control, .top-nav-bar ul, .conformity, .lei-toggle__container, .back-button, .back-to-search, a[href*='search']").forEach(e => (e.style.display = "none"));
             document.querySelectorAll("div.header").forEach(hdr => {
               const t = (hdr.innerText || "").trim();
               if (t.startsWith("Registration details")) {

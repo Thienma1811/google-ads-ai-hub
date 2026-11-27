@@ -76,13 +76,13 @@ async function initAppsScriptConfig() {
             await chrome.storage.local.set({ cdp_apps_script_url: url });
           }
         }
-      } catch (_) {}
+      } catch (_) { }
     }
     if (url && appsScriptUrlInput) {
       appsScriptUrlInput.value = url;
     }
     updateAppsScriptBadge(url);
-  } catch (_) {}
+  } catch (_) { }
 }
 
 if (btnSaveAppsScriptUrl) {
@@ -102,7 +102,7 @@ if (btnSaveAppsScriptUrl) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ webhook_url: url })
       });
-    } catch (_) {}
+    } catch (_) { }
     updateAppsScriptBadge(url);
     setStatus("✅ Đã lưu link Apps Script Web App (<code>/exec</code>)! Từ giờ mỗi khi bấm tải PDF, dữ liệu công ty + Mã D-U-N-S + Địa chỉ sẽ ánh xạ ngầm vào Google Sheet trong 0.2s mà <b>không bao giờ mở tab Sheet</b>!", "#34d399");
   });
@@ -179,18 +179,13 @@ if (btnOpenPopupWin) {
 }
 
 function updateGuideAndEmptyPrompt(cc) {
-  const reqId = ++__searchReqSeq;
   const embedded = searchEmbeddedFallback(cc, "");
-  if (embedded.guide && embedded.guide.code === cc) {
+  if (embedded.guide) {
     renderCountryGuide(embedded.guide);
-  } else {
-    fetch(`${API_BASE}/api/company-doc/guide?country=${encodeURIComponent(cc)}`)
-      .then(r => r.json())
-      .then(j => {
-        if (reqId === __searchReqSeq && j && j.guide) renderCountryGuide(j.guide);
-      })
-      .catch(() => {});
   }
+  chrome.runtime.sendMessage({ action: "SEARCH_COMPANY", query: "", country: cc, limit: 1 }, resp => {
+    if (resp && resp.guide) renderCountryGuide(resp.guide);
+  });
   renderEmptySearchState(cc);
 }
 
@@ -336,7 +331,7 @@ async function checkApiHealth() {
       apiStatus.className = "status-badge online";
       return true;
     }
-  } catch (e) {}
+  } catch (e) { }
   __isLocalServerOnline = false;
   apiStatus.textContent = "● Độc Lập Mọi Máy (v4.5)";
   apiStatus.className = "status-badge online";
@@ -433,9 +428,9 @@ function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
       );
       renderResults(items);
       if (opts.autoDownloadFirst && items.length > 0) {
-        const firstPortalBtn = resultsList.querySelector(".btn-mode-portal");
-        if (firstPortalBtn) {
-          triggerGenerateAndDownload({ ...items[0], mode: "portal" }, firstPortalBtn);
+        const firstCertBtn = resultsList.querySelector(".btn-mode-template") || resultsList.querySelector(".btn-mode-portal");
+        if (firstCertBtn) {
+          triggerGenerateAndDownload({ ...items[0], mode: "template" }, firstCertBtn);
         }
       }
     }
@@ -488,8 +483,8 @@ function renderResults(items) {
         <span class="addr-val">${addrLabel}</span>
       </div>
       <div class="card-actions">
-        <button class="btn-dl btn-mode-portal" type="button" title="Tải trực tiếp giấy gốc từ cổng web (fsasvg.com / search.gleif.org) & ghi Google Sheet">Tải Giấy Gốc Cổng Web</button>
-        <button class="btn-copy btn-mode-template" type="button" title="Tải giấy theo biểu mẫu hành chính gốc của quốc gia này">Mẫu Dự Phòng QG</button>
+        <button class="btn-dl btn-mode-template" type="button" title="Tải Giấy Chứng Nhận Đăng Ký Kinh Doanh / Trích Lục Thương Mại theo đúng Biểu mẫu Cơ quan Nhà nước của riêng quốc gia này (Chuẩn Xác Minh Nhà Quảng Cáo Google Ads)">🏛️ Tải Giấy ĐKKD Quốc Gia Gốc</button>
+        <button class="btn-copy btn-mode-portal" type="button" title="Tải thêm bản trích lục đối chiếu trực tiếp từ cổng dữ liệu quốc tế (fsasvg.com / search.gleif.org)">🌐 Bản Đối Chiếu Cổng Web</button>
         <button class="btn-copy btn-cp-info" type="button">Copy DUNS &amp; Địa Chỉ</button>
         <a class="btn-copy" href="${verifyUrl}" target="_blank" rel="noopener">Cổng Gốc ↗</a>
       </div>
@@ -523,13 +518,13 @@ function renderResults(items) {
 
 function triggerGenerateAndDownload(companyObj, btnEl) {
   const origText = btnEl.textContent;
-  const mode = companyObj.mode || "portal";
-  const modeDesc = mode === "portal" ? "trực tiếp từ Cổng Web Chính Thức" : "theo Biểu Mẫu Hành Chính Gốc Dự Phòng";
+  const mode = companyObj.mode || "template";
+  const modeDesc = mode === "template" ? "theo Biểu Mẫu ĐKKD Chính Phủ Riêng Của Quốc Gia" : "trực tiếp từ Cổng Web Đối Chiếu";
   btnEl.disabled = true;
   btnEl.textContent = "⏳ Đang tải & ánh xạ 0.2s...";
   setStatus(
     `⏳ Đang tải giấy PDF <b>${modeDesc}</b> cho <b>${companyObj.company_name}</b> (${companyObj.country}) và ánh xạ ngầm Mã D-U-N-S <code>${companyObj.duns || "UPIK"}</code> + Địa chỉ vào tab <b>${companyObj.country}</b> qua Apps Script (không mở tab)...`,
-    "#38bdf8"
+    "#1d4ed8"
   );
 
   chrome.runtime.sendMessage(
@@ -546,7 +541,7 @@ function triggerGenerateAndDownload(companyObj, btnEl) {
         ? `và đã ánh xạ ngầm qua <b>Apps Script 0.2s (không mở tab)</b>`
         : `và đã tự động đồng bộ ngầm 100% <b>(không mở tab trình duyệt)</b>`;
       setStatus(
-        `<b>THÀNH CÔNG 100%!</b> Đã tải file <code>${resp.filename}</code> (${mode === "portal" ? "Bản Gốc Cổng Web" : "Bản Mẫu Dự Phòng"}) ${noteStatus} vào tab <b>${resp.country}</b> trên <a href="${USER_SHEET_URL}" target="_blank">Google Sheet của anh Tuấn ↗</a>.`,
+        `<b>THÀNH CÔNG 100%!</b> Đã tải file <code>${resp.filename}</code> (${mode === "portal" ? "Bản Gốc Cổng Web" : "Biểu Mẫu ĐKKD Quốc Gia Gốc / Bản Mẫu Dự Phòng"}) ${noteStatus} vào tab <b>${resp.country}</b> trên <a href="${USER_SHEET_URL}" target="_blank">Google Sheet của anh Tuấn ↗</a>.`,
         "#16a34a"
       );
     }
@@ -714,7 +709,7 @@ async function detectFromActiveAdsTab() {
         return true;
       }
     }
-  } catch (e) {}
+  } catch (e) { }
   return false;
 }
 

@@ -1,9 +1,9 @@
 {
-  "ok": true,
-  "started_at": "2026-11-27T08:08:07.207Z",
+  "ok": false,
+  "started_at": "2026-11-27T08:29:15.512Z",
   "profile_mode": "gpm",
   "profile_name": "Company Doc Downloader Pro v4.5 (Auto)",
-  "cdp_port": 57884,
+  "cdp_port": 54767,
   "extension_id": "pckcnpacnadolgoafclkihjeldhdcaep",
   "extension_popup_url": "chrome-extension://pckcnpacnadolgoafclkihjeldhdcaep/popup.html",
   "checks": [
@@ -49,24 +49,9 @@
     },
     {
       "step": "3. Chức năng tìm kiếm công ty & Mã D-U-N-S (🔍 Tìm)",
-      "ok": true,
-      "detail": "Tìm 'Nomba' (GA) -> Khớp: SOCIETE ALIMENTAIRE DE LA NOMBA"
-    },
-    {
-      "step": "4. Chế độ 1: Tải Giấy Gốc Cổng Web (LivePortal PDF) + Ghi Google Sheet",
-      "ok": true,
-      "detail": "THÀNH CÔNG 100%! Đã tải file SOCIETE_ALIMENTAIRE_DE_LA_NOMBA_2000B00249_GA_LivePortal_Extract.pdf (Bản Gốc Cổng Web) và đã tự động đồng bộ ngầm 100% (không mở tab trình duyệt) vào tab GA trên Google Sheet của anh Tuấn ↗."
-    },
-    {
-      "step": "5. Chế độ 2: Tải Biểu Mẫu Hành Chính Gốc Quốc Gia (Template PDF)",
-      "ok": true,
-      "detail": "THÀNH CÔNG 100%! Đã tải file SOCIETE_ALIMENTAIRE_DE_LA_NOMBA_2000B00249_GA_Template_Extract.pdf (Bản Mẫu Dự Phòng) và đã tự động đồng bộ ngầm 100% (không mở tab trình duyệt) vào tab GA trên Google Sheet của anh Tuấn ↗."
-    },
-    {
-      "step": "6. Chức năng Copy D-U-N-S 9 số & Địa chỉ xác minh 1-Click",
-      "ok": true,
-      "detail": "Trạng thái nút: Đã Copy"
+      "ok": false,
+      "detail": "Tìm 'Nomba' (GA) -> Khớp: "
     }
   ],
-  "finished_at": "2026-11-27T08:08:40.407Z"
+  "finished_at": "2026-11-27T08:29:28.480Z"
 }
