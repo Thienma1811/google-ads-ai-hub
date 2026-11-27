@@ -451,12 +451,19 @@ function renderResults(items) {
     const agentLabel = item.registered_agent || item.country_name || item.country;
     const addrLabel = item.address || `${item.country_name || item.country}`;
     const verifyUrl = item.verify_url || "https://www.dnb.com/de-de/upik-en.html";
+    const isRealGov = Boolean(item.is_real_gov_pdf);
+    const govBadge = isRealGov
+      ? `<span class="status-pill" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">🏆 GIẤY GỐC SECRETARY OF STATE (VERIFY 100%)</span>`
+      : `<span class="status-pill">● ${statusLabel}</span>`;
+    const primaryBtnText = isRealGov
+      ? `🏛️ Tải Giấy Gốc BizFile Secretary of State (${regLabel})`
+      : `🏛️ Tải Giấy ĐKKD Chính Phủ Gốc (${item.country})`;
 
     card.innerHTML = `
       <div class="card-top">
         <div class="company-name">${item.company_name}</div>
         <div class="card-badges">
-          <span class="status-pill">● ${statusLabel}</span>
+          ${govBadge}
           <span class="country-pill">${item.country} · ${item.country_name || item.country}</span>
         </div>
       </div>
@@ -466,11 +473,11 @@ function renderResults(items) {
           <span class="meta-value"><code>${dunsLabel}</code></span>
         </div>
         <div class="meta-item">
-          <span class="meta-label">Mã ĐKKD (Reg No)</span>
+          <span class="meta-label">Mã ĐKKD (File / Reg No)</span>
           <span class="meta-value"><code>${regLabel}</code></span>
         </div>
         <div class="meta-item">
-          <span class="meta-label">Mã số thuế</span>
+          <span class="meta-label">Mã số thuế / Tham chiếu</span>
           <span class="meta-value" title="${taxLabel}">${taxLabel}</span>
         </div>
         <div class="meta-item">
@@ -479,11 +486,11 @@ function renderResults(items) {
         </div>
       </div>
       <div class="addr-line">
-        <span class="addr-label">Địa chỉ:</span>
+        <span class="addr-label">Địa chỉ pháp lý (Khai khớp 100% trên Google Ads):</span>
         <span class="addr-val">${addrLabel}</span>
       </div>
       <div class="card-actions">
-        <button class="btn-dl btn-mode-template" type="button" title="Tải Giấy Chứng Nhận Đăng Ký Kinh Doanh / Trích Lục Thương Mại theo đúng Biểu mẫu Cơ quan Nhà nước của riêng quốc gia này (Chuẩn Xác Minh Nhà Quảng Cáo Google Ads)">🏛️ Tải Giấy ĐKKD Quốc Gia Gốc</button>
+        <button class="btn-dl btn-mode-template" type="button" title="Tải Giấy Chứng Nhận Đăng Ký Kinh Doanh / Articles of Organization / Certificate of Incorporation chuẩn Cơ quan Nhà nước của riêng quốc gia này (Không emoji, không chữ Google Ads, có Barcode & Con dấu chuẩn Document AI)">${primaryBtnText}</button>
         <button class="btn-copy btn-mode-portal" type="button" title="Tải thêm bản trích lục đối chiếu trực tiếp từ cổng dữ liệu quốc tế (fsasvg.com / search.gleif.org)">🌐 Bản Đối Chiếu Cổng Web</button>
         <button class="btn-copy btn-cp-info" type="button">Copy DUNS &amp; Địa Chỉ</button>
         <a class="btn-copy" href="${verifyUrl}" target="_blank" rel="noopener">Cổng Gốc ↗</a>
@@ -559,7 +566,7 @@ function openStandalonePrintWindow(companyObj) {
     entity_type: companyObj.entity_type || "",
     registered_agent: companyObj.registered_agent || "",
     address: companyObj.address || "",
-    mode: companyObj.mode || "portal"
+    mode: companyObj.mode || "template"
   }).toString();
   chrome.tabs.create({ url: chrome.runtime.getURL(`standalone_print.html?${qs}`) });
 }

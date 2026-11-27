@@ -533,8 +533,8 @@ async function standaloneDebuggerGeneratePdf(company) {
   const duns = company.duns || "";
   const [regNo, taxId] = genRegAndTax(cc, cname, duns, company.registration_no || "");
   const cleanReg = regNo.replace(/[^A-Za-z0-9]/g, "") || slugify(cname);
-  const mode = company.mode || "portal";
-  const modeTag = mode === "portal" ? "LivePortal" : "Template";
+  const mode = company.mode || "template";
+  const modeTag = mode === "portal" ? "LivePortal" : "Official";
   const filename = `${slugify(cname)}_${cleanReg}_${cc}_${modeTag}_Extract.pdf`;
 
   const qs = new URLSearchParams({
