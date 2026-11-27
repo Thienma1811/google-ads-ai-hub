@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Doc Pro v4.5 — Tra Cứu D-U-N-S® &amp; Tải Giấy Công Ty Gốc</title>
+  <link rel="icon" type="image/png" href="icon48.png">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER: BRAND LOGO + ACCURATE TITLE + FULLSCREEN / WINDOW / QUICK LINKS -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0F172A"/>
+                  <stop offset="52%" stop-color="#1E3A8A"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+                <linearGradient id="rimGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.75"/>
+                  <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.8"/>
+                </linearGradient>
+                <linearGradient id="paperGrad" x1="14" y1="10" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#EEF2FF"/>
+                </linearGradient>
+                <linearGradient id="badgeGrad" x1="36" y1="34" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10B981"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="18" y1="16" x2="32" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#D97706"/>
+                </linearGradient>
+                <filter id="docShadow" x="8" y="6" width="48" height="54" filterUnits="userSpaceOnUse">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#020617" flood-opacity="0.42"/>
+                </filter>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="url(#rimGrad)" stroke-width="2"/>
+              <path d="M17 4H47C54.1797 4 60 9.8203 60 17V20C50 14 14 14 4 20V17C4 9.8203 9.8203 4 17 4Z" fill="#FFFFFF" fill-opacity="0.07"/>
+              <rect x="13" y="13" width="31" height="39" rx="5" transform="rotate(-5 13 13)" fill="#60A5FA" fill-opacity="0.28"/>
+              <g filter="url(#docShadow)">
+                <path d="M16 14C16 11.7909 17.7909 10 20 10H36.5L46 19.5V47C46 49.2091 44.2091 51 42 51H20C17.7909 51 16 49.2091 16 47V14Z" fill="url(#paperGrad)"/>
+                <path d="M36.5 10V16.5C36.5 18.1569 37.8431 19.5 39.5 19.5H46L36.5 10Z" fill="#CBD5E1"/>
+              </g>
+              <rect x="21" y="16" width="11" height="4" rx="2" fill="url(#goldGrad)"/>
+              <rect x="21" y="24" width="19" height="3.2" rx="1.6" fill="#1E3A8A"/>
+              <rect x="21" y="30.5" width="19" height="3" rx="1.5" fill="#64748B"/>
+              <rect x="21" y="36.8" width="13" height="3" rx="1.5" fill="#64748B"/>
+              <rect x="21" y="43" width="9" height="2.6" rx="1.3" fill="#94A3B8"/>
+              <circle cx="45.5" cy="45.5" r="11.5" fill="#0F172A"/>
+              <circle cx="45.5" cy="45.5" r="9.5" fill="url(#badgeGrad)"/>
+              <path d="M41.2 45.7L44.1 48.6L50.2 42.3" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-line">
+              <h1>Company Doc Pro — Tải Giấy Xác Minh Theo D-U-N-S® (200+ Quốc Gia)</h1>
+              <span class="ver-pill">v4.5</span>
+            </div>
+            <p class="brand-sub">Nhập Mã D-U-N-S® 9 số hoặc Tên công ty • Tự nhận diện 1,17 triệu hồ sơ 142+ nước &amp; GLEIF Live • Chuẩn Xác minh Google Ads</p>
+          </div>
+        </div>
+        <div class="brand-right">
+          <span id="apiStatus" class="status-badge online">● Sẵn sàng</span>
+          <button id="btnOpenFullTab" class="btn-view-mode" type="button" title="Mở giao diện sang Tab mới rộng toàn màn hình để làm việc thoải mái">⛶ Mở Tab Toàn Màn Hình</button>
+          <button id="btnOpenPopupWin" class="top-link-btn" type="button" title="Tách thành một cửa sổ làm việc độc lập trên màn hình">❐ Cửa Sổ Riêng</button>
+          <a href="https://docs.google.com/spreadsheets/d/1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc/edit" target="_blank" rel="noopener" class="top-link">Google Sheet ↗</a>
+          <a href="https://www.dnb.com/de-de/upik-en.html" target="_blank" rel="noopener" class="top-link">D&amp;B UPIK ↗</a>
+          <button id="btnToggleAppsScript" class="top-link-btn" type="button" title="Đóng/mở cấu hình Apps Script Webhook">Apps Script ▾</button>
+        </div>
+      </div>
+
+      <!-- QUICK COUNTRY CHIPS -->
+      <div class="flag-chips" id="quickCountryChips">
+        <button class="chip-btn" data-cc="ALL" type="button" title="Tự động nhận diện quốc gia khi nhập Mã D-U-N-S 9 số"><span class="cc-tag">ALL</span>Mọi Quốc Gia (Auto D-U-N-S)</button>
+        <button class="chip-btn active" data-cc="GA" type="button"><span class="cc-tag">GA</span>Gabon</button>
+        <button class="chip-btn" data-cc="UY" type="button"><span class="cc-tag">UY</span>Uruguay</button>
+        <button class="chip-btn" data-cc="TT" type="button"><span class="cc-tag">TT</span>Trinidad &amp; Tobago</button>
+        <button class="chip-btn" data-cc="SN" type="button"><span class="cc-tag">SN</span>Senegal</button>
+        <button class="chip-btn" data-cc="KN" type="button"><span class="cc-tag">KN</span>St. Kitts &amp; Nevis</button>
+        <button class="chip-btn" data-cc="LC" type="button"><span class="cc-tag">LC</span>Saint Lucia</button>
+        <button class="chip-btn" data-cc="VC" type="button"><span class="cc-tag">VC</span>Saint Vincent</button>
+        <button class="chip-btn" data-cc="US" type="button"><span class="cc-tag">US</span>United States</button>
+        <button class="chip-btn" data-cc="GB" type="button"><span class="cc-tag">GB</span>United Kingdom</button>
+        <button class="chip-btn" data-cc="SG" type="button"><span class="cc-tag">SG</span>Singapore</button>
+      </div>
+    </header>
+
+    <!-- APPS SCRIPT WEBHOOK DRAWER -->
+    <section id="appsScriptBox" class="apps-script-box hidden">
+      <div class="apps-script-head">
+        <span class="apps-script-title">Kết nối Google Apps Script Web App (Ghi Sheet ngầm 0.2s không mở tab)</span>
+        <span id="appsScriptBadge" class="apps-script-badge">● Đồng bộ ngầm tự động</span>
+      </div>
+      <div class="apps-script-row">
+        <input type="text" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        <button id="btnSaveAppsScriptUrl" class="btn-primary" type="button">Lưu Webhook</button>
+        <button id="btnAutoInstallAppsScript" class="btn-outline" type="button">Tự Cài Lên Sheet (1-Click)</button>
+        <button id="btnCopyAppsScriptCode" class="btn-outline" type="button">Copy Code .gs</button>
+      </div>
+    </section>
+
+    <!-- SEARCH & FILTER PANEL (ON-DEMAND SEARCH BY KEYWORD, COUNTRY, INCORPORATION YEAR, SOURCE) -->
+    <section class="search-panel">
+      <div class="input-row">
+        <select id="countrySelect" title="Chọn quốc gia hoặc để ALL tự nhận diện theo mã D-U-N-S">
+          <option value="ALL">🌐 ALL — Tự nhận diện Mọi Quốc Gia (200+ Nước)</option>
+          <optgroup label="7 Quốc gia trọng điểm (D&B UPIK + Cổng Chính phủ)">
+            <option value="GA" selected>GA — Gabon (RCCM OHADA / ANPI-Gabon)</option>
+            <option value="UY">UY — Uruguay (DGI RUT 12 Số / DGR)</option>
+            <option value="TT">TT — Trinidad &amp; Tobago (CROS / Chap. 81:01)</option>
+            <option value="SN">SN — Senegal (SEN'INFOGREFFE RCCM / NINEA)</option>
+            <option value="KN">KN — Saint Kitts &amp; Nevis (FSRC / CRISS)</option>
+            <option value="LC">LC — Saint Lucia (ROCIP / Pinnacle IBC)</option>
+            <option value="VC">VC — Saint Vincent &amp; the Grenadines (FSA SVG)</option>
+          </optgroup>
+          <optgroup label="Quốc gia Tier-1 (Mỹ, Châu Âu, Châu Á - Thái Bình Dương)">
+            <option value="US">US — United States (SEC / Division of Corporations)</option>
+            <option value="GB">GB — United Kingdom (Companies House UK)</option>
+            <option value="SG">SG — Singapore (ACRA BizFile)</option>
+            <option value="CA">CA — Canada (Corporations Canada)</option>
+            <option value="AU">AU — Australia (ASIC Register)</option>
+            <option value="HK">HK — Hong Kong (ICRIS Companies Registry)</option>
+            <option value="DE">DE — Germany (Handelsregister)</option>
+            <option value="FR">FR — France (INPI / Infogreffe RCS)</option>
+            <option value="NL">NL — Netherlands (KVK Handelsregister)</option>
+            <option value="CH">CH — Switzerland (Zefix Federal Registry)</option>
+            <option value="IE">IE — Ireland (CRO Companies Office)</option>
+            <option value="ES">ES — Spain (Registro Mercantil)</option>
+            <option value="IT">IT — Italy (Registro Imprese)</option>
+            <option value="SE">SE — Sweden (Bolagsverket)</option>
+            <option value="NO">NO — Norway (Brønnøysundregistrene)</option>
+            <option value="DK">DK — Denmark (CVR Virk)</option>
+            <option value="FI">FI — Finland (PRH Virre)</option>
+            <option value="BE">BE — Belgium (CBE / KBO)</option>
+            <option value="AT">AT — Austria (Firmenbuch)</option>
+            <option value="PL">PL — Poland (KRS / CEIDG)</option>
+            <option value="CZ">CZ — Czechia (Commercial Register)</option>
+            <option value="PT">PT — Portugal (Registo Comercial)</option>
+            <option value="RO">RO — Romania (ONRC Trade Register)</option>
+            <option value="HU">HU — Hungary (Company Information Service)</option>
+            <option value="GR">GR — Greece (GEMI General Commercial Registry)</option>
+            <option value="AE">AE — United Arab Emirates (NER Ministry of Economy)</option>
+            <option value="SA">SA — Saudi Arabia (Ministry of Commerce CR)</option>
+            <option value="QA">QA — Qatar (MOCI Commercial Registry)</option>
+            <option value="IL">IL — Israel ( Israeli Corporations Authority)</option>
+            <option value="TR">TR — Turkey (MERSIS Trade Registry)</option>
+            <option value="JP">JP — Japan (NTA Corporate Number Registry)</option>
+            <option value="KR">KR — South Korea (Supreme Court Registry)</option>
+            <option value="CN">CN — China (SAMR / NECIPS)</option>
+            <option value="TW">TW — Taiwan (MOEA GCIS)</option>
+            <option value="IN">IN — India (MCA21 Corporate Registry)</option>
+            <option value="MY">MY — Malaysia (SSM Companies Commission)</option>
+            <option value="TH">TH — Thailand (DBD Ministry of Commerce)</option>
+            <option value="ID">ID — Indonesia (AHU Online)</option>
+            <option value="PH">PH — Philippines (SEC Philippines)</option>
+            <option value="NZ">NZ — New Zealand (Companies Office)</option>
+            <option value="VN">VN — Việt Nam (Cổng ĐKKD Quốc Gia)</option>
+          </optgroup>
+          <optgroup label="Quốc gia Offshore &amp; Mỹ Latin / Châu Phi (142+ Nước D&B UPIK)">
+            <option value="AG">AG — Antigua &amp; Barbuda (FSRC / Intellectual Property Office)</option>
+            <option value="AI">AI — Anguilla (ACORN Commercial Registry)</option>
+            <option value="PA">PA — Panama (Registro Público de Panamá)</option>
+            <option value="KY">KY — Cayman Islands (CIGR General Registry)</option>
+            <option value="BZ">BZ — Belize (BCCAR Corporate Registry)</option>
+            <option value="VG">VG — British Virgin Islands (BVI FSC)</option>
+            <option value="SC">SC — Seychelles (FSA Seychelles)</option>
+            <option value="BM">BM — Bermuda (Registrar of Companies)</option>
+            <option value="BS">BS — Bahamas (Registrar General)</option>
+            <option value="MU">MU — Mauritius (CBRIS Corporate Registry)</option>
+            <option value="CY">CY — Cyprus (Department of Registrar of Companies)</option>
+            <option value="MT">MT — Malta (MBR Malta Business Registry)</option>
+            <option value="LU">LU — Luxembourg (LBR Registre de Commerce)</option>
+            <option value="LI">LI — Liechtenstein (Handelsregister)</option>
+            <option value="MC">MC — Monaco (Répertoire du Commerce et de l'Industrie)</option>
+            <option value="GI">GI — Gibraltar (Companies House Gibraltar)</option>
+            <option value="BR">BR — Brazil (CNPJ / Receita Federal)</option>
+            <option value="MX">MX — Mexico (SIGER / RPC)</option>
+            <option value="CL">CL — Chile (SII / Registro de Empresas)</option>
+            <option value="CO">CO — Colombia (RUES Cámaras de Comercio)</option>
+            <option value="AR">AR — Argentina (IGJ / AFIP CUIT)</option>
+            <option value="PE">PE — Peru (SUNARP / SUNAT RUC)</option>
+            <option value="CR">CR — Costa Rica (Registro Nacional)</option>
+            <option value="DO">DO — Dominican Republic (DGII / Cámara de Comercio)</option>
+            <option value="EC">EC — Ecuador (Superintendencia de Compañías)</option>
+            <option value="PY">PY — Paraguay (DGPEJBF / RUC)</option>
+            <option value="BO">BO — Bolivia (SEPREC Registro de Comercio)</option>
+            <option value="VE">VE — Venezuela (SAREN Registro Mercantil)</option>
+            <option value="ZA">ZA — South Africa (CIPC Register)</option>
+            <option value="NG">NG — Nigeria (CAC Corporate Affairs)</option>
+            <option value="KE">KE — Kenya (BRS Business Registration)</option>
+            <option value="MA">MA — Morocco (OMPIC / DirectInfo)</option>
+            <option value="EG">EG — Egypt (GAFI Commercial Registry)</option>
+            <option value="DZ">DZ — Algeria (CNRC Centre National du Registre)</option>
+            <option value="TN">TN — Tunisia (RNE Registre National des Entreprises)</option>
+            <option value="CI">CI — Côte d'Ivoire (CEPICI / RCCM Abidjan)</option>
+            <option value="CM">CM — Cameroon (RCCM OHADA)</option>
+          </optgroup>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="Nhập Mã D-U-N-S (9 số, VD: 558018203) hoặc Tên công ty / Từ khóa (Bank, Trading...)..." autofocus>
+        <button id="btnSearch" class="btn-primary" type="button" title="Tìm kiếm theo Mã D-U-N-S, Tên công ty hoặc Từ khóa">🔍 Tìm kiếm</button>
+        <button id="btnInstantDunsDownload" class="btn-duns-instant" type="button" title="Chỉ cần nhập Mã D-U-N-S 9 số (hoặc tên công ty) và bấm nút này để Tải Giấy Gốc Cổng Web + Ghi Sheet ngay lập tức!">⚡ Tải Ngay Theo D-U-N-S</button>
+      </div>
+
+      <!-- FILTER BAR: INCORPORATION YEAR, DATA SOURCE, LIMIT & ACTION BUTTONS -->
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="filterYear">Thời gian thành lập:</label>
+          <select id="filterYear">
+            <option value="ALL" selected>Tất cả thời gian</option>
+            <option value="2023_NOW">Mới (2023 – Nay)</option>
+            <option value="2020_2022">Giai đoạn 2020 – 2022</option>
+            <option value="2015_2019">Giai đoạn 2015 – 2019</option>
+            <option value="BEFORE_2015">Lâu năm (Trước 2015)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterSource">Nguồn hồ sơ:</label>
+          <select id="filterSource">
+            <option value="ALL" selected>Tất cả (D&amp;B UPIK + Cổng Quốc Tế)</option>
+            <option value="DUNS_ONLY">Chỉ hồ sơ có sẵn D-U-N-S® 9 số</option>
+            <option value="LIVE_ONLY">Tìm trực tiếp Cổng Quốc Tế (Live API)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterLimit">Hiển thị:</label>
+          <select id="filterLimit">
+            <option value="15">15 công ty</option>
+            <option value="25" selected>25 công ty</option>
+            <option value="35">35 công ty</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button id="btnBrowseCountry" class="btn-outline" type="button" title="Lọc & lấy danh sách công ty theo bộ lọc đang chọn">Lọc Danh Sách</button>
+          <button id="btnLoadMoreLive" class="btn-outline" type="button" title="Tải thêm trang công ty mới tiếp theo từ Cổng Quốc Tế (Trang 1, 2, 3...)">Lấy Trang Mới (Live)</button>
+          <button id="btnDetectTab" class="btn-outline" type="button" title="Tự động quét tên công ty từ tab Google Ads / D&B UPIK đang mở">Quét Tab</button>
+          <button id="btnToggleCustom" class="btn-outline" type="button" title="Tự nhập thông tin công ty bất kỳ để tải giấy PDF ngay">Nhập Tay</button>
+          <button id="btnClearResults" class="btn-outline" type="button" title="Xóa danh sách kết quả đang hiển thị trên màn hình">Xóa KQ</button>
+        </div>
+      </div>
+
+      <!-- OPTIONAL MANUAL ENTRY / QUICK GENERATE DRAWER -->
+      <div id="customForm" class="custom-form hidden">
+        <div class="form-grid">
+          <div>
+            <label>Mã ĐKKD (Reg / RCCM / RUT / UEN)</label>
+            <input type="text" id="custRegNo" placeholder="Tự động nếu để trống">
+          </div>
+          <div>
+            <label>Mã D-U-N-S® (9 số)</label>
+            <input type="text" id="custDuns" placeholder="VD: 558018203">
+          </div>
+          <div>
+            <label>Ngày thành lập</label>
+            <input type="text" id="custIncDate" placeholder="VD: 2022-08-18">
+          </div>
+          <div>
+            <label>Loại hình pháp lý</label>
+            <input type="text" id="custType" placeholder="S.A.R.L / S.A.S / LLC / IBC">
+          </div>
+        </div>
+        <div class="custom-addr-row">
+          <div style="flex:1;">
+            <label>Địa chỉ đăng ký đầy đủ (Street Address)</label>
+            <input type="text" id="custAddress" placeholder="VD: Quartier Nomba Soduco, Route d'Owendo, Libreville, Gabon">
+          </div>
+          <div class="custom-btn-group">
+            <button id="btnInstantPortal" class="btn-primary" type="button">Tải Giấy Cổng Web + Ghi Sheet</button>
+            <button id="btnInstantTemplate" class="btn-outline" type="button">Tạo Mẫu Quốc Gia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT 1-LINE OFFICIAL PORTAL LINKS BAR -->
+    <div id="countryGuideBox" class="guide-box"></div>
+
+    <!-- CONCISE STATUS BAR -->
+    <div id="statusMsg" class="status-msg">Nhập <b>tên công ty / từ khóa bất kỳ</b> vào ô tìm kiếm rồi bấm <b>Tìm kiếm</b> (hoặc chọn <b>Bộ lọc thời gian / Nguồn hồ sơ</b> rồi bấm <b>Lọc Danh Sách</b>) để tra cứu và tải giấy gốc.</div>
+
+    <!-- COMPANY LIST (EMPTY BY DEFAULT UNTIL USER SEARCHES OR FILTERS) -->
+    <div id="resultsList" class="results-list"></div>
+  </div>
+
+  <script src="verified_data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

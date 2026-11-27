@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard 1-Click Copy Link, Quy Trình Lên Camp & Chơi Mã Google Ads</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --purple: #8b5cf6;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+    line-height: 1.5;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #312e81);
+    padding: 24px 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    border: 1px solid #4338ca;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header h1 { font-size: 22px; font-weight: 700; color: #fff; }
+  .header p { color: #cbd5e1; font-size: 14px; margin-top: 4px; }
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #10b981;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: none;
+    z-index: 9999;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin: 26px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bg-blue { background: rgba(59, 130, 246, 0.18); border-left: 5px solid var(--blue); color: #93c5fd; }
+  .bg-green { background: rgba(16, 185, 129, 0.18); border-left: 5px solid var(--green); color: #6ee7b7; }
+  .bg-purple { background: rgba(139, 92, 246, 0.18); border-left: 5px solid var(--purple); color: #c4b5fd; }
+  .bg-amber { background: rgba(245, 158, 11, 0.18); border-left: 5px solid var(--amber); color: #fcd34d; }
+  .bg-red { background: rgba(239, 68, 68, 0.18); border-left: 5px solid var(--red); color: #fca5a5; }
+  .bg-cyan { background: rgba(6, 182, 212, 0.18); border-left: 5px solid var(--cyan); color: #67e8f9; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover { border-color: #60a5fa; transform: translateY(-2px); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; color: #fff; }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .b-us { background: #1d4ed8; color: #fff; }
+  .b-sg { background: #047857; color: #fff; }
+  .b-vn { background: #b91c1c; color: #fff; }
+  .b-mcc { background: #6d28d9; color: #fff; }
+  .b-tool { background: #b45309; color: #fff; }
+  .b-promo { background: #0891b2; color: #fff; }
+  .card-desc { font-size: 13px; color: var(--muted); }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-copy {
+    flex: 1;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-copy:hover { background: #1d4ed8; }
+  .btn-copy.copied { background: #059669; }
+  .btn-open {
+    background: #334155;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-open:hover { background: #475569; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+  th { background: #0f172a; color: #93c5fd; font-weight: 700; }
+  tr:hover { background: rgba(255,255,255,0.02); }
+</style>
+</head>
+<body>
+<div class="toast" id="toast">✅ Đã copy đường link vào bộ nhớ tạm!</div>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>⚡ BẢNG ĐIỀU KHIỂN 1-CLICK COPY LINK, LÊN CAMP &amp; CHƠI MÃ GOOGLE ADS</h1>
+      <p>Bấm 1 chạm vào nút <b>[📋 BẤM ĐỂ COPY LINK]</b> để sao chép toàn bộ URL dài + Xem quy trình Lên Camp &amp; Chơi Mã Khuyến Mãi</p>
+    </div>
+    <a href="https://docs.google.com/document/d/1JCZE9bqf_tvoRLFLhNepoUi3U92mhmTjo8SCbXhmQWw/edit" target="_blank" class="btn-open" style="background:#10b981;color:#fff;font-weight:700;">📄 Mở Google Docs</a>
+  </div>
+
+  <!-- NHÓM A -->
+  <div class="section-title bg-blue">
+    <span>1. NHÓM A: Link Tạo Tài Khoản Nhảy Thẳng Vào Xác Minh Nhà Quảng Cáo (GPKD + CCCD)</span>
+    <span style="font-size:12px;">HTTP 200 Verified</span>
+  </div>
+  <div class="grid" id="group-a"></div>
+
+  <!-- NHÓM B -->
+  <div class="section-title bg-green">
+    <span>2. NHÓM B: Link Tạo Tài Khoản Qua 7 Cổng Công Cụ Chuyên Sâu (Ép Bật Cờ XMDT)</span>
+    <span style="font-size:12px;">Double Destination Flow</span>
+  </div>
+  <div class="grid" id="group-b"></div>
+
+  <!-- NHÓM C & D -->
+  <div class="section-title bg-purple">
+    <span>3. NHÓM C &amp; D: Link Tạo MCC Quản Lý &amp; Tài Khoản Trắng Expert Mode (Không Hỏi Thẻ)</span>
+    <span style="font-size:12px;">No Billing Prompt</span>
+  </div>
+  <div class="grid" id="group-cd"></div>
+
+  <!-- NHÓM E & F -->
+  <div class="section-title bg-amber">
+    <span>4. NHÓM E &amp; F: Link Google Payments, Form Kháng &amp; 5 Cổng Khởi Tạo Ngầm</span>
+    <span style="font-size:12px;">Ecosystem Portals</span>
+  </div>
+  <div class="grid" id="group-ef"></div>
+
+  <!-- NHÓM G: PROMO CODES -->
+  <div class="section-title bg-cyan">
+    <span>5. NHÓM G [MỚI]: Link Cổng Nhận Mã Khuyến Mãi Google Ads (Offer A/B/C: $500 / 5.6 Triệu) &amp; Trang Nhập Mã</span>
+    <span style="font-size:12px;">Official Promo Portals</span>
+  </div>
+  <div class="grid" id="group-g"></div>
+
+  <!-- QUY TRÌNH 7 BƯỚC LÊN CAMP & 8 TUT VƯỢT QUÉT -->
+  <div class="section-title bg-green">
+    <span>6. QUY TRÌNH 7 BƯỚC LÊN CAMP TỪNG BƯỚC &amp; 8 TUT VƯỢT CỔNG QUÉT (KHÔNG DÍNH BẮT THANH TOÁN &amp; XMDT TỨC THỜI)</span>
+    <span style="font-size:12px;">Step-by-Step SOP</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Bước / Tut Thực Chiến</th>
+        <th style="width:74%">Thao Tác Cụ Thể &amp; Cơ Chế Vượt Quét</th>
+      </tr>
+    </thead>
+    <tbody id="sop-camp-table"></tbody>
+  </table>
+
+  <!-- QUY TRÌNH 6 BƯỚC CHƠI MÃ KHUYẾN MÃI -->
+  <div class="section-title bg-cyan">
+    <span>7. QUY TRÌNH 6 BƯỚC &amp; TUT CHƠI MÃ KHUYẾN MÃI GOOGLE ADS (OFFER A/B/C: $500 / 5.6 TRIỆU) AN TOÀN 100%</span>
+    <span style="font-size:12px;">Promo Mastery</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Giai Đoạn Chơi Mã</th>
+        <th style="width:74%">Quy Trình &amp; Tut Ăn Trọn Tiền Thưởng Không Die Tài Khoản</th>
+      </tr>
+    </thead>
+    <tbody id="sop-promo-table"></tbody>
+  </table>
+
+  <!-- GIẢI MÃ CƠ CHẾ $10 -> $500 -->
+  <div class="section-title bg-amber">
+    <span>8. GIẢI MÃ 4 CÁCH CHƠI "THANH TOÁN $10 CHẠY GÓI $500" — QUY TRÌNH THỰC TẾ TỪ A–Z</span>
+    <span style="font-size:12px;">$10 to $500 Blueprint</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Phương Pháp / Cơ Chế $10 &rarr; $500</th>
+        <th style="width:74%">Bản Chất Kỹ Thuật &amp; Các Bước Triển Khai Cụ Thể</th>
+      </tr>
+    </thead>
+    <tbody id="sop-10to500-table"></tbody>
+  </table>
+
+  <!-- SƠ ĐỒ TƯ DUY (MINDMAP TRỰC QUAN) -->
+  <div class="section-title bg-purple">
+    <span>9. SƠ ĐỒ TƯ DUY (MINDMAP) TỔNG HỢP TOÀN BỘ QUY TRÌNH GOOGLE ADS — NHÌN 10 GIÂY NHỚ NGAY</span>
+    <span style="font-size:12px;">Visual Mindmap</span>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
+    <div style="text-align:center;margin-bottom:18px;">
+      <span style="display:inline-block;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800;font-size:16px;padding:12px 24px;border-radius:10px;border:1px solid #60a5fa;box-shadow:0 6px 20px rgba(37,99,235,0.35);">
+        🚀 TỔNG ĐÀI QUY TRÌNH GOOGLE ADS: TẠO TK &rarr; XMDT &rarr; MỒI $10 &rarr; LÊN CAMP &rarr; ĂN MÃ $500
+      </span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;">
+      <div style="background:#0f172a;border:1px solid #1d4ed8;border-top:4px solid #3b82f6;border-radius:10px;padding:14px;">
+        <div style="color:#93c5fd;font-weight:800;font-size:14.5px;margin-bottom:8px;">1️⃣ GIỜ THỨ 0: KHỞI TẠO &amp; XMDT TRƯỚC</div>
+        <ul style="color:#cbd5e1;font-size:13px;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <li><b>Môi trường:</b> GPM/Dolphin + ISP Proxy tĩnh trùng 100% quốc gia Billing.</li>
+          <li><b>Link vào:</b> Dùng <b>Link Nhóm A</b> (nhảy thẳng <code>/aw/billing/advertiserverification</code>) hoặc <b>Link Nhóm F</b> (AdMob/YouTube Studio) + <b>Link Nhóm G</b> (Nhận mã $500).</li>
+          <li><b>Chốt chặn 1:</b> Nộp GPKD + CCCD lấy tích xanh <b>Verified</b> trước khi gắn thẻ &amp; lên camp.</li>
+        </ul>
+      </div>
+      <div style="background:#0f172a;border:1px solid #047857;border-top:4px solid #10b981;border-radius:10px;padding:14px;">
+        <div style="color:#6ee7b7;font-weight:800;font-size:14.5px;margin-bottom:8px;">2️⃣ SAU 12–24H: BILLING &amp; MỒI $10 MỞ KHÓA</div>
+        <ul style="color:#cbd5e1;font-size:13px;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <li><b>Nhánh Bank:</b> Dùng ACH (Mỹ) / SEPA (EU) xác thực Micro-deposit (100% không bắt nạp tiền).</li>
+          <li><b>Nhánh Thẻ:</b> Mồi Google One $1.99 trên <code>payments.google.com</code> + Khớp AVS ZIP Code.</li>
+          <li><b>Chốt chặn $10:</b> Vào <code>Billing &gt; Make a payment</code> nạp chủ động <b>$10.00</b> qua 3DS &rarr; Xóa cờ thẻ mới + Kích hoạt gói <b>$500 Promo Active</b>.</li>
+          <li><b>Nghỉ phiên:</b> Đóng trình duyệt nghỉ 6–12h.</li>
+        </ul>
+      </div>
+      <div style="background:#0f172a;border:1px solid #b45309;border-top:4px solid #f59e0b;border-radius:10px;padding:14px;">
+        <div style="color:#fcd34d;font-weight:800;font-size:14.5px;margin-bottom:8px;">3️⃣ NGÀY THỨ 2: LÊN CAMP MỒI "TÀNG HÌNH"</div>
+        <ul style="color:#cbd5e1;font-size:13px;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <li><b>Tạo Telemetry:</b> Dạo Keyword Planner 3 phút trước khi bấm tạo camp.</li>
+          <li><b>Tạo Camp:</b> Ngân sách mồi <b>$2–$5/ngày</b> (&lt;20% ngưỡng nợ), Manual CPC, tắt Search Partners &amp; Display, Target trùng nước Billing.</li>
+          <li><b>Kỹ thuật Paused:</b> Vừa Publish gạt ngay sang <b>Paused</b> &rarr; Chờ Ad duyệt <b>Eligible</b> (4–6h) &rarr; Mới bật <b>Enabled</b>.</li>
+          <li><b>Đóng băng:</b> Không sửa URL/Thẻ/Budget trong 72h đầu.</li>
+        </ul>
+      </div>
+      <div style="background:#0f172a;border:1px solid #6d28d9;border-top:4px solid #8b5cf6;border-radius:10px;padding:14px;">
+        <div style="color:#c4b5fd;font-weight:800;font-size:14.5px;margin-bottom:8px;">4️⃣ NGÀY 3–25: LEO NGƯỠNG $500 &amp; ĂN CREDIT</div>
+        <ul style="color:#cbd5e1;font-size:13px;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <li><b>Thang ngưỡng trả sau:</b> Tự động nâng bậc <code>$10 &rarr; $50 &rarr; $200 &rarr; $350 &rarr; $500</code>.</li>
+          <li><b>Nhịp ngân sách:</b> Ngày 1–3 ($5/ngày) &rarr; Ngày 4–7 ($15/ngày) &rarr; Ngày 8–25 ($25–$35/ngày).</li>
+          <li><b>Nhận $500 Credit:</b> Sau 1–5 ngày từ lúc thanh toán đủ mốc 100%.</li>
+          <li><b>Tiêu hết $500:</b> Giữ nguyên thẻ trong TK (hệ thống tự trừ 100% vào Credit), chạy đều $35–$50/ngày.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CỘNG ĐỒNG & TELEGRAM -->
+  <div class="section-title bg-red">
+    <span>10. DANH SÁCH 17 HỘI NHÓM TELEGRAM KÍN, BOT DÒ NHÓM &amp; DIỄN ĐÀN CẬP NHẬT TUT HÀNG NGÀY</span>
+    <span style="font-size:12px;">Daily Tips &amp; Tricks</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">Tên Hội Nhóm / Diễn Đàn</th>
+        <th style="width:16%">Nền Tảng</th>
+        <th style="width:40%">Nội Dung Chia Sẻ Hàng Ngày</th>
+        <th style="width:20%">Thao Tác</th>
+      </tr>
+    </thead>
+    <tbody id="community-table"></tbody>
+  </table>
+
+  <!-- BỘ MASTER PROMPT CHI TIẾT LẦN LƯỢT & CÁCH LẤY NGUỒN LINK -->
+  <div class="section-title bg-purple">
+    <span>9. BỘ 5 MASTER PROMPT CHI TIẾT LẦN LƯỢT &amp; CÔNG THỨC BÓC TÁCH NGUỒN LINK (1-CLICK COPY PROMPT)</span>
+    <span style="font-size:12px;">Copy-Paste Master Prompts</span>
+  </div>
+  <div class="grid" id="group-prompts"></div>
+</div>
+
+<script>
+const LINKS_A = [
+  { title: "1. Thị trường Hoa Kỳ (US - USD)", badge: "US Postpay", bClass: "b-us", desc: "Tạo TK Mỹ trả sau + nhảy thẳng vào /aw/billing/advertiserverification", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dav%26subid%3Dus-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dav%26subid%3Dus-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "2. Thị trường Singapore (SG - SGD)", badge: "SG - SGD", bClass: "b-sg", desc: "Ưu tiên tiền tệ SGD + nhảy thẳng vào trang nộp GPKD & CCCD", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DSG%2526hl%253Den%26sf%3Dav%26subid%3Dall-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DSG%2526hl%253Den%26sf%3Dav%26subid%3Dall-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "3. Thị trường Anh Quốc (UK - GBP)", badge: "UK Postpay", bClass: "b-us", desc: "Tạo TK Anh Quốc trả sau + nhảy thẳng vào trang xác minh nhà quảng cáo", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DGB%2526hl%253Den%26sf%3Dav%26subid%3Duk-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DGB%2526hl%253Den%26sf%3Dav%26subid%3Duk-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "4. Thị trường Canada (CA - CAD)", badge: "CA Postpay", bClass: "b-us", desc: "Tạo TK Canada trả sau + nhảy thẳng vào trang xác minh nhà quảng cáo", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DCA%2526hl%253Den%26sf%3Dav%26subid%3Dca-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DCA%2526hl%253Den%26sf%3Dav%26subid%3Dca-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "5. Thị trường Úc (AU - AUD)", badge: "AU Postpay", bClass: "b-us", desc: "Tạo TK Úc trả sau + nhảy thẳng vào trang xác minh nhà quảng cáo", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DAU%2526hl%253Den%26sf%3Dav%26subid%3Dau-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DAU%2526hl%253Den%26sf%3Dav%26subid%3Dau-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "6. Thị trường Việt Nam (VN - VND)", badge: "VN - VND", bClass: "b-vn", desc: "Tạo TK Việt Nam + nhảy thẳng vào trang xác minh nhà quảng cáo", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DVN%2526hl%253Dvi%26sf%3Dav%26subid%3Dvn-vi-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fbilling%2Fadvertiserverification%3Fauthuser%25253D0%2526gl%253DVN%2526hl%253Dvi%26sf%3Dav%26subid%3Dvn-vi-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "7. Link Rút Gọn Mở Thẳng Trang XMDT", badge: "Direct Nav", bClass: "b-tool", desc: "Dùng cho trình duyệt đã đăng nhập sẵn tài khoản Google Ads", url: "https://ads.google.com/nav/login?dst=/aw/billing/advertiserverification" }
+];
+
+const LINKS_B = [
+  { title: "1. Keyword Planner (US - USD)", badge: "sf=kp", bClass: "b-us", desc: "Luồng công cụ Lập kế hoạch từ khóa Mỹ ép bật bảng xác minh", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dus-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DUS%2526hl%253Den&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dus-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DUS%2526hl%253Den&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "2. Keyword Planner (Singapore - SGD)", badge: "sf=kp", bClass: "b-sg", desc: "Luồng công cụ Lập kế hoạch từ khóa Singapore (ưu tiên SGD)", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dall-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DSG%2526hl%253Den&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dall-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DSG%2526hl%253Den&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "3. Keyword Planner (Việt Nam)", badge: "sf=kp", bClass: "b-vn", desc: "Luồng công cụ Lập kế hoạch từ khóa tiếng Việt", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dvn-vi-awhp-g-aw-c-t-kwp-hero%21o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dvn-vi-awhp-g-aw-c-t-kwp-hero%21o2&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "4. Ad Preview & Diagnosis", badge: "sf=ap", bClass: "b-tool", desc: "Công cụ Chẩn đoán & Xem trước quảng cáo (/aw/adpreview)", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fadpreview%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dap%26subid%3Dus-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fadpreview%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dap%26subid%3Dus-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "5. Policy Manager Issues", badge: "sf=pm", bClass: "b-tool", desc: "Trung tâm Trình quản lý chính sách (/aw/policymanager/issues)", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fpolicymanager%2Fissues%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dpm%26subid%3Dus-en-awhp-g-aw-c-t-kwp-hero!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fpolicymanager%2Fissues%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dpm%26subid%3Dus-en-awhp-g-aw-c-t-kwp-hero!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "6. Reach Planner", badge: "sf=rp", bClass: "b-tool", desc: "Công cụ Lập kế hoạch tiếp cận (/aw/reachplanner/home)", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Freachplanner%2Fhome%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Drp%26subid%3Dus-en-awhp-g-aw-c-t-rp-hero-bgc!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Freachplanner%2Fhome%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Drp%26subid%3Dus-en-awhp-g-aw-c-t-rp-hero-bgc!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "7. Performance Planner", badge: "sf=pp", bClass: "b-tool", desc: "Công cụ Lập kế hoạch hiệu suất (/aw/performanceplanner/home)", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fperformanceplanner%2Fhome%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dpp%26subid%3Dus-en-awhp-g-aw-c-t-pp-hero-bgc!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526authuser%253D0%2526dst%253D%2Faw%2Fperformanceplanner%2Fhome%3Fauthuser%25253D0%2526gl%253DUS%2526hl%253Den%26sf%3Dpp%26subid%3Dus-en-awhp-g-aw-c-t-pp-hero-bgc!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" }
+];
+
+const LINKS_CD = [
+  { title: "1. Tạo MCC Mỹ (US Manager)", badge: "MCC US", bClass: "b-mcc", desc: "Tạo tài khoản quản lý MCC Mỹ — Không hỏi thẻ thanh toán", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Fhl%253Den%26sf%3Dmanager%26subid%3Dus-en-awhp-g-aw-c-t-man-hero-bgc!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Fhl%253Den%26sf%3Dmanager%26subid%3Dus-en-awhp-g-aw-c-t-man-hero-bgc!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "2. Tạo MCC Singapore (SG Manager)", badge: "MCC SG", bClass: "b-mcc", desc: "Tạo tài khoản quản lý MCC Singapore — Không hỏi thẻ thanh toán", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Fhl%253Den%26sf%3Dmanager%26subid%3Dall-en-awhp-g-aw-c-t-man-hero-bgc!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Fhl%253Den%26sf%3Dmanager%26subid%3Dall-en-awhp-g-aw-c-t-man-hero-bgc!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "3. Tạo MCC Việt Nam (VN Manager)", badge: "MCC VN", bClass: "b-mcc", desc: "Tạo tài khoản quản lý MCC Việt Nam — Không hỏi thẻ thanh toán", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Fhl%253Dvi%26sf%3Dmanager%26subid%3Dvn-vi-awhp-g-aw-c-t-man-hero-bgc!o2&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Fhl%253Dvi%26sf%3Dmanager%26subid%3Dvn-vi-awhp-g-aw-c-t-man-hero-bgc!o2&osid=1&passive=1209600&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" },
+  { title: "4. Tạo TK Trắng Expert Mode", badge: "Expert", bClass: "b-tool", desc: "Vào thẳng Welcome Home Expert Mode (Tạo TK không cần chiến dịch)", url: "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fads.google.com%2Fum%2FWelcome%2FHome%3Ffna%3Dtrue%26sf%3Dexpert%26authuser%3D0&followup=https%3A%2F%2Fads.google.com%2Fum%2FWelcome%2FHome%3Ffna%3Dtrue%26sf%3Dexpert%26authuser%3D0&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin" }
+];
+
+const LINKS_EF = [
+  { title: "1. Cảnh Báo Xác Minh Google Pay", badge: "Google Pay", bClass: "b-vn", desc: "Nơi hiện nút tải CCCD/GPKD cấp Hồ sơ thanh toán", url: "https://payments.google.com/payments/u/0/home#alerts" },
+  { title: "2. Cài Đặt Hồ Sơ Google Pay", badge: "Settings", bClass: "b-tool", desc: "Kiểm tra Payments Profile ID & trạng thái cá nhân/tổ chức", url: "https://payments.google.com/payments/u/0/home#settings" },
+  { title: "3. Form Kháng Hồ Sơ Google Pay", badge: "Support Form", bClass: "b-tool", desc: "Form nộp giấy tờ mở khóa hồ sơ thanh toán bị tạm ngưng", url: "https://support.google.com/pay/contact/account_verification" },
+  { title: "4. Form Xác Minh Thanh Toán Ads", badge: "pf_verification", bClass: "b-tool", desc: "Form xác minh phương thức thanh toán Google Ads", url: "https://support.google.com/google-ads/contact/pf_verification" },
+  { title: "5. Form Xác Minh Kinh Doanh (BOV)", badge: "bov_form", bClass: "b-tool", desc: "Form nộp hồ sơ xác minh hoạt động kinh doanh BOV", url: "https://support.google.com/google-ads/contact/bov_form" },
+  { title: "6. [Cổng Ngầm] Google AdMob Signup", badge: "Publisher", bClass: "b-sg", desc: "Tự động tạo ngầm TK Google Ads gắn nhãn Publisher uy tín cao", url: "https://apps.admob.com/v2/signup" },
+  { title: "7. [Cổng Ngầm] YouTube Studio", badge: "Creator", bClass: "b-sg", desc: "Tạo TK Google Ads từ tab Content > Promotions trong YouTube Studio", url: "https://studio.youtube.com" },
+  { title: "8. [Cổng Ngầm] Google Merchant Center", badge: "Merchant", bClass: "b-sg", desc: "Tạo TK Google Ads từ Settings > Linked accounts trong GMC", url: "https://merchants.google.com" }
+];
+
+const LINKS_G = [
+  { title: "1. Cổng Nhận Mã Khuyến Mãi Mỹ (US)", badge: "Offer $500/$1500", bClass: "b-promo", desc: "Trang nhận mã tự động US: Offer A ($500), Offer B ($1000), Offer C ($1500)", url: "https://ads.google.com/intl/en_us/lp/coupons/" },
+  { title: "2. Cổng Nhận Mã Khuyến Mãi Việt Nam", badge: "Offer 5.6tr/16.5tr", bClass: "b-vn", desc: "Trang nhận mã tự động VN: Gói 5.600.000đ / 11.000.000đ / 16.500.000đ", url: "https://ads.google.com/intl/vi_vn/lp/coupons/" },
+  { title: "3. Cổng Nhận Mã Khuyến Mãi Singapore", badge: "Offer S$600", bClass: "b-sg", desc: "Trang nhận mã tự động thị trường Singapore (SGD)", url: "https://ads.google.com/intl/en_sg/lp/coupons/" },
+  { title: "4. Cổng Nhận Mã Khuyến Mãi Anh (UK)", badge: "Offer £400/£1200", bClass: "b-us", desc: "Trang nhận mã tự động thị trường Vương Quốc Anh (GBP)", url: "https://ads.google.com/intl/en_gb/lp/coupons/" },
+  { title: "5. Cổng Nhận Mã Khuyến Mãi Canada", badge: "Offer CA$600", bClass: "b-us", desc: "Trang nhận mã tự động thị trường Canada (CAD)", url: "https://ads.google.com/intl/en_ca/lp/coupons/" },
+  { title: "6. Cổng Nhận Mã Khuyến Mãi Úc (AU)", badge: "Offer A$600", bClass: "b-us", desc: "Trang nhận mã tự động thị trường Úc (AUD)", url: "https://ads.google.com/intl/en_au/lp/coupons/" },
+  { title: "7. Mở Thẳng Trang Quản Lý Mã Khuyến Mãi", badge: "Promotions Tab", bClass: "b-tool", desc: "Nhảy thẳng vào /aw/billing/promotions để nhập mã hoặc xem thanh tiến độ 60 ngày", url: "https://ads.google.com/nav/login?dst=/aw/billing/promotions" }
+];
+
+const SOP_CAMP = [
+  { step: "Bước 1: Chủ động lấy tích xanh XMDT ở Giờ thứ 0", detail: "Dùng Link Nhóm A tạo TK trắng & nhảy thẳng vào /aw/billing/advertiserverification nộp GPKD + CCCD trước khi gắn thẻ và trước khi tạo camp. Khi đã có cờ ADVERTISER_VERIFIED = TRUE, lúc lên camp sẽ không bị quét XMDT lại." },
+  { step: "Bước 2: Gắn Billing Đã Mồi + Nghỉ Phiên 12h", detail: "Gắn Bank Account (ACH/SEPA xác thực Micro-deposit) hoặc thẻ đã mồi Google One $1.99 trên payments.google.com. Sau khi gắn Billing xong BẮT BUỘC đóng trình duyệt nghỉ 6–12h, không tạo camp ngay trong cùng phiên để tránh cờ Velocity Shock." },
+  { step: "Bước 3: Tạo Camp ở trạng thái Paused (Draft-to-Live)", detail: "Mở lại profile tạo camp đầu tiên nhưng gạt ngay sang Paused (Tạm dừng). Để bot Google duyệt mẫu quảng cáo sang trạng thái Eligible (Đủ điều kiện) trong khi camp vẫn Paused (chưa gọi lệnh cấp hạn mức nợ của Billing)." },
+  { step: "Bước 4: Cấu hình Camp Mồi dưới 20% Ngưỡng Nợ", detail: "Ngân sách ngày đặt $2–$5/ngày (hoặc 30k–50k VNĐ). Giá thầu chọn Manual CPC hoặc Maximize Clicks có trần CPC thấp. Tắt Search Partners & Display Network. Target địa lý (Location) trùng 100% với quốc gia của Billing." },
+  { step: "Bước 5: Bật Enabled sau khi Ad đã Eligible 4–6h", detail: "Sau khi mẫu quảng cáo đã hiện Eligible khoảng 4–6 tiếng, mở profile gạt từ Paused sang Enabled cho camp cắn tiền tự nhiên." },
+  { step: "Bước 6: Đóng băng cấu hình 72 giờ đầu", detail: "Trong 72h đầu từ khi camp chạy: Tuyệt đối không sửa Final URL, không thêm Tracking Template, không đổi thẻ/Billing, không tăng ngân sách quá 20%." },
+  { step: "Bước 7 + Tut Pre-Auth $10 & Camp YouTube Mồi", detail: "Để an toàn tuyệt đối: Camp 1 có thể chạy YouTube Video Views ($2/ngày cho video sạch trên youtube.com) hoặc chủ động vào Billing > Make a payment thanh toán tay $5–$10 qua 3DS trước khi lên camp để xóa cờ Unverified Card." },
+  { step: "Tut Cứu Tài Khoản Lỡ Dính 2 Task (Tỷ lệ sống 95%)", detail: "Nếu lỡ hiện bảng đỏ 2 Task: Không sửa camp, không gỡ thẻ. Nộp giấy tờ ở Task Verify your identity trước -> Đợi 24-48h báo Completed tích xanh -> Mới bấm vào Task Pay with your payment method nạp mức tối thiểu ($10/160k). Tài khoản tự mở khóa ngay." }
+];
+
+const SOP_PROMO = [
+  { step: "1. Chọn Gói Mã & Nguồn Mã Sạch (Offer A/B/C)", detail: "Offer A dễ ăn nhất (Tỷ lệ 1:1 — Chi $500 nhận $500 hoặc Chi 5.6tr nhận 5.6tr VNĐ). Lấy mã bằng cách Auto-Apply qua Link Nhóm G, hoặc liên kết TK mới vào MCC Google Partner để hệ thống tự đẩy mã sau 24–48h, hoặc lấy từ Shopify/Wix/Cloudflare." },
+  { step: "2. Thời điểm Vàng nhập mã (Trong 14 ngày đầu)", detail: "Nếu nhập mã chuỗi ký tự tay tại /aw/billing/promotions: Đừng nhập lúc tài khoản còn $0 chi tiêu. Hãy cho camp mồi chạy cắn $5–$15 tiền thật trong 1–2 ngày đầu rồi mới nhập mã để không bị thuật toán gắn cờ Coupon Farming." },
+  { step: "3. Lộ trình cày đủ $500 / 5.6tr trong 60 ngày", detail: "Chia nhịp cắn tiền đều trong 20–25 ngày: Ngày 1–3 chạy $5/ngày -> Ngày 4–7 (sau lần Auto-charge đầu tiên) tăng lên $15/ngày -> Ngày 8–25 duy trì $25–$35/ngày cho tới khi thanh tiến độ trong Billing > Promotions đạt 100%." },
+  { step: "4. Tuyệt đối không để thẻ Declined khi đang cày mã", detail: "Trong suốt quá trình cày mốc $500 (5.6tr), luôn để số dư trong thẻ gấp đôi ngưỡng nợ. Chỉ cần 1 lần Payment Declined khi đang gắn Promo Code sẽ kích hoạt quét Suspicious Payment ngay lập tức." },
+  { step: "5. Nhận Credit ($500 / 5.6tr) & Cách tiêu không bị khóa", detail: "Sau khi đạt 100% tiến độ và thanh toán xong hóa đơn đó, Credit sẽ về trạng thái Active sau 1–5 ngày. KHI CREDIT ĐÃ VỀ: Tuyệt đối KHÔNG gỡ thẻ ra, KHÔNG đổi sang domain vi phạm chính sách và KHÔNG tăng sốc ngân sách gấp 5 lần. Giữ nguyên thẻ (hệ thống tự trừ 100% vào tiền thưởng) và chạy đều $35–$50/ngày cho tới khi tiêu hết sạch tiền thưởng." },
+  { step: "6. Quy tắc 1 Domain = 1 Thẻ = 1 Mã Khuyến Mãi", detail: "Mỗi Root Domain, mỗi thẻ ngân hàng, mỗi Payments Profile và mỗi IP chỉ được ăn mã khuyến mãi tân thủ 1 lần duy nhất. Chạy trùng domain trên nhiều TK có mã sẽ bị khóa hàng loạt vì lỗi Promotional Abuse." }
+];
+
+const COMMUNITIES = [
+  { name: "1. CPA.RIP Official (@cparip)", platform: "Telegram Channel", desc: "Cộng đồng Arbitrage lớn nhất: Cập nhật tut lên camp Google Ads, BIN thẻ mới, vượt XMDT & warm-up tài khoản hàng ngày", url: "https://t.me/cparip" },
+  { name: "2. Partnerkin English (@partnerkin_en)", platform: "Telegram EN", desc: "Kênh tiếng Anh chuyên cập nhật thuật toán quét Google Ads, tut nuôi Via/Trust, nguồn Agency Account & Affiliate", url: "https://t.me/partnerkin_en" },
+  { name: "3. Partnerkin Main (@thepartnerkin)", platform: "Telegram CIS", desc: "Cập nhật nhanh nhất các đợt bão quét (ban wave) của Google Ads, lỗ hổng Billing/Threshold & công cụ Antidetect/Proxy", url: "https://t.me/thepartnerkin" },
+  { name: "4. Partnerkin Accounts (@partnerkin_accounts)", platform: "Telegram Group", desc: "Chuyên sâu về tài khoản Google Ads (TK cổ đã XMDT, MCC Invoice, nguồn thẻ VCC & dịch vụ KYC doanh nghiệp)", url: "https://t.me/partnerkin_accounts" },
+  { name: "5. Affiliate Times (@afftimes)", platform: "Telegram Channel", desc: "Kênh cập nhật tin tức Media Buying, chính sách Google Ads/FB Ads & mẹo lách lỗi Suspicious Payment hàng ngày", url: "https://t.me/afftimes" },
+  { name: "6. Keitaro Tracker Chat EN (@keitaro_chat_en)", platform: "Telegram Chat", desc: "Phòng chat thực chiến tiếng Anh của dân chạy Google Ads Affiliate: Cấu hình Whitepage, bọc link & chống bot quét URL", url: "https://t.me/keitaro_chat_en" },
+  { name: "7. Keitaro Tracker Chat CIS (@keitaro_ru_chat)", platform: "Telegram Chat", desc: "Phòng chat kỹ thuật cực đông (bật dịch tự động trên Telegram): Báo động sớm nhất mỗi khi Google đổi thuật toán quét camp", url: "https://t.me/keitaro_ru_chat" },
+  { name: "8. Adspect Cloaking EN (@adspect_en)", platform: "Telegram Channel", desc: "Chuyên sâu về cơ chế AdsBot-Google, cách vượt vòng duyệt mẫu quảng cáo và bảo vệ trang đích không bị gắn cờ", url: "https://t.me/adspect_en" },
+  { name: "9. TelegramDB Bot (@tgdb_bot)", platform: "Bot Dò Nhóm Kín", desc: "Gõ lệnh /search google ads hoặc /search adwords để lấy danh sách hàng trăm group Telegram kín mới nhất", url: "https://t.me/tgdb_bot" },
+  { name: "10. Searchee Bot (@SearcheeBot)", platform: "Bot Dò Nhóm Kín", desc: "Bot tìm kiếm danh bạ các kênh và nhóm Telegram kín theo từ khóa (Google Ads, Adwords, Threshold, VCC)", url: "https://t.me/SearcheeBot" },
+  { name: "11. TGStat Global Search", platform: "Công Cụ Dò Tut", desc: "Tìm bài đăng hướng dẫn fix lỗi Google Ads mới nhất trên toàn bộ các nhóm Telegram theo thời gian thực", url: "https://tgstat.com/en/search" },
+  { name: "12. BlackHatWorld — Box Google Ads", platform: "Diễn đàn Quốc tế", desc: "Số 1 Thế Giới về Tut Threshold, Billing Pause, KYC Verification, Mã KM $500, Cloaking & Agency Invoice cập nhật từng giờ", url: "https://www.blackhatworld.com/forums/adwords.83/" },
+  { name: "13. CPA.RIP Web Portal", platform: "Cổng Arbitrage", desc: "Kho bài viết hướng dẫn từng bước kèm ảnh chụp màn hình về farm tài khoản Google Ads, lên camp mồi & vượt quét Billing", url: "https://cpa.rip/" },
+  { name: "14. Reddit r/PPC (180.000+ Media Buyers)", platform: "Reddit", desc: "Báo động thời gian thực mỗi khi Google cập nhật thuật toán quét Billing, tụt ngưỡng hoặc lỗi XMDT", url: "https://www.reddit.com/r/PPC/" },
+  { name: "15. Reddit r/googleads", platform: "Reddit", desc: "Thảo luận cách xử lý lỗi Account Paused, Start Task, BOV verification và kháng nghị tạm ngưng", url: "https://www.reddit.com/r/googleads/" },
+  { name: "16. MMO4ME — Diễn đàn MMO Việt Nam", platform: "Diễn đàn VN", desc: "Cộng đồng trao đổi nguồn thẻ VCC, Proxy dân cư, nuôi tài khoản Google Ads và dịch vụ XMDT tại Việt Nam", url: "https://mmo4me.com/" },
+  { name: "17. AffiliateFix — Pay Per Click Forum", platform: "Diễn đàn Quốc tế", desc: "Chia sẻ chiến thuật chạy Search Ads, Display, YouTube và quản lý tài khoản MCC", url: "https://www.affiliatefix.com/forums/pay-per-click.20/" }
+];
+
+function renderCards(containerId, items) {
+  const el = document.getElementById(containerId);
+  items.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div>
+        <div class="card-head">
+          <div class="card-title">${item.title}</div>
+          <span class="badge ${item.bClass}">${item.badge}</span>
+        </div>
+        <div class="card-desc" style="margin-top:6px;">${item.desc}</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-copy" onclick="copyUrl(this, '${item.url.replace(/'/g, "\\'")}')">📋 BẤM ĐỂ COPY LINK</button>
+        <a class="btn-open" href="${item.url}" target="_blank">🚀 Mở</a>
+      </div>
+    `;
+    el.appendChild(card);
+  });
+}
+
+function renderSopTable(tbodyId, items, badgeColor) {
+  const tbody = document.getElementById(tbodyId);
+  items.forEach(item => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td style="font-weight:700;color:${badgeColor};">${item.step}</td>
+      <td style="color:#e2e8f0;">${item.detail}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderCommunities() {
+  const tbody = document.getElementById("community-table");
+  COMMUNITIES.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td style="font-weight:700;color:#fff;">${c.name}</td>
+      <td><span class="badge b-mcc">${c.platform}</span></td>
+      <td style="color:#cbd5e1;">${c.desc}</td>
+      <td>
+        <div class="btn-row">
+          <button class="btn-copy" style="padding:7px 10px;font-size:12px;" onclick="copyUrl(this, '${c.url}')">📋 Copy Link</button>
+          <a class="btn-open" style="padding:7px 10px;font-size:12px;" href="${c.url}" target="_blank">🚀 Truy cập</a>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function copyUrl(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const oldText = btn.innerHTML;
+    btn.classList.add("copied");
+    btn.innerHTML = "✅ ĐÃ COPY XONG!";
+    const toast = document.getElementById("toast");
+    toast.style.display = "block";
+    setTimeout(() => {
+      btn.classList.remove("copied");
+      btn.innerHTML = oldText;
+      toast.style.display = "none";
+    }, 1800);
+  });
+}
+
+const SOP_10TO500 = [
+  { step: "Cách 1: Nạp Mồi $10 Mở Khóa TK + Kích Hoạt Mã $500 + Leo Thang Ngưỡng Trả Sau $500 (Phổ biến nhất)", detail: "• Bản chất: $10 là mức thanh toán tối thiểu của Google Ads (USD) và là ngưỡng nợ khởi điểm đầu tiên. Khi tạo TK qua cổng Mã khuyến mãi $500 (Link Nhóm G), nếu bạn chủ động vào Billing > Make a payment nạp tay đúng $10.00 qua 3DS trước khi lên camp:<br>(1) Xóa vĩnh viễn bảng đỏ bắt thanh toán trước (Pay with your payment method);<br>(2) Kích hoạt gói $500 Promotional Credit trong mục Promotions sang trạng thái Active;<br>(3) Mở khóa thang ngưỡng nợ trả sau tự động: Chạy hết $10 mồi -> Hệ thống cấp ngưỡng nợ trả sau tăng dần $50 -> $200 -> $350 -> $500 (chạy trước $500 mới phải thanh toán kỳ tiếp) + Nhận thêm $500 tiền thưởng khuyến mãi miễn phí." },
+  { step: "Cách 2: Bỏ ~$10 Mua Combo Google Workspace / Shopify Starter Lấy Hồ Sơ Business + Mã $500 Partner", detail: "• Bản chất: Đăng ký 1 tài khoản Google Workspace Business Starter (hoặc Shopify Starter / GoDaddy) tốn khoảng $6–$10 cho hóa đơn đầu tiên.<br>• Lợi ích kép: (1) Có ngay 1 Business Payments Profile trên payments.google.com đã qua giao dịch $10 thành công với Google; (2) Được cấp 1 Mã khuyến mãi Google Ads $500 hạng Partner ngay trong trang Admin. Khi mở Google Ads bằng đúng Payments Profile này sẽ không bao giờ bị bắt test thẻ và cắn tiền ngay." },
+  { step: "Cách 3: Google Ad Grants — Tốn ~$10 Hồ Sơ Nhận $10.000/Tháng ($329/Ngày) Miễn Phí 100%", detail: "• Bản chất: Chương trình chính thức duy nhất của Google (google.com/grants) cấp thẳng tiền quảng cáo Search Ads miễn phí mà không bắt chi tiêu tiền thật đối ứng.<br>• Cách làm: Mua domain sạch (~$10) + đăng ký hồ sơ tổ chức phi lợi nhuận/dự án xã hội qua cổng xác thực đối tác của Google (Goodstack/Percent/TechSoup) -> Duyệt sau 3–5 ngày -> Nhận tài khoản Google Ads có sẵn ngân sách $329/ngày ($10.000/tháng) chạy vĩnh viễn không cần gắn thẻ." },
+  { step: "Cách 4 (Cảnh Báo Bẫy Scam Trên Telegram): Chiêu 'Nạp $10 Nảy Ngay $500 Số Dư Miễn Phí'", detail: "• Sự thật cần biết: Nhiều seller chụp ảnh mục Promotions hiện chữ '$500.00 Promotional Offer - Active' sau khi vừa nạp '$10.00' để lừa bán tut/acc giá cao. Chữ Active ở tab Promotions nghĩa là gói khuyến mãi $500 đã bắt đầu tính tiến độ chi tiêu, chứ KHÔNG PHẢI chỉ nạp $10 là biến thành $500 số dư miễn phí ngay lập tức. Nắm rõ cơ chế Cách 1 sẽ giúp bạn tự làm 100% mà không mất tiền mua tut ảo." }
+];
+
+renderCards("group-a", LINKS_A);
+renderCards("group-b", LINKS_B);
+renderCards("group-cd", LINKS_CD);
+renderCards("group-ef", LINKS_EF);
+renderCards("group-g", LINKS_G);
+renderSopTable("sop-camp-table", SOP_CAMP, "#6ee7b7");
+renderSopTable("sop-promo-table", SOP_PROMO, "#67e8f9");
+renderSopTable("sop-10to500-table", SOP_10TO500, "#fcd34d");
+renderCommunities();
+
+const MASTER_PROMPTS = [
+  {
+    title: "1. Prompt Giai Đoạn 1: Bóc Tách Nguồn Link & XMDT (GPKD + CCCD)",
+    badge: "Bước 1 - Link & KYC",
+    bClass: "b-us",
+    desc: "Giải mã URL 3 tầng (fna=true, sf, double dst, subid), cách tự lấy link từ DevTools & xuất toàn bộ link nhảy thẳng vào XMDT + Cổng ngầm AdMob/YouTube Studio.",
+    prompt: `Đóng vai Chuyên gia Kỹ thuật Hệ thống Google Ads (Google Ads Onboarding & Risk Architecture Engineer).
+Dựa trên cấu trúc URL đăng nhập 3 tầng của Google Ads:
+continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dus-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DUS%2526hl%253Den&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dus-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DUS%2526hl%253Den&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin
+
+Hãy thực hiện lần lượt và chi tiết tuyệt đối 4 yêu cầu sau:
+1. Giải mã từng tham số kỹ thuật (fna, sf, double dst, subid, gl, hl, flowName) và hướng dẫn công thức tự bắt/tự tạo link nhảy thẳng vào các endpoint nội bộ của Google Ads (/aw/billing/advertiserverification, /aw/billing/settings, /aw/billing/promotions, /aw/policymanager/issues, /aw/adpreview) từ DevTools Network ngay ở giây đầu tiên tạo tài khoản để bỏ qua phễu bắt nhập thẻ và tạo camp.
+2. Xuất danh sách đầy đủ các đường link hoàn chỉnh (đã URL-encode chuẩn 100%, copy dùng được ngay) cho các thị trường US (USD), SG (SGD), UK (GBP), CA (CAD), AU (AUD), VN (VND) để khi vừa tạo tài khoản là hiện ngay nút bắt xác minh giấy tờ đăng ký kinh doanh (GPKD) và giấy tờ tùy thân (CCCD/Passport).
+3. Liệt kê toàn bộ các cổng khởi tạo tài khoản Google Ads ngầm từ hệ sinh thái Google (AdMob Publisher, YouTube Studio Promotions, Google Merchant Center, Google Play Console, GA4, Google Workspace, MCC Manager) kèm đường dẫn trực tiếp và giải thích cơ chế cộng điểm Trust của từng luồng.
+4. Cung cấp danh sách đầy đủ các link Google Payments Center (payments.google.com) và các Web Form liên hệ trực tiếp (account_verification, pf_verification, bov_form) để chủ động nộp giấy tờ KYC cấp Payments Profile trước khi vào Google Ads.`
+  },
+  {
+    title: "2. Prompt Giai Đoạn 2: Triệt Tiêu Lỗi Bắt Thanh Toán Trước (Make Payment)",
+    badge: "Bước 2 - Billing",
+    bClass: "b-sg",
+    desc: "Phân tích cờ rủi ro Billing và 18 cách thiết lập thanh toán (ACH/SEPA, Mồi thẻ Google One, KYC trước gắn thẻ sau, Cứu TK dính 2 Task 95%).",
+    prompt: `Đóng vai Chuyên gia Hệ thống Thanh toán & Kiểm soát Rủi ro Google Payments (Google Billing & Anti-Fraud Risk Specialist).
+Hiện nay khi tạo tài khoản Google Ads mới và thêm thẻ (hoặc vừa lên camp đầu tiên), hệ thống rất hay khóa tài khoản tạm thời với bảng đỏ "Account paused — Complete 2 tasks: 1. Pay with your payment method / 2. Verify your identity" (bắt nạp tiền trước dù chọn chế độ Trả sau Automatic Payments).
+
+Hãy phân tích sâu nguyên nhân thuật toán và xuất quy trình kỹ thuật từng bước để tránh 100% lỗi này:
+1. Phân tích các cờ rủi ro (Risk Flags) ở tầng Google Payments khiến tài khoản trả sau (Postpay) bị ép xuống bắt thanh toán tay (Pre-auth Task): điểm BIN thẻ, lỗi lệch địa chỉ AVS (Street/ZIP mismatch), lỗi lệch IP/Timezone ở màn hình Confirm Settings, lỗi dùng thẻ chưa có lịch sử giao dịch trên hệ sinh thái Google, và lỗi Velocity Shock (tạo TK + gắn thẻ + lên camp trong cùng 1 phiên).
+2. Trình bày chi tiết từng cách thiết lập Billing để miễn nhiễm với lỗi bắt thanh toán trước:
+   - Quy trình hoàn tất KYC giấy tờ (GPKD + CCCD) lấy tích xanh Verified trước khi thêm phương thức thanh toán.
+   - Quy trình "Mồi thẻ" (Card Priming) trên payments.google.com qua Google One / Google Play để gắn cờ VERIFIED_INSTRUMENT trước khi liên kết sang Google Ads.
+   - Quy trình dùng Direct Debit / ACH Bank Account (US) hoặc SEPA IBAN (EU) xác thực qua Micro-deposit ($0.05-$0.25) để không bao giờ tồn tại task bắt nạp tiền.
+   - Quy trình dùng MCC Consolidated Billing / Change Who Pays và kỹ thuật Backup Card Swap (tráo thẻ qua phương thức dự phòng).
+3. Quy trình cứu hộ chuẩn xác từng bước (tỷ lệ sống 95%) cho tài khoản ĐÃ LỠ BỊ DÍNH bảng đỏ "Complete 2 tasks": thứ tự xử lý task nào trước, thời gian chờ bao nhiêu giờ giữa 2 task, và những thao tác cấm kỵ tuyệt đối để tài khoản không bị chuyển sang Suspended.`
+  },
+  {
+    title: "3. Prompt Giai Đoạn 3: Quy Trình 7 Bước Lên Camp & 8 Tut Lách Quét 100%",
+    badge: "Bước 3 - Lên Camp",
+    bClass: "b-mcc",
+    desc: "SOP lên camp theo từng mốc giờ (3-Phase Session Aging, Draft-to-Live Paused, Thông số Camp Mồi dưới 20% ngưỡng, Pre-Auth $10, 72h Freeze).",
+    prompt: `Đóng vai Media Buyer & Kỹ sư Vận hành Hệ thống Google Ads thực chiến (Senior Google Ads Operations Architect).
+Tôi cần một Quy trình chuẩn (SOP) chi tiết từng bước theo mốc thời gian (từ Giờ thứ 0 đến sau 72 giờ đầu) để lên chiến dịch (camp) Google Ads trên tài khoản mới mà không bị dính lỗi bắt thanh toán trước, không bị quét Xác minh hoạt động kinh doanh (BOV) đột ngột và không bị tạm ngưng (Suspicious Payment / Circumventing Systems).
+
+Hãy viết hướng dẫn thực chiến từng bước, nêu rõ thông số kỹ thuật và tut trích:
+1. Chuẩn bị môi trường sạch tuyệt đối trước khi mở link (cấu hình Antidetect Browser GPM/Dolphin, loại ISP Static Residential Proxy, đồng bộ WebRTC/Timezone/Language, tuổi thọ Gmail/Workspace).
+2. Lịch trình "Tách phiên 3 giai đoạn" (3-Phase Session Aging): Giờ nào tạo tài khoản & nộp XMDT, giờ nào gắn Billing, thời gian nghỉ (Cool-down) bao nhiêu tiếng trước khi bấm tạo camp đầu tiên.
+3. Kỹ thuật "Draft-to-Live Decoupling" (Lên camp ở trạng thái Paused): Cách tạo camp đầu tiên rồi gạt ngay sang Paused trong 3 giây đầu để tách rời quá trình Bot quét duyệt mẫu quảng cáo (sang trạng thái Eligible) khỏi quá trình Billing cấp hạn mức tín dụng.
+4. Bảng thông số kỹ thuật chi tiết của Camp Mồi (Warm-up Campaign): Mức ngân sách ngày ($2-$5/ngày hoặc 30k-50k VNĐ), chiến lược giá thầu Manual CPC, tắt Search Partners/Display Network, Location Target trùng 100% quốc gia Billing, số lượng từ khóa và tiêu chuẩn trang đích.
+5. Tổng hợp 8 Tut/Trick lách quét nâng cao: Tut chạy camp mồi YouTube Video Views trên chính domain youtube.com, Tut chủ động Pre-Auth nạp tay $5-$10 qua 3DS trước khi lên camp, Tut tạo UI Dwell Time trong Keyword Planner, quy tắc đóng băng 72 giờ đầu và lộ trình scale sang camp chính sau lần Auto-charge đầu tiên.`
+  },
+  {
+    title: "4. Prompt Giai Đoạn 4: Quy Trình Chơi Mã Khuyến Mãi ($500 / 5.6 Triệu)",
+    badge: "Bước 4 - Promo Code",
+    bClass: "b-promo",
+    desc: "Quy trình 6 bước lấy mã chính chủ Offer A/B/C, thời điểm vàng 14 ngày, lịch Pacing 25 ngày cày mốc $500 và cách tiêu hết tiền thưởng không khóa TK.",
+    prompt: `Đóng vai Chuyên gia Tối ưu Hóa Ngân sách & Khuyến mãi Google Ads (Google Ads Promotional Credit Strategist).
+Hãy lập quy trình khép kín từ A-Z để lấy, kích hoạt, cày định mức chi tiêu và tiêu hết 100% tiền thưởng từ Mã Khuyến Mãi Google Ads (Offer A: Spend $500 Get $500 hoặc 5.600.000đ nhận 5.600.000đ; Offer B: $1,000; Offer C: $1,500) mà không bị quét lỗi "Lạm dụng mã khuyến mãi" (Promotional Abuse / Circumventing Systems) hoặc khóa tài khoản ngay lúc tiền thưởng vừa cộng.
+
+Hãy trình bày lần lượt từng bước cụ thể:
+1. Tổng hợp toàn bộ các nguồn lấy mã khuyến mãi chính chủ uy tín nhất hiện nay (Link Landing Page Coupon chính thức của từng quốc gia US/VN/SG/UK/CA/AU, cơ chế tự động đẩy mã khi gắn vào MCC Google Partner/Premier Partner, và cách lấy voucher từ hệ sinh thái Shopify/Wix/Cloudflare).
+2. Quy tắc "Thời điểm vàng 14 ngày" khi áp mã: Sự khác biệt giữa Auto-Apply từ lúc tạo tài khoản và nhập mã chuỗi ký tự tay tại /aw/billing/promotions (tại sao phải cho camp mồi cắn $5-$15 tiền thật trong 1-2 ngày đầu rồi mới nhập mã tay để tránh cờ Coupon Farming).
+3. Lộ trình chia nhịp chi tiêu (Pacing Schedule 20-25 ngày) để đạt mốc $500 (hoặc 5.6 triệu VNĐ) trong hạn 60 ngày một cách tự nhiên nhất, và cách quản lý số dư thẻ để tuyệt đối không xảy ra lỗi Payment Declined dù chỉ 1 lần khi đang cày mã.
+4. Giai đoạn nhận tiền thưởng (Granted Credit sau 1-5 ngày) và Quy trình tiêu hết sạch $500 / 5.6 triệu tiền thưởng an toàn 100%: Giải thích tại sao hành vi gỡ thẻ hoặc tăng sốc ngân sách gấp 5 lần ngay khi tiền thưởng về sẽ làm khóa tài khoản trong 2 giờ, và hướng dẫn cách giữ nguyên cấu trúc để hệ thống tự trừ 100% chi phí vào tiền thưởng.
+5. 5 nguyên tắc sống còn khi nhân bản quy trình chơi nhiều mã khuyến mãi trên dàn nhiều tài khoản (cô lập 1 Root Domain - 1 Thẻ/Payments Profile - 1 IP Proxy - 1 Mã Khuyến Mãi).`
+  },
+  {
+    title: "5. SIÊU PROMPT TỔNG HỢP (ALL-IN-ONE 4 PHẦN TRONG 1 LẦN GỌI)",
+    badge: "All-In-One Master",
+    bClass: "b-vn",
+    desc: "Bản Prompt đầy đủ nhất gộp cả 4 giai đoạn: Bóc tách nguồn link XMDT + 18 cách chống bắt thanh toán + SOP 7 bước lên camp + Quy trình chơi mã $500.",
+    prompt: `Đóng vai Kiến trúc sư Hệ thống Google Ads & Chuyên gia Kiểm soát Rủi ro Thanh toán (Google Ads Onboarding, Billing Risk & Campaign Operations Architect).
+Tôi cần bạn nghiên cứu và xuất bản một Tài liệu Kỹ thuật Thực chiến Toàn diện (Complete End-to-End Playbook), trình bày lần lượt, chi tiết từng bước, không bỏ sót bất kỳ chi tiết kỹ thuật nào theo đúng 4 Phần sau đây:
+
+[PHẦN 1 - GIẢI PHẪU URL & TOÀN BỘ NGUỒN LINK XÁC MINH GIẤY TỜ (GPKD + CCCD) + CỔNG NGẦM]:
+- Từ đường link gốc: continue=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dus-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DUS%2526hl%253Den&followup=https%3A%2F%2Fads.google.com%2Fnav%2Flogin%3Fdst%3D%2Fsignup%3Ffna%253Dtrue%2526sf%253Dkp%2526authuser%253D0%2526dst%253D%2Faw%2Fkeywordplanner%2Fhome%3Fauthuser%25253D0%2526subid%253Dus-en-awhp-g-aw-c-t-kwp-hero%21o2%2526gl%253DUS%2526hl%253Den&service=adwords&flowName=WebLiteSignIn&flowEntry=ServiceLogin
+- Giải mã cơ chế 3 tầng URL-Encoding (fna=true, sf=..., double dst=/aw/..., subid=...) và hướng dẫn cách tự bắt/tự tạo các link này từ DevTools Network và Internal Router của Google Ads.
+- Xuất đầy đủ bộ link hoàn chỉnh (US, SG, UK, CA, AU, VN) cho: (1) Nhóm nhảy thẳng vào trang Xác minh nhà quảng cáo (/aw/billing/advertiserverification) để nộp GPKD + CCCD ngay lúc tạo TK; (2) Nhóm qua 7 công cụ chuyên sâu (Keyword Planner, Ad Preview, Policy Manager, Reach Planner, Performance Planner); (3) Nhóm tạo MCC và TK trắng Expert Mode không hỏi thẻ; (4) Nhóm link Google Payments Center & Form kháng/xác minh trực tiếp; (5) Nhóm cổng hệ sinh thái khởi tạo TK ngầm (AdMob, YouTube Studio, Merchant Center, Play Console, GA4).
+
+[PHẦN 2 - CƠ CHẾ & 18 CÁCH TRIỆT TIÊU LỖI BẮT THANH TOÁN TRƯỚC (MAKE A PAYMENT / COMPLETE 2 TASKS)]:
+- Giải thích chính xác tại sao tài khoản trả sau (Automatic Payments) lại bị thuật toán đóng băng bằng bảng đỏ bắt nạp tiền trước và xác minh danh tính.
+- Trình bày chi tiết 18 phương pháp vượt qua: Hoàn tất KYC giấy tờ trước khi gắn thẻ, Mồi thẻ trên payments.google.com (Google One $1.99), Dùng tài khoản ngân hàng ACH/SEPA (xác thực Micro-deposit không tồn tại task nạp tiền), MCC Consolidated Billing / Change Who Pays, Khớp chuẩn AVS (Street + ZIP), Tráo thẻ qua Backup Card, Tách phiên 3 giai đoạn (3-Phase Session Aging), và Quy trình cứu tài khoản đã lỡ dính bảng đỏ 2 Task sống lại 95%.
+
+[PHẦN 3 - QUY TRÌNH 7 BƯỚC LÊN CAMP TỪNG BƯỚC & 8 TUT/TRICK VƯỢT CỔNG QUÉT 100%]:
+- Viết SOP thực chiến từ Giờ thứ 0 đến sau 72 giờ: Tạo TK trắng & lấy tích xanh XMDT trước -> Gắn Billing đã mồi & nghỉ phiên 6-12h -> Kỹ thuật lên camp ở trạng thái Paused (Draft-to-Live Decoupling) chờ mẫu quảng cáo duyệt Eligible -> Thông số cấu hình Camp Mồi dưới ngưỡng quét (Budget $2-$5/ngày, Manual CPC, tắt Search Partners/Display, Location trùng 100% Billing) -> Bật Enabled sau 4-6h -> Quy tắc đóng băng 72h đầu -> Vượt ngưỡng Auto-charge đầu tiên và scale sang camp chính.
+- Trình bày 8 Tut/Trick thực chiến: Camp mồi YouTube Video chính thống, Chủ động Pre-Auth $5-$10 qua 3DS xóa cờ thẻ mới, Tạo UI Dwell Time trên Keyword Planner, Chống trùng mã hash RSA/Domain, Tách Tracking/Cloaker 48h đầu.
+
+[PHẦN 4 - QUY TRÌNH 6 BƯỚC & TUT CHƠI MÃ KHUYẾN MÃI GOOGLE ADS (OFFER A/B/C: $500 / 5.6 TRIỆU)]:
+- Xuất danh sách link cổng nhận mã khuyến mãi chính thức các nước (US/VN/SG/UK/CA/AU) và link nhảy thẳng vào /aw/billing/promotions.
+- Hướng dẫn quy trình 6 bước từ lúc lấy mã (Auto-Apply, MCC Partner, Shopify/Cloudflare), thời điểm vàng nhập mã trong 14 ngày đầu (cắn $5-$15 tiền thật trước khi nhập mã tay), lịch trình Pacing 20-25 ngày cày đủ $500 (5.6 triệu) không để thẻ Declined, đến cách tiêu hết sạch $500 tiền thưởng mà không bị khóa tài khoản và 5 điều cấm kỵ tuyệt đối để tránh lỗi Promotional Abuse.`
+  }
+];
+
+function renderPrompts() {
+  const el = document.getElementById("group-prompts");
+  MASTER_PROMPTS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div>
+        <div class="card-head">
+          <div class="card-title">${item.title}</div>
+          <span class="badge ${item.bClass}">${item.badge}</span>
+        </div>
+        <div class="card-desc" style="margin-top:6px;">${item.desc}</div>
+        <pre style="margin-top:10px;background:#0f172a;padding:10px;border-radius:8px;border:1px solid #334155;font-size:12px;color:#cbd5e1;max-height:140px;overflow-y:auto;white-space:pre-wrap;">${item.prompt}</pre>
+      </div>
+      <div class="btn-row">
+        <button class="btn-copy" id="btn-prompt-${idx}">📋 COPY TOÀN BỘ PROMPT NÀY</button>
+      </div>
+    `;
+    el.appendChild(card);
+    document.getElementById(`btn-prompt-${idx}`).addEventListener("click", function() {
+      copyUrl(this, item.prompt);
+    });
+  });
+}
+renderPrompts();
+</script>
+</body>
+</html>

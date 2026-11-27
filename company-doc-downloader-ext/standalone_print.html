@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Official Commercial Register Extract — Standalone Print &amp; Save PDF</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #f1f5f9; }
+    .toolbar {
+      background: #0f172a; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .toolbar button, .toolbar a {
+      background: #10b981; color: #042f2e; border: none; padding: 9px 18px; border-radius: 7px; font-weight: 800; cursor: pointer; text-decoration: none; font-size: 13px;
+    }
+    .page-wrap {
+      max-width: 820px; margin: 20px auto; background: #fff; padding: 28px 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page-wrap { box-shadow: none; margin: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><b>📄 Chế Độ Tải Độc Lập Trên Mọi Máy</b> — Chọn <b>"Save as PDF (Lưu dưới dạng PDF)"</b> trong hộp thoại In để lưu giấy chuẩn A4.</div>
+    <div style="display:flex;gap:10px;">
+      <button id="btnPrintNow">⬇ Lưu Thành File PDF Ngay</button>
+      <a href="https://docs.google.com/spreadsheets/d/1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc/edit" target="_blank" style="background:#38bdf8;color:#0f172a;">📊 Mở Google Sheet ↗</a>
+    </div>
+  </div>
+  <div class="page-wrap" id="docContent"></div>
+  <script src="standalone_print.js"></script>
+</body>
+</html>

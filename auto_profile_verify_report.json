@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "started_at": "2026-11-27T08:08:07.207Z",
+  "profile_mode": "gpm",
+  "profile_name": "Company Doc Downloader Pro v4.5 (Auto)",
+  "cdp_port": 57884,
+  "extension_id": "pckcnpacnadolgoafclkihjeldhdcaep",
+  "extension_popup_url": "chrome-extension://pckcnpacnadolgoafclkihjeldhdcaep/popup.html",
+  "checks": [
+    {
+      "step": "1. Tự động mở GPM Profile & nạp giao diện Extension v4.5",
+      "ok": true,
+      "detail": "Profile: Company Doc Downloader Pro v4.5 (Auto) | Company Doc Pro — Tải Giấy Xác Minh Theo D-U-N-S® (200+ Quốc Gia) | ● API + Apps Script 0.2s"
+    },
+    {
+      "step": "2.GA Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (GA)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: SOCIETE ALIMENTAIRE DE LA NOMBA)"
+    },
+    {
+      "step": "2.UY Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (UY)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: GRM ASESORAMIENTO FINANCIERO S.R.L.)"
+    },
+    {
+      "step": "2.TT Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (TT)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: Colonial Life Insurance Company (Trinidad) Limited)"
+    },
+    {
+      "step": "2.SN Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (SN)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: BANK OF AFRICA SENEGAL)"
+    },
+    {
+      "step": "2.KN Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (KN)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: Centrue Private Bank Limited)"
+    },
+    {
+      "step": "2.LC Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (LC)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: Zuperior FX Limited)"
+    },
+    {
+      "step": "2.VC Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (VC)",
+      "ok": true,
+      "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: International Airport Development Company Limited (IADC))"
+    },
+    {
+      "step": "3. Chức năng tìm kiếm công ty & Mã D-U-N-S (🔍 Tìm)",
+      "ok": true,
+      "detail": "Tìm 'Nomba' (GA) -> Khớp: SOCIETE ALIMENTAIRE DE LA NOMBA"
+    },
+    {
+      "step": "4. Chế độ 1: Tải Giấy Gốc Cổng Web (LivePortal PDF) + Ghi Google Sheet",
+      "ok": true,
+      "detail": "THÀNH CÔNG 100%! Đã tải file SOCIETE_ALIMENTAIRE_DE_LA_NOMBA_2000B00249_GA_LivePortal_Extract.pdf (Bản Gốc Cổng Web) và đã tự động đồng bộ ngầm 100% (không mở tab trình duyệt) vào tab GA trên Google Sheet của anh Tuấn ↗."
+    },
+    {
+      "step": "5. Chế độ 2: Tải Biểu Mẫu Hành Chính Gốc Quốc Gia (Template PDF)",
+      "ok": true,
+      "detail": "THÀNH CÔNG 100%! Đã tải file SOCIETE_ALIMENTAIRE_DE_LA_NOMBA_2000B00249_GA_Template_Extract.pdf (Bản Mẫu Dự Phòng) và đã tự động đồng bộ ngầm 100% (không mở tab trình duyệt) vào tab GA trên Google Sheet của anh Tuấn ↗."
+    },
+    {
+      "step": "6. Chức năng Copy D-U-N-S 9 số & Địa chỉ xác minh 1-Click",
+      "ok": true,
+      "detail": "Trạng thái nút: Đã Copy"
+    }
+  ],
+  "finished_at": "2026-11-27T08:08:40.407Z"
+}
