@@ -607,7 +607,7 @@ if (btnInstantDunsDownload) {
           q = clip;
           searchInput.value = clip;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
     if (!q) {
       searchInput.focus();

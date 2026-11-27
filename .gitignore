@@ -1,7 +1,9 @@
-# Excluded large binary caches & runtime temporary files (>100MB SQLite index can be rebuilt via build_global_duns_index.py)
+# Excluded large binary caches, downloaded company PDFs & runtime temporary files
 *.db
 *.sqlite
 *.sqlite3
+*_Extract.pdf
+*_Extract.png
 _pdf_tmp/
 __pycache__/
 *.pyc

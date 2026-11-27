@@ -2923,8 +2923,6 @@ def generate_company_pdf(company_data):
     out_downloads = os.path.join(USER_DOWNLOADS_DIR, out_filename)
     out_downloads_official = os.path.join(USER_DOWNLOADS_DIR, official_alias)
     out_xm = os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", f"{clean_reg}.pdf")
-    out_project = os.path.join(os.path.dirname(os.path.abspath(__file__)), out_filename)
-    out_project_official = os.path.join(os.path.dirname(os.path.abspath(__file__)), official_alias)
 
     os.makedirs(os.path.dirname(out_xm), exist_ok=True)
     scratch_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_pdf_tmp")
@@ -3199,7 +3197,6 @@ def generate_company_pdf(company_data):
   }};
   await page.pdf({{ ...opts, path: {json.dumps(out_downloads)} }});
   await page.pdf({{ ...opts, path: {json.dumps(out_xm)} }});
-  await page.pdf({{ ...opts, path: {json.dumps(out_project)} }});
   await browser.close();
 }})();
 """
@@ -3209,13 +3206,11 @@ def generate_company_pdf(company_data):
     env = os.environ.copy()
     env["NODE_PATH"] = NODE_MODULES_PATH
     subprocess.run(["node", script_path], env=env, timeout=28, check=True)
-    if mode == "portal":
-        for src_p, alias_p in ((out_downloads, out_downloads_official), (out_project, out_project_official)):
-            if os.path.isfile(src_p):
-                try:
-                    shutil.copyfile(src_p, alias_p)
-                except Exception:
-                    pass
+    if os.path.isfile(out_downloads):
+        try:
+            shutil.copyfile(out_downloads, out_downloads_official)
+        except Exception:
+            pass
 
     # Tự động ghi (note) Công ty + Mã D-U-N-S + Địa chỉ đầy đủ vào Google Sheet 1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc
     if company_data.get("skip_sheet_note"):
@@ -3240,7 +3235,6 @@ def generate_company_pdf(company_data):
         "file_path": out_downloads,
         "file_size": file_size,
         "xm_pdf_path": out_xm,
-        "project_pdf_path": out_project,
         "filename": out_filename,
         "company_name": cname,
         "registration_no": reg_no,
