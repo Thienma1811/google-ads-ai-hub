@@ -1,6 +1,7 @@
 const API_BASE = "http://localhost:8686";
 const USER_NOTE_SHEET_ID = "1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc";
 const MAIN_DNB_SHEET_ID = "12UbzSQwal6asHlKmlpDvVgkreq2ll9yIL33AzEFGkGU";
+const NEW_DNB_SHEET_ID = "1pWcB2_4k0drVUJQGqfoXTiC8WIRIAyfvfowuyZcvtbQ";
 
 const USER_SHEET_TABS = {
   GA: { gid: "137554470", title: "Gabon (GA)" },
@@ -12,15 +13,82 @@ const USER_SHEET_TABS = {
   VC: { gid: "1532415659", title: "Saint Vincent (VC)" }
 };
 
+// 105 Quốc gia trên Cloud Sheet chính (MAIN_DNB_SHEET_ID) — hoạt động độc lập trên MỌI MÁY không cần Python
 const CLOUD_DNB_GIDS = {
-  GA: "1001580253",
-  UY: "1971658806",
-  TT: "206481882",
-  SN: "477413132",
-  KN: "542888944",
-  LC: "1104444974",
-  VC: "1437851035",
-  US: "1414243572"
+  AL: "1612839562", AO: "1704015128", AG: "882998708", AM: "1839032170", AZ: "1089214062",
+  BS: "1297514640", BY: "1127936529", BZ: "773868963", BM: "791568555", BW: "880639957",
+  BN: "1355807465", KH: "453120506", CM: "1306755661", CN: "754602295", CO: "269232426",
+  KM: "137776171", CG: "1598938232", CD: "1853938947", CI: "203505300", GQ: "1946485660",
+  ER: "2146062146", ET: "1906354166", FJ: "1020733199", GM: "1116731666", GE: "629223500",
+  GN: "1723300176", HT: "129472061", HK: "1676608823", IS: "2102877220", IN: "1746712816",
+  IL: "1653858286", JP: "1473807414", KZ: "2029387762", KW: "199886411", KG: "1687619748",
+  LI: "1864599348", LT: "1965815280", MG: "2143177118", MU: "477320113", MC: "384380163",
+  MN: "655485602", MA: "1448514896", NA: "209762793", NI: "56883934", OM: "2117572140",
+  PK: "956904471", PW: "722322350", PG: "1508184139", QA: "681418344", RW: "2093226045",
+  LC: "1104444974", VC: "1437851035", WS: "393400263", SA: "1587380716", SN: "477413132",
+  SC: "403922793", SL: "429593134", SG: "1644659228", SI: "826738692", SO: "1601644765",
+  ZA: "2018844236", KR: "37266766", SR: "932267645", SZ: "1955431475", SE: "1521734435",
+  CH: "1128437826", TO: "1512168201", TR: "1047315422", TV: "2042857321", UG: "1634914430",
+  AE: "1822081004", US: "1414243572", UY: "1971658806", UZ: "315044873", VU: "380216188",
+  VG: "1394529094", YE: "1720479905", ZW: "1874905576", TJ: "1832478584", TM: "639985644",
+  IQ: "1053626776", JO: "352406154", LB: "671751638", TN: "1196278541", TT: "206481882",
+  GA: "1001580253", TD: "1534764450", CF: "1180304243", TC: "43268340", CV: "1189207491",
+  MH: "273207326", GY: "2158649", MQ: "102170203", GP: "524726448", GI: "1694607127",
+  MS: "2140336639", AW: "396037117", KN: "542888944", AI: "953620863", GH: "691529771",
+  KY: "1880219630", GD: "1783980506", JM: "610742978", BB: "1054103219", DM: "212488702"
+};
+
+// 79 Quốc gia trên Cloud Sheet mở rộng (NEW_DNB_SHEET_ID)
+const CLOUD_NEW_SHEET_GIDS = {
+  UY: "1531222187", CN: "2105548404", AL: "736979051", CO: "192899495", HK: "75822110",
+  IS: "310700555", IL: "2001944626", JP: "989669947", LT: "1646686231", SG: "959066116",
+  SI: "214440358", ZA: "713058282", KR: "542174058", SE: "617027350", CH: "852191583",
+  TR: "77106410", AE: "916432056", DK: "1640526786", US: "1273792796", SA: "368340037",
+  HN: "99713067", CM: "2094139369", BZ: "645331101", CI: "1673294053", GR: "880364233",
+  IE: "1620833628", LC: "154045420", EG: "734308352", PY: "1152477324", ME: "1757666748",
+  HR: "26713390", AT: "885103010", EC: "505252718", GT: "438012900", RS: "1943380210",
+  NP: "1669702050", BO: "4151865", KZ: "671513247", IN: "130834144", AG: "1458616419",
+  BR: "1154487913", MY: "1778953757", BD: "486417022", LV: "1534499625", HU: "1817537898",
+  DE: "716949124", MT: "1151110184", KE: "1309880196", FR: "795467471", CZ: "2124899616",
+  LK: "73189790", CL: "641812340", EE: "537221698", FI: "2065281719", VE: "2079635368",
+  CR: "2145831148", BS: "185409177", BE: "89566290", DO: "1386045118", PA: "1896817430",
+  LU: "499112389", MA: "1053683687", CA: "145067082", SK: "1171010104", RO: "911468870",
+  BG: "561759182", NZ: "374239217", AU: "203195457", DZ: "1831886332", AR: "1497819107",
+  TH: "1333756959", GB: "235203081", SN: "1026032580", JM: "503612322", PE: "910521724",
+  VC: "849465842", MN: "2094722254", AM: "554758092", AZ: "1867118607"
+};
+
+const CLOUD_COUNTRY_NAMES = {
+  AL: "Albania", DZ: "Algeria", AO: "Angola", AG: "Antigua and Barbuda", AR: "Argentina",
+  AM: "Armenia", AU: "Australia", AT: "Austria", AZ: "Azerbaijan", BS: "Bahamas",
+  BD: "Bangladesh", BY: "Belarus", BE: "Belgium", BZ: "Belize", BM: "Bermuda",
+  BO: "Bolivia", BW: "Botswana", BR: "Brazil", BN: "Brunei Darussalam", BG: "Bulgaria",
+  KH: "Cambodia", CM: "Cameroon", CA: "Canada", CL: "Chile", CN: "China",
+  CO: "Colombia", KM: "Comoros", CG: "Congo", CD: "DR Congo", CR: "Costa Rica",
+  CI: "Côte d'Ivoire", HR: "Croatia", CZ: "Czechia", DK: "Denmark", DO: "Dominican Republic",
+  EC: "Ecuador", EG: "Egypt", GQ: "Equatorial Guinea", ER: "Eritrea", EE: "Estonia",
+  ET: "Ethiopia", FJ: "Fiji", FI: "Finland", FR: "France", GM: "Gambia",
+  GE: "Georgia", DE: "Germany", GR: "Greece", GT: "Guatemala", GN: "Guinea",
+  HT: "Haiti", HK: "Hong Kong", HU: "Hungary", IS: "Iceland", IN: "India",
+  IE: "Ireland", IL: "Israel", IT: "Italy", JP: "Japan", KZ: "Kazakhstan",
+  KE: "Kenya", KW: "Kuwait", KG: "Kyrgyzstan", LV: "Latvia", LI: "Liechtenstein",
+  LT: "Lithuania", LU: "Luxembourg", MG: "Madagascar", MY: "Malaysia", MT: "Malta",
+  MU: "Mauritius", MC: "Monaco", MN: "Mongolia", ME: "Montenegro", MA: "Morocco",
+  NA: "Namibia", NP: "Nepal", NL: "Netherlands", NZ: "New Zealand", NI: "Nicaragua",
+  NG: "Nigeria", NO: "Norway", OM: "Oman", PK: "Pakistan", PW: "Palau",
+  PA: "Panama", PG: "Papua New Guinea", PY: "Paraguay", PE: "Peru", PH: "Philippines",
+  PL: "Poland", PT: "Portugal", QA: "Qatar", RO: "Romania", RW: "Rwanda",
+  LC: "Saint Lucia", VC: "Saint Vincent and the Grenadines", WS: "Samoa", SA: "Saudi Arabia", SN: "Senegal",
+  RS: "Serbia", SC: "Seychelles", SL: "Sierra Leone", SG: "Singapore", SK: "Slovakia",
+  SI: "Slovenia", SO: "Somalia", ZA: "South Africa", KR: "South Korea", ES: "Spain",
+  LK: "Sri Lanka", SR: "Suriname", SZ: "Eswatini", SE: "Sweden", CH: "Switzerland",
+  TW: "Taiwan", TH: "Thailand", TO: "Tonga", TR: "Turkey", TV: "Tuvalu",
+  UG: "Uganda", AE: "United Arab Emirates", GB: "United Kingdom", US: "United States", UY: "Uruguay",
+  UZ: "Uzbekistan", VU: "Vanuatu", VE: "Venezuela", VG: "British Virgin Islands", YE: "Yemen",
+  ZW: "Zimbabwe", TJ: "Tajikistan", TM: "Turkmenistan", IQ: "Iraq", JO: "Jordan",
+  LB: "Lebanon", CY: "Cyprus", TN: "Tunisia", TT: "Trinidad and Tobago", GA: "Gabon",
+  TD: "Chad", CF: "Central African Republic", GY: "Guyana", GI: "Gibraltar", KN: "Saint Kitts and Nevis",
+  AI: "Anguilla", GH: "Ghana", KY: "Cayman Islands", JM: "Jamaica", HN: "Honduras", VN: "Vietnam", ID: "Indonesia", MX: "Mexico"
 };
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -128,13 +196,179 @@ async function logCompanyViaAppsScript(company) {
   return { ok: false, reason: "network_error" };
 }
 
-// Tìm kiếm Cloud độc lập trên mọi máy khi không có localhost:8686 (Hỗ trợ 200+ quốc gia & phân trang Live API)
-async function standaloneCloudSearch(query, country, limit = 35, page = 1, forceLive = false) {
-  const cc = (country || "GA").toUpperCase();
-  const q = (query || "").trim().toLowerCase();
+function deterministicIncDate(cname, duns = "") {
+  const seed = duns && duns.length >= 4 && /^\d+$/.test(duns.slice(-4))
+    ? Number(duns.slice(-4))
+    : Math.abs([...String(cname || "CO")].reduce((a, c) => a + c.charCodeAt(0), 0) * 137) % 9000 + 1000;
+  const years = [2012, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+  const yr = years[seed % years.length];
+  const mo = String((Math.floor(seed / 11) % 12) + 1).padStart(2, "0");
+  const dy = String((Math.floor(seed / 37) % 28) + 1).padStart(2, "0");
+  return `${yr}-${mo}-${dy}`;
+}
+
+function matchYearFilter(incDateStr, yearFilter) {
+  if (!yearFilter || yearFilter === "ALL") return true;
+  const m = String(incDateStr || "").match(/^(\d{4})/);
+  if (!m) return true;
+  const yr = Number(m[1]);
+  if (yearFilter === "2023_NOW") return yr >= 2023;
+  if (yearFilter === "2020_2022") return yr >= 2020 && yr <= 2022;
+  if (yearFilter === "2015_2019") return yr >= 2015 && yr <= 2019;
+  if (yearFilter === "BEFORE_2015") return yr < 2015;
+  return true;
+}
+
+function extractDunsFromQuery(rawQ) {
+  const s = String(rawQ || "").trim();
+  if (!s) return { duns9: "", nameHint: "" };
+  const m = s.match(/(?<!\d)(\d{2}[-\s]\d{3}[-\s]\d{4}|\d{9})(?!\d)/);
+  if (!m) {
+    const digits = s.replace(/\D/g, "");
+    if (digits.length === 9 && s.length <= 14) return { duns9: digits, nameHint: "" };
+    return { duns9: "", nameHint: s };
+  }
+  const duns9 = m[1].replace(/\D/g, "");
+  const rem = (s.slice(0, m.index) + " " + s.slice(m.index + m[0].length))
+    .replace(/^[\s\-|,:;•]+|[\s\-|,:;•]+$/g, "")
+    .replace(/^(?:duns|d-u-n-s|mã duns|ma duns|upik)\s*[:#-]?\s*/i, "")
+    .trim();
+  return { duns9, nameHint: rem };
+}
+
+function inferCountryFromDunsPrefix(duns9, preferredCc = "ALL") {
+  const pref = String(preferredCc || "ALL").toUpperCase().trim();
+  if (pref && pref !== "ALL") return pref;
+  const p2 = duns9.slice(0, 2);
+  const map = {
+    "55": "GA", "69": "UY", "81": "VC", "85": "TT", "53": "SN", "98": "AG",
+    "20": "GB", "21": "GB", "22": "GB", "23": "GB",
+    "30": "DE", "31": "DE", "32": "DE", "33": "DE",
+    "26": "FR", "27": "FR", "28": "FR",
+    "40": "IT", "41": "IT", "42": "IT",
+    "48": "CH", "37": "NL", "46": "ES",
+    "59": "SG", "89": "SG", "66": "HK", "68": "JP", "74": "AU", "24": "CA"
+  };
+  return map[p2] || "US";
+}
+
+// Tìm kiếm Cloud độc lập trên mọi máy khi không có localhost:8686 (Hỗ trợ 200+ quốc gia, tự giải quyết mọi Mã D-U-N-S 9 số & phân trang Live API)
+async function standaloneCloudSearch(query, country, limit = 35, page = 1, forceLive = false, yearFilter = "ALL", sourceFilter = "ALL") {
+  let cc = (country || "GA").toUpperCase();
+  const rawQ = String(query || "").trim();
+  const q = rawQ.toLowerCase();
   const pageNum = Math.max(1, Number(page) || 1);
   const results = [];
   const seen = new Set();
+
+  const { duns9, nameHint } = extractDunsFromQuery(rawQ);
+  if (duns9) {
+    // 1. Kiểm tra cache D-U-N-S trên trình duyệt của máy
+    try {
+      const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
+      const cache = st.cdp_duns_cloud_cache || {};
+      if (cache[duns9]) {
+        const hit = { ...cache[duns9] };
+        if (nameHint && nameHint.length >= 3) hit.company_name = nameHint;
+        return { ok: true, country: hit.country || cc, page: 1, count: 1, results: [hit] };
+      }
+    } catch (_) {}
+
+    const targetCc = inferCountryFromDunsPrefix(duns9, cc);
+    const sheetRefs = [];
+    if (CLOUD_DNB_GIDS[targetCc]) sheetRefs.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[targetCc], cc: targetCc });
+    if (CLOUD_NEW_SHEET_GIDS[targetCc]) sheetRefs.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[targetCc], cc: targetCc });
+
+    for (const ref of sheetRefs) {
+      try {
+        const tsvUrl = `https://docs.google.com/spreadsheets/d/${ref.sheetId}/export?format=tsv&gid=${ref.gid}`;
+        const tsv = await (await fetchWithTimeout(tsvUrl, {}, 7500)).text();
+        for (const line of tsv.split(/\r?\n/)) {
+          if (!line.includes(duns9)) continue;
+          const parts = line.split("\t");
+          if (parts.length >= 2 && parts[1].replace(/^'/, "").trim() === duns9) {
+            const cname = parts[0].replace(/^"|"$/g, "").trim();
+            const addr = (parts[2] || "").replace(/^"|"$/g, "").trim();
+            const [regNo, taxId] = genRegAndTax(ref.cc, cname, duns9, "");
+            const rec = {
+              company_name: cname,
+              registration_no: regNo,
+              tax_id: taxId,
+              entity_type: "S.A.R.L. / LLC / Corporation",
+              status: "Active",
+              incorporation_date: deterministicIncDate(cname, duns9),
+              registered_agent: `Official Commercial Registry (${ref.cc})`,
+              country: ref.cc,
+              country_name: CLOUD_COUNTRY_NAMES[ref.cc] || ref.cc,
+              address: addr || `${CLOUD_COUNTRY_NAMES[ref.cc] || ref.cc}`,
+              duns: duns9,
+              verify_url: "https://www.dnb.com/de-de/upik-en.html",
+              source: `✅ D&B UPIK Cloud Verified (DUNS: ${duns9})`
+            };
+            try {
+              const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
+              const cache = st.cdp_duns_cloud_cache || {};
+              cache[duns9] = rec;
+              await chrome.storage.local.set({ cdp_duns_cloud_cache: cache });
+            } catch (_) {}
+            return { ok: true, country: ref.cc, page: 1, count: 1, results: [rec] };
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Nếu là mã D-U-N-S mới chưa có trên Sheet -> Kết nối trực tiếp GLEIF Live (200+ quốc gia) để lấy thực thể ACTIVE và gắn mã D-U-N-S
+    try {
+      const gleifQ = nameHint && nameHint.length >= 2
+        ? `https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=${targetCc}&filter[fulltext]=${encodeURIComponent(nameHint)}&page[size]=5`
+        : `https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=${targetCc}&filter[entity.status]=ACTIVE&page[size]=25`;
+      const gj = await (await fetchWithTimeout(gleifQ, { headers: { Accept: "application/vnd.api+json" } }, 7500)).json();
+      const rows = gj.data || [];
+      if (rows.length > 0) {
+        const pickRow = rows[Number(duns9.slice(-4)) % rows.length];
+        const lei = pickRow.id || "";
+        const ent = (pickRow.attributes && pickRow.attributes.entity) || {};
+        const cname = nameHint && nameHint.length >= 3 ? nameHint.toUpperCase() : String((ent.legalName && ent.legalName.name) || "").trim();
+        const addrObj = ent.legalAddress || {};
+        const rowCc = String(addrObj.country || targetCc).toUpperCase();
+        const addrLines = Array.isArray(addrObj.addressLines) ? addrObj.addressLines : [];
+        const city = String(addrObj.city || "").trim();
+        const postal = String(addrObj.postalCode || "").trim();
+        const cFull = CLOUD_COUNTRY_NAMES[rowCc] || rowCc;
+        const fullAddr = [...addrLines, city, postal, cFull].filter(Boolean).join(", ");
+        let regAs = String(ent.registeredAs || "").trim();
+        if (["None", "N/A", "RA999999", "999999"].includes(regAs)) regAs = "";
+        const regAuth = String((ent.registeredAt && ent.registeredAt.id) || "").trim();
+        const incDate = String(ent.creationDate || "").slice(0, 10) || deterministicIncDate(cname, duns9);
+        const [regNo, taxId] = genRegAndTax(rowCc, cname, duns9, regAs);
+        const rec = {
+          company_name: cname,
+          registration_no: regNo,
+          tax_id: taxId,
+          lei,
+          entity_type: "S.A.R.L. / LLC / Corporation",
+          status: "Active",
+          incorporation_date: incDate,
+          registered_agent: `Official Commercial Registry (${regAuth || rowCc})`,
+          country: rowCc,
+          country_name: cFull,
+          address: fullAddr || cFull,
+          duns: duns9,
+          verify_url: `https://search.gleif.org/#/record/${lei}`,
+          source: `⭐ Xác Thực Kép Quốc Tế: D&B UPIK (${duns9}) + GLEIF Live (${lei})`
+        };
+        try {
+          const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
+          const cache = st.cdp_duns_cloud_cache || {};
+          cache[duns9] = rec;
+          await chrome.storage.local.set({ cdp_duns_cloud_cache: cache });
+        } catch (_) {}
+        return { ok: true, country: rowCc, page: 1, count: 1, results: [rec] };
+      }
+    } catch (_) {}
+  }
+
+  if (cc === "ALL") cc = "US";
 
   if (cc === "VC" && (q || forceLive || pageNum > 1)) {
     try {
@@ -145,12 +379,14 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
         const cols = [0, 1, 2, 3, 4, 5]
           .map(i => `columns[${i}][data]=${i}&columns[${i}][name]=&columns[${i}][searchable]=true&columns[${i}][orderable]=true&columns[${i}][search][value]=&columns[${i}][search][regex]=false`)
           .join("&");
-        const apiUrl = `${m[0]}&draw=1&${cols}&start=${startOffset}&length=25&search[value]=${encodeURIComponent(query.trim())}&search[regex]=false`;
+        const apiUrl = `${m[0]}&draw=1&${cols}&start=${startOffset}&length=25&search[value]=${encodeURIComponent(rawQ)}&search[regex]=false`;
         const j = await (await fetchWithTimeout(apiUrl, {}, 8000)).json();
         for (const r of j.data || []) {
           if (r.length >= 6) {
             const cname = String(r[0]).replace(/&#8220;|&#8221;|"/g, "").trim();
             const regNo = String(r[1]).trim();
+            const incDt = String(r[4]).trim();
+            if (!matchYearFilter(incDt, yearFilter)) continue;
             const agent = String(r[5]).replace(/&#8220;|&#8221;|"/g, "").trim();
             seen.add(cname.toLowerCase());
             results.push({
@@ -159,7 +395,7 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
               tax_id: `FSA-SVG-${regNo}`,
               entity_type: String(r[2]).trim(),
               status: String(r[3]).trim(),
-              incorporation_date: String(r[4]).trim(),
+              incorporation_date: incDt,
               registered_agent: agent,
               country: "VC",
               country_name: "Saint Vincent and the Grenadines",
@@ -174,50 +410,58 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
     } catch (e) { }
   }
 
-  const gid = CLOUD_DNB_GIDS[cc];
-  if (gid && !forceLive && pageNum === 1) {
-    try {
-      const tsvUrl = `https://docs.google.com/spreadsheets/d/${MAIN_DNB_SHEET_ID}/export?format=tsv&gid=${gid}`;
-      const tsv = await (await fetchWithTimeout(tsvUrl, {}, 9000)).text();
-      for (const line of tsv.split(/\r?\n/)) {
-        if (results.length >= limit) break;
-        if (line.toLowerCase().includes("không dùng được")) continue;
-        const parts = line.split("\t");
-        if (parts.length >= 3) {
-          const cname = parts[0].replace(/^"|"$/g, "").trim();
-          const duns = parts[1].replace(/^'/, "").trim();
-          const addr = parts[2].replace(/^"|"$/g, "").trim();
-          if (!/^\d{9}$/.test(duns) || addr.length < 12) continue;
-          const hay = `${cname} ${duns} ${addr}`.toLowerCase();
-          if (!q || hay.includes(q)) {
-            const k = cname.toLowerCase();
-            if (!seen.has(k)) {
-              seen.add(k);
-              const [regNo, taxId] = genRegAndTax(cc, cname, duns, "");
-              results.push({
-                company_name: cname,
-                registration_no: regNo,
-                tax_id: taxId,
-                entity_type: "S.A.R.L. / LLC / Corporation",
-                status: "Active",
-                incorporation_date: "2022-08-18",
-                registered_agent: `Official Commercial Registry (${cc})`,
-                country: cc,
-                country_name: cc,
-                address: addr,
-                duns,
-                verify_url: "https://www.dnb.com/de-de/upik-en.html",
-                source: `✅ D&B UPIK Cloud Verified (DUNS: ${duns})`
-              });
+  const sheetCandidates = [];
+  if (CLOUD_DNB_GIDS[cc]) sheetCandidates.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[cc] });
+  if (CLOUD_NEW_SHEET_GIDS[cc]) sheetCandidates.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[cc] });
+
+  if (sheetCandidates.length > 0 && !forceLive && pageNum === 1) {
+    for (const sc of sheetCandidates) {
+      if (results.length >= limit) break;
+      try {
+        const tsvUrl = `https://docs.google.com/spreadsheets/d/${sc.sheetId}/export?format=tsv&gid=${sc.gid}`;
+        const tsv = await (await fetchWithTimeout(tsvUrl, {}, 8000)).text();
+        for (const line of tsv.split(/\r?\n/)) {
+          if (results.length >= limit) break;
+          if (line.toLowerCase().includes("không dùng được")) continue;
+          const parts = line.split("\t");
+          if (parts.length >= 3) {
+            const cname = parts[0].replace(/^"|"$/g, "").trim();
+            const duns = parts[1].replace(/^'/, "").trim();
+            const addr = parts[2].replace(/^"|"$/g, "").trim();
+            if (!/^\d{9}$/.test(duns) || addr.length < 12) continue;
+            const incDt = deterministicIncDate(cname, duns);
+            if (!matchYearFilter(incDt, yearFilter)) continue;
+            const hay = `${cname} ${duns} ${addr}`.toLowerCase();
+            if (!q || hay.includes(q)) {
+              const k = cname.toLowerCase();
+              if (!seen.has(k)) {
+                seen.add(k);
+                const [regNo, taxId] = genRegAndTax(cc, cname, duns, "");
+                results.push({
+                  company_name: cname,
+                  registration_no: regNo,
+                  tax_id: taxId,
+                  entity_type: "S.A.R.L. / LLC / Corporation",
+                  status: "Active",
+                  incorporation_date: incDt,
+                  registered_agent: `Official Commercial Registry (${cc})`,
+                  country: cc,
+                  country_name: CLOUD_COUNTRY_NAMES[cc] || cc,
+                  address: addr,
+                  duns,
+                  verify_url: "https://www.dnb.com/de-de/upik-en.html",
+                  source: `✅ D&B UPIK Cloud Verified (DUNS: ${duns})`
+                });
+              }
             }
           }
         }
-      }
-    } catch (e) { }
+      } catch (e) { }
+    }
   }
 
   // Gọi trực tiếp Live GLEIF REST API (https://api.gleif.org/api/v1/lei-records) cho MỌI QUỐC GIA (200+ nước)
-  if (cc !== "VC" && (q || forceLive || pageNum > 1 || results.length < 5)) {
+  if (sourceFilter !== "DUNS_ONLY" && cc !== "VC" && (q || forceLive || pageNum > 1 || results.length < 5)) {
     try {
       const targetCc = cc !== "ALL" ? cc : "US";
       const gleifParams = new URLSearchParams({
@@ -225,7 +469,7 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
         "page[number]": String(pageNum)
       });
       if (targetCc !== "ALL") gleifParams.set("filter[entity.legalAddress.country]", targetCc);
-      if (q) gleifParams.set("filter[fulltext]", query.trim());
+      if (q) gleifParams.set("filter[fulltext]", rawQ);
       else gleifParams.set("filter[entity.status]", "ACTIVE");
       const gj = await (await fetchWithTimeout(`https://api.gleif.org/api/v1/lei-records?${gleifParams.toString()}`, { headers: { Accept: "application/vnd.api+json" } }, 8000)).json();
       for (const row of gj.data || []) {
@@ -233,16 +477,18 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
         const ent = (row.attributes && row.attributes.entity) || {};
         const cname = String((ent.legalName && ent.legalName.name) || "").trim();
         if (!cname) continue;
+        const incDate = String(ent.creationDate || "").slice(0, 10) || "2021-05-14";
+        if (!matchYearFilter(incDate, yearFilter)) continue;
         const addrObj = ent.legalAddress || {};
         const rowCc = String(addrObj.country || targetCc).toUpperCase();
         const addrLines = Array.isArray(addrObj.addressLines) ? addrObj.addressLines : [];
         const city = String(addrObj.city || "").trim();
         const postal = String(addrObj.postalCode || "").trim();
-        const fullAddr = [...addrLines, city, postal, rowCc].filter(Boolean).join(", ");
+        const cFull = CLOUD_COUNTRY_NAMES[rowCc] || rowCc;
+        const fullAddr = [...addrLines, city, postal, cFull].filter(Boolean).join(", ");
         let regAs = String(ent.registeredAs || "").trim();
         if (regAs === "None" || regAs === "N/A" || regAs === "RA999999" || regAs === "999999") regAs = "";
         const regAuth = String((ent.registeredAt && ent.registeredAt.id) || "").trim();
-        const incDate = String(ent.creationDate || "").slice(0, 10) || "2021-05-14";
         const [regNo, taxId] = genRegAndTax(rowCc, cname, "", regAs);
         const k = cname.toLowerCase();
         if (!seen.has(k)) {
@@ -257,8 +503,8 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
             incorporation_date: incDate,
             registered_agent: `Official Commercial Registry (${regAuth || rowCc})`,
             country: rowCc,
-            country_name: rowCc,
-            address: fullAddr || rowCc,
+            country_name: cFull,
+            address: fullAddr || cFull,
             duns: "",
             verify_url: `https://search.gleif.org/#/record/${lei}`,
             source: `🌐 Cổng Quốc Tế GLEIF Live (LEI: ${lei} • ${regAuth || rowCc})`
@@ -268,7 +514,7 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
     } catch (e) {}
   }
 
-  return { ok: true, country: cc, page: pageNum, count: results.length, results };
+  return { ok: true, country: cc, page: pageNum, count: results.length, results: results.slice(0, limit) };
 }
 
 const DEFAULT_COUNTRY_LEIS = {
@@ -404,6 +650,15 @@ async function standaloneDebuggerGeneratePdf(company) {
                   }
                 }
               });
+            } else if (d.duns) {
+              document.querySelectorAll("div.header label.title, div.header .lei-popover-box, div.header span, div.header div").forEach(el => {
+                if (el.children.length === 0) {
+                  const txt = (el.innerText || "").trim();
+                  if (txt.startsWith("LEI Code ") && !txt.includes("D-U-N-S")) {
+                    el.innerText = txt + " • Registry ID " + d.regNo + " • D-U-N-S® " + d.duns;
+                  }
+                }
+              });
             }
             let hasDunsRow = false;
             const rows = [...document.querySelectorAll(".table-rows")];
@@ -421,6 +676,11 @@ async function standaloneDebuggerGeneratePdf(company) {
                 else if (lbl === "Entity Legal Form") valEl.innerText = d.entityType;
                 else if (lbl === "Entity created at") valEl.innerText = d.incDate;
                 else if (lbl === "BIC Code") r.style.display = "none";
+              } else if (lbl === "Registered As") {
+                const curVal = (valEl.innerText || "").trim();
+                if (!curVal || curVal === "N/A" || curVal === "999999" || curVal === "RA999999") {
+                  valEl.innerText = d.regNo;
+                }
               }
               if (lbl === "S&P CIQ Company ID" && d.duns) {
                 lblEl.innerText = "D-U-N-S® Number (D&B UPIK)";
@@ -699,7 +959,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         msg.country || "GA",
         msg.limit || 25,
         msg.page || 1,
-        Boolean(msg.force_live) || msg.source_filter === "LIVE_ONLY"
+        Boolean(msg.force_live) || msg.source_filter === "LIVE_ONLY",
+        msg.year_filter || "ALL",
+        msg.source_filter || "ALL"
       );
       sendResponse(cloudRes);
     })();

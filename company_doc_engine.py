@@ -23,12 +23,14 @@ GLOBAL_DUNS_DB_CANDIDATES = [
     os.path.join(DUNS_OUTPUT_DIR, "global_duns_index.db"),
 ]
 DUNS_RESOLVED_CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "duns_resolved_cache.json")
+USER_HOME_DIR = os.path.expanduser("~")
+USER_DOWNLOADS_DIR = os.path.join(USER_HOME_DIR, "Downloads")
 LOCAL_PDF_DIRS = [
-    r"C:\Users\Tung\Downloads\XacMinh-Download\THANH_CONG",
-    r"C:\Users\Tung\Downloads\XacMinh-Download",
+    os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", "THANH_CONG"),
+    os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download"),
     r"E:\XacMinh-Data\pdf",
-    r"C:\Users\Tung\Downloads",
-    r"E:\antigravity\Dự Án\2. Hỏi",
+    USER_DOWNLOADS_DIR,
+    os.path.dirname(os.path.abspath(__file__)),
 ]
 MAIN_SHEET_ID = "12UbzSQwal6asHlKmlpDvVgkreq2ll9yIL33AzEFGkGU"
 NEW_SHEET_ID = "1pWcB2_4k0drVUJQGqfoXTiC8WIRIAyfvfowuyZcvtbQ"
@@ -36,7 +38,12 @@ USER_NOTE_SHEET_ID = "1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc"
 USER_NOTE_SHEET_CFG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "user_note_sheet_tabs.json")
 APPS_SCRIPT_WEBHOOK_CFG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "company_doc_webhook.json")
 APPS_SCRIPT_GS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps_script_company_doc_sheet.gs")
-NODE_MODULES_PATH = r"E:\antigravity\Dự Án\1.Tool test PP\node_modules"
+NODE_MODULES_CANDIDATES = [
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "node_modules"),
+    r"E:\antigravity\Dự Án\1.Tool test PP\node_modules",
+    os.path.join(USER_HOME_DIR, "node_modules"),
+]
+NODE_MODULES_PATH = next((p for p in NODE_MODULES_CANDIDATES if os.path.isdir(p)), NODE_MODULES_CANDIDATES[0])
 
 
 def load_apps_script_webhook():
@@ -2371,11 +2378,11 @@ def generate_company_pdf(company_data):
     mode_tag = "LivePortal" if mode == "portal" else "Template"
     out_filename = f"{slug}_{clean_reg}_{cc}_{mode_tag}_Extract.pdf"
     official_alias = f"{slug}_{clean_reg}_{cc}_Official_Extract.pdf"
-    out_downloads = os.path.join(r"C:\Users\Tung\Downloads", out_filename)
-    out_downloads_official = os.path.join(r"C:\Users\Tung\Downloads", official_alias)
-    out_xm = os.path.join(r"C:\Users\Tung\Downloads\XacMinh-Download", f"{clean_reg}.pdf")
-    out_project = os.path.join(r"E:\antigravity\Dự Án\2. Hỏi", out_filename)
-    out_project_official = os.path.join(r"E:\antigravity\Dự Án\2. Hỏi", official_alias)
+    out_downloads = os.path.join(USER_DOWNLOADS_DIR, out_filename)
+    out_downloads_official = os.path.join(USER_DOWNLOADS_DIR, official_alias)
+    out_xm = os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", f"{clean_reg}.pdf")
+    out_project = os.path.join(os.path.dirname(os.path.abspath(__file__)), out_filename)
+    out_project_official = os.path.join(os.path.dirname(os.path.abspath(__file__)), official_alias)
 
     os.makedirs(os.path.dirname(out_xm), exist_ok=True)
     scratch_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_pdf_tmp")
