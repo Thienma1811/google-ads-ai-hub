@@ -1,9 +1,9 @@
 {
   "ok": false,
-  "started_at": "2026-11-27T08:31:01.179Z",
+  "started_at": "2026-11-27T08:32:34.277Z",
   "profile_mode": "gpm",
   "profile_name": "Company Doc Downloader Pro v4.5 (Auto)",
-  "cdp_port": 60824,
+  "cdp_port": 58260,
   "extension_id": "pckcnpacnadolgoafclkihjeldhdcaep",
   "extension_popup_url": "chrome-extension://pckcnpacnadolgoafclkihjeldhdcaep/popup.html",
   "checks": [
@@ -19,7 +19,7 @@
     },
     {
       "step": "2.UY Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (UY)",
-      "ok": false,
+      "ok": true,
       "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: GRM ASESORAMIENTO FINANCIERO S.R.L.)"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "step": "2.KN Kiểm tra Cổng Chính phủ & Danh sách công ty D&B UPIK (KN)",
-      "ok": true,
+      "ok": false,
       "detail": "Có 25 công ty chuẩn D&B UPIK (Đầu tiên: Centrue Private Bank Limited)"
     },
     {
@@ -68,5 +68,5 @@
       "detail": "Trạng thái nút: Đã Copy"
     }
   ],
-  "finished_at": "2026-11-27T08:31:29.679Z"
+  "finished_at": "2026-11-27T08:33:00.105Z"
 }
