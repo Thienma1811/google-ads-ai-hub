@@ -353,7 +353,11 @@ async function runAllExtensionFunctionsInProfile(opts = {}) {
   await sleep(700);
   await extPage.fill("#searchInput", "Nomba");
   await extPage.click("#btnSearch");
-  await sleep(900);
+  const waitSearch = Date.now() + 6000;
+  while (Date.now() < waitSearch) {
+    if ((await extPage.locator(".company-card").count()) > 0) break;
+    await sleep(200);
+  }
   const searchCount = await extPage.locator(".company-card").count();
   const searchFirst = searchCount > 0 ? await extPage.locator(".company-card .company-name").first().innerText() : "";
   report.checks.push({

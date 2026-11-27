@@ -1406,8 +1406,8 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
         })
         r["quick_pdf_url"] = f"http://localhost:8686/api/company-doc/quick-pdf?{qs}"
 
-    # 4. Nếu kho cục bộ chưa có công ty cho quốc gia này hoặc người dùng tìm từ khóa mới -> Gọi trực tiếp Live GLEIF API (api.gleif.org) cho MỌI QUỐC GIA
-    if sf != "DUNS_ONLY" and len(results) < (10 if not browse_all else 5) and cf != "VC":
+    # 4. Nếu kho cục bộ chưa có công ty khớp (len(results) == 0) hoặc quốc gia chưa có dữ liệu -> Gọi trực tiếp Live GLEIF API (api.gleif.org) cho MỌI QUỐC GIA
+    if sf != "DUNS_ONLY" and len(results) == 0 and cf != "VC":
         target_cc = cf if cf != "ALL" else "US"
         live_gleif_hits = query_gleif_api_live(raw_q, target_cc, limit=min(35, limit - len(results)), page=page_num)
         for gh in live_gleif_hits:
