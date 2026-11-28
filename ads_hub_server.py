@@ -37,9 +37,89 @@ if sys.stdout is None or sys.stderr is None:
 NOTES_FILE = os.path.join(BASE_DIR, "my_google_ads_notes.json")
 LOCAL_KEY_FILE = os.path.join(BASE_DIR, "agent_key.json")
 GPM_KEY_FILE = r"E:\Cladue\Cladue\12Log mail tao tai khoan v2\agent_key.json"
+LOCAL_TG_FILE = os.path.join(BASE_DIR, "telegram_bot.json")
+GPM_TG_FILE = r"E:\Cladue\Cladue\12Log mail tao tai khoan v2\telegram_bot.json"
+STUDY_PROGRESS_FILE = os.path.join(BASE_DIR, "study_progress.json")
 DIGEST_CACHE_FILE = os.path.join(BASE_DIR, "daily_deepseek_digest.json")
 HTML_FILE = os.path.join(BASE_DIR, "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html")
 AUTO_REFRESH_INTERVAL_SEC = 1800
+
+
+def load_telegram_config():
+    for path in (LOCAL_TG_FILE, GPM_TG_FILE):
+        if os.path.isfile(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                    tok = (d.get("token") or "").strip()
+                    cid = str(d.get("chat_id") or "").strip()
+                    if tok and cid:
+                        return {
+                            "token": tok,
+                            "chat_id": cid,
+                            "auto_daily": bool(d.get("auto_daily", True)),
+                            "source": path,
+                        }
+            except Exception:
+                pass
+    return {"token": "", "chat_id": "", "auto_daily": True, "source": ""}
+
+
+def save_telegram_config(token, chat_id, auto_daily=True):
+    cur = load_telegram_config()
+    tok = (token or cur.get("token") or "").strip()
+    cid = str(chat_id or cur.get("chat_id") or "").strip()
+    obj = {"token": tok, "chat_id": cid, "auto_daily": bool(auto_daily), "updated_at": time.time()}
+    with open(LOCAL_TG_FILE, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+    return obj
+
+
+def send_telegram_message(text_html):
+    cfg = load_telegram_config()
+    tok = cfg.get("token") or ""
+    cid = cfg.get("chat_id") or ""
+    if not tok or not cid:
+        return {"ok": False, "error": "Chưa cấu hình Telegram Bot Token hoặc Chat ID."}
+    api_url = f"https://api.telegram.org/bot{tok}/sendMessage"
+    payload = json.dumps({
+        "chat_id": cid,
+        "text": text_html[:4000],
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }).encode("utf-8")
+    try:
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        req = urllib.request.Request(api_url, data=payload, headers={"Content-Type": "application/json"})
+        raw = urllib.request.urlopen(req, timeout=12, context=ctx).read().decode("utf-8", "ignore")
+        res = json.loads(raw)
+        return {"ok": bool(res.get("ok")), "result": res, "chat_id": cid}
+    except Exception as e:
+        return {"ok": False, "error": str(e), "chat_id": cid}
+
+
+def load_study_progress():
+    if os.path.isfile(STUDY_PROGRESS_FILE):
+        try:
+            with open(STUDY_PROGRESS_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"read_map": {}, "quiz_scores": {}, "last_telegram_push": 0}
+
+
+def save_study_progress(data):
+    cur = load_study_progress()
+    if isinstance(data.get("read_map"), dict):
+        cur["read_map"] = data["read_map"]
+    if isinstance(data.get("quiz_scores"), dict):
+        cur["quiz_scores"] = data["quiz_scores"]
+    cur["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(STUDY_PROGRESS_FILE, "w", encoding="utf-8") as f:
+        json.dump(cur, f, ensure_ascii=False, indent=2)
+    return cur
 
 
 def load_deepseek_key():
@@ -930,6 +1010,23 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json({"notes": notes})
             return
 
+        if self.path.startswith("/api/study/progress"):
+            self._send_json({"ok": True, "progress": load_study_progress()})
+            return
+
+        if self.path.startswith("/api/telegram/config"):
+            cfg = load_telegram_config()
+            tok = cfg.get("token") or ""
+            masked_tok = (tok[:9] + "..." + tok[-5:]) if len(tok) > 14 else ""
+            self._send_json({
+                "ok": True,
+                "has_token": bool(tok and cfg.get("chat_id")),
+                "masked_token": masked_tok,
+                "chat_id": cfg.get("chat_id") or "",
+                "auto_daily": cfg.get("auto_daily", True),
+            })
+            return
+
         if self.path.startswith("/api/company-doc/countries"):
             self._send_json({"ok": True, "countries": COUNTRY_NAMES, "guides": COUNTRY_GUIDES})
             return
@@ -1037,6 +1134,65 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
             except Exception:
                 pass
             self._send_json({"ok": True})
+            return
+
+        if self.path.startswith("/api/study/save-progress"):
+            saved = save_study_progress(data)
+            self._send_json({"ok": True, "progress": saved})
+            return
+
+        if self.path.startswith("/api/telegram/save-config"):
+            cfg = save_telegram_config(
+                data.get("token") or "",
+                data.get("chat_id") or "",
+                data.get("auto_daily", True),
+            )
+            tok = cfg.get("token") or ""
+            self._send_json({
+                "ok": True,
+                "has_token": bool(tok and cfg.get("chat_id")),
+                "masked_token": (tok[:9] + "..." + tok[-5:]) if len(tok) > 14 else "",
+                "chat_id": cfg.get("chat_id") or "",
+            })
+            return
+
+        if self.path.startswith("/api/telegram/send-study"):
+            kind = (data.get("kind") or "daily_lesson").strip()
+            custom_msg = (data.get("message") or "").strip()
+            read_count = int(data.get("read_count") or 0)
+            total_count = int(data.get("total_count") or 100)
+            quiz_score = data.get("quiz_score") or "Chưa thi"
+            lesson_title = (data.get("lesson_title") or "Bản chất Tam Giác Pháp Lý GMC & Phễu 3 Tầng Shopping Top 1").strip()
+            lesson_body = (data.get("lesson_body") or (
+                "• <b>Bản chất gốc rễ:</b> Google không khóa tài khoản ngẫu nhiên mà chấm điểm đồng bộ 3 đỉnh: "
+                "(1) Website Footer/JSON-LD Schema ↔ (2) GMC Business Info/Payments Profile ↔ (3) Hồ sơ ĐKKD Chính phủ v4.6 & D-U-N-S.\n"
+                "• <b>Nguyên tắc Thực hành hôm nay:</b> Trước khi bấm Publish bất kỳ chiến dịch hay GMC nào, kiểm tra đủ 12/12 điểm StoreBot-Google, "
+                "chỉ bật Free Listings 48h đầu, và chạy camp ở trạng thái PAUSED với số dư 0.00đ."
+            )).strip()
+            now_str = datetime.now().strftime("%d/%m/%Y %H:%M")
+            if custom_msg:
+                msg_html = custom_msg
+            elif kind == "quiz_report":
+                msg_html = (
+                    f"🎓 <b>BÁO CÁO KẾT QUẢ SÁT HẠCH CHUYÊN GIA GOOGLE ECOSYSTEM</b>\n"
+                    f"🕒 Thời gian: <code>{now_str}</code>\n"
+                    f"📊 Tiến độ đọc hiểu Sổ tay: <b>{read_count}/{total_count} chuyên đề ({int(read_count*100/max(1,total_count))}%)</b>\n"
+                    f"🏆 Điểm bài thi Thực chiến: <b>{quiz_score}</b>\n\n"
+                    f"💡 <b>Bài học cốt lõi cần ghi nhớ:</b>\n{lesson_body}\n\n"
+                    f"🔗 Mở Học viện trên máy: <code>http://localhost:8686/</code>"
+                )
+            else:
+                msg_html = (
+                    f"🚀 <b>[GOOGLE MASTER ACADEMY] BÀI HỌC BẢN CHẤT &amp; THỰC HÀNH HÔM NAY</b>\n"
+                    f"🕒 <code>{now_str}</code> | 📈 Đã đọc hiểu: <b>{read_count}/{total_count} mục ({int(read_count*100/max(1,total_count))}%)</b>\n\n"
+                    f"📌 <b>Chủ đề trọng tâm: {lesson_title}</b>\n"
+                    f"{lesson_body}\n\n"
+                    f"✅ <b>Bài tập Thực hành 5 phút hôm nay:</b>\n"
+                    f"1. Mở <code>http://localhost:8686/</code> &rarr; Vào Tab 16 hoặc Tab 17 (Học Viện Chuyên Gia Google 10 Nền Tảng).\n"
+                    f"2. Đánh dấu hoàn thành thêm 3 thẻ kiến thức và làm 1 bài Test Sát Hạch Bản Chất (đạt 100%)."
+                )
+            res = send_telegram_message(msg_html)
+            self._send_json(res)
             return
 
         if self.path.startswith("/api/save-key"):

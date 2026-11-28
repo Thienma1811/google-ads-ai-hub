@@ -4,36 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Google Ads AI Hub — Toàn Bộ Quy Trình Chi Tiết, Sơ Đồ Tư Duy 7 Nhánh & DeepSeek 18 Nguồn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-main: #0f1420;
-    --bg-sidebar: #0b0e17;
-    --bg-card: #171e2e;
-    --bg-card-hover: #1d263b;
-    --bg-code: #0d121d;
-    --border: #2e3a52;
-    --text-body: #f1f5f9;
-    --text-bold: #fde047;
+    --bg-main: #0b1120;
+    --bg-sidebar: #070b14;
+    --bg-card: #131c31;
+    --bg-card-hover: #192540;
+    --bg-code: #090e1a;
+    --border: #2a3958;
+    --text-body: #f8fafc;
+    --text-bold: #fcd34d;
     --text-heading: #ffffff;
     --text-muted: #cbd5e1;
-    --text-code: #67e8f9;
-    --text-italic: #86efac;
+    --text-code: #38bdf8;
+    --text-italic: #6ee7b7;
     --accent-blue: #38bdf8;
-    --accent-green: #34d399;
-    --accent-amber: #fbbf24;
-    --accent-purple: #c084fc;
-    --accent-red: #f87171;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-purple: #a855f7;
+    --accent-red: #ef4444;
+    --font-size-base: 16.5px;
   }
   body.light-theme {
-    --bg-main: #f1f5f9;
+    --bg-main: #f4f6fb;
     --bg-sidebar: #ffffff;
     --bg-card: #ffffff;
     --bg-card-hover: #f8fafc;
-    --bg-code: #f1f5f9;
+    --bg-code: #eef2f9;
     --border: #cbd5e1;
     --text-body: #0f172a;
     --text-bold: #b45309;
-    --text-heading: #1e3a8a;
+    --text-heading: #0f172a;
     --text-muted: #334155;
     --text-code: #0369a1;
     --text-italic: #047857;
@@ -43,16 +47,105 @@
     --accent-purple: #7c3aed;
     --accent-red: #dc2626;
   }
+  body.sepia-theme {
+    --bg-main: #faf6ed;
+    --bg-sidebar: #f3ede0;
+    --bg-card: #fffdf8;
+    --bg-card-hover: #f7f2e7;
+    --bg-code: #efe8d8;
+    --border: #d6cbb5;
+    --text-body: #1f1a14;
+    --text-bold: #9a3412;
+    --text-heading: #1c1917;
+    --text-muted: #44403c;
+    --text-code: #0f766e;
+    --text-italic: #15803d;
+    --accent-blue: #1d4ed8;
+    --accent-green: #15803d;
+    --accent-amber: #b45309;
+    --accent-purple: #6d28d9;
+    --accent-red: #b91c1c;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', Inter, Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg-main);
     color: var(--text-body);
-    line-height: 1.78;
+    line-height: 1.85;
     display: flex;
     min-height: 100vh;
-    font-size: 16px;
-    letter-spacing: 0.1px;
+    font-size: var(--font-size-base, 16.5px);
+    letter-spacing: 0.12px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .step-card.card-is-read {
+    border-color: #10b981 !important;
+    border-left: 6px solid #10b981 !important;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .read-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-code);
+    color: var(--text-muted);
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .read-toggle-pill:hover {
+    border-color: #10b981;
+    color: #10b981;
+  }
+  .read-toggle-pill.done {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #10b981;
+    color: #10b981;
+  }
+  .essence-box {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 9px;
+    border-left: 4px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+    font-size: 14.5px;
+    color: var(--text-body);
+  }
+  .quiz-opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-code);
+    color: var(--text-body);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt-btn:hover {
+    border-color: var(--accent-blue);
+    background: var(--bg-card-hover);
+  }
+  .quiz-opt-btn.correct {
+    border-color: #10b981 !important;
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #10b981 !important;
+    font-weight: 800;
+  }
+  .quiz-opt-btn.wrong {
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.18) !important;
+    color: #ef4444 !important;
   }
 
   /* SIDEBAR */
@@ -612,6 +705,7 @@
     <div class="sidebar-nav-list">
       <div class="nav-group-label" style="color:#34d399;">🛒 GOOGLE MERCHANT &amp; SHOPPING (MỚI)</div>
       <button class="nav-btn active" onclick="switchTab('tab-gmc', this)" style="border-color:#10b981;background:rgba(16,185,129,0.22);color:#ffffff;font-weight:800;">🛒 16. Toàn Tập GMC SLL &amp; Shopping</button>
+      <button class="nav-btn" onclick="switchTab('tab-academy', this)" style="border-color:#f59e0b;background:rgba(245,158,11,0.16);color:#fcd34d;font-weight:800;">🎓 17. Học Viện 10 Nền Tảng Google &amp; Thi</button>
 
       <div class="nav-group-label">🗝️ TẠO TÀI KHOẢN &amp; LÁCH QUÉT</div>
       <button class="nav-btn" onclick="openSecretCatFromSidebar('cat-1', this)" style="border-color:rgba(52,211,153,0.4);color:#6ee7b7;">🗝️ 1. Link Tạo Tài Khoản Bí Mật</button>
@@ -643,11 +737,31 @@
 
 <div class="main">
 
-  <!-- THANH TÌM KIẾM NHANH TOÀN TRANG & NÚT CHIA SẺ LINK ĐIỆN THOẠI -->
-  <div class="search-bar-wrap">
-    <input type="text" id="global-search-input" class="global-search" placeholder="🔍 Gõ từ khóa để lọc nhanh trong trang (ví dụ: GMC, Misrepresentation, 65 SGD, ACB, $500, XMDT, Adspect...)" oninput="filterCurrentTab(this.value)">
-    <button class="btn-main" id="theme-toggle-btn" style="background:#f59e0b;color:#0f172a;font-weight:800;" onclick="toggleThemeMode()">☀️ Đổi Nền Sáng / Tối Dễ Đọc</button>
-    <button class="btn-main" style="background:#059669;" onclick="copyText('https://thienma1811.github.io/google-ads-ai-hub/')">📱 Copy Link Mở Trên Điện Thoại</button>
+  <!-- THANH TÌM KIẾM NHANH TOÀN TRANG, THANH TIẾN ĐỘ ĐỌC HIỂU, BỘ CHỌN MÀU/FONT TIẾNG VIỆT & TELEGRAM HỌC TẬP -->
+  <div class="search-bar-wrap" style="flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <input type="text" id="global-search-input" class="global-search" placeholder="🔍 Gõ từ khóa để lọc nhanh trong trang (ví dụ: GMC, Misrepresentation, 65 SGD, ACB, $500, XMDT, Adspect...)" oninput="filterCurrentTab(this.value)">
+      <button class="btn-sub" id="filter-unread-btn" onclick="toggleUnreadFilter(this)" style="font-weight:800;border-color:#38bdf8;color:var(--accent-blue);">📖 Chỉ hiện mục Chưa Đọc</button>
+      <button class="btn-main" id="theme-toggle-btn" style="background:#f59e0b;color:#0f172a;font-weight:800;" onclick="cycleThemeMode()">☀️ Đổi Màu Nền (Tối / Sáng / Giấy Ấm)</button>
+      <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+        <button class="btn-sub" style="border:none;border-radius:0;padding:8px 11px;font-weight:800;" onclick="changeFontSize(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="btn-sub" style="border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:0;padding:8px 11px;font-weight:800;" onclick="changeFontSize(0)" title="Cỡ chữ chuẩn">A</button>
+        <button class="btn-sub" style="border:none;border-radius:0;padding:8px 11px;font-weight:800;" onclick="changeFontSize(1)" title="Tăng cỡ chữ dễ đọc">A+</button>
+      </div>
+      <button class="btn-main" style="background:#0284c7;font-weight:800;" onclick="sendStudyLessonToTelegram(this)">📲 Gửi Bài Học &amp; Tiến Độ Về Telegram</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;">
+      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:260px;">
+        <span style="font-weight:800;color:var(--text-bold);white-space:nowrap;" id="global-read-counter">📊 Tiến độ Đọc Hiểu Bản Chất: 0/0 mục (0%)</span>
+        <div style="flex:1;height:10px;background:var(--bg-code);border-radius:99px;overflow:hidden;border:1px solid var(--border);max-width:340px;">
+          <div id="global-read-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width 0.25s;"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="tg-status-pill" style="font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(16,185,129,0.16);color:#10b981;border:1px solid rgba(16,185,129,0.35);font-weight:700;">🤖 Telegram Học Tập: Đang kiểm tra...</span>
+        <button class="btn-sub" style="padding:5px 11px;font-size:12.5px;font-weight:700;border-color:#f59e0b;color:var(--text-bold);" onclick="switchTab('tab-academy', document.querySelectorAll('.nav-btn')[1])">🎓 Mở Bài Thi Sát Hạch &amp; Bản Chất 10 Nền Tảng Google</button>
+      </div>
+    </div>
   </div>
 
   <!-- TAB 1: LỘ TRÌNH 10 BƯỚC CHI TIẾT + GIẢI PHẪU 5 BỘ LỌC CỔNG QUÉT -->
@@ -1355,6 +1469,78 @@
     </div>
 
     <div class="card-grid" id="container-gmc"></div>
+  </div>
+
+  <!-- TAB 17: HỌC VIỆN CHUYÊN GIA 10 NỀN TẢNG GOOGLE (FIRST-PRINCIPLES ESSENCE) + BÀI THI SÁT HẠCH TƯƠNG TÁC + TELEGRAM HỌC TẬP -->
+  <div class="tab-panel" id="tab-academy">
+    <div class="top-bar" style="border-left-color:#f59e0b;">
+      <div>
+        <h1>🎓 HỌC VIỆN CHUYÊN GIA TOÀN DIỆN 10 NỀN TẢNG GOOGLE (2026) — HIỂU BẢN CHẤT GỐC RỄ, BÀI THI SÁT HẠCH NHỚ LÂU &amp; NHẮC HỌC TELEGRAM</h1>
+        <p>Muốn trở thành Chuyên gia số 1 về Google trên mọi nền tảng (Google Ads, GMC &amp; Shopping, Google Tag Manager &amp; Server-Side Tagging, GA4 &amp; BigQuery, Google Search Console &amp; SEO Entity, Google Business Profile Local Maps, Google Play Console &amp; D-U-N-S, Google Cloud &amp; Vertex AI, YouTube Studio &amp; AdMob/AdSense, Google Payments &amp; Risk Graph), Anh không học vẹt theo kiểu "bấm nút nào" mà phải nắm được <b>Bản Chất Kiến Trúc Ngầm (First Principles)</b> của Google, tự làm <b>Bài Thi Sát Hạch Thực Chiến</b> bên dưới và nhận <b>Bản Tin Nhắc Học &amp; Case Study Về Telegram</b> mỗi ngày.</p>
+      </div>
+    </div>
+
+    <!-- KHỐI 1: BẢNG ĐIỀU KHIỂN TELEGRAM HỌC TẬP & THEO DÕI TIẾN ĐỘ ĐỌC HIỂU -->
+    <div class="step-card" style="border-left-color:#0284c7;margin-bottom:20px;">
+      <div class="step-head">
+        <div class="step-title">📲 1. TRUNG TÂM NHẮC HỌC, GỬI BÀI TẬP &amp; CẬP NHẬT KIẾN THỨC VỀ TELEGRAM CỦA ANH</div>
+        <span class="step-badge" style="color:#38bdf8;border-color:#38bdf8;">Telegram Live Study Bot</span>
+      </div>
+      <div style="font-size:15px;margin-bottom:12px;color:var(--text-body);">
+        Hệ thống đã tự động kết nối với Bot Telegram của Anh (Chat ID mặc định: <code>7118702654</code>). Mỗi khi Anh bấm <b>Gửi Bài Học Hôm Nay Về Telegram</b> hoặc <b>Nộp Bài Thi Sát Hạch</b>, bot sẽ bắn thẳng tóm tắt Bản Chất Cốt Lõi + Câu Hỏi Tình Huống + Tiến Độ Đọc Hiểu về điện thoại để Anh ôn lại mọi lúc mọi nơi (Phương pháp <i>Active Recall &amp; Spaced Repetition</i> giúp nhớ 100% và áp dụng được ngay).
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">🤖 Telegram Bot Token (Để trống nếu dùng Bot mặc định đã kết nối):</label>
+          <input id="tg-bot-token-inp" type="password" placeholder="Đã tự động nạp từ telegram_bot.json" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);color:var(--text-body);font-size:14px;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">💬 Telegram Chat ID Nhận Bài Học:</label>
+          <input id="tg-chat-id-inp" type="text" value="7118702654" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);color:var(--text-bold);font-size:14px;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">📚 Chọn Chủ Đề Muốn Gửi Về Điện Thoại Để Ôn Tập Ngay:</label>
+          <select id="tg-lesson-topic-sel" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);color:var(--text-bold);font-size:14px;">
+            <option value="0">1. Bản Chất Tam Giác Pháp Lý GMC &amp; Chống Misrepresentation 100%</option>
+            <option value="1">2. Phễu 3 Tầng High/Low Priority &amp; Độc Chiếm 4/5 Ô Đầu Tiên Shopping</option>
+            <option value="2">3. Bản Chất 5 Bộ Lọc Google Ads &amp; Quy Tắc Lên Camp Ở 0.00 Đồng</option>
+            <option value="3">4. Bản Chất Google Payments Profile, D-U-N-S &amp; Kế Thừa Live XMDT</option>
+            <option value="4">5. Bản Chất 10 Nền Tảng Google Liên Thông (Ads + GMC + GSC + GA4 + GTM + Cloud)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-main" style="background:#0284c7;font-weight:800;" onclick="sendStudyLessonToTelegram(this)">🚀 Bắn Ngay Bài Học + Checklist Thực Hành Về Telegram</button>
+        <button class="btn-sub" onclick="saveTelegramConfigHub(this)">💾 Lưu Cấu Hình Telegram</button>
+        <button class="btn-sub" onclick="resetAllReadProgress()" style="color:#f87171;border-color:rgba(248,113,113,0.4);">🔄 Reset Toàn Bộ Đánh Dấu Đã Đọc</button>
+      </div>
+      <div id="tg-send-result" style="display:none;margin-top:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);font-size:14px;"></div>
+    </div>
+
+    <!-- KHỐI 2: PHòng THI SÁT HẠCH BẢN CHẤT & THỰC HÀNH (12 CÂU HỎI TÌNH HUỐNG THỰC CHIẾN — CHẤM ĐIỂM TỨC THÌ + GIẢI THÍCH TẠI SAO) -->
+    <div class="step-card" style="border-left-color:#10b981;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">🏆 2. PHÒNG THI SÁT HẠCH BẢN CHẤT &amp; XỬ LÝ TÌNH HUỐNG THỰC CHIẾN (12 CA KHÓ NHẤT — KHÔNG HỌC VẸT!)</div>
+          <div style="font-size:13.5px;color:var(--text-muted);margin-top:4px;">Bấm chọn đáp án trực tiếp ở từng câu. Hệ thống sẽ chấm điểm ngay lập tức, giải thích rõ <b>Bản chất thuật toán ngầm của Google</b> đằng sau đáp án đúng, và gửi chứng nhận kết quả về Telegram cho Anh!</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="step-badge" id="academy-quiz-score-badge" style="background:rgba(16,185,129,0.2);color:#10b981;border-color:#10b981;font-size:14px;">Điểm Sát Hạch: 0/12 (0%)</span>
+          <button class="btn-sub" onclick="resetAcademyQuiz()">🔄 Làm Lại Bài Thi</button>
+          <button class="btn-main" style="background:#059669;" onclick="sendQuizReportToTelegram(this)">📲 Gửi Kết Quả Thi Về Telegram</button>
+        </div>
+      </div>
+      <div id="container-academy-quiz" class="card-grid" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- KHỐI 3: BẢN ĐỒ BẢN CHẤT 10 NỀN TẢNG CỦA GOOGLE & LỘ TRÌNH TRỞ THÀNH CHUYÊN GIA SỐ 1 -->
+    <div class="top-bar" style="border-left-color:#a855f7;margin-bottom:14px;">
+      <div>
+        <h1 style="font-size:18px;">🧠 3. GIẢI PHẪU BẢN CHẤT GỐC RỄ 10 NỀN TẢNG CỦA GOOGLE (FIRST-PRINCIPLES ARCHITECTURE) &amp; PHƯƠNG PHÁP HỌC 4 TẦNG NHỚ VĨNH VIỄN</h1>
+        <p>Đọc từng nền tảng bên dưới và bấm nút <b>"☑️ Đánh dấu Đã Đọc &amp; Hiểu Bản Chất"</b> ở góc phải mỗi thẻ sau khi Anh đã nắm vững cơ chế.</p>
+      </div>
+    </div>
+    <div class="card-grid" id="container-google-10platforms"></div>
   </div>
 
 </div>
@@ -3282,18 +3468,669 @@ loadMyNotes();
 checkKeyStatus();
 calculatePacing();
 
-function toggleThemeMode() {
-  const isLight = document.body.classList.toggle("light-theme");
-  localStorage.setItem("gads_hub_theme", isLight ? "light" : "dark");
-  const btn = document.getElementById("theme-toggle-btn");
-  if (btn) {
-    btn.innerHTML = isLight ? "🌙 Đổi Về Nền Tối (Dark Mode)" : "☀️ Đổi Nền Sáng (Light Mode)";
-    btn.style.background = isLight ? "#1e293b" : "#f59e0b";
-    btn.style.color = isLight ? "#ffffff" : "#0f172a";
+// ============================================================================
+// HỆ THỐNG ĐÁNH DẤU ĐÃ ĐỌC HIỂU (READ PROGRESS), ĐỔI MÀU NỀN / CỠ CHỮ TIẾNG VIỆT,
+// HỌC VIỆN 10 NỀN TẢNG GOOGLE, PHÒNG THI SÁT HẠCH 12 CÂU & TELEGRAM HỌC TẬP
+// ============================================================================
+let __readProgressMap = JSON.parse(localStorage.getItem("gads_read_progress_v2") || "{}");
+let __quizAnswersMap = JSON.parse(localStorage.getItem("gads_quiz_answers_v2") || "{}");
+let __onlyUnreadFilter = false;
+
+const GOOGLE_10_PLATFORMS_MASTER = [
+  {
+    badge: "Nền Tảng 1/10 • Bản Chất Cốt Lõi Toàn Hệ Sinh Thái",
+    title: "1️⃣ BẢN CHẤT SỐ 1 CỦA GOOGLE: ĐỒ THỊ THỰC THỂ LIÊN THÔNG (`UNIFIED ENTITY & TRUST GRAPH`) — HIỂU ĐIỀU NÀY SẼ LÀM CHỦ MỌI NỀN TẢNG GOOGLE",
+    bullets: [
+      "<b>1. Sai lầm của 95% người làm Google:</b> Nghĩ rằng Google Ads, Google Merchant Center, Google Search Console, Google Play, Google Maps là các sản phẩm rời rạc, và chỉ đi tìm 'mẹo bấm nút' trên từng giao diện. Khi Google đổi giao diện là tắc!",
+      "<b>2. Bản chất kiến trúc ngầm của Google (First Principle):</b> Toàn bộ 10 nền tảng của Google dùng chung **1 Hồ sơ Định danh &amp; Điểm Uy tín Duy nhất (`Google Gaia ID + Payments Profile ID + Domain Entity Graph`)**:<br>&bull; Khi một Gmail đã xác minh chủ sở hữu tên miền trên <b>Google Search Console</b>, đã gắn <b>Google Analytics 4 &amp; GTM</b>, đã xác thực pháp nhân <b>D-U-N-S trên Google Play / Google Cloud</b>, và có tờ <b>Giấy ĐKKD Chính phủ v4.6 khớp 100% với Footer website</b> &rarr; Điểm <code>Entity Trust Score</code> trong cơ sở dữ liệu ngầm của Google đạt mức tối đa (Tier-1 Enterprise).<br>&bull; Ngược lại, khi một tài khoản mới tinh không có bất kỳ liên kết thực thể nào trong hệ sinh thái mà vừa tạo xong đã đòi chạy quảng cáo ngân sách lớn hoặc đẩy hàng trăm sản phẩm lên GMC &rarr; Hệ thống tự động bật <b>Cơ chế Phòng vệ (`Pre-Auth 65 SGD`, `Advertiser Verification 2 Tasks`, hoặc `GMC Misrepresentation`)</b>!",
+      "<b>3. Công thức 4 Tầng để học bất kỳ nền tảng nào của Google nhớ vĩnh viễn:</b><br>&bull; <b>Tầng 1 (Cơ chế Bot &amp; Tín hiệu):</b> Nền tảng này dùng con Bot nào để quét và nó đọc trường dữ liệu nào? (Ví dụ: GMC dùng <code>StoreBot-Google</code> đọc <code>JSON-LD Product/Offer</code> + trang Checkout).<br>&bull; <b>Tầng 2 (Đỉnh Pháp lý &amp; Thanh toán):</b> Nền tảng này đối chiếu thông tin doanh nghiệp với đâu? (Đối chiếu với <code>Payments Profile</code>, <code>D-U-N-S</code> và <code>Giấy ĐKKD Chính phủ</code>).<br>&bull; <b>Tầng 3 (Thuật toán Đấu giá / Xếp hạng):</b> Công thức chấm điểm vị trí Top 1 của nó là gì? (Luôn là: <code>Ad Rank = Bid × Quality/Relevance Score × Landing Page/Feed Experience</code>).<br>&bull; <b>Tầng 4 (Thực hành &amp; Kiểm chứng):</b> Tự làm trên 1 tài khoản mẫu, kiểm tra bằng công cụ chẩn đoán (như <code>Rich Results Test</code> hoặc <code>Phòng Lab StoreBot-Google</code> trên web này) và làm bài thi sát hạch đạt 12/12!"
+    ]
+  },
+  {
+    badge: "Nền Tảng 2/10 • Google Ads (Search, PMax, YouTube, Demand Gen)",
+    title: "2️⃣ GOOGLE ADS (SEARCH, PERFORMANCE MAX, YOUTUBE, DEMAND GEN) — BẢN CHẤT 2 VÒNG QUÉT RISK GATE &amp; THUẬT TOÁN SMART BIDDING",
+    bullets: [
+      "<b>1. Bản chất 2 Vòng Quét Rủi Ro (Risk Gates):</b><br>&bull; <code>Gate 1 (Billing Setup Gate):</code> Quét độ uy tín của Thẻ &amp; Payments Profile. Hóa giải bằng cách mồi thẻ ngoài Google Ads (trên <code>payments.google.com</code> / <code>Google Cloud</code>) và kế thừa Payments Profile đã Live XMDT.<br>&bull; <code>Gate 2 (Campaign Publish Gate):</code> Quét ngay lúc bấm Publish chiến dịch đầu tiên. Hóa giải bằng quy tắc: <b>Số dư 0.00đ + Trạng thái chiến dịch <code>PAUSED</code> + Ngân sách ngày <code>1–2 SGD/ngày</code> + Chờ Ad duyệt <code>Eligible</code> sau 4–6h mới gạt sang <code>Enabled</code></b>.",
+      "<b>2. Bản chất đưa Search Ads lên Top 1 mà giá CPC rẻ hơn đối thủ 40%:</b><br>&bull; Không nhồi 50 từ khóa vào 1 nhóm! Dùng kiến trúc <b>2 Nhóm Tinh Gọn (STAG — Single Theme Ad Group)</b> + <b>RSA Ghim Cứng (Pin H1 = Từ khóa chính, Pin H2 = Ưu đãi/Giá thật, Pin H3 = Thương hiệu)</b> để ép Điểm Chất Lượng (<code>Quality Score</code>) đạt <b>9/10 – 10/10</b>.<br>&bull; Dùng <b>Bậc thang hạ CPC 3 nhịp</b>: Giai đoạn 1 dùng <code>Manual CPC / Maximize Clicks có đặt trần CPC</code> để lấy 30 chuyển đổi sạch đầu tiên &rarr; Giai đoạn 2 chuyển sang <code>tCPA / tROAS</code> &rarr; Giai đoạn 3 mở rộng bằng <code>Broad Match + Smart Bidding</code> kèm bộ Từ khóa phủ định chéo."
+    ]
+  },
+  {
+    badge: "Nền Tảng 3/10 • Google Merchant Center (GMC Next) & Google Shopping",
+    title: "3️⃣ GOOGLE MERCHANT CENTER (GMC NEXT 2026) &amp; GOOGLE SHOPPING — BẢN CHẤT TAM GIÁC PHÁP LÝ &amp; ĐỘC CHIẾM BĂNG CHUYỀN TOP 1",
+    bullets: [
+      "<b>1. Bản chất sống còn của GMC (Zero Misrepresentation):</b><br>&bull; Đồng bộ tuyệt đối 100% (Pixel-for-Pixel) giữa: <b>Website Footer/Contact Us/Return Policy ↔ GMC Business Info ↔ Giấy ĐKKD Chính phủ v4.6 (`Company Doc Pro`)</b>.<br>&bull; Luôn đi theo lộ trình: <b>Chỉ bật <code>Free Listings</code> với 3–5 sản phẩm mồi trong 48–72 giờ đầu</b> cho tới khi lên xanh <code>Active</code> rồi mới bật <code>Shopping Ads</code>.",
+      "<b>2. Bản chất thống trị Top 1 Băng chuyền Shopping (`Carousel Monopoly`):</b><br>&bull; Google Shopping chấm điểm từ khóa theo <b>65 ký tự đầu tiên của `title`</b> và thưởng điểm cực lớn cho sản phẩm có giá thấp hơn <code>Benchmark Price</code> của đối thủ dù chỉ <b><code>-$0.05</code></b>.<br>&bull; Kết hợp <b>Nhân bản 4 biến thể SKU</b> (chiếm 4/5 ô đầu tiên) + <b>Phễu 3 tầng `High / Low Priority Query Sculpting` + `PMax Feed-Only (Zero-Asset)`</b> để 100% ngân sách chỉ đổ vào từ khóa mua hàng dài có ROAS cao nhất."
+    ]
+  },
+  {
+    badge: "Nền Tảng 4/10 • Google Tag Manager (GTM), Server-Side Tagging & Enhanced Conversions",
+    title: "4️⃣ GOOGLE TAG MANAGER (GTM), SERVER-SIDE TAGGING, CONSENT MODE V2 &amp; ENHANCED CONVERSIONS — BẢN CHẤT NUÔI AI GOOGLE BẰNG DỮ LIỆU THẬT",
+    bullets: [
+      "<b>1. Bản chất vì sao tài khoản của cao thủ càng chạy càng rẻ, còn người mới càng chạy càng đắt?</b><br>&bull; AI của Google Ads (Smart Bidding / PMax) mù hoàn toàn nếu không nhận được tín hiệu chuyển đổi chính xác. Năm 2026, trình duyệt iOS/Safari (ITP) và AdBlock chặn tới 35% cookie chuyển đổi thông thường.",
+      "<b>2. 3 Vũ khí Kỹ thuật Bắt buộc của Chuyên gia Google:</b><br>&bull; <b><code>Enhanced Conversions (Chuyển đổi nâng cao)</code>:</b> Băm (SHA-256) Email + Số điện thoại của khách mua hàng tại trang Checkout gửi thẳng về Google Ads để khớp 99% đơn hàng thật.<br>&bull; <b><code>POAS Custom Pixel (Bắn Lợi Nhuận Gộp thay vì Doanh Thu)</code>:</b> Thay vì gửi tổng giá đơn hàng ($100), trừ đi giá vốn hàng bán ($40) và chỉ gửi <b>Lợi nhuận thực (`value = $60`)</b> về Google Ads &rarr; AI tự động biết sản phẩm nào lời nhiều để dồn tiền đẩy lên Top 1!<br>&bull; <b><code>Google Consent Mode v2</code> &amp; <code>Server-Side GTM</code>:</b> Chạy GTM qua subdomain riêng (`metrics.tendomain.com`) để cookie sống đủ 2 năm và không bao giờ bị trình duyệt chặn."
+    ]
+  },
+  {
+    badge: "Nền Tảng 5/10 • Google Analytics 4 (GA4) & BigQuery",
+    title: "5️⃣ GOOGLE ANALYTICS 4 (GA4) &amp; BIGQUERY — BẢN CHẤT PHÂN TÍCH HÀNH VI EVENT-DRIVEN &amp; TỆP ĐỐI TƯỢNG PREDICTIVE AUDIENCES",
+    bullets: [
+      "<b>1. Bản chất của GA4:</b> Không còn đo theo phiên (Session) kiểu cũ mà đo theo <b>Chuỗi Sự Kiện (`Event-Driven Data Model`: `view_item` &rarr; `add_to_cart` &rarr; `begin_checkout` &rarr; `purchase`)</b>.",
+      "<b>2. Tuyệt chiêu của Chuyên gia:</b><br>&bull; Nối GA4 với Google Ads để lấy tệp <b><code>Predictive Audiences</code> (Khách có xác suất mua hàng cao trong 7 ngày tới do AI GA4 dự đoán)</b> đưa vào chiến dịch Shopping Low-Priority và Search Exact với mức tăng giá thầu <code>+35% Bid Adjustment</code>.<br>&bull; Đồng thời tạo tệp <b>Loại trừ (Exclusion Audience)</b> trong GA4: Toàn bộ IP/User nhảy vào trang rồi thoát ra dưới 3 giây hoặc bấm click liên tiếp &ge; 3 lần trong 1 phút (chặn 95% Click tặc đối thủ!)."
+    ]
+  },
+  {
+    badge: "Nền Tảng 6/10 • Google Search Console (GSC) & SEO Entity Schema",
+    title: "6️⃣ GOOGLE SEARCH CONSOLE (GSC) &amp; SEO ENTITY SCHEMA — BẢN CHẤT LẤY QUYỀN CHỦ SỞ HỮU DOMAIN (`VERIFIED WEBMASTER`) ĐỂ MIỄN NHIỄM PHISHING/MISREPRESENTATION",
+    bullets: [
+      "<b>1. Bản chất liên thông giữa GSC và Google Ads / GMC:</b><br>&bull; Khi Anh xác minh domain bằng bản ghi <b>DNS TXT trên Google Search Console</b> bằng chính Gmail cầm tài khoản Google Ads và GMC, hệ thống Google ghi nhận: <i>'Nhà quảng cáo này chính là Chủ sở hữu kỹ thuật gốc của trang web'</i> &rarr; Tỷ lệ bị khóa lỗi <i>Compromised Site / Phishing / Circumventing</i> giảm hơn 80%!",
+      "<b>2. Quy trình chuẩn trước khi chạy Ads hoặc GMC cho bất kỳ web mới nào:</b><br>&bull; Thêm domain vào GSC &rarr; Nộp <code>sitemap.xml</code> &rarr; Dùng <code>URL Inspection &gt; Request Indexing</code> ép Googlebot lập chỉ mục đủ **14 trang cốt lõi** &rarr; Kiểm tra mục <i>Shopping / Merchant Listings</i> trong GSC báo xanh 0 lỗi rồi mới bấm tạo GMC hoặc lên camp Search!"
+    ]
+  },
+  {
+    badge: "Nền Tảng 7/10 • Google Business Profile (Google Maps Local) & Local Inventory Ads",
+    title: "7️⃣ GOOGLE BUSINESS PROFILE (GOOGLE MAPS) &amp; LOCAL ADS — BẢN CHẤT XÁC THỰC ĐỊA ĐIỂM VẬT LÝ &amp; THỐNG TRỊ LOCAL PACK 3 Ô ĐẦU",
+    bullets: [
+      "<b>1. Bản chất của Google Business Profile (GBP):</b> Là nguồn xác thực <b>Thực thể Vật lý ngoài đời thực (`Physical World Anchor`)</b> có độ uy tín cao nhất trong toàn bộ hệ sinh thái Google.",
+      "<b>2. Ứng dụng kép cho Chuyên gia:</b><br>&bull; Dùng cổng <code>business.google.com/manager</code> để đẻ tài khoản Google Ads trắng mang cờ <code>BM_PROVISIONED</code> và mở GMC Local Inventory.<br>&bull; Đồng bộ <b>NAP (Name – Address – Phone)</b> giữa Google Maps, Website Footer (nhúng Schema `LocalBusiness`) và GMC Business Info để thống trị cả 3 vị trí: <i>Băng chuyền Shopping + Bản đồ Local 3-Pack + Kết quả Tìm kiếm đầu tiên</i>."
+    ]
+  },
+  {
+    badge: "Nền Tảng 8/10 • Google Play Console, Chrome Web Store & Hệ Thống D-U-N-S",
+    title: "8️⃣ GOOGLE PLAY CONSOLE, CHROME WEB STORE &amp; HỆ THỐNG D-U-N-S — BẢN CHẤT TẠO HỒ SƠ PHÁP NHÂN ĐÃ XÁC THỰC D&amp;B VỚI CHI PHÍ $0",
+    bullets: [
+      "<b>1. Bản chất cổng xác thực tổ chức của Google Play Console:</b><br>&bull; Khi đăng ký <code>play.google.com/console/signup</code> (chọn <i>Organization</i>), Google kết nối trực tiếp theo thời gian thực với cơ sở dữ liệu toàn cầu của <b>Dun &amp; Bradstreet (D-U-N-S)</b>.",
+      "<b>2. Cách vận dụng đỉnh cao:</b><br>&bull; Chỉ cần nhập mã <b>D-U-N-S 9 số</b> (lấy từ kho D-U-N-S 132 nước trong <b>Company Doc Pro v4.6</b> ngay trên web này) ở bước tạo Payments Profile của Play Console (không cần trả $25 bước cuối), Gmail đó lập tức sở hữu 1 <b>Organization Payments Profile đã đồng bộ tên &amp; địa chỉ công ty từ D&amp;B</b>!<br>&bull; Hoặc đóng $5 mở <code>Chrome Web Store Developer Console</code> để nâng cấp Gmail thành tài khoản Nhà phát triển chính thức của Google."
+    ]
+  },
+  {
+    badge: "Nền Tảng 9/10 • Google Cloud Platform (GCP), Vertex AI & Workspace",
+    title: "9️⃣ GOOGLE CLOUD PLATFORM (GCP), GOOGLE ADS API V25, MERCHANT API V1 &amp; GOOGLE WORKSPACE — BẢN CHẤT TỰ ĐỘNG HÓA CẤP ĐỘ ENTERPRISE",
+    bullets: [
+      "<b>1. Bản chất của Google Cloud Console (`console.cloud.google.com`):</b><br>&bull; Là trung tâm đầu não cấp quyền API (<code>OAuth2 / Service Account</code>) cho <b>Google Ads API v25</b>, <b>Google Merchant API v1</b>, <b>Google Sheets API</b> và <b>Google Indexing API</b>, đồng thời là cổng mồi thẻ <code>Cloud Enterprise Billing</code> uy tín nhất.",
+      "<b>2. Sự khác biệt giữa Người làm thủ công và Chuyên gia Hệ thống:</b><br>&bull; Người thường mở trình duyệt bấm tay từng nút (dễ dính <code>Web BotGuard</code> và tốn hàng giờ).<br>&bull; Chuyên gia dùng <b>Google Ads Scripts (chạy trên máy chủ V8 của Google)</b>, <b>Google Ads API / Merchant API</b> và <b>Google Apps Script (`.gs`)</b> để tự động tạo tài khoản con, đẩy Feed, giữ sống kho tài khoản (`Keep-Alive Ping`) và ghi báo cáo thẳng về Google Sheets &amp; Telegram trong 0.2 giây!"
+    ]
+  },
+  {
+    badge: "Nền Tảng 10/10 • Google Payments Center, AdMob/AdSense & YouTube Studio",
+    title: "🔟 GOOGLE PAYMENTS CENTER (`payments.google.com`), ADMOB/ADSENSE &amp; YOUTUBE STUDIO — BẢN CHẤT ĐẢO CHIỀU TỪ 'NGƯỜI MUA' SANG 'ĐỐI TÁC NHÀ PHÁT HÀNH'",
+    bullets: [
+      "<b>1. Bản chất của `payments.google.com` (Trái tim tài chính của mọi dịch vụ Google):</b><br>&bull; Mọi lệnh khóa thanh toán (<code>Suspicious Payment</code>), ép nạp trước (<code>65 SGD</code>) hay xác minh nhà quảng cáo (<code>XMDT</code>) đều gắn với mã <b><code>Payments Profile ID (12 chữ số)</code></b> trên <code>payments.google.com</code> chứ không phải gắn với giao diện Google Ads.",
+      "<b>2. Kỹ thuật Đảo chiều Vị thế (`Publisher Trust Inversion`):</b><br>&bull; Khi Anh đăng ký <b>Google AdMob (`admob.google.com/v2/signup`)</b> hoặc <b>YouTube Studio Promotions</b> trước, hệ thống Google xếp tài khoản vào nhóm <b>Nhà phát hành / Đối tác kiếm tiền cùng Google (`PUBLISHER_HOUSE_ADS`)</b>.<br>&bull; Kết hợp với việc sử dụng lại (Kế thừa) một <b>Payments Profile đã Verified</b> cho nhiều tài khoản Google Ads con trong MCC giúp tài khoản mới sinh ra đã có sẵn tích xanh **Live Xác Minh (XMDT)** trong 0 giây!"
+    ]
+  }
+];
+
+const ACADEMY_QUIZ_QUESTIONS = [
+  {
+    id: "q1",
+    topic: "Bản Chất GMC & Tam Giác Pháp Lý",
+    question: "Câu 1/12: Tại sao 90% cửa hàng mới tạo Google Merchant Center (GMC Next 2026) bị khóa lỗi 'Misrepresentation (Trình bày sai lệch)' ngay trong 48 giờ đầu dù giao diện web rất đẹp?",
+    options: [
+      "A. Vì chưa chạy quảng cáo Facebook trước khi đăng ký GMC.",
+      "B. Vì lệch thông tin giữa 3 đỉnh Tam Giác Pháp Lý (Footer/Contact Us website ↔ GMC Business Info ↔ Hồ sơ ĐKKD Chính phủ/D-U-N-S), hoặc còn sót dấu vết mặc định như @gmail.com, 'Powered by Shopify', thiếu JSON-LD Shipping/Return Policy.",
+      "C. Vì nạp ít hơn 1.000 sản phẩm vào GMC trong ngày đầu tiên.",
+      "D. Vì không mua tên miền đắt tiền giá trên $500."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: Bot `Merchant Trust AI` và `StoreBot-Google` đối chiếu chéo 3 đỉnh pháp lý (Footer/Contact Us ↔ GMC Business Info ↔ Hồ sơ ĐKKD Chính phủ v4.6) và quét 12 điểm kỹ thuật (cấm dùng @gmail.com, phải xóa 'Powered by Shopify', xóa chữ mẫu [INSERT...], nhúng JSON-LD OfferShippingDetails + MerchantReturnPolicy 30 ngày)."
+  },
+  {
+    id: "q2",
+    topic: "Chiến Thuật Nuôi GMC Bất Tử",
+    question: "Câu 2/12: Ngay sau khi vừa tạo tài khoản GMC mới và xác minh domain bằng DNS TXT xong, bước đi chuẩn chuyên gia trong 48–72 giờ đầu tiên là gì?",
+    options: [
+      "A. Nối ngay vào Google Ads, đẩy 500 sản phẩm và bật chiến dịch PMax ngân sách $200/ngày ngay lập tức.",
+      "B. Chỉ bật chương trình 'Free Listings (Trang thông tin miễn phí)', đẩy 3–5 sản phẩm mồi sạch nhất lên trước, đợi 48–72h cho sản phẩm lên xanh 'Active' vượt qua vòng Initial Trust Review rồi mới bật Shopping Ads và nối Google Ads.",
+      "C. Bấm nút Request Review liên tục 5 lần mỗi ngày.",
+      "D. Dùng 10 tài khoản GMC khác nhau cùng claim 1 tên miền đó để dự phòng."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: Vòng quét `Initial Trust Review` của chương trình `Free Listings` nhẹ hơn rất nhiều so với `Shopping Ads`. Khi 3–5 sản phẩm mồi đã lên xanh `Active` trên Free Listings sau 48–72h, tài khoản GMC đã được đóng dấu `Trusted Merchant`, lúc đó bật Shopping Ads và nối Google Ads đã Live XMDT sẽ không bị khóa chéo."
+  },
+  {
+    id: "q3",
+    topic: "Thuật Toán Top 1 Google Shopping",
+    question: "Câu 3/12: Trong tiêu đề sản phẩm Google Shopping (tối đa 150 ký tự), vùng nào quyết định tới 70% tỷ lệ khớp từ khóa lên Top 1 và tỷ lệ khách bấm vào (CTR)?",
+    options: [
+      "A. 30 ký tự cuối cùng của tiêu đề.",
+      "B. Viết IN HOA toàn bộ 150 ký tự kèm thật nhiều dấu chấm than !!! và chữ FREE SHIPPING.",
+      "C. 65 ký tự đầu tiên (Front-Loaded 65 Chars) theo đúng công thức: [Từ khóa sản phẩm cốt lõi + Quy cách/Bundle] - [Chất liệu/Đặc điểm kỹ thuật] - [Thương hiệu].",
+      "D. Chỉ ghi ngắn gọn 1–2 chữ tên mẫu mã nội bộ của shop."
+    ],
+    correctIndex: 2,
+    explanation: "BẢN CHẤT: Trên băng chuyền Google Shopping (đặc biệt là Mobile), giao diện chỉ hiển thị 45–65 ký tự đầu tiên trước khi cắt '...'. Đồng thời thuật toán lập chỉ mục Feed của Google đánh trọng số từ khóa giảm dần từ trái sang phải. Viết IN HOA hay chèn chữ khuyến mãi vào Title sẽ bị từ chối vì lỗi Editorial Standards."
+  },
+  {
+    id: "q4",
+    topic: "Độc Chiếm Băng Chuyền (Carousel Monopoly)",
+    question: "Câu 4/12: Làm thế nào để cùng 1 cửa hàng của Anh chiếm trọn 4 trên 5 ô đầu tiên của băng chuyền Google Shopping, đẩy đối thủ văng sang trang trượt thứ 2?",
+    options: [
+      "A. Tạo 4 tài khoản GMC khác nhau cùng chạy cho 1 đường link sản phẩm duy nhất.",
+      "B. Dùng kỹ thuật 'Variant & Bundle Multiplication': Từ 1 sản phẩm Hero, tách thành 4 mã SKU riêng biệt trong Feed (Bản Tiêu Chuẩn mồi giá thấp / Bản Hộp Quà / Bản Combo 2 Bộ / Bản Giới Hạn) với 4 góc ảnh chính và 65 ký tự đầu tiêu đề khác nhau.",
+      "C. Đặt giá thầu CPC $100 cho 1 SKU duy nhất.",
+      "D. Không thể làm được vì Google chỉ cho 1 domain hiện 1 ô trên Shopping."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: Khác với Search chữ (1 domain chỉ hiện 1 quảng cáo), thuật toán Google Shopping Carousel cho phép cùng 1 cửa hàng hiển thị 3–5 thẻ sản phẩm cạnh nhau nếu đó là các mã SKU/Biến thể/Bundle khác nhau cùng khớp với truy vấn tìm kiếm!"
+  },
+  {
+    id: "q5",
+    topic: "Ma Trận Phễu 3 Tầng Query Sculpting",
+    question: "Câu 5/12: Trong kiến trúc 2 chiến dịch Standard Shopping (Camp #1 Priority = HIGH giá thầu thấp $0.20 và Camp #2 Priority = LOW giá thầu cao $1.65), làm sao để ép các từ khóa mua hàng ngon nhất rơi xuống Camp #2 (LOW) để đấu giá lên Top 1?",
+    options: [
+      "A. Cài bộ Từ khóa phủ định (Negative Keywords) chứa chính các từ khóa mua hàng chính xác, tên thương hiệu, chất liệu, quy cách vào Camp #1 (HIGH Priority).",
+      "B. Cài bộ từ khóa mua hàng vào phần Negative Keywords của Camp #2 (LOW Priority).",
+      "C. Đặt giá thầu của Camp #1 (HIGH) cao hơn Camp #2 (LOW).",
+      "D. Tắt Camp #1 đi không cho chạy."
+    ],
+    correctIndex: 0,
+    explanation: "BẢN CHẤT: Google luôn xét chiến dịch có độ ưu tiên `HIGH` trước. Khi khách gõ từ khóa chung chung (ít mua), Camp #1 (`HIGH`) nhận luôn với giá rẻ $0.20. Nhưng khi khách gõ từ khóa mua hàng chính xác, vì từ khóa đó đã bị đưa vào Negative Keywords của Camp #1 (`HIGH`), Camp #1 buộc phải bỏ qua và đẩy truy vấn vàng đó rơi thẳng xuống Camp #2 (`LOW`) nơi Anh đặt CPC cao $1.65 để khóa cứng vị trí Top 1!"
+  },
+  {
+    id: "q6",
+    topic: "Kỹ Thuật PMax Feed-Only (Zero-Asset)",
+    question: "Câu 6/12: Khi tạo chiến dịch Performance Max (PMax) cho nhóm sản phẩm Hero, tại sao chuyên gia lại để TRỐNG 100% Headline, Description, Ảnh Banner và Video trong Asset Group (chỉ chọn Listing Group từ GMC)?",
+    options: [
+      "A. Vì quên không viết nội dung quảng cáo.",
+      "B. Để biến PMax thành 'PMax Feed-Only (Smart Shopping thuần túy)' — ép Google tắt mạng Hiển thị (GDN) và YouTube ngốn tiền, buộc 100% ngân sách phải đổ vào Băng chuyền Google Shopping và Dynamic Product Remarketing.",
+      "C. Để Google tự khóa chiến dịch lại.",
+      "D. Để giảm điểm chất lượng của tài khoản."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: PMax thông thường có đủ chữ/ảnh/video sẽ tự ý đốt 30–50% ngân sách vào mạng Display/YouTube rác. Khi tạo Asset Group rỗng 100% tài nguyên (Zero-Asset) và chỉ gắn Listing Group từ GMC, PMax không có banner/video để chạy GDN nên bắt buộc dồn 100% đạn vào Shopping Carousel và bám đuổi khách cũ!"
+  },
+  {
+    id: "q7",
+    topic: "Thuật Toán Đè Giá -$0.05 & Chồng 2 Huy Hiệu",
+    question: "Câu 7/12: Làm sao để vừa được thuật toán GMC giảm 25% giá thầu CPC thực tế vừa tăng gấp 2.4 lần tỷ lệ click (CTR) ngay trên thẻ sản phẩm Shopping?",
+    options: [
+      "A. Tăng giá bán cao hơn đối thủ 50% để trông sang trọng hơn.",
+      "B. Đặt `sale_price` của SKU mồi thấp hơn `Benchmark Price` của đối thủ đúng $0.05 – $0.50 kèm Free Shipping ($0.00), đồng thời chồng 2 huy hiệu `Price drop` (giá gốc `price` > `sale_price` trên 20%) + `Special offer` (tạo mã giảm giá trong tab Promotions).",
+      "C. Thu thêm $25 phí vận chuyển ở bước Checkout cuối cùng.",
+      "D. Đổi đơn vị tiền tệ trên web sang tiền tệ khác với Feed."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: Chỉ số `Price Competitiveness` trong GMC thưởng điểm Ad Rank rất lớn cho SKU có giá `Below Benchmark` dù chỉ rẻ hơn đối thủ $0.05. Khi kết hợp thêm giá gạch ngang (`Price drop`) + dòng chữ `Special offer` từ Merchant Promotions + Free Shipping, thẻ sản phẩm nổi bật hoàn toàn giữa băng chuyền."
+  },
+  {
+    id: "q8",
+    topic: "Xử Lý Lỗi GTIN / Mã Vạch Bằng Supplemental Feed",
+    question: "Câu 8/12: Khi bán sản phẩm thiết kế riêng / quà tặng thủ công / POD không có mã vạch GS1 mà bị GMC báo lỗi 'Missing or Invalid GTIN', cách xử lý chuẩn xác nhất trong Supplemental Feed là gì?",
+    options: [
+      "A. Tự gõ bừa 12 con số ngẫu nhiên vào cột `gtin`.",
+      "B. Trong Supplemental Feed, xóa trống hoàn toàn 2 cột `gtin` và `mpn`, đồng thời đặt cột `identifier_exists = no` (hoặc `FALSE`).",
+      "C. Copy mã vạch của điện thoại iPhone dán vào mọi sản phẩm.",
+      "D. Xóa luôn sản phẩm đó không bán nữa."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: GMC đối chiếu cột `gtin` trực tiếp với cơ sở dữ liệu GS1 toàn cầu (`gepir.gs1.org`). Mọi mã vạch tự chế đều bị phạt lỗi `Invalid GTIN`. Với hàng Custom/Private Label, chuẩn kỹ thuật của Google là xóa trống `gtin` + `mpn` và khai báo `identifier_exists = no`."
+  },
+  {
+    id: "q9",
+    topic: "Bản Chất Chống Kẹt Tiền 65 SGD Trên Google Ads",
+    question: "Câu 9/12: Tại sao TUYỆT ĐỐI KHÔNG ĐƯỢC nạp tiền trước ở trang `Billing > Summary > Make a payment` trước khi bấm lên chiến dịch đầu tiên?",
+    options: [
+      "A. Vì nạp trước ở Billing Summary không đóng được mã thử thách `PREAUTH_VERIFICATION_CHALLENGE_ID` của trang Advertiser Verification; nếu lên camp xong vẫn bị đòi 65 SGD thì tiền nạp trước sẽ bị kẹt cứng phải hủy tài khoản chờ hoàn tiền.",
+      "B. Vì trang Billing Summary không nhận thẻ Visa.",
+      "C. Vì nạp trước sẽ làm chiến dịch chạy nhanh quá.",
+      "D. Vì Google không cho nạp tiền ở Billing Summary."
+    ],
+    correctIndex: 0,
+    explanation: "BẢN CHẤT: Luôn giữ quy tắc 'Lên camp ở số dư 0.00 đồng trước' với ngân sách 1–2 SGD/ngày và trạng thái `PAUSED`. Nếu qua cổng trả sau thì chạy luôn không tốn tiền nạp trước; nếu hiện bảng đỏ đòi 26 SGD thì bấm `Pay now` trực tiếp bên trong popup Task; nếu đòi 65 SGD thì bỏ luôn xác tài khoản 0.00đ mà không mất 1 xu nào bị kẹt!"
+  },
+  {
+    id: "q10",
+    topic: "Kỹ Thuật Lên Camp Ở Trạng Thái PAUSED",
+    question: "Câu 10/12: Tại sao khi lên chiến dịch đầu tiên trên tài khoản Google Ads mới, chuyên gia luôn lưu chiến dịch ở trạng thái `PAUSED (Tạm dừng)` với ngân sách $1–$2/ngày trong 4–6 giờ đầu?",
+    options: [
+      "A. Để tách 2 con bot `Policy Ad Copy Scanner` (duyệt chữ quảng cáo) và `Billing Pre-Auth Risk Scanner` (quét cấp hạn mức nợ) không quét chồng lên nhau cùng 1 giây; đợi mẫu quảng cáo chuyển sang `Eligible` sạch 100% rồi mới gạt sang `Enabled`.",
+      "B. Vì Google bắt buộc mọi chiến dịch mới phải để Paused 30 ngày.",
+      "C. Để không cần viết tiêu đề quảng cáo.",
+      "D. Để đổi múi giờ của tài khoản."
+    ],
+    correctIndex: 0,
+    explanation: "BẢN CHẤT: Khi mẫu quảng cáo còn đang `Under review` mà chiến dịch đã đòi chạy `Enabled`, cả 2 hệ thống Policy và Billing Risk quét đồng thời khiến điểm rủi ro tăng vọt. Để `PAUSED` chờ Ad duyệt `Eligible` trước giúp tách biệt hoàn toàn 2 vòng quét này."
+  },
+  {
+    id: "q11",
+    topic: "Chống Google Xóa Tài Khoản Kho 90 Ngày & 15 Tháng",
+    question: "Câu 11/12: Làm thế nào để ngâm một kho 500 tài khoản Google Ads trắng sống vĩnh viễn qua cả mốc 90 ngày lẫn mốc 15 tháng với chi phí 0 đồng?",
+    options: [
+      "A. Để nguyên tài khoản ở màn hình 'Đang thiết lập (Setting up)' không vào Overview.",
+      "B. (1) Vào tới `/aw/overview` xóa nhãn Setting up; (2) Tạo sẵn 1 chiến dịch Search ở trạng thái `PAUSED` (vượt vòng quét 90 ngày); (3) Cài Google Ads Script `Auto Keep-Alive Ping` ở MCC mẹ chạy mỗi tháng 1 lần; nếu lỡ bị báo Cancelled thì mở `/aw/preferences` bấm `Reactivate my account`.",
+      "C. Nạp $100 vào mỗi tài khoản rồi để không.",
+      "D. Đổi mật khẩu Gmail mỗi tuần 1 lần."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT: Bot dọn tài khoản 90 ngày chỉ quét các tài khoản có `COUNT(campaigns) == 0`. Chỉ cần có 1 camp `PAUSED` bên trong + Script Keep-Alive gắn nhãn hàng tháng trên MCC là tài khoản sống bền vững, và nếu bị ngủ đông chỉ cần vào `/aw/preferences` bấm Reactivate trong 1 giây."
+  },
+  {
+    id: "q12",
+    topic: "Liên Thông 10 Nền Tảng Google (Entity Trust)",
+    question: "Câu 12/12: Sự kết hợp nào dưới đây tạo ra một 'Hồ sơ Thực thể Google (Google Entity Graph)' có độ uy tín cao nhất, giúp cả Google Ads lẫn GMC duyệt thẳng và tối ưu ROAS/POAS vượt mọi đối thủ?",
+    options: [
+      "A. Dùng Gmail mới tạo 5 phút trước, domain `.xyz` mới mua hôm nay, không có Search Console, không có GTM.",
+      "B. Đồng bộ 1 hệ sinh thái trên cùng thực thể pháp nhân: Domain `.com` đã xác minh DNS TXT trên Google Search Console (index sẵn 14 trang) + Nhúng JSON-LD Schema 2026 + Footer khớp 100% Giấy ĐKKD Chính phủ v4.6 & D-U-N-S Payments Profile + Cài GTM Enhanced Conversions & POAS Custom Pixel bắn lợi nhuận thực về Google Ads.",
+      "C. Chạy 10 tài khoản Google Ads cùng chung 1 thẻ Visa đã từng bị bấm hủy tài khoản.",
+      "D. Tắt toàn bộ mã theo dõi chuyển đổi để Google không biết khách nào mua hàng."
+    ],
+    correctIndex: 1,
+    explanation: "BẢN CHẤT ĐỈNH CAO: Khi Gmail + Domain + Pháp nhân ĐKKD v4.6/D-U-N-S + Search Console + GMC + Google Ads + GTM Enhanced Conversions/POAS đồng bộ thành một khối thống nhất, Anh vừa đạt điểm Trust tối đa (không bị khóa tài khoản), vừa nuôi AI Smart Bidding của Google bằng dữ liệu Lợi nhuận thực (POAS) để thống trị Top 1 bền vững!"
+  }
+];
+
+const TELEGRAM_STUDY_TOPICS = [
+  {
+    title: "Chuyên đề 1: Bản Chất Tam Giác Pháp Lý GMC & Chống Misrepresentation 100%",
+    body: (
+      "• <b>Bản chất gốc rễ:</b> Bot <code>Merchant Trust AI</code> không khóa GMC ngẫu nhiên mà đối chiếu chéo 3 đỉnh: " +
+      "(1) Website Global Footer + Contact Us + Return Policy ↔ (2) GMC Business Info + Google Ads Payments Profile ↔ (3) Hồ sơ ĐKKD Chính phủ gốc v4.6 &amp; D-U-N-S.\n" +
+      "• <b>3 Quy tắc Thực hành bắt buộc:</b>\n" +
+      "1. Lấy 1 pháp nhân Active trong <b>Company Doc Pro v4.6</b> (ví dụ <code>13L ABC LLC</code> - <code>202464812659</code>), dán khớp từng ký tự vào Footer web &amp; GMC.\n" +
+      "2. Tẩy sạch 6 dấu vết Shopify (xóa <i>Powered by Shopify</i>, xóa <i>[INSERT...]</i>, cấm để <i>@gmail.com</i>, nhúng JSON-LD 2026).\n" +
+      "3. Chỉ bật <b>Free Listings</b> với 3–5 sản phẩm mồi trong 48–72h đầu cho lên xanh Active rồi mới bật Shopping Ads."
+    )
+  },
+  {
+    title: "Chuyên đề 2: Phễu 3 Tầng High/Low Priority & Độc Chiếm 4/5 Ô Đầu Tiên Google Shopping",
+    body: (
+      "• <b>Bản chất đấu giá Shopping:</b> Google đọc <b>65 ký tự đầu tiên</b> của <code>title</code> và thưởng điểm Ad Rank cực lớn cho sản phẩm có giá thấp hơn <code>Benchmark Price</code> của đối thủ dù chỉ <b>-$0.05</b>.\n" +
+      "• <b>3 Quy tắc Thực hành lên Top 1:</b>\n" +
+      "1. <b>Carousel Monopoly:</b> Nhân bản mỗi sản phẩm Hero thành 4 SKU biến thể (Standard / Gift Box / 2-Pack Bundle / Limited Edition) để chiếm trọn 4/5 ô đầu tiên.\n" +
+      "2. <b>Phễu 2 Camp Standard Shopping:</b> Camp #1 (<code>HIGH Priority</code>, CPC $0.20) cài Negative Keywords chặn các từ khóa mua hàng chính xác để ép từ khóa ngon rơi xuống Camp #2 (<code>LOW Priority</code>, CPC $1.65 khóa cứng Top 1).\n" +
+      "3. <b>Camp #3 PMax Feed-Only:</b> Tạo Asset Group để trống 100% chữ/ảnh/video, chỉ chọn <code>custom_label_0 = hero_winner</code>."
+    )
+  },
+  {
+    title: "Chuyên đề 3: Bản Chất 5 Bộ Lọc Google Ads & Quy Tắc Lên Camp Ở 0.00 Đồng",
+    body: (
+      "• <b>Bản chất chống kẹt tiền 65 SGD:</b> Tiền nạp ở <code>Billing &gt; Summary</code> không đóng được mã thử thách <code>PREAUTH_VERIFICATION_CHALLENGE_ID</code> trong trang Advertiser Verification.\n" +
+      "• <b>3 Quy tắc Thực hành:</b>\n" +
+      "1. Tuyệt đối không nạp tiền trước: Để số dư = <b>0.00 SGD</b>.\n" +
+      "2. Tạo chiến dịch đầu tiên ở trạng thái <b>PAUSED</b>, ngân sách <b>1.00 – 2.00 SGD/ngày</b>, đợi 4–6h cho mẫu quảng cáo duyệt <code>Eligible</code> rồi mới gạt sang <code>Enabled</code>.\n" +
+      "3. Chỉ bấm <code>Pay now</code> trực tiếp trong popup Task nếu hiện mức 26 SGD; nếu hiện 65 SGD thì bỏ ngay xác tài khoản 0đ, không bao giờ bị kẹt tiền!"
+    )
+  },
+  {
+    title: "Chuyên đề 4: Bản Chất Google Payments Profile, D-U-N-S & Kế Thừa Live XMDT",
+    body: (
+      "• <b>Bản chất định danh tài chính:</b> Mọi trạng thái Xác minh nhà quảng cáo (XMDT) và uy tín thẻ đều nằm ở <code>Payments Profile ID (12 số)</code> trên <code>payments.google.com</code>.\n" +
+      "• <b>2 Quy tắc Thực hành:</b>\n" +
+      "1. Dùng cổng <code>play.google.com/console/signup</code> + mã D-U-N-S 9 số (hoặc mồi thẻ trên Google Cloud / Google One $1.99) để tạo Hồ sơ thanh toán đã xác thực.\n" +
+      "2. Khi tạo tài khoản Google Ads con trong MCC, chọn <b>Use existing payments profile</b> (chọn hồ sơ đã Verified) để kế thừa ngay tích xanh <b>Live Xác Minh (XMDT) trong 0 giây</b>."
+    )
+  },
+  {
+    title: "Chuyên đề 5: Bản Chất 10 Nền Tảng Google Liên Thông (Entity Trust & POAS)",
+    body: (
+      "• <b>Bản chất Hệ sinh thái Google:</b> Google chấm điểm uy tín chéo qua 10 nền tảng (Google Ads + GMC + Search Console + GA4 + GTM + Business Profile Maps + Play Console D-U-N-S + Google Cloud + YouTube/AdMob + Google Payments).\n" +
+      "• <b>Quy tắc Thực hành Chuyên gia:</b>\n" +
+      "1. Luôn xác minh domain bằng DNS TXT trên <b>Google Search Console</b> và ép index 14 trang cốt lõi trước khi nối GMC/Ads.\n" +
+      "2. Cài đặt <b>GTM Enhanced Conversions + POAS Custom Pixel</b> (bắn Lợi nhuận thực = Doanh thu trừ Giá vốn về Google Ads) để AI Smart Bidding tự động dồn ngân sách vào SKU có biên lợi nhuận cao nhất."
+    )
+  }
+];
+
+renderSimpleCards("container-google-10platforms", GOOGLE_10_PLATFORMS_MASTER);
+
+function decorateAllStepCardsWithReadCheckboxes() {
+  const cards = document.querySelectorAll(".step-card");
+  let total = 0;
+  let readCount = 0;
+  cards.forEach((card, idx) => {
+    const head = card.querySelector(".step-head");
+    const titleEl = card.querySelector(".step-title");
+    if (!head || !titleEl) return;
+    // Bỏ qua 2 thẻ điều khiển của Tab 17 (Telegram & Quiz Container)
+    const rawTitle = (titleEl.innerText || "").trim();
+    if (rawTitle.startsWith("📲 1. TRUNG TÂM NHẮC HỌC") || rawTitle.startsWith("🏆 2. PHÒNG THI SÁT HẠCH")) return;
+    total++;
+    const cardKey = "card_" + idx + "_" + rawTitle.slice(0, 28).replace(/[^a-zA-Z0-9]/g, "_");
+    card.setAttribute("data-read-key", cardKey);
+    const isRead = Boolean(__readProgressMap[cardKey]);
+    if (isRead) {
+      readCount++;
+      card.classList.add("card-is-read");
+    } else {
+      card.classList.remove("card-is-read");
+    }
+    let pill = head.querySelector(".read-toggle-pill");
+    if (!pill) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "read-toggle-pill";
+      pill.onclick = function(ev) {
+        ev.stopPropagation();
+        toggleCardReadState(cardKey);
+      };
+      head.appendChild(pill);
+    }
+    pill.className = "read-toggle-pill" + (isRead ? " done" : "");
+    pill.innerHTML = isRead ? "✅ Đã Đọc &amp; Hiểu Bản Chất" : "☑️ Đánh dấu Đã Đọc";
+    if (__onlyUnreadFilter) {
+      card.style.display = isRead ? "none" : "";
+    }
+  });
+  const pct = total > 0 ? Math.round((readCount * 100) / total) : 0;
+  const counterEl = document.getElementById("global-read-counter");
+  const barEl = document.getElementById("global-read-bar");
+  if (counterEl) {
+    counterEl.innerHTML = `📊 Tiến độ Đọc Hiểu Bản Chất: <span style="color:#10b981;">${readCount}/${total}</span> chuyên đề (${pct}%)`;
+  }
+  if (barEl) {
+    barEl.style.width = pct + "%";
+  }
+  return { readCount, total, pct };
+}
+
+async function toggleCardReadState(cardKey) {
+  __readProgressMap[cardKey] = !__readProgressMap[cardKey];
+  if (!__readProgressMap[cardKey]) delete __readProgressMap[cardKey];
+  localStorage.setItem("gads_read_progress_v2", JSON.stringify(__readProgressMap));
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  showToast(__readProgressMap[cardKey] ? `✅ Đã đánh dấu Đã Đọc Hiểu! (${stats.readCount}/${stats.total} mục)` : "↩️ Đã bỏ đánh dấu đã đọc.");
+  try {
+    await fetch("/api/study/save-progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ read_map: __readProgressMap, quiz_scores: __quizAnswersMap })
+    });
+  } catch (e) {}
+}
+
+function toggleUnreadFilter(btnEl) {
+  __onlyUnreadFilter = !__onlyUnreadFilter;
+  if (btnEl) {
+    btnEl.innerHTML = __onlyUnreadFilter ? "📚 Hiện Tất Cả Các Mục" : "📖 Chỉ hiện mục Chưa Đọc";
+    btnEl.style.background = __onlyUnreadFilter ? "#0284c7" : "";
+    btnEl.style.color = __onlyUnreadFilter ? "#ffffff" : "var(--accent-blue)";
+  }
+  document.querySelectorAll(".step-card").forEach(card => {
+    const key = card.getAttribute("data-read-key");
+    if (!key) return;
+    const isRead = Boolean(__readProgressMap[key]);
+    card.style.display = (__onlyUnreadFilter && isRead) ? "none" : "";
+  });
+  showToast(__onlyUnreadFilter ? "📖 Đang lọc chỉ hiển thị các chuyên đề Anh chưa đọc!" : "📚 Đã hiển thị lại toàn bộ các chuyên đề!");
+}
+
+async function resetAllReadProgress() {
+  __readProgressMap = {};
+  localStorage.removeItem("gads_read_progress_v2");
+  decorateAllStepCardsWithReadCheckboxes();
+  try {
+    await fetch("/api/study/save-progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ read_map: {}, quiz_scores: __quizAnswersMap })
+    });
+  } catch (e) {}
+  showToast("🔄 Đã làm mới toàn bộ trạng thái đánh dấu đã đọc!");
+}
+
+function renderAcademyInteractiveQuiz() {
+  const box = document.getElementById("container-academy-quiz");
+  if (!box) return;
+  box.innerHTML = "";
+  let correctCount = 0;
+  let answeredCount = 0;
+  ACADEMY_QUIZ_QUESTIONS.forEach((q, qIdx) => {
+    const picked = __quizAnswersMap[q.id];
+    const hasAnswered = (picked !== undefined && picked !== null);
+    if (hasAnswered) {
+      answeredCount++;
+      if (picked === q.correctIndex) correctCount++;
+    }
+    const card = document.createElement("div");
+    card.className = "step-card";
+    card.style.borderLeftColor = !hasAnswered ? "var(--accent-blue)" : (picked === q.correctIndex ? "#10b981" : "#ef4444");
+    const optsHtml = q.options.map((optText, oIdx) => {
+      let cls = "quiz-opt-btn";
+      if (hasAnswered) {
+        if (oIdx === q.correctIndex) cls += " correct";
+        else if (oIdx === picked && picked !== q.correctIndex) cls += " wrong";
+      }
+      return `<button type="button" class="${cls}" onclick="answerAcademyQuiz('${q.id}', ${oIdx})">${optText}</button>`;
+    }).join("");
+    const expHtml = hasAnswered ? `
+      <div class="essence-box" style="border-left-color:${picked === q.correctIndex ? "#10b981" : "#ef4444"};">
+        <b>${picked === q.correctIndex ? "🎉 CHÍNH XÁC 100%!" : "❌ CHƯA ĐÚNG — HÃY XEM KỸ BẢN CHẤT BÊN DƯỚI:"}</b><br>
+        ${q.explanation}
+      </div>
+    ` : "";
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <span style="font-size:16px;font-weight:800;color:var(--text-heading);">${q.question}</span>
+        <span class="step-badge">${q.topic}</span>
+      </div>
+      <div>${optsHtml}</div>
+      ${expHtml}
+    `;
+    box.appendChild(card);
+  });
+  const pct = Math.round((correctCount * 100) / ACADEMY_QUIZ_QUESTIONS.length);
+  const badge = document.getElementById("academy-quiz-score-badge");
+  if (badge) {
+    badge.innerHTML = `Điểm Sát Hạch: ${correctCount}/${ACADEMY_QUIZ_QUESTIONS.length} (${pct}%) • Đã làm ${answeredCount}/${ACADEMY_QUIZ_QUESTIONS.length}`;
+  }
+  return { correctCount, answeredCount, total: ACADEMY_QUIZ_QUESTIONS.length, pct };
+}
+
+async function answerAcademyQuiz(qId, optIdx) {
+  __quizAnswersMap[qId] = optIdx;
+  localStorage.setItem("gads_quiz_answers_v2", JSON.stringify(__quizAnswersMap));
+  const res = renderAcademyInteractiveQuiz();
+  try {
+    await fetch("/api/study/save-progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ read_map: __readProgressMap, quiz_scores: __quizAnswersMap })
+    });
+  } catch (e) {}
+  if (res && res.answeredCount === res.total) {
+    showToast(`🏆 Anh đã hoàn thành 12/12 câu sát hạch! Điểm số: ${res.correctCount}/12 (${res.pct}%)`);
   }
 }
-if (localStorage.getItem("gads_hub_theme") === "light") {
-  toggleThemeMode();
+
+function resetAcademyQuiz() {
+  __quizAnswersMap = {};
+  localStorage.removeItem("gads_quiz_answers_v2");
+  renderAcademyInteractiveQuiz();
+  showToast("🔄 Đã làm mới bài thi sát hạch 12 câu!");
+}
+
+// BỘ CHỌN 3 CHẾ ĐỘ MÀU NỀN (DARK / LIGHT / SEPIA GIẤY ẤM) & CỠ CHỮ TIẾNG VIỆT DỄ ĐỌC
+const THEME_MODES = ["dark", "light", "sepia"];
+function applyThemeMode(mode) {
+  document.body.classList.remove("light-theme", "sepia-theme");
+  if (mode === "light") document.body.classList.add("light-theme");
+  else if (mode === "sepia") document.body.classList.add("sepia-theme");
+  localStorage.setItem("gads_hub_theme", mode);
+  const btn = document.getElementById("theme-toggle-btn");
+  if (btn) {
+    if (mode === "light") {
+      btn.innerHTML = "📜 Đổi Nền Giấy Ấm (Sepia Chống Mỏi Mắt)";
+      btn.style.background = "#d97706";
+      btn.style.color = "#ffffff";
+    } else if (mode === "sepia") {
+      btn.innerHTML = "🌙 Đổi Về Nền Tối (Dark Mode Dịu Mắt)";
+      btn.style.background = "#1e293b";
+      btn.style.color = "#ffffff";
+    } else {
+      btn.innerHTML = "☀️ Đổi Nền Sáng (Light Mode Rõ Nét)";
+      btn.style.background = "#f59e0b";
+      btn.style.color = "#0f172a";
+    }
+  }
+}
+
+function cycleThemeMode() {
+  const cur = localStorage.getItem("gads_hub_theme") || "dark";
+  const next = THEME_MODES[(THEME_MODES.indexOf(cur) + 1) % THEME_MODES.length];
+  applyThemeMode(next);
+  const labels = { dark: "Nền Tối Dịu Mắt (Dark Navy)", light: "Nền Sáng Rõ Nét (Pure Daylight)", sepia: "Nền Giấy Ấm Đọc Sách (Sepia Book)" };
+  showToast("🎨 Đã chuyển sang giao diện: " + labels[next]);
+}
+
+function toggleThemeMode() {
+  cycleThemeMode();
+}
+
+function changeFontSize(delta) {
+  let cur = parseFloat(localStorage.getItem("gads_font_size_px") || "16.5");
+  if (delta === 0) cur = 16.5;
+  else cur = Math.min(21, Math.max(14, cur + delta * 1.0));
+  localStorage.setItem("gads_font_size_px", String(cur));
+  document.documentElement.style.setProperty("--font-size-base", cur + "px");
+  showToast(`🔤 Cỡ chữ Tiếng Việt: ${cur}px (Font Be Vietnam Pro)`);
+}
+
+// Khởi tạo Theme, Font Size, Tiến độ Đọc Hiểu & Phòng Thi Sát Hạch
+applyThemeMode(localStorage.getItem("gads_hub_theme") || "dark");
+if (localStorage.getItem("gads_font_size_px")) {
+  document.documentElement.style.setProperty("--font-size-base", localStorage.getItem("gads_font_size_px") + "px");
+}
+
+async function initStudyAndTelegramHub() {
+  try {
+    const rProg = await fetch("/api/study/progress");
+    if (rProg.ok) {
+      const dProg = await rProg.json();
+      if (dProg && dProg.progress) {
+        if (dProg.progress.read_map && Object.keys(dProg.progress.read_map).length > 0) {
+          __readProgressMap = { ...dProg.progress.read_map, ...__readProgressMap };
+          localStorage.setItem("gads_read_progress_v2", JSON.stringify(__readProgressMap));
+        }
+        if (dProg.progress.quiz_scores && Object.keys(dProg.progress.quiz_scores).length > 0) {
+          __quizAnswersMap = { ...dProg.progress.quiz_scores, ...__quizAnswersMap };
+          localStorage.setItem("gads_quiz_answers_v2", JSON.stringify(__quizAnswersMap));
+        }
+      }
+    }
+  } catch (e) {}
+  decorateAllStepCardsWithReadCheckboxes();
+  renderAcademyInteractiveQuiz();
+
+  try {
+    const rTg = await fetch("/api/telegram/config");
+    if (rTg.ok) {
+      const dTg = await rTg.json();
+      const pill = document.getElementById("tg-status-pill");
+      const cidInp = document.getElementById("tg-chat-id-inp");
+      if (cidInp && dTg.chat_id) cidInp.value = dTg.chat_id;
+      if (pill) {
+        if (dTg.has_token) {
+          pill.innerHTML = `🟢 Telegram Học Tập: Đã nối Chat ID ${dTg.chat_id} (${dTg.masked_token})`;
+        } else {
+          pill.innerHTML = "⚠️ Telegram Học Tập: Chưa cấu hình Token";
+        }
+      }
+    }
+  } catch (e) {}
+}
+initStudyAndTelegramHub();
+
+async function saveTelegramConfigHub(btnEl) {
+  const tok = (document.getElementById("tg-bot-token-inp")?.value || "").trim();
+  const cid = (document.getElementById("tg-chat-id-inp")?.value || "").trim();
+  try {
+    const r = await fetch("/api/telegram/save-config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: tok, chat_id: cid, auto_daily: true })
+    });
+    const d = await r.json();
+    if (d && d.ok) {
+      showToast("✅ Đã lưu cấu hình Bot Telegram nhận bài học!");
+      initStudyAndTelegramHub();
+    }
+  } catch (e) {
+    showToast("❌ Lỗi lưu cấu hình Telegram: " + e.message);
+  }
+}
+
+async function sendStudyLessonToTelegram(btnEl) {
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  const qStats = renderAcademyInteractiveQuiz() || { correctCount: 0, total: 12, pct: 0 };
+  const selEl = document.getElementById("tg-lesson-topic-sel");
+  const topicIdx = selEl ? parseInt(selEl.value || "0", 10) : 0;
+  const topic = TELEGRAM_STUDY_TOPICS[topicIdx] || TELEGRAM_STUDY_TOPICS[0];
+  const resBox = document.getElementById("tg-send-result");
+  const oldHtml = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang bắn bài học về Telegram...";
+  }
+  try {
+    const resp = await fetch("/api/telegram/send-study", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "daily_lesson",
+        read_count: stats.readCount,
+        total_count: stats.total,
+        quiz_score: `${qStats.correctCount}/${qStats.total} (${qStats.pct}%)`,
+        lesson_title: topic.title,
+        lesson_body: topic.body
+      })
+    });
+    const data = await resp.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldHtml;
+    }
+    if (resBox) {
+      resBox.style.display = "block";
+      resBox.innerHTML = data.ok
+        ? `✅ <b>Đã bắn thành công bài học "${topic.title}" &amp; tiến độ đọc hiểu (${stats.readCount}/${stats.total} mục) về Telegram Chat ID <code>${data.chat_id}</code>!</b> Anh mở điện thoại kiểm tra tin nhắn nhé.`
+        : `❌ Lỗi gửi Telegram: ${data.error || "Không rõ"}`;
+    }
+    showToast(data.ok ? "📲 Đã gửi bài học & tiến độ về Telegram của Anh thành công!" : "❌ Lỗi gửi Telegram: " + (data.error || ""));
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldHtml;
+    }
+    showToast("❌ Lỗi kết nối API Telegram: " + e.message);
+  }
+}
+
+async function sendQuizReportToTelegram(btnEl) {
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  const qStats = renderAcademyInteractiveQuiz() || { correctCount: 0, total: 12, pct: 0 };
+  const oldHtml = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang gửi kết quả thi...";
+  }
+  try {
+    const resp = await fetch("/api/telegram/send-study", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "quiz_report",
+        read_count: stats.readCount,
+        total_count: stats.total,
+        quiz_score: `${qStats.correctCount}/${qStats.total} câu đúng (${qStats.pct}%)`,
+        lesson_body: (
+          "• Đã nắm vững: Tam giác pháp lý GMC v4.6, Quy tắc 65 ký tự đầu Title Shopping, Phễu 3 tầng High/Low Priority + PMax Feed-Only, " +
+          "Quy tắc lên camp ở số dư 0.00đ trạng thái PAUSED chống kẹt tiền 65 SGD, và Liên thông 10 nền tảng Google Entity Graph."
+        )
+      })
+    });
+    const data = await resp.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldHtml;
+    }
+    showToast(data.ok ? `🏆 Đã gửi Báo cáo Điểm thi (${qStats.correctCount}/12) về Telegram của Anh!` : "❌ Lỗi gửi Telegram");
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldHtml;
+    }
+    showToast("❌ Lỗi gửi kết quả thi về Telegram: " + e.message);
+  }
 }
 
 let __lastCompanyDocResults = [];
@@ -3703,7 +4540,7 @@ async function runGmcStoreAuditHub(btnEl) {
       </div>
 
       <div style="margin-bottom:14px;">
-        <div style="font-size:15px;font-weight:800;color:var(--text-bold);margin-bottom:6px;">🔍 1. Kết Quả Quét 12 Điểm `StoreBot-Google/1.0` Trên Storefront:</div>
+        <div style="font-size:15px;font-weight:800;color:var(--text-bold);margin-bottom:6px;">🔍 1. Kết Quả Quét 12 Điểm <code>StoreBot-Google/1.0</code> Trên Storefront:</div>
         <div style="border:1px solid var(--border);border-radius:8px;background:var(--bg-card);max-height:310px;overflow-y:auto;">${checksHtml}</div>
       </div>
 
