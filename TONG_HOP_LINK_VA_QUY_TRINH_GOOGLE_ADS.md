@@ -969,6 +969,18 @@ Vậy làm thế nào họ **chỉ thanh toán đúng $10 tiền túi ban đầu
    * **Camp #2 (`Priority = LOW`, Max CPC `$1.35 – $2.50`):** Chỉ nhận 100% từ khóa dài đúng ý định mua hàng (4–7 từ) và đặt bid cao để khóa cứng vị trí Top 1 (`Absolute Top Impression Share > 65%`).
    * **Camp #3 (`PMax Feed-Only / Zero-Asset`):** Tạo Asset Group trống 100% chữ/ảnh/video, chỉ gắn nhóm sản phẩm `custom_label_0 = hero` để ép PMax chạy 100% trên Shopping Carousel & Dynamic Remarketing.
 5. **Ghim Kép Màn Hình Đầu (`SERP Double-Pinning`):** Chạy song song 1 nhóm Search Exact Match (`[từ khóa mua hàng]`) cho Top 10% Hero SKUs để chiếm đồng thời cả băng chuyền hình ảnh ở trên lẫn dòng chữ Top 1 ngay bên dưới.
+6. **Kích Hoạt `Automated Discounts` (`cost_of_goods_sold` + `auto_pricing_min_price`) & Video Trên Thẻ Shopping (`video_link`):**
+   * Khai báo thêm 2 cột `cost_of_goods_sold` (Giá vốn, ví dụ 36% giá bán) và `auto_pricing_min_price` (Giá sàn thấp nhất vẫn có lãi, ví dụ 88% giá bán) trong Supplemental Feed để AI Google tự động hạ giá thấp hơn đối thủ vài chục cent ngay trong phiên đấu giá của khách hàng có xác suất mua cao nhất.
+   * Bổ sung `video_link` (clip 10s cận cảnh sản phẩm) + `lifestyle_image_link` + `product_highlight` để thẻ sản phẩm tự phát video trên Mobile Carousel và được trích dẫn đầu tiên trên **Google Gemini AI Shopping Mode**.
+
+### 5. Phác Đồ Xử Lý Lỗi Kẹt `Mobile Liveness Verification` & `Organization Couldn't Be Verified` (Ca Thực Tế CID `384-322-8893` & `Clean Ventures Inc`)
+* **Lỗi 1 — `Clean Ventures Inc couldn't be verified (1. Organization: Action required)`:**
+  * *Nguyên nhân:* Lệch Quốc gia giữa tờ PDF ĐKKD nộp lên và Quốc gia của Hồ sơ thanh toán (`Payments Profile Country` trong `Billing > Settings`), hoặc lệch dấu chấm/chữ viết tắt giữa tên trên form và tên trên giấy.
+  * *Cách xử lý 100%:* Kiểm tra `Billing > Settings` xem Quốc gia hồ sơ thanh toán đang là nước nào. Nếu là `US`, mở **Company Doc Pro v4.6** chọn `US` tải tờ PDF **California Secretary of State BizFile gốc** (156KB–495KB, ví dụ `13L ABC LLC` - `202464812659` hoặc `Allied Pacific Corp` - `C4646026`) nộp lên; nếu Hồ sơ thanh toán là `VC (Saint Vincent)` hoặc `LC (Saint Lucia)` thì chọn đúng mã quốc gia `VC`/`LC` trong tool v4.6 để xuất trích lục khớp 100% cơ quan đăng ký nước đó.
+* **Lỗi 2 — Đã hiện tích xanh `Advertiser identity verified (Crawford Re Llc - VC)` nhưng vẫn treo banner tạm dừng bởi task `Xác nhận mối liên kết / Mobile Liveness verification (Không còn bắt buộc)`:**
+  * *Cách 1:* Nếu có nút `Start`, dùng điện thoại thật (4G sạch, tuyệt đối cấm dùng webcam ảo OBS/ManyCam) quét QR chụp CCCD thật + xoay mặt 3 giây.
+  * *Cách 2:* Nếu nhiệm vụ bị kẹt chữ *"Không còn bắt buộc / Sắp xuất hiện"* không bấm được, bấm nút **`Đặt lại trạng thái xác minh (Reset verification status)`** ở góc dưới bên phải trang XMDT (hoặc đổi kết nối thanh toán sang 1 Payments Profile đã Verified sẵn trong MCC) kết hợp gửi Ticket Manual Specialist kèm tờ PDF ĐKKD để chuyên viên Google refresh cờ `Verification Completion Token` ở Backend.
+
 
 
 

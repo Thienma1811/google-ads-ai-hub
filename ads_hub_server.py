@@ -962,19 +962,31 @@ def audit_gmc_storefront_and_shopping(payload):
             "why": f"Biến đổi từ tên gốc '{t_raw}' trên Store sang chuẩn 150 ký tự cho Supplemental Feed.",
         })
 
-    # Tạo bảng Supplemental Feed (TSV) sẵn sàng copy vào Google Sheets
-    supp_rows = ["id\ttitle\tcustom_label_0\tcustom_label_1\tidentifier_exists\tprice\tsale_price\tproduct_highlight"]
+    # Tạo bảng Supplemental Feed (TSV) sẵn sàng copy vào Google Sheets (Tích hợp sẵn Automated Discounts 2026: cost_of_goods_sold + auto_pricing_min_price)
+    try:
+        p_float = float(re.sub(r"[^0-9.]", "", price_val) or "64.95")
+    except Exception:
+        p_float = 64.95
+    cogs_str = f"{round(p_float * 0.36, 2):.2f}"
+    min_price_str = f"{round(p_float * 0.88, 2):.2f}"
+    supp_rows = ["id\ttitle\tcustom_label_0\tcustom_label_1\tidentifier_exists\tprice\tsale_price\tcost_of_goods_sold\tauto_pricing_min_price\tproduct_highlight"]
     if scraped_products:
         for idx_p, sp in enumerate(scraped_products):
             lbl0 = "hero_winner" if idx_p == 0 else "catalog_scale"
             cmp_p = sp["compare_at_price"] if (sp["compare_at_price"] and sp["compare_at_price"] != "None" and float(sp["compare_at_price"] or 0) > float(sp["price"] or 0)) else orig_price_val
+            try:
+                sp_f = float(sp["price"] or p_float)
+            except Exception:
+                sp_f = p_float
+            sp_cogs = f"{round(sp_f * 0.36, 2):.2f}"
+            sp_min = f"{round(sp_f * 0.88, 2):.2f}"
             opt_t = f"{sp['raw_title']} ({bundle_attr}) - {material_attr} Edition - {sp['vendor'] or brand_name}"[:150]
             supp_rows.append(
-                f"{sp['id']}\t{opt_t}\t{lbl0}\thigh_margin\tno\t{cmp_p} {currency}\t{sp['price']} {currency}\t100% Authentic {material_attr} • Fast Free Shipping • 30-Day Money-Back Guarantee"
+                f"{sp['id']}\t{opt_t}\t{lbl0}\thigh_margin\tno\t{cmp_p} {currency}\t{sp['price']} {currency}\t{sp_cogs} {currency}\t{sp_min} {currency}\t100% Authentic {material_attr} • Fast Free Shipping • 30-Day Money-Back Guarantee"
             )
     else:
         supp_rows.append(
-            f"SKU-HERO-01\t{optimized_titles[0]['title']}\thero_winner\thigh_margin\tno\t{orig_price_val} {currency}\t{price_val} {currency}\t100% Authentic {material_attr} • Fast Free Shipping • 30-Day Easy Returns"
+            f"SKU-HERO-01\t{optimized_titles[0]['title']}\thero_winner\thigh_margin\tno\t{orig_price_val} {currency}\t{price_val} {currency}\t{cogs_str} {currency}\t{min_price_str} {currency}\t100% Authentic {material_attr} • Fast Free Shipping • 30-Day Easy Returns"
         )
 
     # Tạo khối JSON-LD Product + Offer + shippingDetails + hasMerchantReturnPolicy chuẩn 2026
