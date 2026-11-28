@@ -4849,11 +4849,12 @@ renderSimpleCards("container-allcamps-master", DATA_ALL_CAMPAIGNS_MASTER);
 let __lastBlueprintScriptCode = "";
 
 async function runCampaignBlueprintBuilder(btnEl) {
-  const goal = (document.getElementById("bp-goal-sel") || {}).value || "ecom_shopping";
-  const budget = parseFloat((document.getElementById("bp-budget-inp") || {}).value || "150");
-  const aov = parseFloat((document.getElementById("bp-aov-inp") || {}).value || "69");
-  const margin = parseFloat((document.getElementById("bp-margin-inp") || {}).value || "62");
-  const box = document.getElementById("bp-builder-result");
+  const goal = (document.getElementById("bp-goal") || {}).value || "ecommerce_shopping";
+  const product = (document.getElementById("bp-product") || {}).value || "Handcrafted Bald Eagle Whiskey Decanter Set";
+  const budget = parseFloat((document.getElementById("bp-budget") || {}).value || "80");
+  const aov = parseFloat((document.getElementById("bp-aov") || {}).value || "78");
+  const cogs = parseFloat((document.getElementById("bp-cogs") || {}).value || "24");
+  const box = document.getElementById("bp-result-box");
   if (!box) return;
   const oldTxt = btnEl ? btnEl.innerHTML : "";
   if (btnEl) {
@@ -4866,7 +4867,7 @@ async function runCampaignBlueprintBuilder(btnEl) {
     const r = await fetch("/api/campaign-blueprint", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ goal, budget, aov, margin_pct: margin })
+      body: JSON.stringify({ goal, product, budget, aov, cogs, country: "US" })
     });
     const d = await r.json();
     if (btnEl) {
@@ -4877,50 +4878,42 @@ async function runCampaignBlueprintBuilder(btnEl) {
       box.innerHTML = "❌ Lỗi thiết kế kiến trúc: " + ((d && d.error) || "Không rõ");
       return;
     }
-    __lastBlueprintScriptCode = d.pmax_exclusion_script || "";
+    __lastBlueprintScriptCode = d.exclusion_script || "";
     const u = d.unit_economics || {};
-    const phasesHtml = (d.phases || []).map(p => `
-      <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-          <span style="font-size:15px;font-weight:800;color:var(--text-bold);">${p.phase}</span>
-          <span style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--bg-Badge);color:var(--accent);">Ngân sách: ${p.budget_split}</span>
-        </div>
-        <div style="font-size:13.5px;color:var(--text-body);line-height:1.65;">
-          <div>🎯 <b>Chiến dịch sử dụng:</b> <code>${p.camp_type}</code></div>
-          <div>⚙️ <b>Chiến lược Giá thầu:</b> <code>${p.bidding}</code></div>
-          <div>🛠️ <b>Cấu hình &amp; Tut bắt buộc:</b> ${p.key_setup}</div>
-        </div>
+    const bp = d.blueprint || {};
+    const phasesHtml = (bp.phases || []).map((p, idx) => `
+      <div style="padding:12px;border-radius:10px;border:1.5px solid var(--border);border-left:5px solid ${idx === 0 ? "#1d4ed8" : (idx === 1 ? "#047857" : (idx === 2 ? "#b45309" : "#6d28d9"))};background:var(--bg-card);">
+        <div style="font-size:14.5px;color:var(--text-body);line-height:1.7;"><b>🔹 ${p}</b></div>
       </div>
     `).join("");
     const esc = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     box.innerHTML = `
-      <div style="font-size:16px;font-weight:800;color:var(--text-bold);margin-bottom:10px;">
-        🏆 BẢN THIẾT KẾ KIẾN TRÚC CHIẾN DỊCH &amp; TOÁN HỌC ĐẤU THẦU CHO ANH:
+      <div style="font-size:16px;font-weight:800;color:var(--text-bold);margin-bottom:6px;">
+        🏆 ${esc(bp.title || "BẢN THIẾT KẾ KIẾN TRÚC CHIẾN DỊCH & TOÁN HỌC ĐẤU THẦU")}
+      </div>
+      <div style="font-size:14px;color:var(--text-body);margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);">
+        🧩 <b>Tổ hợp Chiến dịch Khuyên dùng (Recommended Stack):</b> <code style="font-weight:800;color:#1d4ed8;">${esc(bp.recommended_stack || "")}</code>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:14px;">
         <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
           <div style="font-size:12px;color:var(--text-muted);font-weight:700;">💵 Lợi nhuận gộp / 1 Đơn</div>
-          <div style="font-size:18px;font-weight:800;color:var(--success);">$${u.gross_profit}</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-green);">$${u.gross_profit}</div>
         </div>
         <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
           <div style="font-size:12px;color:var(--text-muted);font-weight:700;">⚖️ ROAS Hòa Vốn (Breakeven)</div>
-          <div style="font-size:18px;font-weight:800;color:var(--warning);">${u.breakeven_roas}%</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-amber);">${u.breakeven_roas}%</div>
         </div>
         <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
           <div style="font-size:12px;color:var(--text-muted);font-weight:700;">🎯 Target CPA Khuyên Dùng</div>
-          <div style="font-size:18px;font-weight:800;color:var(--accent);">$${u.target_cpa}</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-blue);">$${u.target_cpa}</div>
         </div>
         <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
           <div style="font-size:12px;color:var(--text-muted);font-weight:700;">🚀 Target ROAS Khuyên Dùng</div>
-          <div style="font-size:18px;font-weight:800;color:var(--success);">${u.target_roas}%</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-green);">${u.target_roas}%</div>
         </div>
         <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
           <div style="font-size:12px;color:var(--text-muted);font-weight:700;">🛡️ Trần Max CPC An Toàn</div>
           <div style="font-size:18px;font-weight:800;color:var(--text-bold);">$${u.max_safe_cpc}</div>
-        </div>
-        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
-          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">📈 Kỳ vọng Clicks &amp; Đơn/Ngày</div>
-          <div style="font-size:16px;font-weight:800;color:var(--text-bold);">~${u.est_daily_clicks} clicks &rarr; ${u.est_daily_orders} đơn</div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:14px;">
@@ -4931,7 +4924,7 @@ async function runCampaignBlueprintBuilder(btnEl) {
           <span style="font-size:14px;font-weight:800;color:var(--text-bold);">🤖 Google Ads Script 2026: Tự Động Quét &amp; Khóa Placement Rác PMax / GDN (Dán vào Tools &rarr; Bulk actions &rarr; Scripts):</span>
           <button class="btn-sub" onclick="copyBlueprintScript(this)" style="font-size:12px;">📋 Copy Google Ads Script</button>
         </div>
-        <pre style="margin:0;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-body);font-size:12px;max-height:190px;overflow:auto;">${esc(d.pmax_exclusion_script)}</pre>
+        <pre style="margin:0;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);color:var(--text-body);font-size:12px;max-height:190px;overflow:auto;">${esc(d.exclusion_script)}</pre>
       </div>
     `;
     showToast("✅ Đã thiết kế kiến trúc 4 giai đoạn & xuất Google Ads Script chặn Placement rác!");
