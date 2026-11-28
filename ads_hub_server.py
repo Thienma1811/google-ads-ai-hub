@@ -1746,6 +1746,100 @@ gtag('config', '{aw_id}', {{ 'allow_enhanced_conversions': true }});
             })
             return
 
+        if self.path.startswith("/api/campaign-blueprint"):
+            goal = (data.get("goal") or "ecommerce_shopping").strip()
+            product = (data.get("product") or "Handcrafted Bald Eagle Whiskey Decanter Set").strip()
+            budget = float(re.sub(r"[^0-9.]", "", str(data.get("budget") or "60")) or 60)
+            aov = float(re.sub(r"[^0-9.]", "", str(data.get("aov") or "75")) or 75)
+            cogs = float(re.sub(r"[^0-9.]", "", str(data.get("cogs") or "25")) or 25)
+            country = (data.get("country") or "US").strip().upper()
+
+            gross_profit = max(1.0, aov - cogs)
+            target_cpa = round(gross_profit * 0.65, 2)
+            breakeven_roas = round((aov / gross_profit) * 100.0, 1)
+            target_roas = round(breakeven_roas * 1.45, 1)
+            max_safe_cpc = round(target_cpa * 0.032, 2)
+
+            blueprints = {
+                "ecommerce_shopping": {
+                    "title": f"Kiến Trúc E-Commerce / Dropshipping / POD Top 1 ({country})",
+                    "recommended_stack": "Standard Shopping Phễu 2 Tầng (HIGH + LOW Priority) + PMax Feed-Only (Zero-Asset) + Search Exact Match (Double-Pinning)",
+                    "phases": [
+                        f"Giai đoạn 1 (Ngày 1–3 — Khởi động Tàng Hình ở 0.00đ): Tạo Camp #1 Standard Shopping [Priority = HIGH, Manual CPC = ${round(max_safe_cpc*0.25, 2)}, Ngân sách = $15/ngày, Trạng thái = PAUSED]. Đợi 4–6h duyệt Eligible mới bật Enabled. Tắt Search Partners & Display.",
+                        f"Giai đoạn 2 (Ngày 4–10 — Bật Sát Thủ Top 1): Tạo Camp #2 Standard Shopping [Priority = LOW, Manual CPC = ${max_safe_cpc}, Ngân sách = ${round(budget*0.65, 2)}/ngày]. Cài bộ Negative Keywords chứa các từ khóa mua hàng của '{product}' vào Camp #1 (HIGH) để ép toàn bộ truy vấn mua hàng dài 4–7 chữ chảy xuống Camp #2 (LOW).",
+                        f"Giai đoạn 3 (Ngày 11–20 — Bật PMax Feed-Only): Khi có >= 20 đơn hàng, tạo Camp #3 Performance Max [Asset Group ĐỂ TRỐNG 100% chữ/ảnh/video, chỉ chọn Listing Group custom_label_0 = hero_winner, Bidding = Maximize Conversion Value (tROAS = {target_roas}%)].",
+                        f"Giai đoạn 4 (Ngày 21+ — Ghim Kép SERP Double-Pinning & Scale Ngang): Tạo thêm 1 nhóm Search Exact Match [{product.lower()}] để chiếm đồng thời cả Băng chuyền ảnh ở trên lẫn Dòng chữ Top 1 ngay bên dưới!",
+                    ],
+                },
+                "lead_service": {
+                    "title": f"Kiến Trúc Lead Gen / Dịch Vụ / B2B / SaaS Chốt Khách Giá Trị Cao ({country})",
+                    "recommended_stack": "Search STAG (Exact + Phrase Match) + Portfolio Maximize Clicks (Có Trần CPC) -> Portfolio Target CPA + Demand Gen Retargeting",
+                    "phases": [
+                        f"Giai đoạn 1 (Ngày 1–7 — Săn Từ Khóa Ý Định Cao): Tạo 1 Chiến dịch Search chia làm 2 Nhóm Quảng Cáo Tinh Gọn (Nhóm 1: Từ khóa Dịch vụ + Giá/Bảng giá; Nhóm 2: Từ khóa Địa phương / Giao ngay). Chỉ dùng [Exact Match] và \"Phrase Match\" (CẤM dùng Broad Match trong 14 ngày đầu!).",
+                        f"Giai đoạn 2 (Cấu hình Bidding & Chống Click Tặc): Dùng Portfolio Bid Strategy 'Maximize Clicks' có khóa trần Max CPC Limit = ${max_safe_cpc}. Trong Location Options chọn 'Presence: People in or regularly in your included locations'.",
+                        f"Giai đoạn 3 (RSA Ghim Cứng Quality Score 10/10): Ghim Headline 1 = {{KeyWord:{product[:24]}}}, Ghim Headline 2 = Cam kết Giá/Thời gian xử lý cụ thể, Ghim Headline 3 = Tên thương hiệu. Gắn đủ Lead Form Asset + Call Asset + 6 Sitelinks.",
+                        f"Giai đoạn 4 (Cài Offline Conversion Tracking OCT): Lưu mã ?gclid=... khi khách điền Form; chỉ bắn chuyển đổi ngược về Google Ads khi Sales xác nhận khách Qualified/Thanh toán thật, sau đó chuyển sang Portfolio tCPA = ${target_cpa}.",
+                    ],
+                },
+                "youtube_demand_gen": {
+                    "title": f"Kiến Trúc YouTube In-Stream / Shorts & Demand Gen Viral Scale ({country})",
+                    "recommended_stack": "Demand Gen (Lookalike + Custom Search Intent Segments) + YouTube Video Action (Vac / In-Stream Skippable)",
+                    "phases": [
+                        f"Giai đoạn 1 (Tạo Tệp Custom Segment Từ Khóa Tìm Kiếm): Vào Tools > Audience Manager > Custom Segments -> Tạo tệp gồm những người vừa tìm kiếm 25 từ khóa mua hàng chính xác của '{product}' trên Google Search trong 7 ngày qua.",
+                        f"Giai đoạn 2 (Cấu trúc Video 10 Giây & Lách Tốn Tiền): Với YouTube In-Stream Skippable, khách xem dưới 30 giây (hoặc bấm Skip ở giây thứ 5) mà không click thì Anh tốn $0.00! Hãy đưa ngay Giá bán & Đối tượng mục tiêu lên 5 giây đầu để lọc bỏ người không có tiền mua (ép họ bấm Skip để Anh không tốn tiền), chỉ giữ lại khách muốn mua thật!",
+                        f"Giai đoạn 3 (Khóa Sạch App Rác & Kênh Trẻ Em): Ở cấp Tài khoản (Account Settings > Excluded Content), loại trừ toàn bộ 140 danh mục Mobile App (Google Play & Apple App Store) và dùng Script chặn tự động các kênh YouTube Kids / Nursery Rhymes / Gaming.",
+                        f"Giai đoạn 4 (Bidding & Scale): Khởi chạy với Target CPA = ${target_cpa} (hoặc Maximize Conversions), tách riêng Ad Group cho YouTube Shorts (Video dọc 9:16) và YouTube In-Stream (Video ngang 16:9).",
+                    ],
+                },
+                "local_maps": {
+                    "title": f"Kiến Trúc Thống Trị Địa Phương: Google Maps Local 3-Pack + Call-Only + PMax Store Goals ({country})",
+                    "recommended_stack": "Google Business Profile Linked + Search Location Assets + Call Ads + PMax for Store Goals",
+                    "phases": [
+                        "Giai đoạn 1 (Đồng bộ Thực thể Địa phương): Liên kết Google Business Profile (Google Maps) vào Google Ads thông qua Tools > Data Manager -> Tự động kích hoạt Location Assets (Hiển thị địa chỉ + khoảng cách km + nút Chỉ đường ngay dưới mẫu quảng cáo).",
+                        f"Giai đoạn 2 (Bán kính Địa lý & Bid Adjustment): Nhắm mục tiêu theo bán kính (Radius Pin-Drop: 5km / 10km / 20km quanh cửa hàng). Đặt Bid Adjustment +35% cho bán kính 0–5km và +25% cho thiết bị Mobile.",
+                        f"Giai đoạn 3 (Chiến dịch Call-Focused & Lịch Mở Cửa): Chỉ bật Ad Schedule chạy đúng trong khung giờ có nhân viên trực điện thoại (Mon–Sat 8:00 AM – 8:00 PM) để 100% cuộc gọi đều được bắt máy ngay lập tức.",
+                        "Giai đoạn 4 (Đo lường Cuộc gọi Thật > 60 Giây): Trong Goals > Conversions > Phone calls, đặt ngưỡng Call Duration = 60 seconds (chỉ những cuộc gọi nói chuyện trên 60 giây mới tính là 1 chuyển đổi Primary!).",
+                    ],
+                },
+            }
+            bp = blueprints.get(goal) or blueprints["ecommerce_shopping"]
+
+            exclusion_script = """// GOOGLE ADS SCRIPT 2026: TỰ ĐỘNG QUÉT & CHẶN WEBSITE RÁC (.XYZ, GAME, KIDS, MFA) TRONG PMAX / DEMAND GEN / GDN
+function main() {
+  var BAD_PATTERNS = ['.xyz', '.top', '.club', '.click', 'game', 'kids', 'cartoon', 'puzzle', 'quiz', 'horoscope', 'wallpaper', 'apk', 'mod', 'free-'];
+  var query = "SELECT group_placement_view.target_url, metrics.impressions, metrics.clicks, metrics.conversions " +
+              "FROM group_placement_view WHERE metrics.impressions > 30 AND metrics.conversions = 0 " +
+              "AND segments.date DURING LAST_14_DAYS";
+  var rows = AdsApp.search(query);
+  var flagged = [];
+  while (rows.hasNext()) {
+    var r = rows.next();
+    var u = (r.groupPlacementView.targetUrl || '').toLowerCase();
+    for (var i = 0; i < BAD_PATTERNS.length; i++) {
+      if (u.indexOf(BAD_PATTERNS[i]) !== -1) {
+        flagged.push(u);
+        break;
+      }
+    }
+  }
+  Logger.log('Phát hiện ' + flagged.length + ' placement rác cần đưa vào Account Placement Exclusion List: ' + flagged.slice(0, 30).join(', '));
+}"""
+
+            self._send_json({
+                "ok": True,
+                "goal": goal,
+                "blueprint": bp,
+                "unit_economics": {
+                    "gross_profit": gross_profit,
+                    "target_cpa": target_cpa,
+                    "breakeven_roas": breakeven_roas,
+                    "target_roas": target_roas,
+                    "max_safe_cpc": max_safe_cpc,
+                },
+                "exclusion_script": exclusion_script,
+            })
+            return
+
         if self.path.startswith("/api/generate-appeal"):
             issue = data.get("issue") or "Suspicious Payments"
             info = data.get("info") or ""

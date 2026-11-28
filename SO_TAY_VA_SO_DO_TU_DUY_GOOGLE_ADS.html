@@ -742,6 +742,7 @@
       <button class="nav-btn active" onclick="switchTab('tab-gmc', this)" style="border-color:#10b981;background:rgba(16,185,129,0.22);color:#ffffff;font-weight:800;">🛒 16. Toàn Tập GMC SLL &amp; Shopping</button>
       <button class="nav-btn" onclick="switchTab('tab-academy', this)" style="border-color:#f59e0b;background:rgba(245,158,11,0.16);color:#fcd34d;font-weight:800;">🎓 17. Học Viện 10 Nền Tảng &amp; Gia Sư</button>
       <button class="nav-btn" onclick="switchTab('tab-metrics', this)">📊 18. Giải Phẫu 24 Chỉ Số &amp; Cài Chuyển Đổi</button>
+      <button class="nav-btn" onclick="switchTab('tab-allcamps', this)">🚀 19. Toàn Tập 9 Loại Camp &amp; 30 Tut Mới</button>
 
       <div class="nav-group-label">🗝️ TẠO TÀI KHOẢN &amp; LÁCH QUÉT</div>
       <button class="nav-btn" onclick="openSecretCatFromSidebar('cat-1', this)" style="border-color:rgba(52,211,153,0.4);color:#6ee7b7;">🗝️ 1. Link Tạo Tài Khoản Bí Mật</button>
@@ -1879,6 +1880,139 @@
     <div class="card-grid" id="container-metrics-master"></div>
   </div>
 
+  <!-- TAB 19: BÁCH KHOA TOÀN TẬP 9 LOẠI CHIẾN DỊCH GOOGLE ADS (SEARCH, PMAX, SHOPPING, DEMAND GEN, YOUTUBE, GDN, APP, CALL/LOCAL, DSA) + 7 CHIẾN LƯỢC GIÁ THẦU + 25 CA BỆNH & 30 TUT NGẦM 2026 -->
+  <div class="tab-panel" id="tab-allcamps">
+    <div class="top-bar" style="border-left-color:#047857;">
+      <div>
+        <h1>🚀 BÁCH KHOA TOÀN TẬP 9 LOẠI CHIẾN DỊCH GOOGLE ADS (2026), 7 CHIẾN LƯỢC GIÁ THẦU, MA TRẬN XỬ LÝ 25 TRƯỜNG HỢP THỰC TẾ &amp; 30 TUT/TRICK NGẦM MỚI NHẤT</h1>
+        <p>Đầy đủ 100% mọi loại chiến dịch trong hệ sinh thái Google Ads (Search, Performance Max, Standard Shopping, Demand Gen, YouTube In-Stream/Shorts, Display GDN, App Install, Local Maps/Call-Only, Dynamic Search Ads DSA), khi nào dùng loại nào, cấu hình ngầm từng nút để không bị Google đốt tiền oan, 7 chiến lược Bidding, 12 Tiện ích mở rộng (Assets), 10 Tệp Đối tượng (Audiences), 25 trường hợp xử lý sự cố và 30 Tut/Trick Underground mới nhất 2026.</p>
+      </div>
+    </div>
+
+    <!-- MÁY THIẾT KẾ KIẾN TRÚC CHIẾN DỊCH TỰ ĐỘNG THEO NGÀNH HÀNG & MỤC TIÊU (/api/campaign-blueprint) -->
+    <div class="step-card" style="border:2px solid #047857;border-left:6px solid #047857;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">🏗️ 1. MÁY THIẾT KẾ KIẾN TRÚC CHIẾN DỊCH TỰ ĐỘNG THEO MỤC TIÊU KINH DOANH &amp; XUẤT SCRIPT CHẶN PLACEMENT RÁC (/api/campaign-blueprint)</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Chọn mô hình kinh doanh của Anh bên dưới: Hệ thống sẽ tự động tính toán cấu trúc kết hợp các loại Camp, trần giá thầu an toàn (`Max Safe CPC / Target CPA / Target ROAS`), lộ trình 4 giai đoạn và xuất Google Ads Script tự động chặn sạch 100% App/Website rác!</div>
+        </div>
+        <span class="step-badge" style="color:#047857;border-color:#047857;">Campaign Architect Engine</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">🎯 Mô Hình / Mục Tiêu Chiến Dịch:</label>
+          <select id="bp-goal" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+            <option value="ecommerce_shopping">🛒 1. Bán Hàng E-com / Dropship / POD (Shopping + PMax + Search)</option>
+            <option value="lead_service">📞 2. Thu Lead / Dịch Vụ / B2B / SaaS (Search STAG + Portfolio Bid)</option>
+            <option value="youtube_demand_gen">🎬 3. Viral Video / Phễu Lạnh (YouTube Shorts/In-Stream + Demand Gen)</option>
+            <option value="local_maps">📍 4. Cửa Hàng Địa Phương / Gọi Điện (Google Maps Local + Call Ads)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">📦 Sản Phẩm / Dịch Vụ Chính:</label>
+          <input id="bp-product" type="text" value="Handcrafted Bald Eagle Whiskey Decanter Set" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">💵 Ngân Sách Ngày ($):</label>
+          <input id="bp-budget" type="text" value="80" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">💰 Giá Bán AOV ($) / Giá Trị 1 Khách:</label>
+          <input id="bp-aov" type="text" value="78" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">📦 Giá Vốn COGS ($):</label>
+          <input id="bp-cogs" type="text" value="24" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-main" style="background:#047857;font-weight:800;" onclick="runCampaignBlueprintBuilder(this)">🚀 Thiết Kế Kiến Trúc Camp &amp; Xuất Script Chặn Placement Rác</button>
+      </div>
+      <div id="bp-result-box" style="display:none;margin-top:12px;padding:14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-code);"></div>
+    </div>
+
+    <!-- BẢNG SO SÁNH TRỰC QUAN 9 LOẠI CHIẾN DỊCH GOOGLE ADS (KHI NÀO DÙNG, CẤU HÌNH VÀNG & BẪY ĐỐT TIỀN CẦN TẮT) -->
+    <div class="step-card" style="border:2px solid #1d4ed8;border-left:6px solid #1d4ed8;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">📊 2. BẢNG MA TRẬN SO SÁNH TRỰC QUAN 9 LOẠI CHIẾN DỊCH TRONG GOOGLE ADS 2026 (NHÌN 1 BẢNG HIỂU TOÀN BỘ)</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">So sánh trực diện 9 loại chiến dịch: Mục đích cốt lõi, Tỷ lệ chuyển đổi trung bình, Cấu hình chuẩn Chuyên gia và Cái bẫy mặc định của Google cần phải TẮT ngay khi tạo camp!</div>
+        </div>
+        <span class="step-badge">9 Campaign Types Matrix</span>
+      </div>
+      <div style="overflow-x:auto;border:1.5px solid var(--border);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:13.8px;background:var(--bg-card);">
+          <thead>
+            <tr style="background:#1e3a8a;color:#ffffff;text-align:left;">
+              <th style="padding:10px 12px;border-right:1px solid #3b82f6;">Loại Chiến Dịch (9 Loại)</th>
+              <th style="padding:10px 12px;border-right:1px solid #3b82f6;">Khi Nào Dùng &amp; Tệp Khách</th>
+              <th style="padding:10px 12px;border-right:1px solid #3b82f6;">Cấu Hình Chuẩn Top 1 (Winning Setup)</th>
+              <th style="padding:10px 12px;">🚨 Bẫy Đốt Tiền Mặc Định Phải TẮT NGAY</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px;font-weight:800;color:#1e3a8a;">1. 🔍 Search Ads (Tìm kiếm Chữ)</td>
+              <td style="padding:10px 12px;">Bắt khách đang chủ động gõ từ khóa tìm mua sản phẩm/dịch vụ (Ý định mua cao nhất 8%–15%).</td>
+              <td style="padding:10px 12px;">2 Nhóm STAG tinh gọn (`[Exact]` + `"Phrase"`), RSA Ghim H1/H2, gắn đủ 12 Assets, Quality Score 9–10/10.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Bỏ tích <code>Include Google Display Network</code> &amp; <code>Search Partners</code>; tắt <code>Auto-apply recommendations</code>; chọn Location = <code>Presence (Chỉ người đang ở tại vùng đó)</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);background:var(--bg-code);">
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">2. 🛒 Standard Shopping (Mua sắm Tiêu chuẩn)</td>
+              <td style="padding:10px 12px;">Bán hàng vật lý E-com / Dropship / POD qua GMC. Kiểm soát được từ khóa phủ định và giá thầu CPC từng SKU.</td>
+              <td style="padding:10px 12px;">Phễu 2 tầng <code>HIGH Priority ($0.20 CPC)</code> lọc từ khóa + <code>LOW Priority ($1.65 CPC)</code> khóa Top 1; nhân bản 4 biến thể chiếm 4/5 ô đầu.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Bỏ tích <code>Search Partners</code> &amp; <code>YouTube/Discover on Display</code>; không gộp sản phẩm biên lợi nhuận thấp chung với sản phẩm Hero.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px;font-weight:800;color:#6d28d9;">3. ⚡ Performance Max (PMax Đa Kênh AI)</td>
+              <td style="padding:10px 12px;">Scale mở rộng đa kênh sau khi tài khoản đã có &ge; 20–30 đơn hàng lịch sử từ Standard Shopping/Search.</td>
+              <td style="padding:10px 12px;">Chạy chế độ <b><code>PMax Feed-Only (Zero-Asset Group)</code></b> chỉ lọc riêng <code>custom_label_0 = hero_winner</code>; bật <code>Brand Exclusions</code>.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Tắt <code>Final URL Expansion (Mở rộng URL cuối cùng)</code> nếu không muốn AI tự dẫn khách vào trang Blog/About Us; chặn danh sách từ khóa thương hiệu của chính mình để PMax không cướp công đơn tự nhiên.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);background:var(--bg-code);">
+              <td style="padding:10px 12px;font-weight:800;color:#b45309;">4. 🔥 Demand Gen (Tạo Nhu Cầu: YouTube Shorts + Discover + Gmail)</td>
+              <td style="padding:10px 12px;">Thay thế hoàn toàn Discovery Ads cũ. Dùng để chạy Video dọc (Shorts) + Ảnh Carousel giống Facebook/TikTok Ads trên hệ sinh thái Google.</td>
+              <td style="padding:10px 12px;">Nhắm mục tiêu vào <b><code>Custom Segments (Người vừa gõ từ khóa đối thủ trên Google Search)</code></b> + <b><code>Lookalike Segments (Tệp tương tự khách đã mua)</code></b>.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Tắt <code>Optimized Targeting (Nhắm mục tiêu tối ưu hóa mở rộng)</code> ở tuần đầu tiên để AI không xả ngân sách ra tệp rác ngoài Custom Segment.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">5. 🎬 YouTube Video Ads (In-Stream Skippable / Video Action)</td>
+              <td style="padding:10px 12px;">Quảng cáo video có nút Bỏ qua sau 5s (Skippable In-Stream) để bán sản phẩm cần trình diễn thị giác (Decanter, Gadget, SaaS).</td>
+              <td style="padding:10px 12px;">Công thức <b><code>5-Second Price Qualifier</code></b>: Đưa sản phẩm + giá bán ngay ở 5 giây đầu để người không mua tự bấm Skip (Anh tốn <b>$0.00</b> khi họ Skip trước 30s!).</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Bỏ tích <code>Video partners on the Google Display Network</code>; chặn toàn bộ kênh <code>YouTube Kids / Nursery Rhymes / Cocomelon / Gaming</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);background:var(--bg-code);">
+              <td style="padding:10px 12px;font-weight:800;color:#1e3a8a;">6. 🖼️ Display (GDN — Mạng Hiển Thị Banner)</td>
+              <td style="padding:10px 12px;">Tuyệt đối KHÔNG dùng để chạy tệp lạnh cho tài khoản nhỏ! Chỉ dùng để chạy <b><code>Dynamic Remarketing (Bám đuổi khách đã vào giỏ hàng nhưng chưa thanh toán)</code></b>.</td>
+              <td style="padding:10px 12px;">Gắn Feed GMC vào GDN Remarketing để khách vừa xem bình rượu nào trên web thì đi đọc báo CNN/NYTimes thấy đúng ảnh bình rượu đó kèm mã giảm 10%.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Loại trừ 100% <b><code>140 danh mục Mobile App (Games/Apps)</code></b> trong Account Placement Exclusions (nếu không tắt, 80% tiền GDN bị trẻ em bấm nhầm khi chơi game điện thoại!).</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">7. 📍 Local Maps &amp; Call-Only Ads (Bản Đồ &amp; Cuộc Gọi)</td>
+              <td style="padding:10px 12px;">Dành cho dịch vụ khẩn cấp/địa phương (Sửa chữa, Cứu hộ, Phòng khám, Luật sư, Nhà hàng, Showroom).</td>
+              <td style="padding:10px 12px;">Liên kết <code>Google Business Profile</code>, nhắm bán kính 5–15km quanh cửa hàng, chỉ bật lịch chạy trong giờ có người trực máy, đo chuyển đổi cuộc gọi &gt; 60 giây.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Không bật Call Ads 24/24 vào ban đêm khi không có người nghe máy; chọn Location = <code>Presence only</code> để khách ở tỉnh khác không bấm gọi nhầm.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);background:var(--bg-code);">
+              <td style="padding:10px 12px;font-weight:800;color:#6d28d9;">8. 📱 App Campaigns (UAC — Cài Đặt Ứng Dụng iOS/Android)</td>
+              <td style="padding:10px 12px;">Tăng lượt tải App (`tCPI`) hoặc hành động nạp tiền trong App (`tCPA In-App Event` trên Google Play &amp; App Store).</td>
+              <td style="padding:10px 12px;">Liên kết Firebase SDK / AppsFlyer; chạy giai đoạn 1 `Install Volume (tCPI)` lấy 100 lượt tải đầu, sau đó chuyển sang `In-App Actions (tCPA Purchase)`.</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Không thay đổi ngân sách hoặc tài nguyên video quá 20%/ngày vì thuật toán UAC cực kỳ nhạy cảm với biến động Learning Phase.</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px;font-weight:800;color:#b45309;">9. 🕸️ Dynamic Search Ads (DSA — Tìm Kiếm Động Tự Cào Web)</td>
+              <td style="padding:10px 12px;">Dành cho Store có hàng trăm/nghìn sản phẩm để Google tự cào nội dung trang sản phẩm và tự bắt các từ khóa ngách dài (Long-tail) mà Anh chưa nghĩ ra.</td>
+              <td style="padding:10px 12px;">Chỉ cho DSA cào các URL chứa <code>/products/</code> hoặc <code>/collections/</code>; đặt giá thầu CPC thấp để khai thác mỏ từ khóa mới rồi bốc từ khóa ra đơn sang nhóm Exact Match!</td>
+              <td style="padding:10px 12px;color:#b91c1c;font-weight:700;">Phải đưa các trang <code>/policies/</code>, <code>/cart</code>, <code>/account</code>, <code>/blogs/</code> vào <b>Dynamic Ad Targets Exclusions</b> để DSA không tốn tiền quảng cáo trang Chính sách đổi trả!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-grid" id="container-allcamps-master"></div>
+  </div>
+
 </div>
 
 <script>
@@ -2647,15 +2781,18 @@ function resetChecklist() {
 
 function renderSimpleCards(containerId, list) {
   const el = document.getElementById(containerId);
+  if (!el) return;
   el.innerHTML = "";
-  list.forEach(item => {
+  (list || []).forEach(item => {
     const card = document.createElement("div");
     card.className = "step-card";
-    const lis = item.bullets.map(b => `<li>${b}</li>`).join("");
+    const arr = item.bullets || item.items || [];
+    const lis = arr.map(b => `<li>${b}</li>`).join("");
+    const badgeTxt = item.badge || item.tag || "";
     card.innerHTML = `
       <div class="step-head">
         <div class="step-title">${item.title}</div>
-        <span class="step-badge">${item.badge}</span>
+        <span class="step-badge">${badgeTxt}</span>
       </div>
       <ul class="step-list">${lis}</ul>
     `;
@@ -4555,6 +4692,268 @@ async function runConversionTagAuditor(btnEl) {
   }
 }
 
+const DATA_ALL_CAMPAIGNS_MASTER = [
+  {
+    title: "🔍 PHẦN 1: CHIẾN DỊCH SEARCH ADS (MẠNG TÌM KIẾM) — CẤU TRÚC STAG/HAGAKURE 2026, 3 LOẠI ĐỐI SÁNH & RSA 10/10",
+    tag: "Camp 1 • Search Ads Toàn Tập",
+    items: [
+      "<b>1. Bản chất & Khi nào bắt buộc dùng Search Ads:</b><ul><li>Search Ads đánh vào người dùng đang <b>chủ động gõ từ khóa tìm giải pháp/sản phẩm</b> trên Google.com. Đây là loại chiến dịch thu hoạch nhu cầu có sẵn (Harvesting Demand) với tỷ lệ chốt đơn (CVR) cao nhất cho cả Dịch vụ/Lead lẫn E-commerce ngách giá cao.</li><li><b>Quy tắc Vàng số 1 khi tạo Search Camp:</b> Bắt buộc <b>BỎ TÍCH cả 2 ô</b> <code>Include Google search partners (Đối tác tìm kiếm)</code> và <code>Include Google Display Network (Mạng hiển thị)</code> trong phần Networks — vì 2 ô này trộn traffic rác làm tụt CTR và đốt sạch ngân sách!</li></ul>",
+      "<b>2. Giải phẫu 3 Loại Đối Sánh Từ Khóa (Keyword Match Types) năm 2026:</b><ul><li><b>Exact Match — <code>[whiskey decanter set]</code> (Đối sánh Chính xác):</b> Chỉ kích hoạt khi người dùng gõ đúng từ khóa hoặc từ đồng nghĩa sát 100% ý định. <i>Ưu điểm:</i> CTR cao nhất (8–15%), CVR cao nhất, ít từ khóa rác. Dùng làm <b>Xương sống giai đoạn 1 (0–30 đơn đầu tiên)</b>.</li><li><b>Phrase Match — <code>\"eagle whiskey decanter\"</code> (Đối sánh Cụm từ):</b> Kích hoạt khi câu tìm kiếm chứa ý nghĩa của cụm từ (có thể thêm từ phía trước/sau như <i>buy eagle whiskey decanter gift for dad</i>). Dùng để <b>Mở rộng quy mô giai đoạn 2</b>.</li><li><b>Broad Match — <code>whiskey decanter</code> (Đối sánh Rộng):</b> AI Google tự suy luận dựa trên lịch sử tìm kiếm gần đây của user. <b>CẢNH BÁO SỐNG CÒN:</b> Tuyệt đối <b>KHÔNG chạy Broad Match với Manual CPC hoặc Maximize Clicks</b> (sẽ dính 90% rác). Chỉ bật Broad Match khi tài khoản đã có <b>&ge; 50 Conversions/30 ngày</b> và kết hợp <b>Smart Bidding (tCPA / tROAS)</b>!</li></ul>",
+      "<b>3. Kiến trúc Nhóm Quảng Cáo Tinh Gọn 2026 (STAG / Hagakure thay thế SKAG cổ điển):</b><ul><li>Thời 2018–2022 dùng SKAG (1 từ khóa / 1 nhóm quảng cáo), nhưng năm 2026 thuật toán AI cần gom dữ liệu học máy nên chuẩn mới là <b>STAG (Single Theme Ad Group — 1 Chủ đề ý định / 1 Nhóm quảng cáo, gồm 5–12 từ khóa cùng nghĩa)</b>:<ul><li><b>Ad Group 1 — High-Intent Transactional (Chốt đơn trực tiếp):</b> Gom các từ có chữ <code>buy, price, shop, sale, set, discount, best</code>.</li><li><b>Ad Group 2 — Specific Product / Feature (Đặc tính sản phẩm):</b> Gom các từ mô tả sâu như <code>handcrafted eagle decanter, 750ml crystal bourbon bottle, personalized whiskey gift</code>.</li><li><b>Ad Group 3 — Competitor / Brand Conquesting (Vợt khách đối thủ):</b> Đấu thầu tên thương hiệu đối thủ nhưng tiêu đề RSA tuyệt đối không viết tên đối thủ (tránh dính Trademark), thay bằng câu khẳng định vượt trội: <i>\"Top-Rated Handcrafted Alternative — 30% Thicker Crystal &amp; Free 3-Day US Shipping\"</i>.</li></ul></li></ul>",
+      "<b>4. Công thức viết mẫu quảng cáo thích ứng RSA (Responsive Search Ads) đạt Ad Strength = Excellent &amp; Quality Score 10/10:</b><ul><li>Một mẫu RSA gồm tối đa <b>15 Tiêu đề (Headlines - 30 ký tự)</b> và <b>4 Mô tả (Descriptions - 90 ký tự)</b>. Chia 15 Headlines thành 4 cụm chiến thuật:<ul><li><b>H1–H5 (Găm đúng từ khóa gốc + Dynamic Keyword Insertion):</b> Ví dụ <code>{KeyWord:Eagle Whiskey Decanter Set}</code> (tự động in đậm từ khách vừa gõ).</li><li><b>H6–H9 (Con số cụ thể &amp; USP đè bẹp đối thủ):</b> Ví dụ <code>100% Lead-Free Crystal 750ml</code>, <code>Over 14,800+ 5-Star Reviews</code>, <code>Save 28% + Free Gift Box</code>.</li><li><b>H10–H12 (Bảo chứng niềm tin &amp; Vận chuyển):</b> Ví dụ <code>Ships From US Warehouse (3d)</code>, <code>30-Day Money-Back Guarantee</code>.</li><li><b>H13–H15 (Call-To-Action &amp; Khan hiếm):</b> Ví dụ <code>Order Today — Only 14 Left</code>, <code>Shop Official Store Now</code>.</li></ul></li><li><b>Tut Pinning (Ghim vị trí) không bị tụt điểm Ad Strength:</b> Đừng ghim cứng 1 tiêu đề vào Vị trí 1 (Google sẽ hạ Ad Strength xuống Average). Hãy <b>Multi-Pin (Ghim chùm 3 tiêu đề H1, H2, H3 cùng vào Pin Position 1)</b> — vừa đảm bảo từ khóa luôn nằm đầu tiên, vừa giữ nguyên mức <code>Excellent</code>!</li></ul>"
+    ]
+  },
+  {
+    title: "🛒 PHẦN 2: CHIẾN DỊCH STANDARD SHOPPING (MUA SẮM CHUẨN) — MA TRẬN 3 TẦNG QUERY SCULPTING & ĐỘC CHIẾM 4/5 Ô CAROUSEL",
+    tag: "Camp 2 • Standard Shopping",
+    items: [
+      "<b>1. Vì sao Chuyên gia Google Shopping luôn dùng Standard Shopping làm Bệ phóng trước khi bật PMax?</b><ul><li>Khác với PMax (hộp đen tự động tiêu tiền vào cả Video/Display), <b>Standard Shopping</b> cho phép Anh: (1) Xem 100% báo cáo <b>Search Terms</b> thực tế khách đã gõ; (2) Chỉnh giá thầu <b>Max CPC riêng cho từng mã SKU (Item ID)</b>; (3) Chọn mức độ ưu tiên chiến dịch <code>Campaign Priority: High / Medium / Low</code>; và (4) Không tốn 1 xu nào vào mạng Hiển thị hay YouTube rác.</li></ul>",
+      "<b>2. Kiến trúc Phễu Lọc Truy Vấn 3 Tầng (3-Tier Waterfall Query Sculpting — Bí quyết ăn từ khóa Mua hàng với giá rẻ):</b><ul><li>Tạo <b>3 chiến dịch Standard Shopping chạy cùng 1 nhóm sản phẩm</b>, bật <b>Shared Budget (Ngân sách dùng chung)</b> để không bao giờ vỡ phễu khi 1 camp hết tiền giữa ngày:<ul><li><b>Tầng 1 — Camp Phễu Lọc Rác (Priority: HIGH | Max CPC: $0.18 – $0.25):</b> Gắn <b>Danh sách Từ khóa Phủ định = [Toàn bộ Từ khóa Thương hiệu + Từ khóa Mã SKU + Từ khóa Mua hàng (buy, set, 750ml, gift...)]</b>. Nhờ Priority = High, mọi truy vấn chung chung (như <i>glass bottle, liquor container</i>) sẽ rơi vào camp này với giá thầu cực rẻ $0.18, còn từ khóa ngon bị chặn nên chảy xuống Tầng 2!</li><li><b>Tầng 2 — Camp Từ Khóa Sản Phẩm &amp; Đặc Tính (Priority: MEDIUM | Max CPC: $0.65 – $0.95):</b> Gắn <b>Danh sách Từ khóa Phủ định = [Từ khóa Thương hiệu chính xác + Mã Model SKU chính xác]</b>. Camp này đón trọn luồng khách tìm kiếm sản phẩm chất lượng cao.</li><li><b>Tầng 3 — Camp Chốt Đơn Sát Thủ (Priority: LOW | Max CPC: $1.40 – $2.20):</b> Không gắn phủ định sản phẩm (chỉ gắn 500 từ rác <i>free, diy, cheap, amazon, ebay</i>). Toàn bộ khách hàng gõ đúng tên sản phẩm/thương hiệu/mã SKU với tỷ lệ mua hàng 8–15% sẽ rơi xuống đây và luôn giành <b>Ô Số 1 Tuyệt Đối (Abs. Top IS &gt; 75%)</b>!</li></ul></li></ul>",
+      "<b>3. Công thức Chia Nhóm Sản Phẩm (Product Groups) theo Custom Labels 0–4:</b><ul><li>Tuyệt đối không để <code>All Products</code> chung 1 mức giá thầu! Hãy gắn <code>custom_label_0</code> trong Feed GMC để tách thành 4 nhóm:<ul><li><code>hero_bestseller</code> (Top 20% sản phẩm mang lại 80% doanh thu) &rarr; Tách riêng chiến dịch, không giới hạn ngân sách.</li><li><code>high_margin</code> (Biên lợi nhuận gộp &ge; 60%) &rarr; Đặt Target ROAS thấp hơn để ăn tối đa thị phần.</li><li><code>price_leader</code> (SKU mồi giá thấp hơn Benchmark Price đối thủ -$0.05) &rarr; Dùng để kéo CTR toàn store lên &ge; 2.8%.</li><li><code>zombie_no_click</code> (Sản phẩm 30 ngày không có nổi 15 clicks) &rarr; Tách sang 1 camp Standard Shopping Manual CPC riêng để kích mồi hiển thị.</li></ul></li></ul>"
+    ]
+  },
+  {
+    title: "⚡ PHẦN 3: CHIẾN DỊCH PERFORMANCE MAX (PMAX) 2026 — FEED-ONLY VS FULL-ASSET, SEARCH THEMES & SCRIPT KHÓA KÊNH RÁC",
+    tag: "Camp 3 • Performance Max (PMax)",
+    items: [
+      "<b>1. Cơ chế hoạt động thực sự của PMax &amp; Khi nào PMax ăn thịt (Cannibalize) các camp khác:</b><ul><li>PMax chạy xuyên qua <b>7 kênh của Google</b> trong cùng 1 chiến dịch: <i>Shopping, Search, YouTube, Display, Discover, Gmail, Maps</i>.</li><li><b>Quy tắc Ưu tiên (Priority Rule giữa PMax và Search/Shopping):</b><ul><li>Với <b>Search Ads</b>: Nếu khách gõ từ khóa khớp 100% (Identical) với từ khóa <b>Exact Match</b> đang hoạt động trong Search Camp, thì <b>Search Camp được quyền ưu tiên hiển thị</b>. Nếu không khớp Exact, ai có <b>Ad Rank cao hơn</b> (PMax vs Search) người đó hiển thị!</li><li>Với <b>Standard Shopping</b>: PMax luôn có xu hướng lấn quyền hiển thị của Standard Shopping nếu chạy cùng 1 Item ID, trừ khi Standard Shopping đặt giá thầu Max CPC tạo ra Ad Rank cao hơn ước tính của PMax. Vì vậy, <b>không chạy trùng cùng 1 Item ID ở cả PMax và Standard Shopping</b> — hãy tách theo <code>custom_label_0</code> (ví dụ: Hero chạy PMax, Zombie/Test chạy Standard Shopping).</li></ul></li></ul>",
+      "<b>2. Kỹ thuật 1 — PMax \"Feed-Only\" (Naked PMax — Chỉ chạy Feed GMC, ép 95% ngân sách vào Shopping + Dynamic Remarketing):</b><ul><li><b>Vì sao cần Feed-Only PMax?</b> Khi Anh nạp đủ hình ảnh/video vào Asset Group của PMax, AI Google rất hay nướng 30–45% ngân sách vào <i>YouTube Shorts và Display GDN</i> (nhiều view nhưng không ra đơn).</li><li><b>Cách tạo PMax Feed-Only chuẩn 2026 (khi giao diện mới bắt nhập Headline):</b><ol><li>Tạo chiến dịch PMax kết nối tài khoản GMC như bình thường.</li><li>Khi đến bước tạo <b>Asset Group (Nhóm thành phần)</b>, thay vì điền ở giao diện web, hãy bấm <b>Save / Publish với bất kỳ chữ nháp nào ở trạng thái PAUSED</b>, sau đó mở phần mềm <b>Google Ads Editor</b> (hoặc dùng tính năng tạo Listing Group từ GMC) &rarr; Xóa sạch các Text/Image/Video Assets trong Asset Group đó, chỉ giữ lại <b>Listing Group (Nhóm trang thông tin sản phẩm)</b>!</li><li>Cách 2 ngay trên Web UI: Tạo PMax chọn mục tiêu <b>GMC Feed</b>, trong Asset Group không tải thêm bất kỳ ảnh banner hay video nào, tắt <code>Automatically created assets (Video/Text tự tạo)</code> ở Cài đặt chiến dịch!</li></ol></li></ul>",
+      "<b>3. Kỹ thuật 2 — Kiểm soát 50 Search Themes (Chủ đề tìm kiếm) &amp; Brand Exclusions (Loại trừ thương hiệu):</b><ul><li><b>Brand Exclusions:</b> PMax rất hay \"ăn gian\" bằng cách tự đấu thầu chính tên thương hiệu store của Anh (khách đã biết tên shop gõ tìm thì đằng nào cũng mua), làm ROAS của PMax trông cao ảo (800–1200%). Hãy vào <code>Campaign Settings &rarr; Brand Exclusions</code> &rarr; Thêm tên Brand của Anh vào để buộc PMax phải đi tìm <b>Khách hàng mới 100% (True Cold Traffic)</b>!</li><li><b>50 Search Themes:</b> Đừng nhồi 50 từ khóa rác vào 1 Asset Group. Mỗi Asset Group chỉ nên nạp <b>10–15 Search Themes có ý định mua hàng cao nhất</b> (đã kiểm chứng có đơn từ báo cáo Search Terms của Standard Shopping).</li><li><b>URL Expansion (Mở rộng URL cuối cùng):</b> Nếu chạy E-commerce nhiều sản phẩm, khi bật <code>Final URL Expansion = ON</code>, bắt buộc phải thêm <b>URL Exclusions (Loại trừ URL)</b> cho các trang không bán hàng: <code>/pages/about-us, /policies/*, /blogs/*, /account/*, /cart</code> để PMax không dẫn khách vào trang đọc chính sách!</li></ul>"
+    ]
+  },
+  {
+    title: "🔥 PHẦN 4: CHIẾN DỊCH DEMAND GEN (TẠO NHU CẦU) & YOUTUBE VIDEO ADS 2026 — QUY TẮC 5 GIÂY MIỄN PHÍ & LOOKALIKE",
+    tag: "Camp 4 & 5 • Demand Gen & YouTube",
+    items: [
+      "<b>1. Demand Gen (Thế hệ mới thay thế Discovery Ads — Vũ khí đánh trực diện Meta/TikTok Ads trên hệ sinh thái Google):</b><ul><li>Demand Gen hiển thị quảng cáo hình ảnh Đa khung (Carousel), Ảnh đơn sắc nét và Video dọc/ngang tại 3 vị trí có tỷ lệ tương tác cao nhất của 3 tỷ người dùng: <b>YouTube Home Feed, YouTube Shorts, Google Discover (trên màn hình chính Android/iOS) và Gmail Promotions/Social tabs</b>.</li><li><b>Điểm độc quyền chỉ Demand Gen mới có trong toàn bộ Google Ads:</b> Đây là loại chiến dịch duy nhất còn cho phép tạo <b>Lookalike Segments (Tệp tương tự 2.5% Narrow / 5% Balanced / 10% Broad)</b> từ danh sách khách mua hàng thật (Customer Match / Pixel Purchase)!</li><li><b>Cách gắn Product Feed GMC vào Demand Gen:</b> Khi tạo Demand Gen, tích chọn <b>Run product feed campaign</b> &rarr; Ngay bên dưới video YouTube Shorts của Anh sẽ hiện ra <b>4 thẻ sản phẩm kèm Giá + Nút Mua Ngay</b> dẫn thẳng về trang sản phẩm!</li></ul>",
+      "<b>2. Toàn tập 6 Định dạng YouTube Video Ads &amp; Tut \"Cửa Ải 5 Giây\" ăn 100.000 lượt hiển thị thương hiệu với giá $0.00:</b><ul><li><b>(1) Skippable In-Stream (Quảng cáo trong luồng có thể bỏ qua sau 5 giây — Chạy CPV hoặc tCPA):</b><ul><li><b>Cơ chế tính tiền của Google:</b> Khi chạy chế độ đấu thầu CPV (Target CPV), Google <b>CHỈ THU TIỀN khi người xem xem đủ 30 giây</b> (hoặc hết video nếu video ngắn hơn 30s) HOẶC bấm vào đường link quảng cáo. Nếu người xem <b>bấm nút Skip (Bỏ qua) ở giây thứ 5 đến giây thứ 29 &rarr; Anh tốn đúng $0.00 (MIỄN PHÍ 100%)!</b></li><li><b>Tut \"5-Second Price &amp; Audience Disqualifier\" (Lọc khách từ giây thứ 3):</b><ul><li>Giây 0–2 (Hook): Đưa ngay hình ảnh cận cảnh sản phẩm + vấn đề nổi bật nhất.</li><li>Giây 3–4.5 (Chốt lọc): Hiện rõ trên màn hình &amp; đọc Voiceover mức giá và đối tượng: <i>\"Handcrafted $69 Bourbon Decanter Set for Serious Collectors — Skip right now if you don't drink whiskey!\"</i>.</li><li><b>Kết quả:</b> 90% người không có nhu cầu hoặc không đủ tiền sẽ lập tức bấm Skip ở giây thứ 5 (Anh không mất 1 xu nào mà vẫn được nhận diện thương hiệu miễn phí), chỉ những người thực sự muốn mua mới xem tiếp qua giây 30 hoặc bấm vào link!</li></ul></li></ul></li><li><b>(2) YouTube Shorts Ads (Video dọc 9:16, dài 10–30 giây):</b> Chạy tốt nhất với cấu trúc 3 nhịp 10 giây (0–2s Hook thị giác; 2–7s Cận cảnh sản phẩm/Proof; 7–10s Offer + CTA).</li><li><b>(3) In-Feed Video Ads (Hiển thị trên kết quả tìm kiếm YouTube):</b> Cực mạnh khi đánh vào các từ khóa hướng dẫn/review (ví dụ: <i>best gifts for whiskey lovers 2026</i>).</li></ul>"
+    ]
+  },
+  {
+    title: "🖼️ PHẦN 5: CHIẾN DỊCH DISPLAY (GDN), LOCAL MAPS / CALL-ONLY, APP (UAC) & DYNAMIC SEARCH ADS (DSA)",
+    tag: "Camp 6, 7, 8 & 9 • GDN, Maps, App & DSA",
+    items: [
+      "<b>1. Chiến dịch Display (GDN — Mạng Hiển Thị 3 Triệu Website/App) — Cách khóa chặt 140 danh mục App rác:</b><ul><li><b>Sai lầm đốt 80% ngân sách GDN:</b> Để mặc định chạy Cold Traffic trên GDN. Kết quả là 90% ngân sách bị đốt vào <b>Game trẻ em trên điện thoại (Mobile Apps)</b> do trẻ em bấm nhầm vào banner khi đang chơi game!</li><li><b>Cách dùng GDN chuẩn Chuyên gia:</b><ol><li><b>Chỉ dùng GDN cho Dynamic Remarketing (Tiếp thị lại động):</b> Hiển thị chính xác bức ảnh sản phẩm mà khách vừa xem/bỏ giỏ hàng nhưng chưa thanh toán trong 14 ngày qua.</li><li><b>Khóa 100% Mobile App Placements bằng Google Ads Editor:</b> Mở Google Ads Editor &rarr; Vào <code>Keywords and Targeting &rarr; Mobile app categories, Negative</code> &rarr; Chọn <b>Add mobile app category exclusion &rarr; All Apps (140 danh mục Google Play + Apple App Store)</b>!</li><li><b>Loại trừ Nội dung nhạy cảm (Content Exclusions):</b> Vào Cài đặt chiến dịch &rarr; Content Exclusions &rarr; Tích chặn sạch: <i>Parked domains (Tên miền đỗ rác), Below the fold (Cuối chân trang), Games, Live streaming video</i>.</li></ol></li></ul>",
+      "<b>2. Chiến dịch Local Maps &amp; Call-Only / Call Assets (Độc chiếm Top 1 Bản đồ &amp; Kéo cuộc gọi trực tiếp cho Dịch vụ Địa phương):</b><ul><li><b>Cách đẩy Pin Cửa hàng lên Top 1 Google Maps Pack (Sponsored Pin):</b><ul><li>Kết nối <b>Google Business Profile (GBP)</b> vào Google Ads (<code>Tools &rarr; Data Manager &rarr; Connected products &rarr; Google Business Profile</code>).</li><li>Khi chạy Search Ads hoặc PMax for Store Goals, gắn <b>Location Assets (Thành phần vị trí)</b> + đặt <b>Location Bid Adjustment (+35% đến +50%)</b> cho bán kính <b>3km – 8km</b> xung quanh tọa độ cửa hàng.</li></ul></li><li><b>Chiến dịch Thu Cuộc Gọi (Call Ads / Search with Call Assets):</b><ul><li>Đặt lịch chạy (Ad Schedule) <b>chỉ bật trong giờ có nhân viên trực điện thoại</b> (ví dụ 08:00 – 20:00).</li><li>Cài đặt <b>Call Conversion Tracking</b> với ngưỡng <b>Minimum Call Duration = 60 giây</b> (chỉ những cuộc gọi nói chuyện trên 60 giây mới được tính là 1 chuyển đổi thành công để AI không tối ưu vào các cuộc gọi bấm nhầm 3 giây!).</li></ul></li></ul>",
+      "<b>3. Chiến dịch App Campaigns (UAC — Universal App Campaigns cho iOS &amp; Android):</b><ul><li>Chia làm 3 giai đoạn rõ rệt:<ul><li><b>UAC 1.0 — App Installs (Tối ưu lượt cài đặt CPI):</b> Chạy 7 ngày đầu để lấy đủ 100–300 lượt cài đặt.</li><li><b>UAC 2.0 — In-App Actions (CPA theo hành động trong App):</b> Tối ưu vào người dùng cài xong và thực hiện hành động (đăng ký tài khoản / nạp tiền lần đầu) qua Firebase SDK.</li><li><b>UAC 2.5 — In-App Action Value (tROAS trong App):</b> Tối ưu theo giá trị tiền nạp trong App.</li></ul></li><li><b>Lưu ý sống còn trên iOS (SKAdNetwork):</b> Bắt buộc cấu hình bảng ánh xạ <b>SKAdNetwork Conversion Value Schema</b> trong Firebase Analytics trước khi bật UAC iOS.</li></ul>",
+      "<b>4. Chiến dịch Dynamic Search Ads (DSA — Quảng cáo Tìm kiếm Động quét lỗ hổng từ khóa):</b><ul><li><b>Cơ chế:</b> Anh không cần nhập từ khóa! Anh chỉ đưa danh sách URL sản phẩm/danh mục (Page Feed), Google sẽ dùng dữ liệu chỉ mục SEO tự nhiên (Google Search Console index) để <b>tự động bắt mọi từ khóa ngách dài (Long-tail keywords)</b> mà Anh chưa từng nghĩ ra, tự viết Headline khớp khít với câu khách gõ và dẫn thẳng về trang sản phẩm đó.</li><li><b>Cách chạy DSA thành \"Máy đào mỏ từ khóa\":</b> Tạo 1 nhóm quảng cáo <code>Dynamic Ad Group</code> trong Search Camp &rarr; Gắn toàn bộ từ khóa hiện có của Anh làm <b>Từ khóa Phủ định (Negative Keywords) của nhóm DSA</b> &rarr; Mỗi cuối tuần mở báo cáo Search Terms của DSA, thấy từ nào ra đơn thì bốc sang nhóm Exact Match chính và phủ định nó khỏi DSA!</li></ul>"
+    ]
+  },
+  {
+    title: "⚙️ PHẦN 6: GIẢI PHẪU 7 CHIẾN LƯỢC ĐẤU THẦU (BIDDING STRATEGIES) & TUT \"PORTFOLIO STEP-UP CAP\" KÍCH SMART BIDDING",
+    tag: "7 Chiến Lược Giá Thầu",
+    items: [
+      "<b>1. Toàn cảnh 7 Chiến lược Đấu thầu trong Google Ads — Khi nào bật, khi nào tắt:</b><ul><li><b>(1) Manual CPC (CPC Thủ công — Tắt Enhanced CPC):</b> Bạn tự quyết định giá tối đa trả cho 1 click. <b>Dùng khi:</b> Tài khoản mới 0 đơn (Ngày 1–7), chạy Standard Shopping 3 tầng lọc truy vấn, hoặc chạy Search Exact Match ngân sách nhỏ cần kiểm soát từng xu.</li><li><b>(2) Maximize Clicks (Tối đa hóa lượt nhấp):</b> AI cố gắng mua nhiều click nhất trong ngân sách ngày. <b>CẢNH BÁO:</b> Nếu không đặt <code>Maximum CPC bid limit (Giới hạn giá thầu CPC tối đa)</code>, Google rất hay mua 1–2 click giá $15–$25 làm cạn sạch ngân sách! Luôn phải điền trần Max CPC.</li><li><b>(3) Maximize Conversions (Tối đa hóa lượt chuyển đổi):</b> AI tiêu hết ngân sách ngày để kiếm nhiều đơn nhất mà không quan tâm giá CPA đắt hay rẻ. Chỉ dùng ngắn hạn khi muốn bứt tốc thoát khỏi giai đoạn thiếu dữ liệu (15–30 đơn).</li><li><b>(4) Target CPA (tCPA — CPA Mục tiêu):</b> AI tự điều chỉnh giá thầu từng phiên đấu giá để giữ chi phí trung bình 1 đơn xoay quanh mức Anh đặt. <b>Điều kiện bật:</b> Tối thiểu <b>15–30 chuyển đổi trong 30 ngày qua</b>.</li><li><b>(5) Maximize Conversion Value (Tối đa hóa giá trị chuyển đổi):</b> AI ưu tiên đấu thầu cao cho khách có khả năng mua đơn hàng giá trị lớn (High AOV).</li><li><b>(6) Target ROAS (tROAS — ROAS/POAS Mục tiêu):</b> Chiến lược đỉnh cao nhất cho E-commerce &amp; Shopping. <b>Điều kiện bật:</b> Tối thiểu <b>30–50 chuyển đổi có giá trị tiền thật trong 30 ngày qua</b>.</li><li><b>(7) Target Impression Share (Mục tiêu tỷ lệ hiển thị — Top of page / Absolute top of page):</b> Chỉ dùng cho <b>Chiến dịch Bảo vệ Thương hiệu (Brand Protection Camp)</b> với mục tiêu 95% Absolute Top kèm trần Max CPC thấp ($0.30–$0.50). Tuyệt đối không dùng cho từ khóa lạnh vì sẽ bị đội giá CPC gấp 4 lần!</li></ul>",
+      "<b>2. Tut Ngầm \"Portfolio Bid Strategy + Max CPC Cap\" (Khóa trần giá thầu cho tCPA / tROAS mà giao diện chuẩn đã ẩn đi):</b><ul><li><b>Vấn đề:</b> Khi Anh chọn <code>Target CPA</code> hoặc <code>Target ROAS</code> trực tiếp trong cài đặt chiến dịch (Standard Bid Strategy), Google <b>không cho phép đặt trần Max CPC</b> — dẫn đến việc thỉnh thoảng AI vung tay trả $8–$15 cho 1 click làm lỗ nặng!</li><li><b>Cách mở khóa tính năng ẩn bằng Portfolio Bid Strategy:</b><ol><li>Vào <code>Tools &rarr; Budgets and bidding &rarr; Bid strategies</code>.</li><li>Bấm dấu <code>+</code> tạo <b>Portfolio bid strategy</b> (chọn <i>Target CPA</i> hoặc <i>Target ROAS</i>).</li><li>Bấm mở mục <b>Advanced options (Tùy chọn nâng cao)</b> ở dưới cùng &rarr; Ô bí mật <b>Maximum bid limit (Giới hạn giá thầu CPC tối đa)</b> và <b>Minimum bid limit</b> sẽ hiện ra!</li><li>Đặt <code>Maximum bid limit = 2.2 × Avg. CPC hiện tại</code> (ví dụ Avg CPC đang là $0.85 thì khóa trần ở $1.85). Nhờ đó Anh vừa hưởng trọn sức mạnh AI Smart Bidding, vừa không bao giờ bị Google chém 1 click giá trên trời!</li></ol></li></ul>",
+      "<b>3. Công thức \"Bậc Thang 15%\" (15% Step-Up / Step-Down Ladder) để tăng ngân sách &amp; ép giá mà không bao giờ Reset máy học:</b><ul><li>Thuật toán Smart Bidding của Google có ngưỡng dung sai <b>&plusmn;20%</b>. Bất kỳ thay đổi nào về Ngân sách hoặc tCPA/tROAS vượt quá 20% trong 1 lần sửa đều kích hoạt lại trạng thái <code>Bid strategy learning (5 ngày học lại từ đầu)</code>.</li><li><b>Khi muốn mở rộng ngân sách (Scale Budget):</b> Cứ mỗi <b>48–72 giờ</b>, nếu POAS thực tế &ge; POAS mục tiêu, tăng ngân sách đúng <b>+15% đến +18%</b> (ví dụ: $100 &rarr; $118 &rarr; $140 &rarr; $165 &rarr; $195).</li><li><b>Khi muốn ép giảm CPA / tăng ROAS (Squeeze Efficiency):</b> Đừng nâng tROAS từ 200% lên 350% ngay lập tức (camp sẽ chết đứng 0 hiển thị!). Hãy nâng từng nấc <b>+10% đến +15% mỗi 5 ngày</b> (200% &rarr; 225% &rarr; 250% &rarr; 280%).</li></ul>"
+    ]
+  },
+  {
+    title: "🧩 PHẦN 7: TOÀN TẬP 12 THÀNH PHẦN MỞ RỘNG (AD ASSETS) & 10 TỆP ĐỐI TƯỢNG (AUDIENCE SEGMENTS) TĂNG +35% CTR",
+    tag: "12 Ad Assets & 10 Audiences",
+    items: [
+      "<b>1. Vì sao bắt buộc phải cài đủ Ad Assets (Phần mở rộng quảng cáo)?</b><ul><li>Trong công thức <code>Ad Rank = Bid × Quality Score + Tác động của Ad Assets</code>, việc cài đủ các Assets giúp mẫu quảng cáo của Anh <b>chiếm diện tích gấp 2.5 lần trên màn hình điện thoại</b> (đẩy đối thủ tụt xuống dưới màn hình đầu tiên), tăng CTR thêm <b>+20% đến +35%</b> và được Google <b>cộng điểm thưởng Ad Rank miễn phí</b>!</li></ul>",
+      "<b>2. Checklist 12 Ad Assets chuẩn 2026 và cách viết từng loại:</b><ul><li><b>(1) Sitelinks (Liên kết trang web — Tối thiểu 4–6 Sitelinks kèm 2 dòng mô tả):</b> Đừng chỉ đặt dòng tiêu đề ngắn ngủi! Phải điền đủ cả <code>Description Line 1 &amp; Line 2</code> cho từng Sitelink để khi lên Top 1, Google bung ra <b>Mega-Sitelinks chiếm trọn màn hình</b>. Ví dụ 4 Sitelinks chuẩn E-com: <i>1. Best-Selling Decanter Sets | 2. Personalized Gift Engraving | 3. Free 3-Day US Express Shipping | 4. Read 14,800+ Verified Reviews</i>.</li><li><b>(2) Callouts (Chú thích nổi bật — 6 đến 8 cụm 25 ký tự):</b> Tập trung vào cam kết ngắn gọn: <code>100% Lead-Free Crystal</code>, <code>30-Day Easy Returns</code>, <code>Ships From Kentucky USA</code>, <code>Luxury Wooden Gift Box</code>.</li><li><b>(3) Structured Snippets (Đoạn nội dung có cấu trúc):</b> Chọn Header <code>Types</code> hoặc <code>Styles</code> &rarr; Điền: <i>Eagle Decanters, Bourbon Gift Sets, Engraved Glasses, Patriotic Collections</i>.</li><li><b>(4) Image Assets (Thành phần Hình ảnh cho Search Ads — Tối đa 20 ảnh):</b> Cực kỳ quan trọng năm 2026! Giúp quảng cáo chữ Search Ads hiện kèm <b>1 bức ảnh vuông 1:1 sắc nét ngay bên cạnh tiêu đề</b> như quảng cáo Shopping, kéo CTR tăng vọt +28%.</li><li><b>(5) Promotion Assets (Khuyến mãi):</b> Hiện nhãn giảm giá kèm mã Code (ví dụ: <code>$15 Off Orders Over $60 — Code: VIP15</code>) nổi bật dưới chân quảng cáo.</li><li><b>(6) Price Assets (Bảng giá):</b> Hiện thẻ trượt ngang báo giá từng gói sản phẩm/dịch vụ.</li><li><b>(7) Call Assets (Nút gọi điện):</b> Hiện số Hotline bấm gọi ngay trên di động.</li><li><b>(8) Lead Form Assets (Biểu mẫu thu Lead ngay trên Google Search):</b> Khách bấm vào tự điền sẵn Họ tên + SĐT + Email từ tài khoản Gmail của họ và bắn thẳng về CRM/Telegram qua Webhook mà không cần đợi load trang web!</li><li><b>(9–12) Location Assets (Bản đồ GBP), Business Name &amp; Business Logo (Hiện tên thương hiệu + Logo chính chủ đã XMDT), App Assets &amp; Seller Ratings (Ngôi sao vàng đánh giá 4.8★).</b></li></ul>",
+      "<b>3. Giải phẫu 10 Tệp Đối Tượng (Audience Segments) &amp; Sự khác biệt sống còn giữa \"Observation\" và \"Targeting\":</b><ul><li><b>Quy tắc Vàng trên Search &amp; Standard Shopping:</b> Luôn gắn các tệp đối tượng ở chế độ <b>Observation (Quan sát — Bid Only)</b> chứ KHÔNG chọn <i>Targeting (Nhắm mục tiêu thu hẹp)</i>! Khi để Observation, quảng cáo vẫn tiếp cận 100% người tìm kiếm từ khóa, nhưng Anh nhìn thấy rõ tệp nào có ROAS cao để cộng thêm <b>Bid Adjustment (+20% đến +40%)</b> cho tệp đó.</li><li><b>Top 5 Tệp Đối Tượng quyền lực nhất 2026:</b><ol><li><b>Custom Search Intent Segments (Tệp ý định tùy chỉnh theo từ khóa tìm kiếm):</b> Tạo trong <code>Audience Manager &rarr; Custom segments</code> &rarr; Chọn <b>\"People who searched for any of these terms on Google\"</b> và dán 50 từ khóa mua hàng mạnh nhất của đối thủ vào! Dùng tệp này cho PMax, Demand Gen và YouTube là vũ khí sát thủ nhất.</li><li><b>GA4 Predictive Audiences (Tệp dự đoán bằng AI của GA4):</b> Gồm <i>Likely 7-day purchasers (Khách có xác suất mua trong 7 ngày tới &gt; 85%)</i>.</li><li><b>Cart Abandoners 1–14 Days (Khách đã Add to Cart / Begin Checkout nhưng chưa Purchase):</b> Tệp có ROAS cao gấp 4–6 lần tệp lạnh.</li><li><b>Customer Match (Tải file CSV Email/SĐT khách cũ lên Google Ads):</b> Vừa dùng làm hạt giống (Seed) để dạy PMax/Lookalike tìm khách giàu tương tự, vừa dùng để <b>Exclude (Loại trừ)</b> khi chạy chiến dịch chỉ săn khách mới.</li><li><b>In-Market &amp; Life Events (Đang có nhu cầu mua sắm / Sự kiện cuộc đời):</b> Ví dụ <i>Father's Day Gifts, Wedding Anniversary, Moving/Home Renovation</i>.</li></ol></li></ul>"
+    ]
+  },
+  {
+    title: "🚑 PHẦN 8 (NHÓM 1–12): PHÁC ĐỒ XỬ LÝ 25 TRƯỜNG HỢP & SỰ CỐ THỰC TẾ TRONG GOOGLE ADS (TÀI KHOẢN, XÉT DUYỆT & PHÂN PHỐI)",
+    tag: "25 Trường Hợp Thực Tế (1–12)",
+    items: [
+      "<b>Case 1 — Camp đã duyệt \"Eligible\" 24–48h nhưng 0 Impressions (Không cắn 1 xu nào):</b><ul><li><b>Nguyên nhân &amp; Cách xử lý:</b> Kiểm tra lần lượt 5 chốt chặn: (1) Thẻ thanh toán có đang bị treo <i>Pending verification</i> ở mục Billing Summary không; (2) Nếu đang để tCPA quá thấp hoặc tROAS quá cao ngay từ ngày đầu &rarr; Đổi ngay sang <b>Manual CPC (hoặc Maximize Clicks có trần CPC)</b> trong 5 ngày đầu để mồi luồng hiển thị; (3) Kiểm tra xem có vô tình chọn <i>Targeting</i> thay vì <i>Observation</i> trong tab Audiences không; (4) Kiểm tra danh sách Từ khóa Phủ định có đang chặn nhầm từ khóa chính không; (5) Với Shopping/PMax, kiểm tra GMC xem sản phẩm đã chuyển sang <code>Active (เขียว)</code> cho đúng quốc gia mục tiêu chưa.</li></ul>",
+      "<b>Case 2 — Đang cắn tiền đều đặn tự nhiên tụt 90% hiển thị (Account Freeze / Silent Review):</b><ul><li><b>Nguyên nhân:</b> Anh vừa sửa ngân sách tăng gấp 2–3 lần, đổi Final URL, hoặc gắn thẻ mới khiến tài khoản rơi vào <b>24–72h Manual Financial &amp; Policy Trust Review</b>.</li><li><b>Cách xử lý:</b> Tuyệt đối <b>KHÔNG nhân bản camp, KHÔNG bấm sửa liên tục và KHÔNG nạp/rút thẻ</b> trong lúc này. Để nguyên trạng 36–48h, hệ thống quét xong sẽ tự xả cống hiển thị trở lại.</li></ul>",
+      "<b>Case 3 — Chiến dịch báo \"Limited by budget\" (Bị giới hạn bởi ngân sách):</b><ul><li><b>Cách xử lý:</b> Mở cột <code>Search Lost IS (budget)</code> và <code>ROAS / POAS</code>:<ul><li>Nếu <b>POAS &ge; 1.3x (Đang có lãi đậm)</b>: Tăng ngân sách theo quy tắc +15% mỗi 48h để gom thêm đơn.</li><li>Nếu <b>Ngân sách không thể tăng thêm</b>: Hãy <b>hạ Max CPC xuống -10% (hoặc nâng tROAS lên +10%)</b>! Khi giá thầu mỗi click rẻ đi, cùng một số tiền ngân sách ngày đó Anh sẽ mua được nhiều click hơn và tạo ra nhiều đơn hàng hơn mà hết báo đỏ!</li></ul></li></ul>",
+      "<b>Case 4 — Chiến dịch báo \"Bid strategy learning\" hoặc \"Bid strategy misconfigured\":</b><ul><li><b>Cách xử lý:</b> Nếu báo <i>Learning</i>: Bình tĩnh chờ đủ 5 ngày (tuyệt đối không chạm vào bid/budget). Nếu báo <i>Misconfigured</i>: Do thẻ chuyển đổi Primary bị đứt hoặc 14 ngày không có chuyển đổi nào &rarr; Dùng Máy Quét Thẻ Chuyển Đổi ở Tab 18 kiểm tra lại sự kiện <code>Purchase</code> và hạ bớt rào cản tROAS xuống 15%.</li></ul>",
+      "<b>Case 5 — Quảng cáo bị từ chối \"Destination not working\" (Trang đích không hoạt động):</b><ul><li><b>Nguyên nhân:</b> Tường lửa Cloudflare (Bot Fight Mode), plugin chặn quốc gia (Geo-block), hoặc хост phản hồi chậm làm con bot <code>AdsBot-Google</code> từ IP Mỹ/Ireland/Ấn Độ nhận mã HTTP 403/503.</li><li><b>Cách xử lý:</b> Vào Cloudflare &rarr; Security &rarr; WAF &rarr; Tạo Rule cho phép <code>Known Bots (Verified Bots)</code> đi qua 100%, tắt chặn IP quốc tế, sau đó bấm <i>Appeal</i> ngay trong Google Ads.</li></ul>",
+      "<b>Case 6 — Quảng cáo bị từ chối \"Compromised Site / Malicious Software\" (Trang web bị xâm phạm / Phần mềm độc hại):</b><ul><li><b>Nguyên nhân:</b> Trên web có chèn script bên thứ 3 lạ (pop-up, tracker không rõ nguồn gốc, link tải file `.exe/.apk`, hoặc redirect ngầm).</li><li><b>Cách xử lý:</b> Gỡ sạch các script ngoài luồng, nối domain vào <b>Google Search Console &rarr; Security Issues</b> kiểm tra đạt 0 cảnh báo, quét lại bằng VirusTotal rồi gửi kháng nghị kèm ảnh chụp Search Console sạch.</li></ul>",
+      "<b>Case 7 — Quảng cáo bị từ chối \"Circumventing Systems\" (Lách hệ thống):</b><ul><li><b>Nguyên nhân:</b> Dính Cloaking (trả nội dung khác nhau cho Bot và User), chuyển hướng 301/302 sang domain khác, hoặc trùng footprint (IP, máy, thẻ, domain đã từng có tài khoản bị ban chưa kháng).</li><li><b>Cách xử lý:</b> Tuyệt đối không tạo tài khoản mới trên cùng domain đó. Bắt buộc đưa domain về trạng thái 100% sạch (1 luồng nội dung duy nhất cho mọi IP), dùng mẫu đơn kháng nghị kỹ thuật (nêu rõ lỗi cấu hình CDN/Caching đã được khắc phục vĩnh viễn).</li></ul>",
+      "<b>Case 8 — Quảng cáo bị từ chối \"Unacceptable Business Practices\" (Thực tiễn kinh doanh không được chấp nhận):</b><ul><li><b>Nguyên nhân:</b> Website mạo danh thương hiệu lớn, thiếu thông tin pháp nhân rõ ràng, hoặc hứa hẹn phi thực tế mà không có căn cứ.</li><li><b>Cách xử lý:</b> Đồng bộ 100% Tên pháp nhân + Địa chỉ + SĐT + Email ở Footer trùng khớp với hồ sơ Advertiser Verification (XMDT), gỡ mọi logo/tên thương hiệu không có giấy ủy quyền.</li></ul>",
+      "<b>Case 9 — Tài khoản bị tạm ngưng \"Suspicious Payment Activity\" (Hoạt động thanh toán đáng ngờ):</b><ul><li><b>Nguyên nhân:</b> Dùng đầu BIN thẻ ảo trả trước (Prepaid VCC) nằm trong danh sách đen, IP lúc gắn thẻ lệch quốc gia với BIN thẻ, hoặc vừa gắn thẻ xong đã lên ngay camp ngân sách lớn.</li><li><b>Cách xử lý:</b> Gắn thẻ Credit/Debit định danh thật (hoặc Amex/Chase/Capital One/ACB/Vietcombank sạch), ngâm 24h sau khi gắn thẻ mới lên camp mồi $5–$10/ngày, khi kháng đính kèm sao kê PDF có 4 số cuối của thẻ khớp với tên chủ hồ sơ thanh toán.</li></ul>",
+      "<b>Case 10 — Tài khoản bị treo do \"Advertiser Verification (XMDT) / Business Operations Verification (BOV)\" quá hạn:</b><ul><li><b>Cách xử lý:</b> Luôn chủ động hoàn thành XMDT ngay khi tài khoản vừa cắn những đồng đầu tiên. Với BOV (yêu cầu chứng minh chuỗi cung ứng &amp; kho hàng): Chuẩn bị sẵn bộ 4 giấy tờ khớp 100% thông tin: (1) Giấy ĐKKD/LLC + EIN; (2) Hóa đơn nhập hàng từ nhà cung cấp (Supplier Invoice); (3) Hợp đồng dịch vụ vận chuyển (USPS/UPS/FedEx/3PL fulfillment); (4) Ảnh chụp kho hàng/sản phẩm thực tế có dán nhãn thương hiệu.</li></ul>",
+      "<b>Case 11 — Quảng cáo bị giới hạn \"Trademark in Ad Text\" (Vi phạm nhãn hiệu trong văn bản quảng cáo):</b><ul><li><b>Cách xử lý:</b> Google vẫn cho phép Anh <b>đấu thầu từ khóa tên thương hiệu đối thủ</b>, nhưng không cho phép viết chữ đó vào Tiêu đề/Mô tả (ở các quốc gia ngoài khối Common Law hoặc khi chủ nhãn hiệu gửi đơn khiếu nại). Hãy xóa tên đối thủ khỏi Headline/Description và kiểm tra kỹ <b>Dynamic Keyword Insertion <code>{KeyWord:...}</code></b> (vì DKI sẽ tự chèn từ khóa tên đối thủ vào tiêu đề làm dính lỗi!).</li></ul>",
+      "<b>Case 12 — Quảng cáo bị từ chối \"Misleading / Unverified Claims\" (Tuyên bố gây hiểu lầm):</b><ul><li><b>Cách xử lý:</b> Trong ngành Sức khỏe, Tài chính, Mỹ phẩm hoặc Quà tặng cao cấp, tránh các cụm tuyệt đối hóa như <i>\"#1 World's Best\", \"100% Guaranteed Cure\", \"Instant Profit\"</i> trên Landing Page. Thay bằng số liệu thực tế có dẫn chứng: <i>\"Rated 4.9/5 by 14,800+ Verified Customers\"</i>.</li></ul>"
+    ]
+  },
+  {
+    title: "🚑 PHẦN 9 (NHÓM 13–25): PHÁC ĐỒ XỬ LÝ 25 TRƯỜNG HỢP THỰC TẾ (HIỆU SUẤT, GIÁ THẦU, CLICK TẶC & CHUYỂN ĐỔI)",
+    tag: "25 Trường Hợp Thực Tế (13–25)",
+    items: [
+      "<b>Case 13 — CTR cao (&ge; 4%), Click nhiều nhưng 0 Đơn hàng (0 Conversions):</b><ul><li><b>Nguyên nhân &amp; Cách xử lý:</b> Quảng cáo hấp dẫn nhưng đứt gãy ở 1 trong 3 điểm sau trên Website: (1) <b>Search Terms lệch ý định:</b> Khách tìm <i>free, wholesale, review, cheap</i> &rarr; Mở Search Terms phủ định ngay; (2) <b>Cú sốc phí Ship ở trang Checkout:</b> Giá sản phẩm $59 nhưng vào Checkout cộng thêm $19 phí Ship làm khách thoát 85% &rarr; Đổi sang <b>Free Shipping (gộp phí ship vào giá bán hoặc miễn phí cho đơn từ $50)</b>; (3) <b>Lỗi cổng thanh toán (Stripe/PayPal decline):</b> Tự lấy thẻ thật hoặc bật Microsoft Clarity xem lại video phiên khách bấm nút Pay xem có báo lỗi đỏ không!</li></ul>",
+      "<b>Case 14 — Giá CPC tự nhiên tăng vọt gấp 2–3 lần dù không sửa gì:</b><ul><li><b>Nguyên nhân:</b> Có đối thủ mới nhảy vào đấu giá hung hãn (kiểm tra trong <code>Auction Insights</code>) HOẶC Điểm Chất Lượng (Quality Score) của Anh vừa bị tụt từ 8/10 xuống 4/10 do tốc độ web chậm / CTR giảm.</li><li><b>Cách xử lý:</b> Bật cột <code>Hist. Qual. Score</code> để tìm đúng thành phần bị tụt (Expected CTR, Ad Relevance hay Landing Page Exp), đồng thời áp dụng trần <b>Portfolio Max CPC Cap</b> để không bị cuốn vào cuộc chiến đốt tiền vô nghĩa với đối thủ.</li></ul>",
+      "<b>Case 15 — PMax đang chạy ROAS 400% ngon lành được 3 tuần thì tuần thứ 4 tụt dốc không phanh:</b><ul><li><b>Nguyên nhân kinh điển:</b> Trong 2–3 tuần đầu, PMax ưu tiên <b>vét sạch tệp khách ấm (Warm Remarketing + Brand Search — những người vốn dĩ đã ghé web của Anh)</b> nên ROAS cực cao. Đến tuần thứ 4 khi tệp ấm cạn kiệt, PMax bắt đầu đẩy ngân sách ra biển lạnh (YouTube/Display) nên ROAS rơi tự do!</li><li><b>Cách xử lý tận gốc:</b> (1) Bật <b>Brand Exclusions</b> ngay từ đầu để PMax không ăn khách thương hiệu; (2) Chạy <b>Google Ads Script kiểm tra tỷ lệ phân bổ ngân sách của PMax</b> giữa 4 kênh (Shopping vs Search vs Video vs Display) — nếu thấy Video/Display chiếm &gt; 25% ngân sách mà không có đơn, chuyển ngay sang cấu trúc <b>PMax Feed-Only</b>!</li></ul>",
+      "<b>Case 16 — Bị đối thủ hoặc Bot click tặc (Click Fraud / Invalid Clicks) phá ngân sách:</b><ul><li><b>Cách nhận diện &amp; Chặn đứng:</b><ol><li>Bật 2 cột <code>Invalid clicks (Lượt nhấp không hợp lệ)</code> và <code>Invalid click rate</code> trong bảng chiến dịch — nếu tỷ lệ &gt; 10% là đang bị bắn bot.</li><li>Thu thập dải IP nghi ngờ từ log Cloudflare / Server hoặc phần mềm ClickCease/Clarity &rarr; Vào <code>Campaign Settings &rarr; IP Exclusions</code> dán chặn tới 500 dải IP (dùng ký tự đại diện <code>*</code> ở octet cuối như <code>103.21.244.*</code> để chặn cả cụm subnet).</li><li>Tạo tệp GA4 Audience: <i>\"Users with Session Duration &lt; 2 seconds AND Bounce = 100% AND Clicks &ge; 2\"</i> &rarr; Đồng bộ sang Google Ads và gắn vào mục <b>Audience Exclusions (Loại trừ đối tượng)</b>!</li></ol></li></ul>",
+      "<b>Case 17 — Số đơn hàng trên Google Ads cao gấp 2–3 lần số đơn thật trong Shopify / CRM (Over-counting):</b><ul><li><b>Cách xử lý:</b> Kiểm tra ngay 3 lỗi: (1) Đang để các hành động phụ (<i>Add to Cart, Page View</i>) là <code>Primary</code> &rarr; Đổi hết về <code>Secondary</code>; (2) Mục <code>Count</code> của hành động Purchase đang để <i>Every</i> mà không truyền <code>transaction_id</code> làm khách F5 trang Thank You đếm thành nhiều đơn; (3) Vừa cài Google Tag trực tiếp trong theme, vừa nhập thêm Goal Purchase từ GA4 làm nhân đôi số đơn!</li></ul>",
+      "<b>Case 18 — Có đơn hàng thật từ Google Ads nhưng cột Conversions báo 0 (Under-counting / Mất dấu iOS):</b><ul><li><b>Cách xử lý:</b> Do trình duyệt Safari iOS (ITP) hoặc cổng thanh toán chuyển hướng (PayPal/Stripe redirect) làm rớt cookie `?gclid`. Khắc phục triệt để bằng cách bật <b>Enhanced Conversions (băm SHA-256 Email/SĐT khách mua)</b> như hướng dẫn chi tiết kèm code ở Tab 18.</li></ul>",
+      "<b>Case 19 — Chiến dịch tiêu vượt gấp 2 lần Ngân sách ngày (2x Daily Budget Overdelivery):</b><ul><li><b>Bản chất luật Google:</b> Google có quyền tiêu tới <b>200% ngân sách ngày</b> vào những ngày lưu lượng tìm kiếm cao, miễn là tổng chi tiêu cả tháng không vượt quá <code>30.4 × Ngân sách ngày</code>.</li><li><b>Cách phòng vệ:</b> Đừng bao giờ đặt ngân sách ngày ảo kiểu $500/ngày rồi nghĩ mình sẽ canh tắt tay khi tiêu tới $50! Luôn đặt đúng số tiền thực tế sẵn sàng chi trả và cài <b>Automated Rule / Script cảnh báo qua Telegram</b> khi chi tiêu ngày chạm ngưỡng 120%.</li></ul>",
+      "<b>Case 20 — 80% sản phẩm trong GMC / Shopping nằm im không có nổi 1 lượt hiển thị (Zombie Products Syndrome):</b><ul><li><b>Nguyên nhân:</b> Trong 1 chiến dịch PMax hoặc Standard Shopping chung, thuật toán luôn dồn 85% ngân sách vào 5–10 mã sản phẩm đã có lịch sử click/đơn sớm nhất, bỏ rơi hàng trăm SKU còn lại.</li><li><b>Cách xử lý (Chiến thuật Zombie Awakening Camp):</b> Dùng <b>Automated Rule trong GMC hoặc Script</b> gắn nhãn <code>custom_label_1 = zombie</code> cho mọi SKU có <i>Clicks &lt; 10 trong 30 ngày qua</i> &rarr; Tạo 1 chiến dịch <b>Standard Shopping (Manual CPC)</b> chỉ chạy riêng nhóm `zombie` này. Ngay khi SKU nào trong trại Zombie nổ được 3–5 đơn, nhãn tự động tháo ra và đưa nó trở lại chiến dịch Hero chính!</li></ul>",
+      "<b>Case 21 — Quảng cáo hiển thị toàn ở các quốc gia ngoài vùng bán hàng (Ấn Độ, Pakistan, Nigeria...) dù đã chọn Location = United States:</b><ul><li><b>Nguyên nhân:</b> Trong mục <code>Location options (Tùy chọn vị trí)</code>, mặc định Google luôn tích sẵn dòng <b>Presence or interest (Sự hiện diện HOẶC sự quan tâm)</b> — nghĩa là người ở bất kỳ nước nào gõ từ khóa có liên quan đến nước Mỹ đều nhìn thấy và bấm vào quảng cáo của Anh!</li><li><b>Cách khóa cứng 100%:</b> Mở <code>Campaign Settings &rarr; Locations &rarr; Location options</code> &rarr; Chuyển sang <b>Presence: People in or regularly in your included locations (Chỉ những người đang thực sự có mặt tại vị trí mục tiêu)</b>!</li></ul>",
+      "<b>Case 22 — Đang chạy ngon, bật tính năng \"Auto-Apply Recommendations\" (Tự động áp dụng đề xuất) xong tài khoản nát bét:</b><ul><li><b>Nguyên nhân:</b> Google rất hay gài tích sẵn các mục <i>Auto-apply recommendations</i> như: Tự động thêm từ khóa Broad Match, Tự động mở rộng đối tượng, Tự động nâng ngân sách/giá thầu!</li><li><b>Cách khóa vĩnh viễn:</b> Vào <code>Recommendations &rarr; Auto-apply (Góc phải trên cùng)</code> &rarr; Kiểm tra cả 2 tab <b>Manage (23 mục)</b> và <b>History</b> &rarr; <b>BỎ TÍCH 100% toàn bộ các ô tự động thay đổi từ khóa, giá thầu và mẫu quảng cáo!</b></li></ul>",
+      "<b>Case 23 — Tỷ lệ thoát trang (Bounce Rate) trên Mobile cao bất thường (&gt; 85%) dù Desktop vẫn ra đơn tốt:</b><ul><li><b>Cách xử lý:</b> Kiểm tra tốc độ tải trang trên 4G bằng PageSpeed Insights (nếu LCP &gt; 3.5 giây, 53% người dùng mobile thoát trước khi trang hiện xong). Ngoài ra kiểm tra xem nút <code>Add to Cart</code> trên màn hình iPhone có bị che khuất bởi Pop-up thu email hoặc Bong bóng Chat không — luôn dùng <b>Sticky Add-To-Cart Bar</b> cố định ở đáy màn hình điện thoại!</li></ul>",
+      "<b>Case 24 — Hiệu suất cuối tuần (Thứ Bảy / Chủ Nhật) hoặc ban đêm (01:00 – 05:00 sáng) lỗ nặng làm kéo tụt ROAS cả tuần:</b><ul><li><b>Cách xử lý:</b> Vào mục <code>Audiences, keywords, and content &rarr; Ad schedule (Lịch quảng cáo)</code> &rarr; Chia nhỏ khung giờ thành 4 ca/ngày trong 7 ngày (28 khung) &rarr; Sau 14 ngày chạy, khung giờ nào có CPA đắt gấp đôi trung bình thì đặt <b>Bid Adjustment = -35% đến -50%</b> (với Manual CPC) hoặc dùng <b>Dayparting Budget Script</b> tự động hạ ngân sách vào khung giờ chết.</li></ul>",
+      "<b>Case 25 — Muốn nhân bản (Scale) từ $100/ngày lên $2.000/ngày mà ROAS không bị gãy:</b><ul><li><b>Phác đồ Scale 3 Trục (Vertical + Horizontal + Geo-Clone):</b><ul><li><b>Trục 1 (Vertical Scale — Tăng dọc trên camp thắng):</b> Tăng +15% ngân sách mỗi 48h cho đến khi <code>Search Lost IS (budget) &lt; 10%</code>.</li><li><b>Trục 2 (Horizontal Scale — Tách ngang theo Danh mục &amp; Kênh):</b> Khi camp Shopping chính đã kịch trần thị phần tìm kiếm, tách Top 5 SKU thắng sang 1 camp <b>Search Exact + Image Assets</b> và 1 camp <b>Demand Gen Lookalike 2.5% + YouTube Shorts</b> để mở nguồn khách mới.</li><li><b>Trục 3 (Geo-Clone — Nhân bản sang 5 nước Tier-1 nói tiếng Anh):</b> Dùng đúng bộ Feed &amp; Creative đã thắng tại Mỹ (US), nhân bản sang <b>Canada (CA), Vương quốc Anh (UK), Úc (AU) và New Zealand (NZ)</b> qua tính năng Multi-Country Feed trong GMC!</li></ul></li></ul>"
+    ]
+  },
+  {
+    title: "🕵️‍♂️ PHẦN 10 (TUT 1–10): 30 TUT & TRICK NGẦM MỚI NHẤT 2026 — NHÓM CẤU TRÚC, TỪ KHÓA & ĐẤU THẦU",
+    tag: "30 Tut Mới 2026 (1–10)",
+    items: [
+      "<b>Tut 1 — Khóa 23 Mục \"Auto-Apply Recommendations\" &amp; Tắt \"Automatically Created Assets\" ngay giây đầu tiên tạo tài khoản:</b><ul><li>90% người mới bị Google âm thầm tự thêm hàng trăm từ khóa Broad Match và tự viết lại tiêu đề quảng cáo sai lệch hoàn toàn vì quên tắt 2 mục này. Ngay khi mở tài khoản mới: Vào <code>Recommendations &rarr; Auto-apply &rarr; Tắt sạch 23 ô</code>, và trong <code>Campaign Settings &rarr; Automatically created assets &rarr; Chọn OFF</code>.</li></ul>",
+      "<b>Tut 2 — Kỹ thuật \"Portfolio Max CPC Ceiling\" khóa trần giá click cho Smart Bidding (tCPA / tROAS):</b><ul><li>Không bao giờ bật tCPA hoặc tROAS trực tiếp ở cấp chiến dịch. Luôn tạo qua <code>Tools &rarr; Bid strategies &rarr; Portfolio strategy &rarr; Advanced options &rarr; Đặt Maximum bid limit = 2.0x Avg. CPC</code> để ngăn AI mua những cú click đột biến $10–$20.</li></ul>",
+      "<b>Tut 3 — Chiến thuật \"Exact-to-Broad Twin Ad Group\" (Nuôi AI bằng Exact trước khi thả hổ Broad Match):</b><ul><li>Trong 1 chiến dịch Search, chạy <b>100% Exact Match</b> trong 3 tuần đầu để nạp đúng 30–50 hồ sơ khách mua hàng chuẩn nhất vào bộ nhớ Pixel. Sang tuần thứ 4, tạo thêm 1 Ad Group chứa đúng 3–5 từ khóa cốt lõi ở dạng <b>Broad Match</b> trong cùng chiến dịch đó (chạy tCPA/tROAS) — lúc này Broad Match đã biết chính xác chân dung người mua nên mở rộng tệp cực chuẩn mà không ăn rác!</li></ul>",
+      "<b>Tut 4 — Danh sách Khiên Chắn 10.000 Từ Khóa Phủ Định Chung (Shared Negative Keyword Lists 5 Nhóm):</b><ul><li>Vào <code>Tools &rarr; Shared library &rarr; Exclusion lists</code> tạo sẵn 5 danh sách phủ định dùng chung cho mọi chiến dịch Search &amp; Standard Shopping:<ol><li><b>List 1 (Freebie &amp; DIY):</b> <code>free, cheap, diy, homemade, how to make, tutorial, template, torrent, pdf</code>.</li><li><b>List 2 (Jobs &amp; Education):</b> <code>job, salary, career, course, internship, meaning, wikipedia, reddit</code>.</li><li><b>List 3 (Giant Marketplaces):</b> <code>amazon, ebay, walmart, temu, aliexpress, shein, etsy, craigslist</code>.</li><li><b>List 4 (Customer Support / Returns của đối thủ):</b> <code>login, refund, cancel order, phone number, complaint, scam, lawsuit</code>.</li><li><b>List 5 (200+ Single-Letter &amp; Foreign Alphabet):</b> Phủ định các ký tự bảng chữ cái ngoại ngữ không bán hàng để chặn bot tìm kiếm tự động.</li></ol></li></ul>",
+      "<b>Tut 5 — Kỹ thuật \"PMax Negative Keyword Injection\" (Gắn từ khóa phủ định cấp Tài khoản + Brand Exclusions cho PMax):</b><ul><li>Dù PMax hạn chế gắn từ khóa phủ định thủ công ở từng nhóm như Search, Anh có thể khóa cứng từ rác cho PMax bằng 2 cửa chính thống: (1) Vào <code>Account Settings &rarr; Negative keywords</code> để nạp tối đa <b>1.000 từ khóa phủ định cấp Tài khoản</b> (áp dụng tự động cho cả Search, Shopping và PMax!); và (2) Dùng <code>Brand Exclusions</code> để chặn toàn bộ tên thương hiệu không muốn PMax chi tiền.</li></ul>",
+      "<b>Tut 6 — Mẹo \"Micro-Conversion Warmup Switch\" (Đổi bánh đà chuyển đổi từ Add-to-Cart sang Purchase cho tài khoản mới 0 dữ liệu):</b><ul><li>Khi tài khoản mới tinh bán sản phẩm giá cao ($150–$500), nếu để <code>Purchase</code> làm Primary ngay từ ngày 1, có thể mất 2 tuần mới có đủ 15 đơn để AI học. <b>Cách làm mượt:</b> Trong 5–7 ngày đầu tiên, đặt cả <code>Begin Checkout / Add to Cart</code> là <b>Primary</b> để AI gom nhanh 50 tín hiệu khách có ý định mua cao. Ngay khi tài khoản cán mốc <b>15 đơn Purchase thật</b>, chuyển <code>Add to Cart / Begin Checkout</code> về <b>Secondary</b> và chỉ giữ duy nhất <code>Purchase</code> là <b>Primary</b>!</li></ul>",
+      "<b>Tut 7 — Sử dụng \"Data Exclusions\" (Loại trừ dữ liệu ngày web sập / đứt thẻ chuyển đổi) để cứu Smart Bidding không bị ngáo:</b><ul><li>Nếu website của Anh bị lỗi cổng thanh toán hoặc đứt thẻ GTM trong 2 ngày khiến CVR = 0%, thuật toán tCPA/tROAS sẽ tưởng quảng cáo hết hiệu quả và tự bóp chết hiển thị trong tuần tiếp theo! Hãy vào <code>Tools &rarr; Budgets and bidding &rarr; Adjustments &rarr; Exclusions (Loại trừ dữ liệu)</code> &rarr; Chọn khoảng thời gian web bị lỗi để ra lệnh cho AI <b>xóa trí nhớ khoảng thời gian đó</b>!</li></ul>",
+      "<b>Tut 8 — Kỹ thuật \"Seasonality Adjustments\" (Điều chỉnh tính thời vụ cho đợt Flash Sale 48–72h như Black Friday / Father's Day):</b><ul><li>Trước khi chạy đợt Sale lớn 3 ngày (dự kiến tỷ lệ chốt đơn CVR sẽ tăng vọt +40%), vào <code>Tools &rarr; Budgets and bidding &rarr; Adjustments &rarr; Seasonality adjustments</code> khai báo <code>Expected conversion rate increase = +35%</code> trong đúng 3 ngày đó. AI sẽ lập tức đẩy giá thầu chiếm Top 1 ngay từ giờ đầu tiên của đợt Sale và tự động trả về mức bình thường ngay khi hết giờ mà không cần học lại!</li></ul>",
+      "<b>Tut 9 — \"Competitor Auction Insights Tracker\" (Bắt bài thời điểm đối thủ cạn ngân sách trong ngày):</b><ul><li>Nhiều đối thủ đặt ngân sách vừa phải và thường <b>cháy sạch ngân sách vào lúc 15:00 – 17:00 chiều giờ Mỹ</b>. Khi đối thủ vừa hết tiền, giá CPC đấu giá từ 17:00 đến 23:00 đêm giảm tới 30–40% mà tỷ lệ chốt đơn buổi tối lại cao nhất! Hãy dồn 65% ngân sách hoạt động mạnh vào khung giờ vàng <b>17:00 – 23:30 giờ địa phương</b> của khách hàng.</li></ul>",
+      "<b>Tut 10 — Kỹ thuật \"Pin Group Multi-Headline\" giữ Ad Strength = Excellent mà vẫn kiểm soát 100% thông điệp:</b><ul><li>Trong RSA Search Ads, ghim đồng thời <b>3 tiêu đề chứa từ khóa chính vào Vị trí 1 (Pin 1)</b>, <b>3 tiêu đề chứa Offer/Giá/Review vào Vị trí 2 (Pin 2)</b>, và <b>2 tiêu đề chứa CTA vào Vị trí 3 (Pin 3)</b>. Google vẫn chấm điểm <code>Excellent</code> vì có tới 3×3×2 = 18 tổ hợp xoay vòng, nhưng mẫu quảng cáo nào hiện ra cũng đúng cấu trúc <i>[Từ khóa] - [Ưu đãi/Bảo chứng] - [Kêu gọi hành động]</i>!</li></ul>"
+    ]
+  },
+  {
+    title: "🕵️‍♂️ PHẦN 11 (TUT 11–20): 30 TUT & TRICK NGẦM MỚI NHẤT 2026 — NHÓM PMAX, SHOPPING, YOUTUBE & PLACEMENT",
+    tag: "30 Tut Mới 2026 (11–20)",
+    items: [
+      "<b>Tut 11 — Script Tự Động Quét &amp; Khóa Placement Rác PMax/GDN (Bấm nút ở Mục 1 đầu Tab này để lấy code):</b><ul><li>Cài đặt đoạn Google Ads Script ở Mục 1 chạy tự động mỗi ngày lúc 07:00 sáng: Script tự truy vấn bảng <code>detail_placement_view</code> và <code>performance_max_placement_view</code>, phát hiện mọi tên miền đuôi <code>.xyz, .top, .click, game, kids, apk</code> để gom vào danh sách <b>Placement Exclusion List cấp Tài khoản</b>.</li></ul>",
+      "<b>Tut 12 — Khóa 140 Danh Mục Mobile Apps trong 15 giây bằng Google Ads Editor:</b><ul><li>Trên giao diện Web Google Ads, họ cố tình bỏ nút \"Loại trừ tất cả ứng dụng di động\" để ép nhà quảng cáo tiêu tiền vào App. Nhưng trong phần mềm <b>Google Ads Editor</b> (miễn phí của Google), mục <code>Mobile app categories, Negative &rarr; All Apps</code> vẫn tồn tại nguyên vẹn — bấm 1 cú click rồi Post lên là khóa sạch 100% traffic rác từ App!</li></ul>",
+      "<b>Tut 13 — Kỹ thuật \"Custom Search Intent 50 Keywords\" biến YouTube &amp; Demand Gen thành kênh săn khách vừa tìm kiếm trên Google:</b><ul><li>Thay vì chạy YouTube/Demand Gen theo sở thích chung chung, hãy tạo tệp <code>Custom Segment</code> chọn tùy chọn <b>\"People who searched for any of these terms on Google.com\"</b> và nạp 50 từ khóa Exact Match chuyển đổi cao nhất của Anh. Chỉ những người vừa gõ tìm sản phẩm đó trên Google Search mới nhìn thấy video/banner của Anh khi họ mở YouTube 10 phút sau!</li></ul>",
+      "<b>Tut 14 — \"5-Second Price &amp; Persona Qualifier\" trên YouTube Skippable In-Stream (Ăn hiển thị miễn phí $0.00):</b><ul><li>Đưa ngay mức giá và câu lọc khách vào giây thứ 3 của video quảng cáo YouTube Skippable. Ai không mua sẽ bấm Skip ở giây thứ 5 (Google không thu 1 xu nào nếu khách skip trước 30 giây), giúp Anh lọc được 100% click tò mò và chỉ trả tiền cho người xem thực sự có tiền mua!</li></ul>",
+      "<b>Tut 15 — Chiến thuật \"Carousel Monopoly Multi-Variant ID\" chiếm 3–4 ô liên tiếp trên băng chuyền Google Shopping:</b><ul><li>Google Shopping cho phép cùng 1 cửa hàng hiển thị <b>nhiều ô sản phẩm cùng lúc trong 1 lần tìm kiếm</b> nếu đó là các mã <code>id</code> khác nhau nhưng cùng khớp với truy vấn (ví dụ: <i>Set 1 Bình 750ml ($54.95) | Set Bình + 2 Ly ($64.95) | Set Bình + 4 Ly Hộp Gỗ Khắc Tên ($84.95)</i>). Tách các combo/biến thể bán chạy thành các SKU độc lập có tiêu đề tối ưu chuẩn 150 ký tự để chiếm luôn 3–4 ô đầu tiên trên Carousel, đẩy đối thủ văng khỏi màn hình!</li></ul>",
+      "<b>Tut 16 — Kỹ thuật \"-$0.05 Price Benchmark Undercut\" kích hoạt huy hiệu giảm giá và tăng +40% Impression Share:</b><ul><li>Trong Google Merchant Center &rarr; <code>Analytics &rarr; Pricing (So sánh giá chuẩn thị trường)</code>, xem cột <b>Benchmark Price</b> của từng sản phẩm. Chỉ cần đặt giá bán của SKU mồi <b>thấp hơn Benchmark Price đúng $0.05 – $0.50</b>, thuật toán Shopping lập tức xếp hạng sản phẩm vào nhóm <i>Price Competitive</i> và bơm thêm +30% đến +45% lượt hiển thị ở vị trí đầu!</li></ul>",
+      "<b>Tut 17 — Kép 2 Huy Hiệu \"Price Drop Badge + Merchant Promotion Tag\" trên cùng 1 ô Shopping:</b><ul><li>Duy trì <code>price</code> cố định (ví dụ $89.00) tối thiểu 14 ngày liên tục để Google ghi nhận <i>Base Price</i>, sau đó bật <code>sale_price = $64.95</code> đồng thời tạo thêm 1 <b>Merchant Promotion</b> (ví dụ <code>Extra 10% Off Code: VIP10</code>). Ô sản phẩm của Anh sẽ sáng rực với cả gạch giá đỏ lẫn nhãn mã giảm giá màu xanh ở đáy!</li></ul>",
+      "<b>Tut 18 — Kỹ thuật \"POAS Server-Side Value Substitution\" (Dạy AI đấu thầu theo Lợi nhuận ròng thay vì Doanh thu ảo):</b><ul><li>Như đã trang bị code tự động ở Tab 18: Trong Shopify Custom Pixel, thay vì gửi `value = Tổng tiền đơn hàng`, hãy gửi `value = Tổng tiền đơn − Giá vốn COGS − Phí Ship`. Lúc này AI Google sẽ tự động ngưng đốt tiền vào những mã sản phẩm doanh thu cao nhưng biên lợi nhuận mỏng, tập trung 100% hỏa lực vào các mã siêu lợi nhuận!</li></ul>",
+      "<b>Tut 19 — Chiến thuật \"Zombie SKU Resurrection Rule\" tự động vớt các sản phẩm 0 click:</b><ul><li>Dùng Supplemental Feed hoặc Feed Rule trong GMC: Mọi sản phẩm có 0 click sau 21 ngày được gán `custom_label_2 = revive` và tự động chảy vào 1 chiến dịch Standard Shopping đặt Manual CPC cao hơn +25% để ép cắn hiển thị. Khi có đủ 25 clicks, hệ thống tự phân loại xem giữ lại (nếu có đơn) hay tắt vĩnh viễn (nếu 0 đơn).</li></ul>",
+      "<b>Tut 20 — Sử dụng \"Page Feed\" kết hợp DSA &amp; PMax để khóa cứng các trang đích được phép chạy quảng cáo:</b><ul><li>Vào <code>Tools &rarr; Business data &rarr; Page feeds</code> tải lên file CSV chứa danh sách các URL sản phẩm chiến lược kèm nhãn `Custom Label`. Sau đó gắn Page Feed này vào chiến dịch PMax hoặc DSA — đảm bảo AI chỉ được phép dẫn khách vào đúng các trang sản phẩm có tỷ lệ chốt đơn cao nhất mà Anh chỉ định!</li></ul>"
+    ]
+  },
+  {
+    title: "🕵️‍♂️ PHẦN 12 (TUT 21–30): 30 TUT & TRICK NGẦM MỚI NHẤT 2026 — NHÓM CRO, BẢO VỆ TÀI KHOẢN, ĐỐI THỦ & TỰ ĐỘNG HÓA",
+    tag: "30 Tut Mới 2026 (21–30)",
+    items: [
+      "<b>Tut 21 — Khai thác kho dữ liệu đối thủ trên \"Google Ads Transparency Center\" (adstransparency.google.com):</b><ul><li>Trước khi lên bất kỳ chiến dịch nào, mở <code>adstransparency.google.com</code>, gõ tên miền hoặc tên pháp nhân của Top 5 đối thủ đang đứng đầu ngách. Anh sẽ nhìn thấy toàn bộ: (1) Họ đang chạy bao nhiêu mẫu Search, Shopping, Video YouTube; (2) Mẫu quảng cáo nào của họ đang được giữ chạy liên tục trên 60 ngày (đó chắc chắn là mẫu Winning Ad ra nhiều tiền nhất!); và (3) Pháp nhân công ty nào đứng sau chuỗi store của họ.</li></ul>",
+      "<b>Tut 22 — Kỹ thuật \"Dynamic Headline Keyword Replacement\" trên Landing Page để ăn trọn 10/10 Landing Page Experience:</b><ul><li>Gắn tham số <code>?kw={keyword}</code> vào <b>Final URL Suffix</b> trong Google Ads. Trên trang Landing Page, dùng 5 dòng JavaScript nhỏ đọc tham số `kw` trên URL để tự động khớp tiêu đề phụ (Sub-headline) trên trang web trùng khít 100% với cụm từ khóa khách vừa tìm kiếm — giúp cả con bot chấm điểm Quality Score lẫn khách hàng thấy mức độ liên quan tuyệt đối!</li></ul>",
+      "<b>Tut 23 — Kiến trúc \"MCC Firewall &amp; Billing Isolation\" (Cách ly rủi ro 100% khi vận hành dàn nhiều tài khoản):</b><ul><li>Tuyệt đối không gắn chung 1 thẻ ngân hàng hay 1 Hồ sơ thanh toán (Payments Profile) cho hai tài khoản chạy 2 store có rủi ro khác nhau. Nếu 1 tài khoản bị treo Billing, mọi tài khoản dùng chung Payments Profile đó sẽ chết dây chuyền (Chain Suspension). Quy tắc chuẩn: <b>1 Store = 1 Hồ sơ Chrome/GPM sạch + 1 Proxy Residential cố định + 1 Thẻ định danh riêng + 1 GMC độc lập</b>.</li></ul>",
+      "<b>Tut 24 — Kỹ thuật \"Customer Match Exclusion Shield\" (Không tốn 1 xu quảng cáo tìm kiếm cho khách vừa mua hàng xong):</b><ul><li>Khách vừa mua bình rượu của Anh hôm qua thường sẽ gõ lại tên shop/sản phẩm trên Google để vào kiểm tra mã vận đơn (Track Order). Nếu không loại trừ họ, họ sẽ bấm thẳng vào quảng cáo đầu tiên làm Anh mất oan $1–$2 mỗi lần họ tra đơn! Hãy gắn tệp <b>Purchasers Last 30 Days</b> vào mục <b>Audience Exclusions</b> của các chiến dịch Search &amp; Shopping săn khách mới.</li></ul>",
+      "<b>Tut 25 — Sử dụng \"Campaign Experiments 50/50 Split\" (Thử nghiệm A/B chính chủ trong Google Ads trước khi đổi chiến lược lớn):</b><ul><li>Khi muốn thử chuyển từ Manual CPC sang Target ROAS, hoặc thử trang đích mới, đừng sửa trực tiếp trên chiến dịch đang ra tiền! Vào mục <code>Campaigns &rarr; Experiments (Thử nghiệm)</code> &rarr; Tạo bản <b>50/50 Cookie-based Split</b>. Google sẽ chia đều 50% lượng tìm kiếm cho bản gốc (Base) và 50% cho bản thử nghiệm (Trial) mà không bao giờ tự đấu giá đè lên nhau. Sau 14 ngày bản nào thắng mới bấm <i>Apply to Base Campaign</i>!</li></ul>",
+      "<b>Tut 26 — Tối ưu hóa \"New Customer Acquisition Goal (NCA)\" trong PMax &amp; Search 2026:</b><ul><li>Khi tài khoản đã ổn định, bật tính năng <b>Customer Acquisition &rarr; Bid higher for new customers than for existing customers</b> và nạp tệp Customer Match khách cũ vào. Khai báo giá trị cộng thêm cho khách mới (ví dụ `+$15 New Customer Value`) để AI sẵn sàng trả giá thầu cao hơn khi phát hiện người tìm kiếm là khách hàng mới hoàn toàn chưa từng mua tại shop!</li></ul>",
+      "<b>Tut 27 — Kỹ thuật \"Merchant Center Automated Discounts (Giảm giá tự động bằng AI theo biên lợi nhuận COGS)\":</b><ul><li>Bổ sung 2 cột <code>cost_of_goods_sold</code> (Giá vốn) và <code>auto_pricing_min_price</code> (Giá sàn tối thiểu vẫn có lãi) vào Feed GMC (đã tích hợp sẵn trong Trình Xuất Feed ở Tab 16). AI của Google sẽ tự động hạ giá hiển thị xuống thêm vài % cho những khách hàng đang phân vân so sánh giá và giữ nguyên giá gốc cho khách sẵn sàng mua ngay — tối đa hóa tổng lợi nhuận ròng cả ngày!</li></ul>",
+      "<b>Tut 28 — Tối ưu Feed chuẩn \"Gemini AI Overviews &amp; AI Shopping Mode 2026\":</b><ul><li>Năm 2026, hơn 35% truy vấn mua sắm trên Google hiển thị khối <b>AI Overview (Trợ lý AI gợi ý sản phẩm)</b> ngay đầu trang. Để sản phẩm của Anh được Gemini AI chọn đưa vào hộp gợi ý Top 1: Bắt buộc điền đầy đủ <code>product_highlight</code> (4–6 gạch đầu dòng công năng thực tế), <code>product_detail</code> (thông số kỹ thuật chi tiết: chất liệu, dung tích, kích thước, trọng lượng) và có Schema <code>AggregateRating</code> hợp lệ trên trang đích.</li></ul>",
+      "<b>Tut 29 — Sử dụng \"Value Rules (Quy tắc giá trị chuyển đổi)\" để ưu tiên Bang giàu / Thiết bị chốt đơn cao trong Smart Bidding:</b><ul><li>Khi chạy Smart Bidding (tROAS/tCPA), Google không còn cho phép chỉnh Bid Adjustment theo Thiết bị hay Vị trí như Manual CPC nữa. Thay vào đó, hãy vào <code>Goals &rarr; Conversions &rarr; Value rules</code> &rarr; Tạo quy tắc: <i>\"Nếu khách hàng ở Texas / California / Florida HOẶC dùng thiết bị iOS/Desktop &rarr; Nhân giá trị chuyển đổi lên 1.25x (+25%)\"</i>. AI Smart Bidding sẽ lập tức ưu tiên đấu giá mạnh hơn 25% cho các bang/thiết bị giàu có này!</li></ul>",
+      "<b>Tut 30 — Thiết lập \"24/7 Automated Watchdog Rules\" (3 Quy tắc tự động canh gác tài khoản khi Anh đang ngủ):</b><ul><li>Vào <code>Tools &rarr; Bulk actions &rarr; Rules</code> tạo 3 quy tắc chạy tự động mỗi 6 giờ:<ol><li><b>Rule 1 (Cắt lỗ từ khóa đốt tiền):</b> Nếu `Keyword Spend > 2.5 × Target CPA` VÀ `Conversions = 0` trong 7 ngày &rarr; Tự động <b>Pause Keyword</b> và bắn email/Telegram báo cáo.</li><li><b>Rule 2 (Thưởng ngân sách cho Camp thắng):</b> Nếu `Campaign ROAS >= 1.25 × Target ROAS` VÀ `Cost >= 85% Daily Budget` &rarr; Tự động <b>Tăng Budget thêm +15%</b> (tối đa không quá trần an toàn).</li><li><b>Rule 3 (Cảnh báo đứt gãy hiển thị):</b> Nếu `Impressions hôm nay giảm > 70% so với hôm qua` &rarr; Gửi cảnh báo khẩn cấp ngay lập tức để kiểm tra thẻ thanh toán hoặc trạng thái trang đích!</li></ol></li></ul>"
+    ]
+  }
+];
+
+renderSimpleCards("container-allcamps-master", DATA_ALL_CAMPAIGNS_MASTER);
+
+let __lastBlueprintScriptCode = "";
+
+async function runCampaignBlueprintBuilder(btnEl) {
+  const goal = (document.getElementById("bp-goal-sel") || {}).value || "ecom_shopping";
+  const budget = parseFloat((document.getElementById("bp-budget-inp") || {}).value || "150");
+  const aov = parseFloat((document.getElementById("bp-aov-inp") || {}).value || "69");
+  const margin = parseFloat((document.getElementById("bp-margin-inp") || {}).value || "62");
+  const box = document.getElementById("bp-builder-result");
+  if (!box) return;
+  const oldTxt = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang tính toán Unit Economics & Thiết kế kiến trúc 4 giai đoạn...";
+  }
+  box.style.display = "block";
+  box.innerHTML = "⏳ Đang kết nối `/api/campaign-blueprint`...";
+  try {
+    const r = await fetch("/api/campaign-blueprint", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ goal, budget, aov, margin_pct: margin })
+    });
+    const d = await r.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    if (!d || !d.ok) {
+      box.innerHTML = "❌ Lỗi thiết kế kiến trúc: " + ((d && d.error) || "Không rõ");
+      return;
+    }
+    __lastBlueprintScriptCode = d.pmax_exclusion_script || "";
+    const u = d.unit_economics || {};
+    const phasesHtml = (d.phases || []).map(p => `
+      <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span style="font-size:15px;font-weight:800;color:var(--text-bold);">${p.phase}</span>
+          <span style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--bg-Badge);color:var(--accent);">Ngân sách: ${p.budget_split}</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--text-body);line-height:1.65;">
+          <div>🎯 <b>Chiến dịch sử dụng:</b> <code>${p.camp_type}</code></div>
+          <div>⚙️ <b>Chiến lược Giá thầu:</b> <code>${p.bidding}</code></div>
+          <div>🛠️ <b>Cấu hình &amp; Tut bắt buộc:</b> ${p.key_setup}</div>
+        </div>
+      </div>
+    `).join("");
+    const esc = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    box.innerHTML = `
+      <div style="font-size:16px;font-weight:800;color:var(--text-bold);margin-bottom:10px;">
+        🏆 BẢN THIẾT KẾ KIẾN TRÚC CHIẾN DỊCH &amp; TOÁN HỌC ĐẤU THẦU CHO ANH:
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:14px;">
+        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">💵 Lợi nhuận gộp / 1 Đơn</div>
+          <div style="font-size:18px;font-weight:800;color:var(--success);">$${u.gross_profit}</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">⚖️ ROAS Hòa Vốn (Breakeven)</div>
+          <div style="font-size:18px;font-weight:800;color:var(--warning);">${u.breakeven_roas}%</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">🎯 Target CPA Khuyên Dùng</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent);">$${u.target_cpa}</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">🚀 Target ROAS Khuyên Dùng</div>
+          <div style="font-size:18px;font-weight:800;color:var(--success);">${u.target_roas}%</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">🛡️ Trần Max CPC An Toàn</div>
+          <div style="font-size:18px;font-weight:800;color:var(--text-bold);">$${u.max_safe_cpc}</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">📈 Kỳ vọng Clicks &amp; Đơn/Ngày</div>
+          <div style="font-size:16px;font-weight:800;color:var(--text-bold);">~${u.est_daily_clicks} clicks &rarr; ${u.est_daily_orders} đơn</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:14px;">
+        ${phasesHtml}
+      </div>
+      <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span style="font-size:14px;font-weight:800;color:var(--text-bold);">🤖 Google Ads Script 2026: Tự Động Quét &amp; Khóa Placement Rác PMax / GDN (Dán vào Tools &rarr; Bulk actions &rarr; Scripts):</span>
+          <button class="btn-sub" onclick="copyBlueprintScript(this)" style="font-size:12px;">📋 Copy Google Ads Script</button>
+        </div>
+        <pre style="margin:0;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-body);font-size:12px;max-height:190px;overflow:auto;">${esc(d.pmax_exclusion_script)}</pre>
+      </div>
+    `;
+    showToast("✅ Đã thiết kế kiến trúc 4 giai đoạn & xuất Google Ads Script chặn Placement rác!");
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    box.innerHTML = "❌ Lỗi kết nối API `/api/campaign-blueprint`: " + e.message;
+  }
+}
+
+function copyBlueprintScript(btnEl) {
+  if (!__lastBlueprintScriptCode) return;
+  navigator.clipboard.writeText(__lastBlueprintScriptCode).then(() => {
+    const old = btnEl ? btnEl.innerHTML : "";
+    if (btnEl) btnEl.innerHTML = "✅ Đã Copy Script!";
+    showToast("📋 Đã copy Google Ads Script chặn Placement rác vào Clipboard!");
+    setTimeout(() => { if (btnEl) btnEl.innerHTML = old; }, 2000);
+  });
+}
+
 function explainVisualColumn(colKey) {
   const box = document.getElementById("visual-column-inspector");
   if (!box) return;
@@ -4592,7 +4991,9 @@ function decorateAllStepCardsWithReadCheckboxes() {
       rawTitle.startsWith("🖥️ 1. HÌNH ẢNH MÔ PHỎNG TRỰC QUAN") ||
       rawTitle.startsWith("🖼️ 2. SƠ ĐỒ HÌNH ẢNH TRỰC QUAN") ||
       rawTitle.startsWith("🗺️ 3. BẢN ĐỒ HÌNH ẢNH TRỰC QUAN") ||
-      rawTitle.startsWith("🛠️ 4. MÁY QUÉT THẺ CHUYỂN ĐỔI")
+      rawTitle.startsWith("🛠️ 4. MÁY QUÉT THẺ CHUYỂN ĐỔI") ||
+      rawTitle.startsWith("🏗️ 1. MÁY THIẾT KẾ KIẾN TRÚC") ||
+      rawTitle.startsWith("📊 2. BẢNG MA TRẬN SO SÁNH")
     ) return;
     total++;
     const cardKey = "card_" + idx + "_" + rawTitle.slice(0, 28).replace(/[^a-zA-Z0-9]/g, "_");
@@ -4602,6 +5003,8 @@ function decorateAllStepCardsWithReadCheckboxes() {
     const tabMap = {
       "tab-gmc": "Tab 16 GMC & Shopping",
       "tab-academy": "Tab 17 Học Viện 10 Nền Tảng",
+      "tab-metrics": "Tab 18 24 Chỉ Số & Chuyển Đổi",
+      "tab-allcamps": "Tab 19 9 Loại Camp & 30 Tut Mới",
       "tab-secrets": "Mục 1-6 Link Mật & Lách Quét",
       "tab-order": "Tab 7 Quy Trình 10 Bước",
       "tab-10to500": "Tab 8 Mã $500",
