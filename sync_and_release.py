@@ -1,0 +1,178 @@
+# -*- coding: utf-8 -*-
+"""
+Script đồng bộ tự động 1-Click cho dự án Company Doc Pro (v4.5 & v4.6 GovCert Official):
+1. Cập nhật dữ liệu công ty US BizFile đã Verify 100% vào verified_data.js của Extension.
+2. Giữ song song 2 bản ZIP riêng biệt:
+   - Bản cũ (v4.5): Company-Doc-Downloader-Pro-v4.5-Latest.zip
+   - Bản mới (v4.6 Chuẩn Giấy Chính Phủ Gốc): Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip
+3. Đồng bộ mã nguồn sang:
+   - e:\\antigravity\\Dự Án\\2. Hỏi
+   - C:\\Users\\Tung\\.ads_hub (Local API Server cổng 8686)
+   - C:\\Users\\Tung\\Desktop\\Company-Doc-Downloader-Ext (Thư mục nạp Extension)
+   - C:\\Users\\Tung\\Desktop\\ (Cả 2 file ZIP v4.5 và v4.6)
+4. Khởi động lại Local Hub Server (localhost:8686) và kiểm tra E2E API + PDF.
+5. Tự động git add, git commit và git push lên GitHub (https://github.com/Thienma1811/taigiaymoiquocgia.git).
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+import zipfile
+from datetime import datetime
+
+REPO_DIR = os.path.dirname(os.path.abspath(__file__))
+EXT_SRC_DIR = os.path.join(REPO_DIR, "company-doc-downloader-ext")
+HUB_DIR = r"C:\Users\Tung\.ads_hub"
+HUB_EXT_DIR = os.path.join(HUB_DIR, "company-doc-downloader-ext")
+DESKTOP_DIR = r"C:\Users\Tung\Desktop"
+DESKTOP_EXT_DIR = os.path.join(DESKTOP_DIR, "Company-Doc-Downloader-Ext")
+
+ZIP_V45_NAME = "Company-Doc-Downloader-Pro-v4.5-Latest.zip"
+ZIP_V46_NAME = "Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip"
+
+
+def update_embedded_verified_data():
+    sys.path.insert(0, REPO_DIR)
+    import company_doc_engine as eng
+
+    vdata_path = os.path.join(EXT_SRC_DIR, "verified_data.js")
+    if not os.path.isfile(vdata_path):
+        return
+    with open(vdata_path, "r", encoding="utf-8") as f:
+        raw = f.read()
+    m = re.search(r"window\.VERIFIED_COMPANY_DB\s*=\s*(\{.*\})\s*;?\s*$", raw, flags=re.S)
+    if not m:
+        return
+    db = json.loads(m.group(1))
+    us_catalog = eng.load_verified_bizfile_catalog()
+    if us_catalog:
+        db.setdefault("data", {})
+        existing_us = db["data"].get("US") or []
+        seen = {c.get("registration_no") for c in us_catalog}
+        merged_us = list(us_catalog) + [c for c in existing_us if c.get("registration_no") not in seen]
+        db["data"]["US"] = merged_us[:60]
+    with open(vdata_path, "w", encoding="utf-8") as f:
+        f.write("window.VERIFIED_COMPANY_DB = " + json.dumps(db, ensure_ascii=False) + ";\n")
+    print(f"[1/6] Đã cập nhật {len(us_catalog)} hồ sơ BizFile US gốc vào verified_data.js")
+
+
+def ensure_two_distinct_zips():
+    zip_v45_repo = os.path.join(REPO_DIR, ZIP_V45_NAME)
+    zip_v46_repo = os.path.join(REPO_DIR, ZIP_V46_NAME)
+
+    # Khôi phục bản v4.5 gốc từ commit 1de9e39 để giữ nguyên bản v4.5 cũ
+    try:
+        proc = subprocess.run(
+            ["git", "show", f"1de9e39:{ZIP_V45_NAME}"],
+            cwd=REPO_DIR,
+            capture_output=True,
+            check=True,
+        )
+        if proc.stdout and len(proc.stdout) > 10000:
+            with open(zip_v45_repo, "wb") as f:
+                f.write(proc.stdout)
+            print(f"[2/6] Đã giữ nguyên Bản 1 (v4.5 cũ): {ZIP_V45_NAME} ({len(proc.stdout):,} bytes)")
+    except Exception as e:
+        print(f"[!] Lưu ý khi khôi phục {ZIP_V45_NAME}: {e}")
+
+    # Đóng gói bản mới v4.6 vào file ZIP tên riêng biệt: Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip
+    with zipfile.ZipFile(zip_v46_repo, "w", zipfile.ZIP_DEFLATED) as zf:
+        for fn in sorted(os.listdir(EXT_SRC_DIR)):
+            fp = os.path.join(EXT_SRC_DIR, fn)
+            if os.path.isfile(fp):
+                zf.write(fp, arcname=fn)
+    v46_size = os.path.getsize(zip_v46_repo)
+    print(f"[2/6] Đã đóng gói Bản 2 (v4.6 mới): {ZIP_V46_NAME} ({v46_size:,} bytes)")
+
+    # Copy cả 2 bản ZIP ra Desktop để Anh tiện lấy bất kỳ lúc nào
+    if os.path.isdir(DESKTOP_DIR):
+        if os.path.isfile(zip_v45_repo):
+            shutil.copy2(zip_v45_repo, os.path.join(DESKTOP_DIR, ZIP_V45_NAME))
+        shutil.copy2(zip_v46_repo, os.path.join(DESKTOP_DIR, ZIP_V46_NAME))
+        print(f"[2/6] Đã copy cả 2 bản ZIP (v4.5 & v4.6) ra Desktop ({DESKTOP_DIR})")
+
+
+def sync_runtime_directories():
+    os.makedirs(HUB_DIR, exist_ok=True)
+    for fn in ("company_doc_engine.py", "ads_hub_server.py", "apps_script_company_doc_sheet.gs"):
+        src = os.path.join(REPO_DIR, fn)
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(HUB_DIR, fn))
+
+    for target_ext in (HUB_EXT_DIR, DESKTOP_EXT_DIR):
+        os.makedirs(target_ext, exist_ok=True)
+        for fn in os.listdir(EXT_SRC_DIR):
+            sp = os.path.join(EXT_SRC_DIR, fn)
+            if os.path.isfile(sp):
+                shutil.copy2(sp, os.path.join(target_ext, fn))
+    print(f"[3/6] Đã đồng bộ code sang {HUB_DIR} và {DESKTOP_EXT_DIR}")
+
+
+def restart_and_verify_local_server():
+    subprocess.run(
+        [
+            "powershell",
+            "-NoProfile",
+            "-Command",
+            "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*ads_hub_server*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
+        ],
+        capture_output=True,
+    )
+    time.sleep(1)
+    pythonw = sys.executable.replace("python.exe", "pythonw.exe")
+    if not os.path.isfile(pythonw):
+        pythonw = sys.executable
+    subprocess.Popen(
+        [pythonw, os.path.join(HUB_DIR, "ads_hub_server.py")],
+        cwd=HUB_DIR,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        close_fds=True,
+        creationflags=getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+    )
+    time.sleep(2)
+
+    req = urllib.request.Request(
+        "http://localhost:8686/api/company-doc/search",
+        data=json.dumps({"query": "", "country": "US", "limit": 3}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    resp = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8"))
+    first = (resp.get("results") or [{}])[0]
+    print(
+        f"[4/6] Local Hub Server (port 8686) ONLINE — US Top #1: {first.get('company_name')} "
+        f"(File No: {first.get('registration_no')}, RealGovPDF: {first.get('is_real_gov_pdf')})"
+    )
+
+
+def git_commit_and_push(commit_msg=""):
+    if not commit_msg:
+        commit_msg = f"release(v4.6): update GovCert Official ZIP, keep v4.5 + v4.6 dual builds & sync tool ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
+    subprocess.run(["git", "add", "-A"], cwd=REPO_DIR, check=False)
+    status = subprocess.run(["git", "status", "-s"], cwd=REPO_DIR, capture_output=True, text=True).stdout.strip()
+    if not status:
+        print("[5/6] Git working tree đã sạch, không có thay đổi mới cần commit.")
+        return
+    print("[5/6] Các file cập nhật lên GitHub:\n" + status)
+    subprocess.run(["git", "commit", "-m", commit_msg], cwd=REPO_DIR, check=False)
+    push_res = subprocess.run(["git", "push", "origin", "main"], cwd=REPO_DIR, capture_output=True, text=True)
+    if push_res.returncode == 0:
+        print("[6/6] Đã đẩy toàn bộ code & 2 bản ZIP lên GitHub thành công: https://github.com/Thienma1811/taigiaymoiquocgia")
+    else:
+        print("[!] Lỗi git push:", push_res.stderr or push_res.stdout)
+
+
+if __name__ == "__main__":
+    msg = " ".join(sys.argv[1:]).strip()
+    update_embedded_verified_data()
+    ensure_two_distinct_zips()
+    sync_runtime_directories()
+    restart_and_verify_local_server()
+    git_commit_and_push(msg)

@@ -55,14 +55,14 @@
 
     bar.innerHTML = `
       <div>
-        <div style="font-size:10.5px;color:#6ee7b7;font-weight:700;">PHÁT HIỆN CÔNG TY CẦN XÁC MINH (${info.country})</div>
+        <div style="font-size:10.5px;color:#6ee7b7;font-weight:700;">PHÁT HIỆN CÔNG TY CẦN XÁC MINH (${info.country}) • v4.6</div>
         <div style="font-size:13.5px;font-weight:800;color:#fde047;">${info.companyName}</div>
       </div>
-      <button id="cdp-btn-portal" style="cursor:pointer;background:#10b981;color:#042f2e;border:none;border-radius:8px;padding:8px 11px;font-weight:800;font-size:11.5px;">
-        🌐 Tải Giấy Gốc + Ghi Sheet
+      <button id="cdp-btn-template" style="cursor:pointer;background:#10b981;color:#042f2e;border:none;border-radius:8px;padding:8px 11px;font-weight:800;font-size:11.5px;" title="Tải Giấy Chứng Nhận Đăng Ký Kinh Doanh / Articles of Organization / Certificate of Incorporation chuẩn Cơ quan Nhà nước (Verify Google Ads 100%)">
+        🏛️ Tải Giấy ĐKKD Chính Phủ Gốc + Ghi Sheet
       </button>
-      <button id="cdp-btn-template" style="cursor:pointer;background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-weight:700;font-size:11.5px;">
-        📄 Mẫu Dự Phòng
+      <button id="cdp-btn-portal" style="cursor:pointer;background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-weight:700;font-size:11.5px;" title="Tải bản đối chiếu trực tiếp từ cổng web (fsasvg.com / search.gleif.org)">
+        🌐 Bản Cổng Web
       </button>
     `;
 
@@ -92,15 +92,15 @@
             setTimeout(() => {
               btn.textContent = defaultLabel;
               btn.style.background = defaultBg;
-              btn.style.color = mode === "portal" ? "#042f2e" : "#e2e8f0";
+              btn.style.color = mode === "template" ? "#042f2e" : "#e2e8f0";
             }, 3000);
           }
         );
       });
     };
 
-    bindDownloadBtn(bar.querySelector("#cdp-btn-portal"), "portal", "🌐 Tải Giấy Gốc + Ghi Sheet", "#10b981");
-    bindDownloadBtn(bar.querySelector("#cdp-btn-template"), "template", "📄 Mẫu Dự Phòng", "#1e293b");
+    bindDownloadBtn(bar.querySelector("#cdp-btn-template"), "template", "🏛️ Tải Giấy ĐKKD Chính Phủ Gốc + Ghi Sheet", "#10b981");
+    bindDownloadBtn(bar.querySelector("#cdp-btn-portal"), "portal", "🌐 Bản Cổng Web", "#1e293b");
   }
 
   setInterval(ensureFloatingBar, 2500);

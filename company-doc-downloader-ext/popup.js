@@ -333,7 +333,7 @@ async function checkApiHealth() {
     }
   } catch (e) { }
   __isLocalServerOnline = false;
-  apiStatus.textContent = "● Độc Lập Mọi Máy (v4.5)";
+  apiStatus.textContent = "● Độc Lập Mọi Máy (v4.6)";
   apiStatus.className = "status-badge online";
   return false;
 }
