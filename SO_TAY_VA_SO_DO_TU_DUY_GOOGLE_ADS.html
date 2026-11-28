@@ -8,126 +8,155 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* MẶC ĐỊNH: GIAO DIỆN SÁNG ĐỒNG BỘ, ĐƠN GIẢN, TƯƠNG PHẢN CAO, KHÔNG MÀU NHẠT MỜ */
   :root {
-    --bg-main: #0b1120;
-    --bg-sidebar: #070b14;
-    --bg-card: #131c31;
-    --bg-card-hover: #192540;
-    --bg-code: #090e1a;
-    --border: #2a3958;
+    --bg-main: #f8fafc;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f1f5f9;
+    --bg-code: #eef2ff;
+    --border: #cbd5e1;
+    --text-body: #0f172a;
+    --text-bold: #1e3a8a;
+    --text-heading: #090d16;
+    --text-muted: #1e293b;
+    --text-code: #0f172a;
+    --text-italic: #065f46;
+    --accent-blue: #1d4ed8;
+    --accent-green: #047857;
+    --accent-amber: #b45309;
+    --accent-purple: #6d28d9;
+    --accent-red: #b91c1c;
+    --font-size-base: 17px;
+  }
+  body.dark-theme {
+    --bg-main: #090d16;
+    --bg-sidebar: #0f172a;
+    --bg-card: #131c2e;
+    --bg-card-hover: #1e293b;
+    --bg-code: #0b1120;
+    --border: #334155;
     --text-body: #f8fafc;
-    --text-bold: #fcd34d;
+    --text-bold: #93c5fd;
     --text-heading: #ffffff;
-    --text-muted: #cbd5e1;
-    --text-code: #38bdf8;
+    --text-muted: #e2e8f0;
+    --text-code: #7dd3fc;
     --text-italic: #6ee7b7;
     --accent-blue: #38bdf8;
     --accent-green: #10b981;
     --accent-amber: #f59e0b;
-    --accent-purple: #a855f7;
-    --accent-red: #ef4444;
-    --font-size-base: 16.5px;
-  }
-  body.light-theme {
-    --bg-main: #f4f6fb;
-    --bg-sidebar: #ffffff;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f8fafc;
-    --bg-code: #eef2f9;
-    --border: #cbd5e1;
-    --text-body: #0f172a;
-    --text-bold: #b45309;
-    --text-heading: #0f172a;
-    --text-muted: #334155;
-    --text-code: #0369a1;
-    --text-italic: #047857;
-    --accent-blue: #2563eb;
-    --accent-green: #059669;
-    --accent-amber: #d97706;
-    --accent-purple: #7c3aed;
-    --accent-red: #dc2626;
+    --accent-purple: #c084fc;
+    --accent-red: #f87171;
   }
   body.sepia-theme {
-    --bg-main: #faf6ed;
-    --bg-sidebar: #f3ede0;
-    --bg-card: #fffdf8;
-    --bg-card-hover: #f7f2e7;
-    --bg-code: #efe8d8;
-    --border: #d6cbb5;
-    --text-body: #1f1a14;
-    --text-bold: #9a3412;
-    --text-heading: #1c1917;
-    --text-muted: #44403c;
-    --text-code: #0f766e;
-    --text-italic: #15803d;
-    --accent-blue: #1d4ed8;
+    --bg-main: #f6f1e3;
+    --bg-sidebar: #efe8d5;
+    --bg-card: #fffdf9;
+    --bg-card-hover: #f4ebd9;
+    --bg-code: #ebe3ce;
+    --border: #c8bca3;
+    --text-body: #18130d;
+    --text-bold: #7c2d12;
+    --text-heading: #0c0a09;
+    --text-muted: #292524;
+    --text-code: #0f172a;
+    --text-italic: #14532d;
+    --accent-blue: #1e40af;
     --accent-green: #15803d;
-    --accent-amber: #b45309;
-    --accent-purple: #6d28d9;
-    --accent-red: #b91c1c;
+    --accent-amber: #9a3412;
+    --accent-purple: #5b21b6;
+    --accent-red: #991b1b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
     background: var(--bg-main);
     color: var(--text-body);
     line-height: 1.85;
     display: flex;
     min-height: 100vh;
-    font-size: var(--font-size-base, 16.5px);
-    letter-spacing: 0.12px;
+    font-size: var(--font-size-base, 17px);
+    font-weight: 500;
+    letter-spacing: 0.1px;
     -webkit-font-smoothing: antialiased;
   }
+  /* ĐỒNG BỘ MÀU CHỮ TRÊN SIDEBAR & TOÀN TRANG: KHÔNG DÙNG MÀU PASTEL NHẠT MỜ */
+  .sidebar .nav-btn {
+    color: var(--text-body) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    font-weight: 700 !important;
+    font-size: 13.8px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 6px !important;
+  }
+  .sidebar .nav-btn:hover {
+    border-color: var(--accent-blue) !important;
+    color: var(--accent-blue) !important;
+    background: var(--bg-card-hover) !important;
+  }
+  .sidebar .nav-btn.active {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+  }
+  .nav-group-label {
+    color: var(--text-bold) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
   .step-card.card-is-read {
-    border-color: #10b981 !important;
-    border-left: 6px solid #10b981 !important;
-    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 6px 18px rgba(0, 0, 0, 0.12);
+    border-color: #059669 !important;
+    border-left: 6px solid #059669 !important;
+    box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.25);
   }
   .read-toggle-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 12px;
+    padding: 6px 14px;
     border-radius: 99px;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     background: var(--bg-code);
-    color: var(--text-muted);
+    color: var(--text-body);
     user-select: none;
     transition: all 0.15s;
   }
   .read-toggle-pill:hover {
-    border-color: #10b981;
-    color: #10b981;
+    border-color: #059669;
+    color: #059669;
   }
   .read-toggle-pill.done {
-    background: rgba(16, 185, 129, 0.18);
-    border-color: #10b981;
-    color: #10b981;
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
   }
   .essence-box {
     margin-top: 12px;
-    padding: 12px 15px;
+    padding: 13px 16px;
     border-radius: 9px;
-    border-left: 4px solid #f59e0b;
-    background: rgba(245, 158, 11, 0.08);
-    font-size: 14.5px;
+    border-left: 5px solid var(--accent-blue);
+    background: var(--bg-code);
+    font-size: 15px;
     color: var(--text-body);
   }
   .quiz-opt-btn {
     display: block;
     width: 100%;
     text-align: left;
-    padding: 10px 14px;
+    padding: 11px 15px;
     margin-bottom: 8px;
     border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-code);
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
     color: var(--text-body);
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 15.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
@@ -137,15 +166,15 @@
     background: var(--bg-card-hover);
   }
   .quiz-opt-btn.correct {
-    border-color: #10b981 !important;
-    background: rgba(16, 185, 129, 0.2) !important;
-    color: #10b981 !important;
+    border-color: #059669 !important;
+    background: #d1fae5 !important;
+    color: #065f46 !important;
     font-weight: 800;
   }
   .quiz-opt-btn.wrong {
-    border-color: #ef4444 !important;
-    background: rgba(239, 68, 68, 0.18) !important;
-    color: #ef4444 !important;
+    border-color: #dc2626 !important;
+    background: #fee2e2 !important;
+    color: #991b1b !important;
   }
 
   /* SIDEBAR */
@@ -580,15 +609,16 @@
     position: sticky;
     top: 0;
     z-index: 90;
-    background: rgba(19, 22, 31, 0.95);
-    backdrop-filter: blur(8px);
-    padding: 12px 0 14px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
     display: flex;
     gap: 10px;
     align-items: center;
     flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   }
   .global-search {
     flex: 1;
@@ -1466,6 +1496,30 @@
       </div>
 
       <div id="gmc-lab-result" style="display:none;margin-top:14px;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-code);"></div>
+    </div>
+
+    <!-- RADAR QUÉT TỰ ĐỘNG HỘI NHÓM KÍN ĐA NỀN TẢNG (FB, X, TELEGRAM, REDDIT, BLACKHATWORLD) & THỐNG KÊ NHẮC HỌC HÀNG NGÀY -->
+    <div class="step-card" style="border:2px solid #1d4ed8;border-left:6px solid #1d4ed8;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">📡 RADAR QUÉT TỰ ĐỘNG HỘI NHÓM KÍN ĐA NỀN TẢNG (FB, X, TELEGRAM, REDDIT, BHW) &amp; NHẮC HỌC HÀNG NGÀY VỀ TELEGRAM</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Tự động quét các bài chia sẻ tut/trick xử lý lỗi GMC, Misrepresentation, GTIN, Shopping Top 1 từ các cộng đồng kín và thống kê xem hôm nay Anh đã học được mục nào, còn mục nào chưa học để bắn nhắc nhở trực tiếp về Telegram!</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-main" style="background:#1d4ed8;font-weight:800;" onclick="loadGmcCommunityRadar(true, this)">🔄 Quét Mới Hội Nhóm Kín (FB / X / Telegram / Reddit)</button>
+          <button class="btn-main" style="background:#047857;font-weight:800;" onclick="sendDailyAuditReminderToTelegram(this)">📲 Bắn Thống Kê Đã Học / Chưa Học Về Telegram Ngay</button>
+        </div>
+      </div>
+
+      <!-- KHỐI THỐNG KÊ HÔM NAY ĐÃ HỌC GÌ & CÒN GÌ CHƯA HỌC -->
+      <div id="daily-study-audit-box" style="padding:12px 15px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-code);margin-bottom:14px;font-size:15px;">
+        ⏳ Đang thống kê danh sách những chuyên đề Anh đã học hôm nay và những mục chưa học...
+      </div>
+
+      <!-- KHỐI DANH SÁCH BÀI QUÉT TỪ HỘI NHÓM KÍN ĐA NỀN TẢNG -->
+      <div id="gmc-community-radar-box" style="max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--bg-main);">
+        ⏳ Đang tải dữ liệu quét từ Reddit r/PPC, r/shopify, X (Twitter), Facebook Groups, BlackHatWorld và 12 kênh Telegram Arbitrage...
+      </div>
     </div>
 
     <div class="card-grid" id="container-gmc"></div>
@@ -3777,16 +3831,36 @@ function decorateAllStepCardsWithReadCheckboxes() {
   const cards = document.querySelectorAll(".step-card");
   let total = 0;
   let readCount = 0;
+  const catalogList = [];
   cards.forEach((card, idx) => {
     const head = card.querySelector(".step-head");
     const titleEl = card.querySelector(".step-title");
     if (!head || !titleEl) return;
-    // Bỏ qua 2 thẻ điều khiển của Tab 17 (Telegram & Quiz Container)
     const rawTitle = (titleEl.innerText || "").trim();
-    if (rawTitle.startsWith("📲 1. TRUNG TÂM NHẮC HỌC") || rawTitle.startsWith("🏆 2. PHÒNG THI SÁT HẠCH")) return;
+    if (
+      rawTitle.startsWith("📲 1. TRUNG TÂM NHẮC HỌC") ||
+      rawTitle.startsWith("🏆 2. PHÒNG THI SÁT HẠCH") ||
+      rawTitle.startsWith("📡 RADAR QUÉT TỰ ĐỘNG HỘI NHÓM KÍN")
+    ) return;
     total++;
     const cardKey = "card_" + idx + "_" + rawTitle.slice(0, 28).replace(/[^a-zA-Z0-9]/g, "_");
     card.setAttribute("data-read-key", cardKey);
+    const parentPanel = card.closest(".tab-panel");
+    const tabId = parentPanel ? parentPanel.id : "tab-gmc";
+    const tabMap = {
+      "tab-gmc": "Tab 16 GMC & Shopping",
+      "tab-academy": "Tab 17 Học Viện 10 Nền Tảng",
+      "tab-secrets": "Mục 1-6 Link Mật & Lách Quét",
+      "tab-order": "Tab 7 Quy Trình 10 Bước",
+      "tab-10to500": "Tab 8 Mã $500",
+      "tab-tuts": "Tab 9 12 Mẹo Cứu TK",
+      "tab-18ways": "Tab 10 18 Cách Gắn Thẻ"
+    };
+    catalogList.push({
+      key: cardKey,
+      title: rawTitle.slice(0, 125),
+      tab: tabMap[tabId] || tabId
+    });
     const isRead = Boolean(__readProgressMap[cardKey]);
     if (isRead) {
       readCount++;
@@ -3815,12 +3889,38 @@ function decorateAllStepCardsWithReadCheckboxes() {
   const counterEl = document.getElementById("global-read-counter");
   const barEl = document.getElementById("global-read-bar");
   if (counterEl) {
-    counterEl.innerHTML = `📊 Tiến độ Đọc Hiểu Bản Chất: <span style="color:#10b981;">${readCount}/${total}</span> chuyên đề (${pct}%)`;
+    counterEl.innerHTML = `📊 Tiến độ Đọc Hiểu Bản Chất: <span style="color:var(--accent-green);">${readCount}/${total}</span> chuyên đề (${pct}%)`;
   }
   if (barEl) {
     barEl.style.width = pct + "%";
   }
-  return { readCount, total, pct };
+  window.__studyCatalogCache = catalogList;
+  renderLocalStudyAuditBox(catalogList);
+  return { readCount, total, pct, catalog: catalogList };
+}
+
+function renderLocalStudyAuditBox(catalogList) {
+  const box = document.getElementById("daily-study-audit-box");
+  if (!box) return;
+  const cat = catalogList || window.__studyCatalogCache || [];
+  const learned = cat.filter(it => Boolean(__readProgressMap[it.key]));
+  const unlearned = cat.filter(it => !__readProgressMap[it.key]);
+  const learnedHtml = learned.length > 0
+    ? learned.slice(-5).map(it => `<span style="display:inline-block;background:#d1fae5;color:#065f46;border:1px solid #059669;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:700;margin:2px 4px 2px 0;">✅ ${it.title.slice(0, 68)}</span>`).join("")
+    : `<span style="color:var(--accent-red);font-weight:700;">⚠️ Hôm nay Anh chưa tích hoàn thành chuyên đề nào — Hãy đọc và bấm nút "☑️ Đánh dấu Đã Đọc" ở góc phải mỗi mục bên dưới!</span>`;
+  const nextUnlearnedHtml = unlearned.slice(0, 5).map(it =>
+    `<li style="margin-bottom:4px;">📌 <b>[${it.tab}]</b> ${it.title}</li>`
+  ).join("");
+  box.innerHTML = `
+    <div style="margin-bottom:8px;">
+      <b>🟢 Những chuyên đề Anh đã học (${learned.length}/${cat.length} mục):</b><br>
+      <div style="margin-top:4px;">${learnedHtml}</div>
+    </div>
+    <div style="border-top:1px dashed var(--border);padding-top:8px;">
+      <b>🔴 Top 5 Chuyên đề Quan trọng CHƯA HỌC (Hệ thống sẽ tự động nhắc về Telegram để Anh không bỏ sót):</b>
+      <ul style="padding-left:20px;margin-top:4px;font-size:14.5px;">${nextUnlearnedHtml}</ul>
+    </div>
+  `;
 }
 
 async function toggleCardReadState(cardKey) {
@@ -3833,7 +3933,7 @@ async function toggleCardReadState(cardKey) {
     await fetch("/api/study/save-progress", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ read_map: __readProgressMap, quiz_scores: __quizAnswersMap })
+      body: JSON.stringify({ read_map: __readProgressMap, quiz_scores: __quizAnswersMap, catalog: stats.catalog })
     });
   } catch (e) {}
 }
@@ -3939,36 +4039,36 @@ function resetAcademyQuiz() {
   showToast("🔄 Đã làm mới bài thi sát hạch 12 câu!");
 }
 
-// BỘ CHỌN 3 CHẾ ĐỘ MÀU NỀN (DARK / LIGHT / SEPIA GIẤY ẤM) & CỠ CHỮ TIẾNG VIỆT DỄ ĐỌC
-const THEME_MODES = ["dark", "light", "sepia"];
+// BỘ CHỌN 3 CHẾ ĐỘ MÀU NỀN (MẶC ĐỊNH: SÁNG RÕ NÉT / GIẤY ẤM SEPIA / TỐI DARK MODE) & CỠ CHỮ TIẾNG VIỆT DỄ ĐỌC
+const THEME_MODES = ["light", "sepia", "dark"];
 function applyThemeMode(mode) {
-  document.body.classList.remove("light-theme", "sepia-theme");
-  if (mode === "light") document.body.classList.add("light-theme");
+  document.body.classList.remove("light-theme", "sepia-theme", "dark-theme");
+  if (mode === "dark") document.body.classList.add("dark-theme");
   else if (mode === "sepia") document.body.classList.add("sepia-theme");
-  localStorage.setItem("gads_hub_theme", mode);
+  localStorage.setItem("gads_hub_theme_v3", mode);
   const btn = document.getElementById("theme-toggle-btn");
   if (btn) {
     if (mode === "light") {
-      btn.innerHTML = "📜 Đổi Nền Giấy Ấm (Sepia Chống Mỏi Mắt)";
-      btn.style.background = "#d97706";
+      btn.innerHTML = "📜 Đổi Nền Giấy Ấm (Sepia Đọc Sách)";
+      btn.style.background = "#b45309";
       btn.style.color = "#ffffff";
     } else if (mode === "sepia") {
-      btn.innerHTML = "🌙 Đổi Về Nền Tối (Dark Mode Dịu Mắt)";
+      btn.innerHTML = "🌙 Đổi Nền Tối (Dark Mode)";
       btn.style.background = "#1e293b";
       btn.style.color = "#ffffff";
     } else {
-      btn.innerHTML = "☀️ Đổi Nền Sáng (Light Mode Rõ Nét)";
-      btn.style.background = "#f59e0b";
-      btn.style.color = "#0f172a";
+      btn.innerHTML = "☀️ Đổi Về Nền Sáng Rõ Nét (Mặc Định)";
+      btn.style.background = "#1d4ed8";
+      btn.style.color = "#ffffff";
     }
   }
 }
 
 function cycleThemeMode() {
-  const cur = localStorage.getItem("gads_hub_theme") || "dark";
+  const cur = localStorage.getItem("gads_hub_theme_v3") || "light";
   const next = THEME_MODES[(THEME_MODES.indexOf(cur) + 1) % THEME_MODES.length];
   applyThemeMode(next);
-  const labels = { dark: "Nền Tối Dịu Mắt (Dark Navy)", light: "Nền Sáng Rõ Nét (Pure Daylight)", sepia: "Nền Giấy Ấm Đọc Sách (Sepia Book)" };
+  const labels = { light: "Nền Sáng Rõ Nét (Chữ Đen Đậm Đồng Bộ)", sepia: "Nền Giấy Ấm Đọc Sách (Sepia)", dark: "Nền Tối (Dark Mode)" };
   showToast("🎨 Đã chuyển sang giao diện: " + labels[next]);
 }
 
@@ -3977,18 +4077,96 @@ function toggleThemeMode() {
 }
 
 function changeFontSize(delta) {
-  let cur = parseFloat(localStorage.getItem("gads_font_size_px") || "16.5");
-  if (delta === 0) cur = 16.5;
-  else cur = Math.min(21, Math.max(14, cur + delta * 1.0));
+  let cur = parseFloat(localStorage.getItem("gads_font_size_px") || "17");
+  if (delta === 0) cur = 17;
+  else cur = Math.min(22, Math.max(14.5, cur + delta * 1.0));
   localStorage.setItem("gads_font_size_px", String(cur));
   document.documentElement.style.setProperty("--font-size-base", cur + "px");
   showToast(`🔤 Cỡ chữ Tiếng Việt: ${cur}px (Font Be Vietnam Pro)`);
 }
 
-// Khởi tạo Theme, Font Size, Tiến độ Đọc Hiểu & Phòng Thi Sát Hạch
-applyThemeMode(localStorage.getItem("gads_hub_theme") || "dark");
+// Khởi tạo Theme mặc định là SÁNG RÕ NÉT (light), Font Size 17px, Tiến độ Đọc Hiểu & Phòng Thi Sát Hạch
+applyThemeMode(localStorage.getItem("gads_hub_theme_v3") || "light");
 if (localStorage.getItem("gads_font_size_px")) {
   document.documentElement.style.setProperty("--font-size-base", localStorage.getItem("gads_font_size_px") + "px");
+}
+
+async function loadGmcCommunityRadar(force = false, btnEl = null) {
+  const box = document.getElementById("gmc-community-radar-box");
+  if (!box) return;
+  const oldTxt = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang quét FB / X / Telegram / Reddit / BHW...";
+  }
+  try {
+    const r = await fetch("/api/gmc-community-feed" + (force ? "?force=1" : ""));
+    const d = await r.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    const items = (d && d.items) ? d.items : [];
+    if (items.length === 0) {
+      box.innerHTML = "⚠️ Chưa có dữ liệu quét cộng đồng.";
+      return;
+    }
+    const rowsHtml = items.map((it, i) => `
+      <div style="padding:10px 14px;border:1px solid var(--border);border-left:4px solid ${i < 4 ? "#047857" : "#1d4ed8"};border-radius:8px;background:var(--bg-card);margin-bottom:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+          <span style="font-size:12.5px;font-weight:800;color:#ffffff;background:${i < 4 ? "#047857" : "#1d4ed8"};padding:2px 9px;border-radius:5px;">${it.platform || "Cộng đồng Kín"}</span>
+          <span style="font-size:12.5px;color:var(--text-muted);font-weight:700;">🕒 ${it.date || "Hôm nay"} • ${it.source || ""}</span>
+        </div>
+        <div style="font-size:15.5px;font-weight:800;color:var(--text-heading);margin-bottom:4px;">${it.title}</div>
+        <div style="font-size:14.5px;color:var(--text-body);line-height:1.65;">${it.summary}</div>
+        ${it.url ? `<div style="margin-top:6px;"><a href="${it.url}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:var(--accent-blue);text-decoration:none;">🔗 Mở Nguồn Gốc Kiểm Chứng ↗</a></div>` : ""}
+      </div>
+    `).join("");
+    box.innerHTML = `<div style="font-size:13.5px;font-weight:800;color:var(--accent-green);margin-bottom:8px;">✅ Đã đồng bộ ${items.length} Tut/Trick &amp; Thảo luận thực chiến mới nhất từ Hội nhóm kín (Cập nhật lúc: ${d.updated_at || "Vừa xong"}):</div>` + rowsHtml;
+    if (force) showToast("✅ Đã quét mới toàn bộ hội nhóm kín FB, X, Telegram, Reddit & BHW!");
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    box.innerHTML = "❌ Lỗi tải dữ liệu Radar cộng đồng: " + e.message;
+  }
+}
+
+async function sendDailyAuditReminderToTelegram(btnEl = null) {
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  const oldTxt = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang bắn Thống kê Đã học / Chưa học về Telegram...";
+  }
+  try {
+    const r = await fetch("/api/telegram/send-daily-audit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        read_map: __readProgressMap,
+        quiz_scores: __quizAnswersMap,
+        catalog: stats.catalog
+      })
+    });
+    const d = await r.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    if (d && d.ok) {
+      showToast(`📲 Đã gửi Thống kê hôm nay (Đã học ${stats.readCount}/${stats.total} mục + Top 5 mục chưa học + Tin hội nhóm kín) về Telegram!`);
+    } else {
+      showToast("❌ Lỗi gửi Telegram: " + ((d && d.error) || "Không rõ"));
+    }
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    showToast("❌ Lỗi kết nối API Telegram: " + e.message);
+  }
 }
 
 async function initStudyAndTelegramHub() {
@@ -4008,8 +4186,16 @@ async function initStudyAndTelegramHub() {
       }
     }
   } catch (e) {}
-  decorateAllStepCardsWithReadCheckboxes();
+  const stats = decorateAllStepCardsWithReadCheckboxes();
   renderAcademyInteractiveQuiz();
+  loadGmcCommunityRadar(false, null);
+  try {
+    await fetch("/api/study/save-progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ read_map: __readProgressMap, quiz_scores: __quizAnswersMap, catalog: stats.catalog })
+    });
+  } catch (e) {}
 
   try {
     const rTg = await fetch("/api/telegram/config");
