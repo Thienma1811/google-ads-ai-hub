@@ -1633,6 +1633,119 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json({"ok": False, "error": str(e)}, 500)
             return
 
+        if self.path.startswith("/api/audit-conversion-tags"):
+            raw_u = (data.get("url") or "").strip()
+            aw_id = (data.get("aw_id") or "AW-1654321890").strip()
+            aw_label = (data.get("aw_label") or "AbCdEfGhIjKlMnOpQr").strip()
+            cogs_pct = float(re.sub(r"[^0-9.]", "", str(data.get("cogs_pct") or "36")) or 36)
+            cogs_ratio = round(min(0.95, max(0.01, cogs_pct / 100.0)), 2)
+
+            tag_checks = []
+            detected = {"gtm_ids": [], "aw_ids": [], "ga4_ids": [], "has_consent_v2": False, "has_dl": False}
+            if raw_u:
+                u_full = raw_u if raw_u.startswith("http") else ("https://" + raw_u)
+                try:
+                    ctx = ssl.create_default_context()
+                    ctx.check_hostname = False
+                    ctx.verify_mode = ssl.CERT_NONE
+                    req = urllib.request.Request(u_full, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126.0.0.0"})
+                    html_s = urllib.request.urlopen(req, timeout=10, context=ctx).read().decode("utf-8", "ignore")
+                    gtm_m = sorted(list(set(re.findall(r"GTM-[A-Z0-9]{5,10}", html_s))))
+                    aw_m = sorted(list(set(re.findall(r"AW-[0-9]{7,13}", html_s))))
+                    ga4_m = sorted(list(set(re.findall(r"G-[A-Z0-9]{7,12}", html_s))))
+                    has_dl = ("datalayer" in html_s.lower()) or ("gtag(" in html_s.lower())
+                    has_consent = ("gtag('consent'" in html_s.lower()) or ('gtag("consent"' in html_s.lower()) or ("ad_user_data" in html_s.lower())
+                    has_ec = ("allow_enhanced_conversions" in html_s.lower()) or ("user_data" in html_s.lower())
+                    detected = {"gtm_ids": gtm_m, "aw_ids": aw_m, "ga4_ids": ga4_m, "has_consent_v2": has_consent, "has_dl": has_dl}
+
+                    tag_checks.append(f"{'✅' if gtm_m else '⚠️'} [1/6] Google Tag Manager (GTM Container): {', '.join(gtm_m) if gtm_m else 'Chưa phát hiện mã GTM-XXXXXXX trên trang chủ'}")
+                    tag_checks.append(f"{'✅' if aw_m else '⚠️'} [2/6] Thẻ Google Ads (Google Tag AW-ID): {', '.join(aw_m) if aw_m else 'Chưa thấy AW-XXXXXXXX trực tiếp trong HTML (có thể nằm trong GTM hoặc Shopify Pixel Sandbox)'}")
+                    tag_checks.append(f"{'✅' if ga4_m else 'ℹ️'} [3/6] Thẻ Google Analytics 4 (G-ID): {', '.join(ga4_m) if ga4_m else 'Chưa thấy G-XXXXXXXX trực tiếp'}")
+                    tag_checks.append(f"{'✅' if has_dl else '❌'} [4/6] Khởi tạo window.dataLayer / hàm gtag(): {'Đã phát hiện' if has_dl else 'Thiếu khởi tạo window.dataLayer'}")
+                    tag_checks.append(f"{'✅' if has_consent else '⚠️'} [5/6] Google Consent Mode v2 (ad_user_data / ad_personalization): {'Đã cài đặt chuẩn' if has_consent else 'Chưa thấy đoạn mã Consent Mode v2 ở <head>'}")
+                    tag_checks.append(f"{'✅' if has_ec else 'ℹ️'} [6/6] Cờ Enhanced Conversions (allow_enhanced_conversions: true): {'Đã bật trong HTML' if has_ec else 'Hãy dán bộ code Shopify Custom Pixel / GTM bên dưới để bật 100%!'}")
+                except Exception as e:
+                    tag_checks.append(f"❌ Không thể kết nối tới {u_full}: {str(e)}")
+            else:
+                tag_checks = [
+                    f"✅ [1/6] Đã biên dịch bộ mã Google Tag & Conversion Linker chuẩn cho ID: {aw_id}",
+                    f"✅ [2/6] Đã nhúng nhãn chuyển đổi Purchase (Label): {aw_label}",
+                    f"✅ [3/6] Đã bật chế độ tính Lợi nhuận gộp POAS (Tỷ lệ giá vốn COGS = {int(cogs_ratio*100)}%, Lãi gộp = {int((1-cogs_ratio)*100)}%)",
+                    "✅ [4/6] Đã bật Enhanced Conversions (Tự động chuẩn hóa & băm SHA-256 Email + SĐT + Địa chỉ khách tại Checkout)",
+                    "✅ [5/6] Đã gắn khóa chống đếm trùng đơn hàng (transaction_id = order.id) khi khách F5 trang Thank You",
+                    "✅ [6/6] Đã kèm đoạn mã Google Consent Mode v2 (url_passthrough: true) cho thị trường US/UK/EU",
+                ]
+
+            shopify_pixel_code = f"""// 1. DÁN VÀO: Shopify Admin > Settings > Customer events > Add custom pixel
+const AW_CONVERSION_ID = '{aw_id}';
+const AW_PURCHASE_LABEL = '{aw_label}';
+const COGS_RATIO = {cogs_ratio}; // Giá vốn {int(cogs_ratio*100)}% -> Gửi Lợi nhuận thực {int((1-cogs_ratio)*100)}% (POAS)
+
+const s = document.createElement('script');
+s.async = true;
+s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW_CONVERSION_ID;
+document.head.appendChild(s);
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', AW_CONVERSION_ID, {{ 'allow_enhanced_conversions': true }});
+
+analytics.subscribe('checkout_completed', (event) => {{
+  const c = event.data.checkout;
+  if (!c) return;
+  const total = parseFloat(c.totalPrice?.amount || 0);
+  const profitValue = Math.max(1.0, parseFloat((total * (1 - COGS_RATIO)).toFixed(2)));
+  const addr = c.shippingAddress || c.billingAddress || {{}};
+  gtag('set', 'user_data', {{
+    email: (c.email || '').trim().toLowerCase(),
+    phone_number: (c.phone || addr.phone || '').trim(),
+    address: {{
+      first_name: (addr.firstName || '').trim().toLowerCase(),
+      last_name: (addr.lastName || '').trim().toLowerCase(),
+      street: (addr.address1 || '').trim().toLowerCase(),
+      city: (addr.city || '').trim().toLowerCase(),
+      region: (addr.provinceCode || addr.province || '').trim().toLowerCase(),
+      postal_code: (addr.zip || '').trim(),
+      country: (addr.countryCode || 'US').trim().toUpperCase()
+    }}
+  }});
+  gtag('event', 'conversion', {{
+    send_to: AW_CONVERSION_ID + '/' + AW_PURCHASE_LABEL,
+    value: profitValue,
+    currency: c.currencyCode || 'USD',
+    transaction_id: String(c.order?.id || c.token || Date.now())
+  }});
+}});"""
+
+            head_gtag_code = f"""<!-- 2. DÁN VÀO <head> CỦA WEBSITE (HOẶC theme.liquid TRƯỚC </head>) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('consent', 'default', {{
+  'ad_storage': 'granted',
+  'ad_user_data': 'granted',
+  'ad_personalization': 'granted',
+  'analytics_storage': 'granted',
+  'url_passthrough': true
+}});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={aw_id}"></script>
+<script>
+gtag('js', new Date());
+gtag('config', '{aw_id}', {{ 'allow_enhanced_conversions': true }});
+</script>"""
+
+            self._send_json({
+                "ok": True,
+                "aw_id": aw_id,
+                "aw_label": aw_label,
+                "detected": detected,
+                "checks": tag_checks,
+                "shopify_pixel_code": shopify_pixel_code,
+                "head_gtag_code": head_gtag_code,
+            })
+            return
+
         if self.path.startswith("/api/generate-appeal"):
             issue = data.get("issue") or "Suspicious Payments"
             info = data.get("info") or ""

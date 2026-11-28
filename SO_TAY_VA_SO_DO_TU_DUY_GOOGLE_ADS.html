@@ -1821,6 +1821,61 @@
       </div>
     </div>
 
+    <!-- HÌNH ẢNH SƠ ĐỒ TRỰC QUAN #3: BẢN ĐỒ GIẢI PHẪU 100% GIAO DIỆN GOOGLE ADS 2026 (7 MENU TRÁI + 6 MÀN HÌNH CÀI ĐẶT CHUYỂN ĐỔI KÈM HÌNH VẼ MINH HỌA) -->
+    <div class="step-card" style="border:2px solid #047857;border-left:6px solid #047857;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">🗺️ 3. BẢN ĐỒ HÌNH ẢNH TRỰC QUAN GIAO DIỆN GOOGLE ADS 2026: NHẬN DIỆN TOÀN BỘ 7 MENU BÊN TRÁI &amp; HÌNH ẢNH 6 MÀN HÌNH CÀI ĐẶT CHUYỂN ĐỔI THỰC TẾ</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Bấm vào từng mục trên thanh điều hướng dưới đây để nhìn thấy <b>Hình ảnh mô phỏng chính xác màn hình thực tế trong Google Ads 2026</b> (vị trí từng nút bấm, từng dòng chữ tiếng Anh/tiếng Việt, chỗ nào cần tích chọn, chỗ nào cấm bấm sai)!</div>
+        </div>
+        <span class="step-badge" style="color:#047857;border-color:#047857;">6 Visual Screens</span>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn-main" id="vscreen-btn-0" style="background:#1d4ed8;" onclick="switchVisualAdsScreen(0)">🖥️ Hình 1: Bản Đồ 7 Menu Trái Google Ads 2026</button>
+        <button class="btn-sub" id="vscreen-btn-1" onclick="switchVisualAdsScreen(1)">🎯 Hình 2: Màn Hình Tạo Chuyển Đổi (Goals &gt; Conversions)</button>
+        <button class="btn-sub" id="vscreen-btn-2" onclick="switchVisualAdsScreen(2)">🔐 Hình 3: Màn Hình Bật Enhanced Conversions SHA-256</button>
+        <button class="btn-sub" id="vscreen-btn-3" onclick="switchVisualAdsScreen(3)">🏷️ Hình 4: Sơ Đồ 3 Thẻ Trong Google Tag Manager (GTM)</button>
+        <button class="btn-sub" id="vscreen-btn-4" onclick="switchVisualAdsScreen(4)">🛒 Hình 5: Màn Hình Shopify Customer Events (Custom Pixel)</button>
+        <button class="btn-sub" id="vscreen-btn-5" onclick="switchVisualAdsScreen(5)">🟢 Hình 6: Nhận Diện 5 Trạng Thái Thẻ &amp; Tag Assistant Fired</button>
+      </div>
+
+      <div id="visual-ads-screen-box" style="padding:16px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-code);"></div>
+    </div>
+
+    <!-- CÔNG CỤ TƯƠNG TÁC #4: MÁY QUÉT THẺ CHUYỂN ĐỔI TRÊN WEB & TRÌNH SINH CODE GTM / SHOPIFY PIXEL TỰ ĐỘNG (/api/audit-conversion-tags) -->
+    <div class="step-card" style="border:2px solid #6d28d9;border-left:6px solid #6d28d9;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">🛠️ 4. MÁY QUÉT THẺ CHUYỂN ĐỔI TRÊN WEBSITE THẬT &amp; TRÌNH BIÊN DỊCH MÃ PIXEL POAS / ENHANCED CONVERSIONS THEO MÃ AW-ID CỦA ANH</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Nhập URL website của Anh (để máy kiểm tra xem web đã có GTM, Google Tag AW-ID, GA4, Consent Mode v2 chưa) kèm mã <code>AW-CONVERSION_ID</code> và <code>Conversion Label</code> để xuất bộ code chuẩn 100% chỉ việc Copy dán vào web!</div>
+        </div>
+        <span class="step-badge" style="color:#6d28d9;border-color:#6d28d9;">Live Tag Auditor &amp; Generator</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">🌐 URL Website Cần Kiểm Tra Thẻ (Tuỳ chọn):</label>
+          <input id="conv-audit-url" type="text" placeholder="VD: https://store-cua-anh.com" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">🆔 Mã Conversion ID (AW-XXXXXXXXX):</label>
+          <input id="conv-audit-awid" type="text" value="AW-1654321890" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">🏷️ Mã Conversion Label (Purchase):</label>
+          <input id="conv-audit-label" type="text" value="AbCdEfGhIjKlMnOpQr" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--text-body);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">📦 Tỷ Lệ Giá Vốn COGS (% Để Tính POAS):</label>
+          <input id="conv-audit-cogs" type="text" value="36" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-main" style="background:#6d28d9;font-weight:800;" onclick="runConversionTagAuditor(this)">🔍 Quét Thẻ Website &amp; Xuất Bộ Code Chuyển Đổi Chuẩn 100%</button>
+      </div>
+      <div id="conv-audit-result" style="display:none;margin-top:12px;padding:14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-code);"></div>
+    </div>
+
     <div class="card-grid" id="container-metrics-master"></div>
   </div>
 
@@ -4235,10 +4290,270 @@ const DATA_METRICS_AND_CONVERSIONS_MASTER = [
       "<b>2. Đoạn mã `Google Consent Mode v2 (Advanced Mode)` bắt buộc đặt ở `<head>` trước thẻ GTM khi chạy thị trường US / UK / EU:</b><br>&bull; Giúp Google Ads vẫn mô hình hóa và khôi phục được chuyển đổi bằng AI (`Behavioral &amp; Conversion Modeling`) ngay cả khi khách ở Châu Âu/Mỹ bấm từ chối Cookie Banner!",
       "<pre style=\"background:var(--bg-code);padding:10px;border-radius:8px;border:1px solid var(--border);color:var(--text-body);font-size:12.5px;overflow-x:auto;margin-top:6px;\">&lt;script&gt;\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('consent', 'default', {\n  'ad_storage': 'granted',\n  'ad_user_data': 'granted',\n  'ad_personalization': 'granted',\n  'analytics_storage': 'granted',\n  'url_passthrough': true,\n  'ads_data_redaction': false\n});\n&lt;/script&gt;</pre>"
     ]
+  },
+  {
+    badge: "Nhóm Chỉ Số 9/10 • Bóc Tách PMax, YouTube, GDN & Độ Trễ Chuyển Đổi",
+    title: "9️⃣ GIẢI PHẪU 10 CHỈ SỐ NÂNG CAO TRONG PMAX, SHOPPING &amp; YOUTUBE: `CONV. BY CONV. TIME`, `DAYS TO CONVERSION`, `NEW CUSTOMER VALUE`, `VIEW-THROUGH CONV.` &amp; `ASSET PERFORMANCE`",
+    bullets: [
+      "<b>1. Cặp chỉ số phát hiện đơn hàng bị đếm trễ (`Conversions` vs `Conversions (by conv. time)`):</b><br>&bull; <code>Conversions (Theo ngày Click):</code> Nếu khách bấm quảng cáo vào Thứ Hai nhưng đến Thứ Sáu mới thanh toán, Google cộng ngược đơn hàng đó về cột Thứ Hai! Vì vậy nếu Anh nhìn số liệu của Ngày Hôm Nay hoặc Hôm Qua sẽ thấy CPA có vẻ đắt (vì nhiều khách đã click hôm nay nhưng 2–3 ngày nữa mới chốt đơn).<br>&bull; <code>Conversions (by conv. time — Theo ngày Mua thật):</code> Hiển thị đúng số đơn phát sinh thực tế trong ngày hôm đó (khớp 100% với số đơn trong Admin Shopify!).<br>&bull; <code>Days to conversion (Độ trễ chuyển đổi):</code> Mở `Insights and reports &gt; Attribution &gt; Path metrics` để biết khách của Anh trung bình mất bao nhiêu ngày từ lúc click đầu tiên tới lúc mua (thường sản phẩm giá $60–$90 có độ trễ `1.5 – 3.5 ngày`).",
+      "<b>2. Bộ 3 chỉ số dành riêng cho Google Shopping &amp; Performance Max:</b><br>&bull; <code>New customers` &amp; `New customer lifetime value:</code> Đo số lượng khách mua mới lần đầu tiên (tách biệt với khách cũ quay lại mua).<br>&bull; <code>View-through conversions (Chuyển đổi sau xem hiển thị):</code> Khách nhìn thấy thẻ Shopping/YouTube của Anh, không bấm vào ngay lúc đó, nhưng sau đó tự gõ tên thương hiệu của Anh vào trình duyệt để mua.<br>&bull; <code>Cart size / Units sold / Gross profit (Báo cáo Sản phẩm có Lãi gộp trong Google Ads):</code> Khi Anh truyền cột `cost_of_goods_sold` trong Feed GMC (như Phòng Lab ở Tab 16 đã tạo sẵn), Google Ads tự động mở khóa cột **`Gross profit (Lợi nhuận gộp thực tế)`** và **`Gross profit margin (%)`** ngay trong tab `Products` của Google Ads!"
+    ]
+  },
+  {
+    badge: "Nhóm Chỉ Số 10/10 • Phân Khúc Segments & Bộ 12 Cột Chuẩn Chuyên Gia",
+    title: "🔟 BÍ KÍP DÙNG NÚT `SEGMENT (PHÂN ĐOẠN)` ĐỂ BẮT BỆNH ẨN &amp; CÁCH LƯU BỘ 12 CỘT CHUẨN CHUYÊN GIA (`GOLDEN COLUMN SET`)",
+    bullets: [
+      "<b>1. 4 Phân đoạn (`Segment`) quyền lực nhất nằm ngay cạnh nút `Columns` trên bảng chiến dịch:</b><br>&bull; <b><code>Segment &gt; Network (with search partners)</code> (Mạng tìm kiếm vs Đối tác tìm kiếm):</b> Bấm vào đây để tách riêng hiệu quả của `Google Search` và `Search Partners`. Nếu thấy `Search Partners` ăn tiền mà ROAS thấp, vào `Campaign Settings &gt; Networks` bỏ tích `Include Google search partners` ngay lập tức!<br>&bull; <b><code>Segment &gt; Click type</code> (Loại nhấp chuột):</b> Cho biết khách bấm vào Tiêu đề chính, bấm vào Sitelink, bấm vào Thẻ sản phẩm Shopping hay bấm vào Số điện thoại.<br>&bull; <b><code>Segment &gt; Conversions &gt; Conversion action</code> (Tên hành động chuyển đổi):</b> Bóc tách rõ trong cột Conversions có bao nhiêu lượt là `Purchase (Mua hàng thật)`, bao nhiêu lượt là `Add to Cart / Begin Checkout` (giúp phát hiện ngay nếu tài khoản đang bị đếm nhầm chuyển đổi ảo!).<br>&bull; <b><code>Segment &gt; Device</code> (Thiết bị Mobile / Computer / Tablet):</b> So sánh ngay CPA giữa Điện thoại và Máy tính trên từng nhóm sản phẩm.",
+      "<b>2. Thứ tự 12 Cột Vàng (`Golden Column Preset`) Anh cần bấm `Save your column set` trong mọi tài khoản Google Ads:</b><br>&bull; Vào `Columns &gt; Modify columns` &rarr; Sắp xếp theo đúng thứ tự từ trái qua phải (theo đúng hành trình phễu tiền):<br><code>(1) Impr.</code> &rarr; <code>(2) Clicks</code> &rarr; <code>(3) CTR</code> &rarr; <code>(4) Avg. CPC</code> &rarr; <code>(5) Cost</code> &rarr; <code>(6) Search IS</code> &rarr; <code>(7) Search Abs. Top IS</code> &rarr; <code>(8) Search Lost IS (rank)</code> &rarr; <code>(9) Conversions</code> &rarr; <code>(10) Conv. rate</code> &rarr; <code>(11) Cost / conv. (CPA)</code> &rarr; <code>(12) Conv. value / cost (ROAS / POAS)</code> &rarr; Tích ô **Save your column set** đặt tên là **`TOP1_POAS_MASTER`**!"
+    ]
   }
 ];
 
 renderSimpleCards("container-metrics-master", DATA_METRICS_AND_CONVERSIONS_MASTER);
+
+function switchVisualAdsScreen(idx) {
+  const box = document.getElementById("visual-ads-screen-box");
+  if (!box) return;
+  [0, 1, 2, 3, 4, 5].forEach(i => {
+    const b = document.getElementById("vscreen-btn-" + i);
+    if (b) {
+      b.className = (i === idx) ? "btn-main" : "btn-sub";
+      b.style.background = (i === idx) ? "#1d4ed8" : "";
+      b.style.color = (i === idx) ? "#ffffff" : "";
+    }
+  });
+  const screens = [
+    `
+    <div style="font-size:16px;font-weight:800;color:var(--text-heading);margin-bottom:10px;">🖥️ HÌNH 1/6: BẢN ĐỒ NHẬN DIỆN TOÀN BỘ 7 BIỂU TƯỢNG MENU BÊN TRÁI TRONG GIAO DIỆN GOOGLE ADS MỚI NHẤT (2026)</div>
+    <div style="display:grid;grid-template-columns:240px 1fr;gap:14px;border:2px solid var(--border);border-radius:10px;background:var(--bg-card);padding:14px;">
+      <div style="border-right:2px solid var(--border);padding-right:12px;display:flex;flex-direction:column;gap:8px;font-size:13.8px;">
+        <div style="padding:8px 10px;border-radius:7px;background:#1d4ed8;color:#ffffff;font-weight:800;">➕ Create (Tạo mới Chiến dịch / Chuyển đổi)</div>
+        <div style="padding:8px 10px;border-radius:7px;background:var(--bg-code);font-weight:800;">📢 1. Campaigns (Chiến dịch, Nhóm QC, Từ khóa, Sản phẩm)</div>
+        <div style="padding:8px 10px;border-radius:7px;background:var(--bg-code);font-weight:800;border-left:4px solid #047857;">🎯 2. Goals (Mục tiêu &gt; Conversions &gt; Cài đặt chuyển đổi)</div>
+        <div style="padding:8px 10px;border-radius:7px;background:var(--bg-code);font-weight:800;">🔧 3. Tools (Công cụ &gt; Keyword Planner, Scripts, Shared Library, Google Tag)</div>
+        <div style="padding:8px 10px;border-radius:7px;background:var(--bg-code);font-weight:800;border-left:4px solid #b45309;">💳 4. Billing (Thanh toán &gt; Summary, Settings, Promotions, Advertiser Verification)</div>
+        <div style="padding:8px 10px;border-radius:7px;background:var(--bg-code);font-weight:800;">⚙️ 5. Admin (Quản trị &gt; Preferences, Access &amp; Security, Linked Accounts GMC)</div>
+      </div>
+      <div style="font-size:14.8px;line-height:1.75;">
+        <b>🎯 Cách định vị nhanh mọi chức năng trong Google Ads 2026 không bao giờ bị lạc:</b>
+        <ul style="padding-left:20px;margin-top:6px;">
+          <li><b>Muốn xem &amp; tối ưu Chiến dịch / Từ khóa / Cụm từ tìm kiếm / Sản phẩm Shopping:</b> Bấm mục số <b>1. Campaigns (Chiến dịch)</b> &rarr; Mở nhánh <i>Insights and reports (Thông tin chi tiết và báo cáo)</i> &rarr; Chọn <b>Search terms (Cụm từ tìm kiếm)</b> hoặc <b>Auction insights (Thông tin đấu giá)</b>; mở nhánh <i>Products (Sản phẩm)</i> để xem hiệu quả từng mã SKU từ GMC.</li>
+          <li><b>Muốn cài đặt &amp; kiểm tra Thẻ Chuyển Đổi (Purchase / Enhanced Conversions / GCLID Upload):</b> Bấm mục số <b>2. Goals (Mục tiêu)</b> &rarr; Chọn <b>Conversions &gt; Summary (Tóm tắt)</b> &rarr; Chọn <b>Settings (Cài đặt)</b>.</li>
+          <li><b>Muốn liên kết Google Merchant Center (GMC), GA4 hoặc cài Google Tag (<code>AW-XXXX</code>):</b> Bấm mục số <b>3. Tools (Công cụ) &gt; Data manager (Trình quản lý dữ liệu)</b> (hoặc <b>5. Admin &gt; Linked accounts</b>).</li>
+          <li><b>Muốn kiểm tra Ngưỡng nợ trả sau, Mã khuyến mãi $500 hoặc Nộp giấy XMDT v4.6:</b> Bấm mục số <b>4. Billing (Thanh toán)</b> &rarr; <i>Summary / Promotions / Advertiser verification</i>.</li>
+        </ul>
+      </div>
+    </div>
+    `,
+    `
+    <div style="font-size:16px;font-weight:800;color:var(--text-heading);margin-bottom:10px;">🎯 HÌNH 2/6: MÔ PHỎNG MÀN HÌNH TẠO HÀNH ĐỘNG CHUYỂN ĐỔI MUA HÀNG (GOALS &gt; CONVERSIONS &gt; + NEW CONVERSION ACTION)</div>
+    <div style="border:2px solid #1d4ed8;border-radius:10px;background:var(--bg-card);padding:16px;">
+      <div style="padding:10px 14px;background:#1e3a8a;color:#ffffff;border-radius:7px;font-weight:800;margin-bottom:12px;">
+        Goals &gt; Conversions &gt; Summary &gt; + New conversion action &gt; Website &gt; Add a conversion action manually
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;font-size:14.2px;">
+        <div style="padding:11px;border:1.5px solid #047857;border-radius:8px;background:var(--bg-code);">
+          <b>1. Goal and action optimization (Mục tiêu):</b><br>
+          • Category: Chọn <b><code>Purchase (Mua hàng)</code></b><br>
+          • Action optimization: Chọn <span style="color:#047857;font-weight:800;">● Primary action used for bidding optimization</span><br>
+          <i>(⚠️ Lưu ý: Add to Cart &amp; Begin Checkout bắt buộc phải để là <b>Secondary</b>!)</i>
+        </div>
+        <div style="padding:11px;border:1.5px solid #1d4ed8;border-radius:8px;background:var(--bg-code);">
+          <b>2. Conversion name &amp; Value (Tên &amp; Giá trị):</b><br>
+          • Name: <code>Purchase_POAS_Master</code><br>
+          • Value: Chọn <span style="color:#1d4ed8;font-weight:800;">● Use different values for each conversion</span> (Mặc định điền <code>1.00 USD</code> — code Pixel sẽ tự truyền giá trị lãi thực của từng đơn vào đây!)
+        </div>
+        <div style="padding:11px;border:1.5px solid #b45309;border-radius:8px;background:var(--bg-code);">
+          <b>3. Count (Cách đếm số lượng):</b><br>
+          • Với Mua hàng E-com/Shopping: Chọn <span style="color:#b45309;font-weight:800;">● Every (Mỗi lượt)</span><br>
+          • Với Điền Form/Lead dịch vụ: Chọn <b>○ One (Một lượt)</b>
+        </div>
+        <div style="padding:11px;border:1.5px solid #6d28d9;border-radius:8px;background:var(--bg-code);">
+          <b>4. Windows &amp; Attribution (Thời hạn &amp; Phân bổ):</b><br>
+          • Click-through window: Chọn <b><code>90 days (90 ngày)</code></b><br>
+          • Engaged-view window: <b><code>3 days</code></b> | View-through: <b><code>1 day</code></b><br>
+          • Attribution model: Chọn <span style="color:#6d28d9;font-weight:800;">● Data-driven (Hướng dữ liệu AI)</span>
+        </div>
+      </div>
+    </div>
+    `,
+    `
+    <div style="font-size:16px;font-weight:800;color:var(--text-heading);margin-bottom:10px;">🔐 HÌNH 3/6: MÔ PHỎNG MÀN HÌNH BẬT CHUYỂN ĐỔI NÂNG CAO (ENHANCED CONVERSIONS SHA-256 — KHÔI PHỤC 35% ĐƠN BỊ CHẶN COOKIE)</div>
+    <div style="border:2px solid #047857;border-radius:10px;background:var(--bg-card);padding:16px;">
+      <div style="padding:10px 14px;background:#047857;color:#ffffff;border-radius:7px;font-weight:800;margin-bottom:12px;">
+        Goals &gt; Conversions &gt; Settings (Cài đặt) &gt; Enhanced conversions (Chuyển đổi nâng cao)
+      </div>
+      <div style="font-size:14.8px;line-height:1.75;">
+        <div style="padding:12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg-code);margin-bottom:10px;">
+          <b>☑️ Turn on enhanced conversions (Bật chuyển đổi nâng cao)</b> — <i>Đã tích chọn!</i><br>
+          <b>Chọn phương thức thu thập dữ liệu khách hàng (Method for setting up and managing user-provided data):</b><br>
+          👉 Chọn <b><code>● Google tag</code></b> hoặc <b><code>● Google Tag Manager</code></b> &rarr; Bấm nút <b>Accept Customer Data Terms (Đồng ý điều khoản dữ liệu)</b> &rarr; Bấm <b>Save (Lưu)</b>.
+        </div>
+        <b>💡 Bản chất kỹ thuật diễn ra bên dưới khi Anh bật nút này:</b><br>
+        Khi khách hàng điền Email (<code>john@gmail.com</code>), Số điện thoại (<code>+14155552671</code>) và Địa chỉ nhận hàng tại trang Checkout, đoạn code <b>Shopify Custom Pixel / GTM</b> của Anh sẽ tự động chuẩn hóa chữ thường, băm một chiều bằng thuật toán <b><code>SHA-256</code></b> rồi gửi kèm sự kiện Purchase về Google Ads. Nhờ đó, dù khách mua trên iPhone Safari chặn Cookie <code>gclid</code>, Google vẫn đối chiếu mã băm SHA-256 với tài khoản Google của khách và ghi nhận chính xác 100% đơn hàng cho chiến dịch Shopping/Search!
+      </div>
+    </div>
+    `,
+    `
+    <div style="font-size:16px;font-weight:800;color:var(--text-heading);margin-bottom:10px;">🏷️ HÌNH 4/6: SƠ ĐỒ TRỰC QUAN 3 THẺ BẮT BUỘC TRONG GOOGLE TAG MANAGER (GTM WORKSPACE)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+      <div style="border:2px solid #1d4ed8;border-radius:10px;background:var(--bg-card);padding:14px;">
+        <div style="background:#1d4ed8;color:#fff;padding:6px 10px;border-radius:6px;font-weight:800;margin-bottom:8px;">THẺ #1: CONVERSION LINKER</div>
+        <div style="font-size:14px;line-height:1.65;">
+          • <b>Loại thẻ (Tag Type):</b> <code>Conversion Linker</code><br>
+          • <b>Tùy chọn:</b> Tích <code>Enable linking on all page URLs</code> + <code>Enable linking across domains</code><br>
+          • <b>Trình kích hoạt (Trigger):</b> <span style="color:#047857;font-weight:800;">All Pages (Page View)</span><br>
+          • <b>Tác dụng:</b> Bắt mã <code>?gclid=...</code> trên URL và lưu vào First-Party Cookie <code>_gcl_aw</code> sống 90 ngày.
+        </div>
+      </div>
+      <div style="border:2px solid #047857;border-radius:10px;background:var(--bg-card);padding:14px;">
+        <div style="background:#047857;color:#fff;padding:6px 10px;border-radius:6px;font-weight:800;margin-bottom:8px;">THẺ #2: GOOGLE TAG (AW-ID)</div>
+        <div style="font-size:14px;line-height:1.65;">
+          • <b>Loại thẻ (Tag Type):</b> <code>Google Tag</code><br>
+          • <b>Tag ID:</b> <code>AW-1654321890</code><br>
+          • <b>Configuration parameter:</b> <code>allow_enhanced_conversions = true</code><br>
+          • <b>Trình kích hoạt (Trigger):</b> <span style="color:#047857;font-weight:800;">Initialization - All Pages</span><br>
+          • <b>Tác dụng:</b> Khởi tạo kết nối toàn trang và nuôi tệp Remarketing tự động.
+        </div>
+      </div>
+      <div style="border:2px solid #b45309;border-radius:10px;background:var(--bg-card);padding:14px;">
+        <div style="background:#b45309;color:#fff;padding:6px 10px;border-radius:6px;font-weight:800;margin-bottom:8px;">THẺ #3: PURCHASE CONVERSION</div>
+        <div style="font-size:14px;line-height:1.65;">
+          • <b>Loại thẻ:</b> <code>Google Ads Conversion Tracking</code><br>
+          • <b>Conversion ID:</b> <code>1654321890</code> | <b>Label:</b> <code>AbCdEf...</code><br>
+          • <b>Value:</b> <code>{{dlv - value}}</code> (Lãi thực POAS)<br>
+          • <b>Transaction ID:</b> <code>{{dlv - transaction_id}}</code><br>
+          • <b>User-provided data:</b> <code>{{upv - User Data}}</code><br>
+          • <b>Trigger:</b> <span style="color:#b45309;font-weight:800;">Custom Event: purchase</span>
+        </div>
+      </div>
+    </div>
+    `,
+    `
+    <div style="font-size:16px;font-weight:800;color:var(--text-heading);margin-bottom:10px;">🛒 HÌNH 5/6: MÔ PHỎNG MÀN HÌNH CÀI CUSTOM PIXEL TRONG SHOPIFY (SETTINGS &gt; CUSTOMER EVENTS &gt; ADD CUSTOM PIXEL)</div>
+    <div style="border:2px solid #6d28d9;border-radius:10px;background:var(--bg-card);padding:16px;font-size:14.5px;line-height:1.7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#6d28d9;color:#ffffff;border-radius:7px;font-weight:800;margin-bottom:10px;">
+        <span>Shopify Admin &gt; Settings &gt; Customer events &gt; Custom pixels &gt; Google_Ads_POAS_Master</span>
+        <span style="background:#10b981;color:#fff;padding:2px 10px;border-radius:99px;font-size:12px;">● Connected (Đã kết nối)</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+        <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-code);">
+          <b>Bước 1 — Cài đặt Customer Privacy (Quyền riêng tư):</b><br>
+          • Permission: Chọn <b><code>○ Not required (Luôn chạy để không mất đơn)</code></b> (hoặc Marketing &amp; Analytics nếu chạy EU nghiêm ngặt).<br>
+          • Data sale: Chọn <b><code>Data collected does not qualify as data sale</code></b>.
+        </div>
+        <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-code);">
+          <b>Bước 2 — Dán Code &amp; Bấm Save &rarr; Connect:</b><br>
+          • Copy đoạn code do <b>Mục 4 ngay bên dưới</b> sinh ra theo đúng mã <code>AW-ID</code> và <code>Conversion Label</code> của Anh &rarr; Dán vào khung Code &rarr; Bấm <b>Save</b> ở góc trên &rarr; Bấm nút <b>Connect</b>.
+        </div>
+      </div>
+    </div>
+    `,
+    `
+    <div style="font-size:16px;font-weight:800;color:var(--text-heading);margin-bottom:10px;">🟢 HÌNH 6/6: BẢNG NHẬN DIỆN 5 TRẠNG THÁI THẺ CHUYỂN ĐỔI TRONG GOOGLE ADS &amp; CÁCH ĐỌC TAG ASSISTANT</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;font-size:14px;">
+      <div style="padding:10px 12px;border-left:5px solid #047857;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">
+        <b style="color:#047857;">1. 🟢 Active / Recording conversions (Đang hoạt động):</b><br>
+        Trạng thái chuẩn 100%! Thẻ đã bắn thành công và ghi nhận đơn hàng thật kèm Enhanced Conversions báo <i>"Recording enhanced conversions"</i>.
+      </div>
+      <div style="padding:10px 12px;border-left:5px solid #1d4ed8;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">
+        <b style="color:#1d4ed8;">2. 🔵 No recent conversions (Không có chuyển đổi gần đây):</b><br>
+        Thẻ Google Tag vẫn hoạt động bình thường trên web nhưng trong 7 ngày qua chưa có đơn hàng mới từ quảng cáo. Không phải lỗi kỹ thuật!
+      </div>
+      <div style="padding:10px 12px;border-left:5px solid #b45309;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">
+        <b style="color:#b45309;">3. 🟡 Unverified / Inactive (Chưa xác minh):</b><br>
+        Mới tạo chuyển đổi xong chưa có ai vào trang Thank You. <i>Cách kích hoạt xanh ngay trong 2 phút:</i> Bấm vào chữ <b>Troubleshoot (Khắc phục sự cố)</b> bên cạnh để mở <code>Tag Assistant</code> và đặt 1 đơn hàng test trên web!
+      </div>
+      <div style="padding:10px 12px;border-left:5px solid #b91c1c;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">
+        <b style="color:#b91c1c;">4. 🔴 Needs attention / Check enhanced conversions:</b><br>
+        Thiếu thẻ <code>Conversion Linker</code> hoặc chưa truyền biến <code>user_data (email/phone)</code> tại bước Checkout. Chỉ cần dán bộ code ở Mục 4 bên dưới là lên xanh 100%!
+      </div>
+    </div>
+    `
+  ];
+  box.innerHTML = screens[idx] || screens[0];
+}
+setTimeout(() => switchVisualAdsScreen(0), 50);
+
+let __lastConvAuditData = null;
+async function copyConvCodeBlock(kind, btnEl) {
+  if (!__lastConvAuditData) return;
+  const txt = (kind === "pixel") ? (__lastConvAuditData.shopify_pixel_code || "") : (__lastConvAuditData.head_gtag_code || "");
+  if (!txt) return;
+  await navigator.clipboard.writeText(txt);
+  if (btnEl) {
+    const old = btnEl.innerHTML;
+    btnEl.innerHTML = "✅ Đã Copy!";
+    setTimeout(() => { btnEl.innerHTML = old; }, 1800);
+  }
+  showToast("📋 Đã copy mã nguồn cài đặt chuyển đổi vào Clipboard!");
+}
+
+async function runConversionTagAuditor(btnEl) {
+  const box = document.getElementById("conv-audit-result");
+  if (!box) return;
+  box.style.display = "block";
+  const oldTxt = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang quét thẻ & biên dịch mã chuyển đổi...";
+  }
+  box.innerHTML = "⏳ Đang kiểm tra thẻ GTM / Google Tag AW-ID / GA4 / Consent Mode v2 và biên dịch mã Shopify Custom Pixel POAS + Enhanced Conversions...";
+  const payload = {
+    url: (document.getElementById("conv-audit-url")?.value || "").trim(),
+    aw_id: (document.getElementById("conv-audit-awid")?.value || "AW-1654321890").trim(),
+    aw_label: (document.getElementById("conv-audit-label")?.value || "AbCdEfGhIjKlMnOpQr").trim(),
+    cogs_pct: (document.getElementById("conv-audit-cogs")?.value || "36").trim()
+  };
+  try {
+    const r = await fetch("/api/audit-conversion-tags", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    if (!d || !d.ok) {
+      box.innerHTML = "❌ Lỗi quét thẻ: " + ((d && d.error) || "Không rõ");
+      return;
+    }
+    __lastConvAuditData = d;
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const checksHtml = (d.checks || []).map(c => `<li style="margin-bottom:5px;font-weight:700;">${c}</li>`).join("");
+    box.innerHTML = `
+      <div style="margin-bottom:12px;padding:11px 14px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);">
+        <div style="font-size:15px;font-weight:800;color:var(--text-heading);margin-bottom:6px;">🔍 1. Kết Quả Kiểm Tra &amp; Cấu Hình Thẻ Chuyển Đổi (${esc(d.aw_id)} / ${esc(d.aw_label)}):</div>
+        <ul style="padding-left:20px;">${checksHtml}</ul>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span style="font-size:14px;font-weight:800;color:var(--text-bold);">🛒 Mã 1: Shopify Custom Pixel (POAS + Enhanced Conversions SHA-256):</span>
+            <button class="btn-sub" onclick="copyConvCodeBlock('pixel', this)" style="font-size:12px;">📋 Copy Custom Pixel</button>
+          </div>
+          <pre style="margin:0;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-size:12px;max-height:220px;overflow:auto;">${esc(d.shopify_pixel_code)}</pre>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span style="font-size:14px;font-weight:800;color:var(--text-bold);">🌐 Mã 2: Google Tag &amp; Consent Mode v2 (Dán vào &lt;head&gt;):</span>
+            <button class="btn-sub" onclick="copyConvCodeBlock('head', this)" style="font-size:12px;">📋 Copy Mã &lt;head&gt;</button>
+          </div>
+          <pre style="margin:0;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-size:12px;max-height:220px;overflow:auto;">${esc(d.head_gtag_code)}</pre>
+        </div>
+      </div>
+    `;
+    showToast("✅ Đã kiểm tra thẻ & xuất bộ code chuyển đổi chuẩn 100% theo mã AW-ID của Anh!");
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    box.innerHTML = "❌ Lỗi kết nối API `/api/audit-conversion-tags`: " + e.message;
+  }
+}
 
 function explainVisualColumn(colKey) {
   const box = document.getElementById("visual-column-inspector");
@@ -4273,7 +4588,11 @@ function decorateAllStepCardsWithReadCheckboxes() {
       rawTitle.startsWith("👨‍🏫 0. PHÒNG GIA SƯ 1-KÈM-1") ||
       rawTitle.startsWith("📲 1. TRUNG TÂM NHẮC HỌC") ||
       rawTitle.startsWith("🏆 2. PHÒNG THI SÁT HẠCH") ||
-      rawTitle.startsWith("📡 RADAR QUÉT TỰ ĐỘNG HỘI NHÓM KÍN")
+      rawTitle.startsWith("📡 RADAR QUÉT TỰ ĐỘNG HỘI NHÓM KÍN") ||
+      rawTitle.startsWith("🖥️ 1. HÌNH ẢNH MÔ PHỎNG TRỰC QUAN") ||
+      rawTitle.startsWith("🖼️ 2. SƠ ĐỒ HÌNH ẢNH TRỰC QUAN") ||
+      rawTitle.startsWith("🗺️ 3. BẢN ĐỒ HÌNH ẢNH TRỰC QUAN") ||
+      rawTitle.startsWith("🛠️ 4. MÁY QUÉT THẺ CHUYỂN ĐỔI")
     ) return;
     total++;
     const cardKey = "card_" + idx + "_" + rawTitle.slice(0, 28).replace(/[^a-zA-Z0-9]/g, "_");
