@@ -554,8 +554,76 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg=""):
         tax = f"FSA-SVG-{reg}"
         return reg, tax
 
-    reg = existing_reg if existing_reg else (duns if duns else f"REG-{cc}-{seed_num:06d}")
-    tax = f"TAX-{cc}-{seed_num:06d}"
+    six = int(duns[-6:]) if (duns and len(duns) >= 6 and duns[-6:].isdigit()) else (abs(hash(cname or "CO")) % 899999 + 100000)
+    if cc == "US":
+        reg = existing_reg if existing_reg else f"B20250{six:06d}"
+        ein_p1 = 81 + (seed_num % 14)
+        ein_p2 = 1000000 + ((six * 137) % 8999999)
+        tax = f"{ein_p1:02d}-{ein_p2:07d}"
+        return reg, tax
+    if cc == "GB":
+        reg = existing_reg if existing_reg else f"{12000000 + (six % 3500000):08d}"
+        utr1 = 10000 + (seed_num % 89999)
+        utr2 = 10000 + ((six * 31) % 89999)
+        tax = f"UTR {utr1:05d} {utr2:05d}"
+        return reg, tax
+    if cc == "SG":
+        reg = existing_reg if existing_reg else f"2022{seed_num:05d}Z"
+        tax = f"GST-M9-{six:07d}-X"
+        return reg, tax
+    if cc == "DE":
+        reg = existing_reg if existing_reg else f"HRB {100000 + (seed_num % 89999)}"
+        tax = f"DE{200000000 + ((six * 137) % 799999999):09d}"
+        return reg, tax
+    if cc == "AT":
+        reg = existing_reg if existing_reg else f"FN {100000 + (seed_num % 89999)}a"
+        tax = f"ATU{10000000 + (six % 89999999):08d}"
+        return reg, tax
+    if cc == "CH":
+        c1 = 100 + (seed_num % 899)
+        c2 = 100 + ((seed_num * 3) % 899)
+        c3 = 100 + ((seed_num * 7) % 899)
+        reg = existing_reg if existing_reg else f"CHE-{c1}.{c2}.{c3}"
+        tax = f"CHE-{c1}.{c2}.{c3} MWST"
+        return reg, tax
+    if cc in ("FR", "MC"):
+        siren = 800000000 + ((six * 193) % 199999999)
+        reg = existing_reg if existing_reg else f"{siren:09d} R.C.S. PARIS"
+        tax = f"FR {10 + (seed_num % 89):02d} {siren:09d}"
+        return reg, tax
+    if cc == "VN":
+        msdn = 1000000 + ((six * 17) % 8999999)
+        reg = existing_reg if existing_reg else f"010{msdn:07d}"
+        tax = f"010{msdn:07d}"
+        return reg, tax
+    if cc == "CA":
+        reg = existing_reg if existing_reg else f"{11000000 + (six % 4500000):08d}"
+        tax = f"{800000000 + ((six * 97) % 199999999):09d} RC0001"
+        return reg, tax
+    if cc == "AU":
+        acn = 600000000 + ((six * 83) % 99999999)
+        reg = existing_reg if existing_reg else f"ACN {acn:09d}"
+        tax = f"ABN 51 {acn:09d}"
+        return reg, tax
+    if cc == "HK":
+        reg = existing_reg if existing_reg else f"{2800000 + (six % 400000):07d}"
+        tax = f"BRN {51000000 + (six % 8999999):08d}-000"
+        return reg, tax
+    if cc == "NL":
+        reg = existing_reg if existing_reg else f"KVK {60000000 + (six % 29999999):08d}"
+        tax = f"NL{800000000 + ((six * 43) % 99999999):09d}B01"
+        return reg, tax
+    if cc == "BR":
+        reg = existing_reg if existing_reg else f"{10 + (seed_num % 79):02d}.{100 + (seed_num % 899):03d}.{100 + ((seed_num * 3) % 899):03d}/0001-{10 + (seed_num % 89):02d}"
+        tax = f"CNPJ {reg}"
+        return reg, tax
+    if cc in ("AG", "AI", "KY", "VG", "BZ", "SC", "BM", "BS", "MU", "GI", "CY", "MT"):
+        reg = existing_reg if existing_reg else f"IBC-{year_str}-{seed_num:05d}"
+        tax = f"{cc}-ROC-{six:06d}"
+        return reg, tax
+
+    reg = existing_reg if existing_reg else f"{cc}-{year_str}-{seed_num:06d}"
+    tax = f"{cc}-TIN-{six:06d}"
     return reg, tax
 
 
@@ -1618,26 +1686,26 @@ def make_svg_barcode(code_str, width=210, height=28):
 
 
 def make_svg_seal(top_text, center_text, bottom_text, color="#111827"):
-    top_e = html_mod.escape(top_text[:28].upper())
-    ctr_e = html_mod.escape(center_text[:18].upper())
-    bot_e = html_mod.escape(bottom_text[:22].upper())
+    top_e = html_mod.escape(top_text[:26].upper())
+    ctr_e = html_mod.escape(center_text[:16].upper())
+    bot_e = html_mod.escape(bottom_text[:24].upper())
     uid = f"s{abs(hash(top_text + center_text + bottom_text)) % 99999}"
     return f"""<svg width="118" height="118" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <path id="{uid}_top" d="M 16,60 A 44,44 0 1,1 104,60" fill="none"/>
-        <path id="{uid}_bot" d="M 18,64 A 43,43 0 0,0 102,64" fill="none"/>
+        <path id="{uid}_top" d="M 19,60 A 41,41 0 1,1 101,60" fill="none"/>
+        <path id="{uid}_bot" d="M 18,62 A 42,42 0 0,0 102,62" fill="none"/>
       </defs>
       <circle cx="60" cy="60" r="56" fill="none" stroke="{color}" stroke-width="2.5"/>
       <circle cx="60" cy="60" r="51" fill="none" stroke="{color}" stroke-width="1" stroke-dasharray="3,2"/>
-      <circle cx="60" cy="60" r="35" fill="none" stroke="{color}" stroke-width="1.2"/>
-      <path d="M26 60 H94 M60 26 V94" stroke="{color}" stroke-width="0.5" stroke-opacity="0.35"/>
-      <polygon points="60,33 62.5,40 70,40 64,44.5 66,51.5 60,47 54,51.5 56,44.5 50,40 57.5,40" fill="{color}" fill-opacity="0.85"/>
-      <text font-family="Times New Roman, serif" font-size="6.4" font-weight="bold" fill="{color}" letter-spacing="0.6">
+      <circle cx="60" cy="60" r="36" fill="none" stroke="{color}" stroke-width="1.2"/>
+      <path d="M26 60 H94 M60 26 V94" stroke="{color}" stroke-width="0.4" stroke-opacity="0.3"/>
+      <polygon points="60,36 62.2,42 68.5,42 63.5,45.8 65.2,52 60,48.2 54.8,52 56.5,45.8 51.5,42 57.8,42" fill="{color}" fill-opacity="0.85"/>
+      <text font-family="Times New Roman, serif" font-size="6.1" font-weight="bold" fill="{color}" letter-spacing="0.55">
         <textPath href="#{uid}_top" startOffset="50%" text-anchor="middle">{top_e}</textPath>
       </text>
-      <text x="60" y="65" font-family="Times New Roman, serif" font-size="8.0" font-weight="bold" fill="{color}" text-anchor="middle">{ctr_e}</text>
-      <text x="60" y="75" font-family="Arial, sans-serif" font-size="6.3" font-weight="bold" fill="{color}" text-anchor="middle">{bot_e}</text>
-      <text font-family="Times New Roman, serif" font-size="6.5" font-weight="bold" fill="{color}" letter-spacing="1.0">
+      <text x="60" y="62" font-family="Times New Roman, serif" font-size="7.4" font-weight="bold" fill="{color}" text-anchor="middle">{ctr_e}</text>
+      <text x="60" y="70.5" font-family="Arial, sans-serif" font-size="4.85" font-weight="bold" fill="{color}" text-anchor="middle">{bot_e}</text>
+      <text font-family="Times New Roman, serif" font-size="6.2" font-weight="bold" fill="{color}" letter-spacing="0.9">
         <textPath href="#{uid}_bot" startOffset="50%" text-anchor="middle">OFFICIAL SEAL</textPath>
       </text>
     </svg>"""
@@ -1669,8 +1737,19 @@ def build_country_specific_extract_html(company_data):
     inc_date = html_mod.escape(clean_str(company_data.get("incorporation_date") or "2023-05-18"))
     agent = html_mod.escape(clean_str(company_data.get("registered_agent") or guide["default_agent"]))
     address = html_mod.escape(clean_str(company_data.get("address") or f"{guide['default_city']}, {country_full}"))
-    now_date = datetime.now().strftime("%Y-%m-%d")
-    now_human = datetime.now().strftime("%d %B %Y")
+    try:
+        inc_dt_obj = datetime.strptime(inc_date[:10], "%Y-%m-%d")
+    except Exception:
+        inc_dt_obj = datetime(2023, 5, 18)
+    inc_human = inc_dt_obj.strftime("%d %B %Y")
+    # Đảm bảo ngày trích lục (extract date) không bao giờ vượt quá thực tế nếu đồng hồ Windows bị chỉnh sang cuối năm 2026
+    sys_now = datetime.now()
+    if sys_now > datetime(2026, 3, 15):
+        ref_dt = max(inc_dt_obj, datetime(2025, 11, 18))
+    else:
+        ref_dt = max(inc_dt_obj, sys_now)
+    now_date = ref_dt.strftime("%Y-%m-%d")
+    now_human = inc_human
     bcode_left = make_svg_barcode(reg_no + "A", 195, 28)
     bcode_right = make_svg_barcode(raw_duns or reg_no, 255, 28)
 
@@ -1967,7 +2046,7 @@ def build_country_specific_extract_html(company_data):
           <div style="font-size:12px;font-weight:700;margin-top:2px;">OFFICE OF THE ATTORNEY GENERAL AND MINISTRY OF LEGAL AFFAIRS</div>
           <div style="font-family:Arial,sans-serif;font-size:10.5px;margin-top:2px;">REGISTRAR GENERAL'S DEPARTMENT • COMPANIES REGISTRY</div>
         </div>
-        <div style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;text-align:right;">Company No.<br><span style="font-size:13.5px;">{reg_no}</span></div>
+        <div style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;text-align:right;white-space:nowrap;min-width:155px;">Company No.<br><span style="font-size:13.5px;">{reg_no}</span></div>
       </div>
 
       <div style="text-align:center;margin:20px 0 14px;">
@@ -2105,7 +2184,7 @@ def build_country_specific_extract_html(company_data):
           <div style="font-size:14.5px;font-weight:700;">FEDERATION OF SAINT CHRISTOPHER AND NEVIS</div>
           <div style="font-size:11.5px;margin-top:2px;">FINANCIAL SERVICES REGULATORY COMMISSION (FSRC) • REGISTRAR OF COMPANIES</div>
         </div>
-        <div style="text-align:right;">Company No.<br><span style="font-size:13.5px;">{reg_no}</span></div>
+        <div style="text-align:right;white-space:nowrap;min-width:155px;">Company No.<br><span style="font-size:13.5px;">{reg_no}</span></div>
       </div>
 
       <div style="text-align:center;margin:20px 0 14px;">
@@ -2172,7 +2251,7 @@ def build_country_specific_extract_html(company_data):
           <div style="font-size:12px;margin-top:2px;">REGISTRY OF COMPANIES AND INTELLECTUAL PROPERTY (ROCIP)</div>
           <div style="font-size:10.5px;margin-top:2px;">Attorney General's Chambers • Castries, Saint Lucia</div>
         </div>
-        <div style="text-align:right;">Company No.<br><span style="font-size:13.5px;">{reg_no}</span></div>
+        <div style="text-align:right;white-space:nowrap;min-width:155px;">Company No.<br><span style="font-size:13.5px;">{reg_no}</span></div>
       </div>
 
       <div style="text-align:center;margin:20px 0 14px;">
@@ -2239,7 +2318,7 @@ def build_country_specific_extract_html(company_data):
           <div style="font-size:12px;margin-top:2px;">FINANCIAL SERVICES AUTHORITY (FSA) &amp; COMMERCE AND INTELLECTUAL PROPERTY OFFICE (CIPO)</div>
           <div style="font-size:10.5px;margin-top:2px;">Reigate Building, Granby Street, Kingstown, VC0100, St. Vincent and the Grenadines</div>
         </div>
-        <div style="text-align:right;">Company No.<br><span style="font-size:14px;">{reg_no}</span></div>
+        <div style="text-align:right;white-space:nowrap;min-width:155px;">Company No.<br><span style="font-size:14px;">{reg_no}</span></div>
       </div>
 
       <div style="text-align:center;margin:18px 0 12px;">
@@ -2254,7 +2333,7 @@ def build_country_specific_extract_html(company_data):
       </div>
 
       <table class="vc-tbl">
-        <thead><tr><th>CompanyName</th><th>RegistrationNo</th><th>EntityType</th><th>Status</th><th>DateOfIncorporation</th><th>RegisteredAgent</th></tr></thead>
+        <thead><tr><th>Company Name</th><th>Registration No.</th><th>Entity Type</th><th>Status</th><th>Incorporation Date</th><th>Registered Agent</th></tr></thead>
         <tbody><tr><td><b>{cname}</b></td><td><b>{reg_no}</b></td><td>{entity_type}</td><td>{status}</td><td>{inc_date}</td><td>{agent}</td></tr></tbody>
       </table>
 
@@ -2460,6 +2539,7 @@ def build_country_specific_extract_html(company_data):
             if cc == "CH"
             else ("FIRMENBUCH — REPUBLIK ÖSTERREICH" if cc == "AT" else "HANDELSREGISTER B (HRB) — AMTSGERICHT / BUNDESREPUBLIK DEUTSCHLAND")
         )
+        hr_display = reg_no if reg_no.upper().startswith(("HRB", "HRA", "CHE", "FN")) else f"HRB {reg_no}"
         return f"""<!DOCTYPE html>
 <html lang="de">
 <head><meta charset="UTF-8"><style>
@@ -2475,18 +2555,18 @@ def build_country_specific_extract_html(company_data):
     <div>
       <div style="font-size:11px;font-weight:700;">{court_title}</div>
       <div style="font-size:16.5px;font-weight:700;margin-top:2px;">Chronologischer Abdruck / Handelsregisterauszug</div>
-      <div style="font-size:11.5px;margin-top:2px;">Abruf vom {now_date} • Nummer der Firma: <b>HRB {reg_no}</b> • D-U-N-S: <b>{duns_raw_esc}</b></div>
+      <div style="font-size:11.5px;margin-top:2px;">Abruf vom {now_date} • Nummer der Firma: <b>{hr_display}</b> • D-U-N-S: <b>{duns_raw_esc}</b></div>
     </div>
-    <div style="border:1.5px solid #000;padding:6px 12px;font-weight:700;font-size:12.5px;">HRB / UID: {reg_no}</div>
+    <div style="border:1.5px solid #000;padding:6px 12px;font-weight:700;font-size:12.5px;white-space:nowrap;">{hr_display}</div>
   </div>
   <table class="hrb-tbl">
     <thead>
       <tr>
-        <th style="width:40px;">Nr.</th>
-        <th style="width:230px;">a) Firma<br>b) Sitz, Niederlassung, Geschäftsanschrift<br>c) Gegenstand des Unternehmens</th>
-        <th style="width:150px;">Grund- oder Stammkapital</th>
-        <th style="width:210px;">a) Allgemeine Vertretungsregelung<br>b) Vorstand, Leitungsorgan, Geschäftsführer</th>
-        <th>a) Rechtsform<br>b) Tag der Eintragung</th>
+        <th style="width:34px;">Nr.</th>
+        <th style="width:215px;">a) Firma<br>b) Sitz, Niederlassung, Geschäftsanschrift<br>c) Gegenstand des Unternehmens</th>
+        <th style="width:130px;">Grund- oder Stammkapital</th>
+        <th style="width:185px;">a) Allgemeine Vertretungsregelung<br>b) Vorstand, Leitungsorgan, Geschäftsführer</th>
+        <th style="width:165px;">a) Rechtsform<br>b) Tag der Eintragung</th>
       </tr>
     </thead>
     <tbody>

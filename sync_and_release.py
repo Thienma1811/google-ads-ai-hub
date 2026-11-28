@@ -99,7 +99,7 @@ def ensure_two_distinct_zips():
 
 def sync_runtime_directories():
     os.makedirs(HUB_DIR, exist_ok=True)
-    for fn in ("company_doc_engine.py", "ads_hub_server.py", "apps_script_company_doc_sheet.gs"):
+    for fn in ("company_doc_engine.py", "ads_hub_server.py", "apps_script_company_doc_sheet.gs", "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html", "DASHBOARD_COPY_1_CLICK.html"):
         src = os.path.join(REPO_DIR, fn)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(HUB_DIR, fn))

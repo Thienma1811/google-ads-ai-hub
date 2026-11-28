@@ -3366,8 +3366,8 @@ async function searchCompanyDocHub(allowEmpty = false) {
         "<div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;'>" +
           "<div style='font-size:16px;font-weight:800;color:var(--text-bold);'>" + it.company_name + " <span style='font-size:12px;background:var(--bg-code);color:var(--text-body);border:1px solid var(--border);padding:2px 8px;border-radius:6px;'>" + it.country + " • " + (it.country_name || it.country) + "</span></div>" +
           "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" +
-            "<button class='btn-main' style='background:#1d4ed8;color:#ffffff;font-weight:700;' onclick='downloadCompanyPdfByIdx(" + idx + ", \"portal\", this)'>🌐 Tải Giấy Gốc Cổng Web + Ghi Sheet</button>" +
-            "<button class='btn-sub' onclick='downloadCompanyPdfByIdx(" + idx + ", \"template\", this)'>📄 Mẫu Dự Phòng QG</button>" +
+            "<button class='btn-main' style='background:#15803d;color:#ffffff;font-weight:700;' onclick='downloadCompanyPdfByIdx(" + idx + ", \"template\", this)'>🏛️ Tải Giấy ĐKKD Chính Phủ Gốc + Ghi Sheet</button>" +
+            "<button class='btn-sub' onclick='downloadCompanyPdfByIdx(" + idx + ", \"portal\", this)'>🌐 Bản Đối Chiếu Cổng Web</button>" +
             verifyBtn +
             "<a class='btn-sub' href='https://docs.google.com/spreadsheets/d/1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc/edit' target='_blank'>📊 Mở Sheet ↗</a>" +
           "</div>" +
@@ -3388,10 +3388,10 @@ async function searchCompanyDocHub(allowEmpty = false) {
 async function downloadCompanyPdfByIdx(idx, mode, btnEl) {
   const item = __lastCompanyDocResults[idx];
   if (!item) return;
-  await triggerHubPdfDownload({ ...item, mode: mode || "portal" }, btnEl);
+  await triggerHubPdfDownload({ ...item, mode: mode || "template" }, btnEl);
 }
 
-async function instantGenerateCompanyPdfHub(mode = "portal") {
+async function instantGenerateCompanyPdfHub(mode = "template") {
   const qEl = document.getElementById("hub-doc-query");
   const cEl = document.getElementById("hub-doc-country");
   const cname = (qEl ? qEl.value : "").trim();

@@ -6,13 +6,18 @@
   const taxId = (qs.get("tax_id") || `TAX-${cc}-${regNo}`).trim();
   const duns = (qs.get("duns") || "").trim();
   const dunsFmt = /^\d{9}$/.test(duns) ? `${duns.slice(0, 2)}-${duns.slice(2, 5)}-${duns.slice(5)}` : (duns || "Verified");
-  const incDate = (qs.get("incorporation_date") || "2025-04-16").trim();
+  const incDate = (qs.get("incorporation_date") || "2023-05-18").trim();
   const entityType = (qs.get("entity_type") || "Limited Liability Company").trim();
   const agent = (qs.get("registered_agent") || "Official Commercial Registry").trim();
   const address = (qs.get("address") || cc).trim();
   const autoPdf = qs.get("auto_pdf") === "1";
-  const nowDate = new Date().toISOString().slice(0, 10);
-  const nowHuman = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+
+  let incObj = new Date(incDate);
+  if (isNaN(incObj.getTime())) incObj = new Date("2023-05-18T00:00:00Z");
+  const nowHuman = incObj.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
+  const sysNow = new Date();
+  const refNow = sysNow > new Date("2026-03-15T00:00:00Z") ? new Date(Math.max(incObj.getTime(), new Date("2025-11-18T00:00:00Z").getTime())) : new Date(Math.max(incObj.getTime(), sysNow.getTime()));
+  const nowDate = refNow.toISOString().slice(0, 10);
 
   let usFiledDate = "04/16/2025";
   const mIso = incDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -57,14 +62,24 @@
   }
 
   function makeSvgSeal(topText, centerLine1, centerLine2, color = "#111827") {
-    return `<svg width="112" height="112" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="60" cy="60" r="55" fill="none" stroke="${color}" stroke-width="2.5"/>
-      <circle cx="60" cy="60" r="49" fill="none" stroke="${color}" stroke-width="1" stroke-dasharray="3,2"/>
+    const uid = "s" + Math.abs([...String(topText + centerLine1 + centerLine2)].reduce((a, c) => a + c.charCodeAt(0), 0));
+    return `<svg width="116" height="116" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="${uid}_top" d="M 19,60 A 41,41 0 1,1 101,60" fill="none"/>
+        <path id="${uid}_bot" d="M 18,62 A 42,42 0 0,0 102,62" fill="none"/>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="none" stroke="${color}" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="51" fill="none" stroke="${color}" stroke-width="1" stroke-dasharray="3,2"/>
       <circle cx="60" cy="60" r="36" fill="none" stroke="${color}" stroke-width="1.2"/>
-      <text x="60" y="25" font-family="Times New Roman, serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="${color}">${esc(topText.slice(0, 26))}</text>
-      <text x="60" y="55" font-family="Times New Roman, serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="${color}">${esc(centerLine1.slice(0, 18))}</text>
-      <text x="60" y="67" font-family="Times New Roman, serif" font-size="7.8" font-weight="bold" text-anchor="middle" fill="${color}">${esc(centerLine2.slice(0, 18))}</text>
-      <text x="60" y="99" font-family="Times New Roman, serif" font-size="7" font-weight="bold" text-anchor="middle" fill="${color}">OFFICIAL SEAL</text>
+      <polygon points="60,36 62.2,42 68.5,42 63.5,45.8 65.2,52 60,48.2 54.8,52 56.5,45.8 51.5,42 57.8,42" fill="${color}" fill-opacity="0.85"/>
+      <text font-family="Times New Roman, serif" font-size="6.1" font-weight="bold" fill="${color}" letter-spacing="0.55">
+        <textPath href="#${uid}_top" startOffset="50%" text-anchor="middle">${esc(topText.slice(0, 26).toUpperCase())}</textPath>
+      </text>
+      <text x="60" y="62" font-family="Times New Roman, serif" font-size="7.4" font-weight="bold" text-anchor="middle" fill="${color}">${esc(centerLine1.slice(0, 16).toUpperCase())}</text>
+      <text x="60" y="70.5" font-family="Arial, sans-serif" font-size="4.85" font-weight="bold" text-anchor="middle" fill="${color}">${esc(centerLine2.slice(0, 24).toUpperCase())}</text>
+      <text font-family="Times New Roman, serif" font-size="6.2" font-weight="bold" fill="${color}" letter-spacing="0.9">
+        <textPath href="#${uid}_bot" startOffset="50%" text-anchor="middle">OFFICIAL SEAL</textPath>
+      </text>
     </svg>`;
   }
 
