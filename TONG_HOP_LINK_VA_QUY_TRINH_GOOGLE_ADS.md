@@ -935,4 +935,40 @@ Vậy làm thế nào họ **chỉ thanh toán đúng $10 tiền túi ban đầu
    * **Xác minh Domain chính chủ trên Google Search Console (`search.google.com/search-console/welcome`) & Google Tag Manager (`tagmanager.google.com`):** Xác minh quyền sở hữu tên miền trên cùng Gmail chạy Ads để xóa cờ nghi ngờ Phishing / Giả mạo thương hiệu khi bot quét Final URL.
    * **Lên camp qua máy chủ V8 (`ads.google.com/aw/bulk/scripts`) hoặc Offline qua `Google Ads Editor` + Kỹ thuật `Shared Budget (1.50–2.00 SGD/ngày)` & `Portfolio Bid Strategy (Max CPC 0.20 SGD)`:** Lách 100% lớp quét vân tay trình duyệt `Web BotGuard` và giả lập cấu trúc tài khoản Agency chuyên nghiệp.
 
+---
+
+## PHẦN VIII: TOÀN TẬP CHUYÊN GIA GOOGLE MERCHANT CENTER (GMC NEXT 2026) & CHIẾN THUẬT ĐỘC CHIẾM TOP 1 GOOGLE SHOPPING CAROUSEL
+
+### 1. Tam Giác Pháp Lý Bất Tử (Chống `Misrepresentation` 100% Ngay Từ Giờ Thứ 0)
+* **Nguyên nhân số 1 gây khóa GMC `Misrepresentation` năm 2026:** Bot `Merchant Trust AI` đối chiếu chéo 3 đỉnh:
+  1. **Website Global Footer + Trang `Contact Us` + `Terms of Service` + `Return Policy`**;
+  2. **Tab `Business Information` trong Google Merchant Center & `Payments Profile` trong Google Ads**;
+  3. **Hồ sơ Đăng ký Doanh nghiệp Chính phủ gốc & Dun & Bradstreet (`D-U-N-S`)**.
+* **Quy trình chuẩn:**
+  * Chọn 1 pháp nhân Active trong **Company Doc Pro v4.6** (ví dụ: `Clean Ventures Inc`, `Allied Pacific Corp`, `Apex Digital Solutions Inc` có trích lục PDF gốc của *California Secretary of State BizFile*).
+  * Ghi chính xác từng ký tự Tên pháp nhân + Mã số ĐKKD + Địa chỉ trụ sở vào Footer của Store, trang Contact Us (có giờ làm việc `Mon–Fri 9:00 AM – 5:00 PM EST` và số điện thoại non-VoIP), và GMC Business Info.
+  * Tẩy sạch 6 dấu vết mặc định của Shopify: xóa chữ `Powered by Shopify`, xóa các ngoặc vuông `[INSERT...]` trong trang Policy mẫu, tắt tự động đổi tiền tệ theo IP (`Shopify Markets Auto-Currency`), và ép Google Search Console lập chỉ mục trước 14 trang cốt lõi.
+
+### 2. Đồng Bộ `StoreBot-Google` + JSON-LD Schema 2026 + Supplemental Feed GTIN/MPN
+* **JSON-LD Server-Side Parity:** Trang sản phẩm bắt buộc nhúng `@type: Product` chứa `offers` (`price`, `priceCurrency`, `availability: InStock`), `shippingDetails` (`OfferShippingDetails` với `shippingRate = 0.00` khớp Free Shipping trong GMC) và `hasMerchantReturnPolicy` (`MerchantReturnFiniteReturnWindow`, `merchantReturnDays: 30`, `returnFees: FreeReturn`).
+* **Xử lý lỗi GTIN / Barcode:**
+  * Sản phẩm Custom / POD / Handmade / Private Label: Dùng **Supplemental Feed** đặt `identifier_exists = no` (hoặc `FALSE`), xóa trống `gtin` và `mpn`.
+  * Sản phẩm thương mại có mã vạch: Tra mã UPC 12 số (US) / EAN 13 số (EU) thật trên `upcitemdb.com` / `gepir.gs1.org`, đặt `identifier_exists = yes` kèm đúng `brand` + `mpn`.
+
+### 3. Công Thức Tối Ưu Tiêu Đề 150 Ký Tự (Quy Tắc 65 Ký Tự Đầu Tiên)
+* Người mua trên Google Shopping chỉ nhìn thấy **45–65 ký tự đầu tiên** trước khi bị cắt `...`, còn thuật toán đấu giá của Google đánh trọng số cao nhất cho các từ nằm ở đầu chuỗi `title`.
+* **Cấu trúc chuẩn Top 1:**
+  `[Brand] + [Core Product Keyword] + [Material / Core Spec] + [Size / Capacity / Bundle] + [Target Audience / Occasion]`
+
+### 4. 5 Kỹ Thuật Độc Chiếm Top 1 Băng Chuyền Google Shopping (`Carousel Monopoly`)
+1. **Nhân Bản 4 Biến Thể (`Variant & Bundle Multiplication`):** Đẩy 4 SKU của cùng sản phẩm chủ lực (Bản Tiêu Chuẩn / Bản Hộp Quà / Bản Combo 2 Bộ / Bản Giới Hạn) với 4 góc ảnh và 4 mức giá khác nhau để **chiếm trọn 4/5 ô đầu tiên** trên băng chuyền Shopping, đẩy đối thủ văng sang trang trượt thứ 2.
+2. **Đè Giá Chuẩn `Price Competitiveness -$0.05 Undercut`:** Đặt `sale_price` của SKU mồi thấp hơn `Benchmark Price` của đối thủ đúng `$0.05 – $0.50` kèm `Free Shipping` để được thuật toán GMC xếp vào nhóm `Below Benchmark` (giảm 25% CPC thực tế mà vẫn giữ vị trí Ô Số 1).
+3. **Chồng 2 Huy Hiệu (`Price Drop` + `Merchant Promotions Badge Stacking`):** Kết hợp giá gạch ngang (`price` > `sale_price` từ 20–28%) với mã giảm giá trong tab `Promotions` (`Special offer / Extra 15% Off`) và sao đánh giá (`Product Ratings 4.9★`) giúp tăng 2.4 lần CTR.
+4. **Phễu 3 Tầng Độ Ưu Tiên (`High / Medium / Low Priority Query Sculpting`) + `PMax Feed-Only`:**
+   * **Camp #1 (`Priority = HIGH`, Manual CPC `$0.18`):** Hứng toàn bộ từ khóa chung chung; cài Negative Keywords chặn các từ khóa mua hàng chính xác để ép từ khóa ngon rơi xuống tầng LOW.
+   * **Camp #2 (`Priority = LOW`, Max CPC `$1.35 – $2.50`):** Chỉ nhận 100% từ khóa dài đúng ý định mua hàng (4–7 từ) và đặt bid cao để khóa cứng vị trí Top 1 (`Absolute Top Impression Share > 65%`).
+   * **Camp #3 (`PMax Feed-Only / Zero-Asset`):** Tạo Asset Group trống 100% chữ/ảnh/video, chỉ gắn nhóm sản phẩm `custom_label_0 = hero` để ép PMax chạy 100% trên Shopping Carousel & Dynamic Remarketing.
+5. **Ghim Kép Màn Hình Đầu (`SERP Double-Pinning`):** Chạy song song 1 nhóm Search Exact Match (`[từ khóa mua hàng]`) cho Top 10% Hero SKUs để chiếm đồng thời cả băng chuyền hình ảnh ở trên lẫn dòng chữ Top 1 ngay bên dưới.
+
+
 

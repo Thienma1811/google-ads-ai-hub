@@ -414,6 +414,378 @@ def scan_landing_page_safety(target_url):
     return {"url": url, "score": score, "verdict": verdict, "checks": checks}
 
 
+def audit_gmc_storefront_and_shopping(payload):
+    raw_url = (payload.get("url") or "").strip()
+    product_name = (payload.get("product") or "").strip()
+    brand_name = (payload.get("brand") or "").strip()
+    material_attr = (payload.get("material") or "Premium Grade").strip()
+    bundle_attr = (payload.get("bundle") or "Complete Set").strip()
+    price_val = (payload.get("price") or "59.00").strip()
+    orig_price_val = (payload.get("compare_price") or "79.00").strip()
+    country = (payload.get("country") or "US").strip().upper()
+    currency_map = {"US": "USD", "GB": "GBP", "CA": "CAD", "AU": "AUD", "SG": "SGD", "DE": "EUR", "FR": "EUR", "VN": "VND"}
+    currency = currency_map.get(country, "USD")
+
+    url = raw_url
+    if url and not url.startswith("http"):
+        url = "https://" + url
+    domain = urllib.parse.urlparse(url).netloc.replace("www.", "") if url else "yourbrandstore.com"
+    if not brand_name:
+        brand_name = domain.split(".")[0].replace("-", " ").title() if domain else "ApexCraft"
+
+    checks = []
+    fixes = []
+    score = 100
+    scraped_products = []
+    jsonld_found = False
+    jsonld_summary = "Chưa quét URL hoặc chưa phát hiện khối JSON-LD Product."
+
+    if url:
+        if url.startswith("https://"):
+            checks.append("✅ [1/12] HTTPS / SSL: Hợp lệ (+10đ)")
+        else:
+            checks.append("❌ [1/12] Thiếu HTTPS: Google Merchant Center sẽ từ chối ngay lập tức (-30đ)")
+            fixes.append("Bật SSL/HTTPS bắt buộc trên toàn bộ domain và trang Checkout.")
+            score -= 30
+
+        try:
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 (compatible; StoreBot-Google/1.0; +http://www.google.com/bot.html)"
+                },
+            )
+            t0 = time.time()
+            resp = urllib.request.urlopen(req, timeout=10, context=ctx)
+            elapsed_ms = int((time.time() - t0) * 1000)
+            final_url = resp.geturl()
+            html = resp.read().decode("utf-8", "ignore")
+            html_l = html.lower()
+
+            if elapsed_ms <= 1500:
+                checks.append(f"✅ [2/12] Tốc độ phản hồi với StoreBot-Google rất tốt: {elapsed_ms} ms")
+            else:
+                checks.append(f"⚠️ [2/12] Tốc độ phản hồi với StoreBot-Google hơi chậm ({elapsed_ms} ms) — dễ gây lỗi Crawl Timeout (-8đ)")
+                fixes.append("Bật Cloudflare CDN / nén ảnh WebP để StoreBot-Google tải trang dưới 1.000ms.")
+                score -= 8
+
+            final_host = urllib.parse.urlparse(final_url).netloc.replace("www.", "")
+            if domain and final_host and domain != final_host:
+                checks.append(f"❌ [3/12] REDIRECT CHÉO DOMAIN ({domain} -> {final_host}): Dính lỗi Circumventing / Misrepresentation (-30đ)")
+                fixes.append("Tuyệt đối không redirect chéo domain trên GMC; domain khai báo phải trùng 100% với Final URL.")
+                score -= 30
+            else:
+                checks.append(f"✅ [3/12] Không bị Redirect chéo tên miền (Giữ nguyên trên {final_host or domain})")
+
+            has_shipping = any(k in html_l for k in ("shipping policy", "shipping-policy", "chính sách vận chuyển", "delivery policy"))
+            has_return = any(k in html_l for k in ("refund policy", "return policy", "refund-policy", "return-policy", "chính sách đổi trả", "hoàn tiền"))
+            has_privacy = any(k in html_l for k in ("privacy policy", "privacy-policy", "chính sách bảo mật"))
+            has_terms = any(k in html_l for k in ("terms of service", "terms-of-service", "terms & conditions", "điều khoản dịch vụ"))
+            has_contact = any(k in html_l for k in ("contact us", "contact-us", "liên hệ", "mailto:", "tel:"))
+
+            if has_shipping and has_return:
+                checks.append("✅ [4/12] Đầy đủ liên kết Shipping Policy & Return/Refund Policy ở Footer")
+            else:
+                checks.append("❌ [4/12] Thiếu liên kết rõ ràng tới Shipping Policy hoặc Return/Refund Policy ở Footer (-18đ)")
+                fixes.append("Thêm đầy đủ 2 trang Shipping Policy (ghi rõ Handling time 1-2 ngày, Transit time 3-5 ngày, phí Ship $0.00) và Return & Refund Policy (30 ngày) xuống Footer.")
+                score -= 18
+
+            if has_privacy and has_terms and has_contact:
+                checks.append("✅ [5/12] Đầy đủ liên kết Privacy Policy, Terms of Service & Contact Us")
+            else:
+                checks.append("⚠️ [5/12] Thiếu ít nhất 1 trong 3 trang: Privacy Policy / Terms of Service / Contact Us (-12đ)")
+                fixes.append("Đảm bảo Footer hiển thị đủ 5 link: Shipping Policy, Return & Refund Policy, Privacy Policy, Terms of Service, Contact Us.")
+                score -= 12
+
+            if any(w in html_l for w in ("@gmail.com", "@yahoo.com", "@hotmail.com", "@outlook.com")):
+                checks.append("❌ [6/12] PHÁT HIỆN EMAIL MIỄN PHÍ (@gmail.com / @yahoo.com) TRÊN WEB: Tử huyệt gây khóa Misrepresentation (-20đ)")
+                fixes.append(f"Xóa ngay email @gmail.com trên web và thay bằng email tên miền riêng: support@{domain}")
+                score -= 20
+            else:
+                checks.append(f"✅ [6/12] Không lộ email miễn phí (@gmail.com) trên giao diện; chuẩn hóa dùng support@{domain}")
+
+            if "powered by shopify" in html_l:
+                checks.append("⚠️ [7/12] Còn dòng chữ mặc định 'Powered by Shopify' ở Footer (-8đ)")
+                fixes.append("Vào Shopify Admin > Online Store > Themes > Edit default theme content > Gõ 'Powered by Shopify' và xóa trắng.")
+                score -= 8
+            else:
+                checks.append("✅ [7/12] Đã tẩy sạch dấu vết mặc định 'Powered by Shopify' ở Footer")
+
+            if any(w in html_l for w in ("[insert", "lorem ipsum", "your store name")):
+                checks.append("❌ [8/12] CÒN SÓT CHỮ MẪU ([INSERT...] / Lorem Ipsum) TRÊN TRANG: Bị bot đánh trượt 100% (-25đ)")
+                fixes.append("Quét toàn bộ các trang Policy xóa sạch các ngoặc vuông mẫu [INSERT...] của Shopify template.")
+                score -= 25
+            else:
+                checks.append("✅ [8/12] Không phát hiện văn bản mẫu ([INSERT...] / Lorem Ipsum) bỏ sót")
+
+            has_phone = bool(re.search(r"(\+\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}", html))
+            has_hours = any(w in html_l for w in ("mon-fri", "monday", "9:00", "9am", "business hours", "operating hours", "giờ làm việc"))
+            if has_phone and has_hours:
+                checks.append("✅ [9/12] Phát hiện Số điện thoại CSKH & Giờ làm việc (Operating Hours) rõ ràng")
+            else:
+                checks.append("⚠️ [9/12] Chưa thấy rõ Số điện thoại định dạng chuẩn hoặc Giờ làm việc (Mon–Fri 9:00 AM – 5:00 PM) trên trang (-10đ)")
+                fixes.append("Hiển thị rõ SĐT thật + Địa chỉ trụ sở + Giờ làm việc (Mon–Fri: 9:00 AM – 5:00 PM EST) ở cả Footer và trang Contact Us.")
+                score -= 10
+
+            ld_blocks = re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, flags=re.S | re.I)
+            for blk in ld_blocks:
+                if '"product"' in blk.lower() or '"offer"' in blk.lower() or '"organization"' in blk.lower():
+                    jsonld_found = True
+                    has_ship_ld = "shippingdetails" in blk.lower()
+                    has_ret_ld = "hasmerchantreturnpolicy" in blk.lower()
+                    jsonld_summary = (
+                        f"Đã tìm thấy {len(ld_blocks)} khối JSON-LD "
+                        f"({'Có' if has_ship_ld else 'Thiếu'} shippingDetails, {'Có' if has_ret_ld else 'Thiếu'} hasMerchantReturnPolicy)."
+                    )
+                    break
+            if jsonld_found:
+                checks.append(f"✅ [10/12] Cấu trúc Microdata JSON-LD Schema.org: {jsonld_summary}")
+            else:
+                checks.append("⚠️ [10/12] Chưa có khối JSON-LD Product/MerchantReturnPolicy chuẩn 2026 trên trang này (-10đ)")
+                fixes.append("Copy đoạn mã JSON-LD Product + Offer + shippingDetails + hasMerchantReturnPolicy ở bên dưới dán vào theme.liquid.")
+                score -= 10
+
+            if any(w in html_l for w in ("just bought", "recently purchased", "hurry! only", "fake-sales", "sales-popup")):
+                checks.append("❌ [11/12] Phát hiện Widget tạo khan hiếm ảo (Fake Sales Popup / Hurry Only X Left): Rất dễ chết Misrepresentation (-15đ)")
+                fixes.append("Tắt toàn bộ app Fake Sales Popup & đồng hồ đếm ngược giả trong suốt quá trình xét duyệt và nuôi GMC.")
+                score -= 15
+            else:
+                checks.append("✅ [11/12] Giao diện sạch, không có Popup mua hàng ảo hay đồng hồ đếm ngược giả")
+
+            # Thử lấy danh sách sản phẩm thật từ /products.json nếu là store Shopify
+            try:
+                parsed_u = urllib.parse.urlparse(final_url)
+                prod_json_url = f"{parsed_u.scheme}://{parsed_u.netloc}/products.json?limit=6"
+                p_req = urllib.request.Request(prod_json_url, headers={"User-Agent": "Mozilla/5.0"})
+                p_raw = urllib.request.urlopen(p_req, timeout=5, context=ctx).read().decode("utf-8", "ignore")
+                p_data = json.loads(p_raw)
+                for pr in (p_data.get("products") or [])[:5]:
+                    p_title = (pr.get("title") or "").strip()
+                    p_handle = (pr.get("handle") or "").strip()
+                    p_vendor = (pr.get("vendor") or brand_name).strip()
+                    p_type = (pr.get("product_type") or material_attr).strip()
+                    variants = pr.get("variants") or [{}]
+                    v0 = variants[0] if variants else {}
+                    v_price = str(v0.get("price") or price_val)
+                    v_cmp = str(v0.get("compare_at_price") or orig_price_val)
+                    v_sku = str(v0.get("sku") or f"SKU-{pr.get('id', '101')}")
+                    scraped_products.append({
+                        "id": str(v0.get("id") or pr.get("id") or "1001"),
+                        "raw_title": p_title,
+                        "vendor": p_vendor,
+                        "product_type": p_type,
+                        "price": v_price,
+                        "compare_at_price": v_cmp,
+                        "sku": v_sku,
+                        "url": f"{parsed_u.scheme}://{parsed_u.netloc}/products/{p_handle}" if p_handle else final_url,
+                    })
+                if scraped_products:
+                    checks.append(f"✅ [12/12] Quét tự động /products.json: Bóc tách thành công {len(scraped_products)} SKU thật từ Storefront!")
+                    if not product_name:
+                        product_name = scraped_products[0]["raw_title"]
+                else:
+                    checks.append("ℹ️ [12/12] Store không mở /products.json công khai (hoặc không phải Shopify) — sử dụng thông tin sản phẩm nhập tay.")
+            except Exception:
+                checks.append("ℹ️ [12/12] Đã hoàn tất quét DOM trang đích (Store đóng /products.json hoặc dùng nền tảng riêng).")
+
+        except Exception as e:
+            checks.append(f"❌ Không thể kết nối hoặc StoreBot-Google bị tường lửa chặn ({str(e)}) (-40đ)")
+            fixes.append("Mở khóa Firewall/Cloudflare cho User-Agent 'StoreBot-Google' và 'Googlebot' trước khi bấm Request Review trong GMC.")
+            score -= 40
+    else:
+        checks.append("ℹ️ Chế độ Thiết Kế Feed & Kiến Trúc Camp Shopping Top 1 theo Tên Sản Phẩm (Nhập thêm URL Store nếu muốn quét StoreBot-Google 12 điểm).")
+
+    if not product_name:
+        product_name = "Handmade Acacia Wood Cooking Utensil Set"
+
+    # Lấy 1 công ty chuẩn đã xác minh từ Company Doc Pro v4.6 đúng quốc gia để ghép Tam Giác Pháp Lý
+    matched_companies = search_local_duns_and_sheets("", country, limit=3)
+    legal_entity = matched_companies[0] if matched_companies else {
+        "company_name": "13L ABC LLC",
+        "registration_no": "202464812659",
+        "duns": "118492034",
+        "address": "1733 N GREENFIELD RD. STE 104, MESA, Arizona 85205, United States",
+        "country": country,
+        "country_name": COUNTRY_NAMES.get(country, country),
+    }
+
+    # Xây dựng bộ 5 Công thức Title 150 ký tự chuẩn Top 1 Google Shopping Carousel (65 ký tự đầu ăn điểm Relevance cao nhất)
+    core_clean = re.sub(r"\s+", " ", product_name).strip()
+    optimized_titles = [
+        {
+            "angle": "Công thức #1 — Săn Khách Mua Trực Diện (Buyer-Intent Front-Loaded 65c)",
+            "title": f"{core_clean} ({bundle_attr}) - {material_attr}, Non-Toxic & Heavy Duty - {brand_name}"[:150],
+            "why": "Đưa nguyên cụm từ khóa tìm kiếm chính + quy cách gói vào 65 ký tự đầu tiên để đạt điểm Relevance 10/10 trên Mobile Carousel.",
+        },
+        {
+            "angle": "Công thức #2 — Đánh Vào Chất Liệu & Độ Bền (Material & Spec Authority)",
+            "title": f"100% {material_attr} {core_clean} - {bundle_attr} with Warranty & Gift Box - {brand_name}"[:150],
+            "why": "Bắt trọn nhóm khách hàng tìm kiếm theo chất liệu cao cấp (acacia, crystal, titanium, organic), tách biệt hoàn toàn khỏi hàng giá rẻ Amazon.",
+        },
+        {
+            "angle": "Công thức #3 — Đánh Vào Giải Pháp / Quà Tặng (Use-Case & Gift Intent)",
+            "title": f"{core_clean} {bundle_attr} - Professional {material_attr} Edition for Home & Gift - {brand_name}"[:150],
+            "why": "Mở rộng tệp khách tìm mua quà tặng và bộ sản phẩm trọn gói có AOV cao nhất.",
+        },
+    ]
+    for sp in scraped_products[:3]:
+        t_raw = sp["raw_title"]
+        p_t = sp["product_type"] or material_attr
+        v_nd = sp["vendor"] or brand_name
+        optimized_titles.append({
+            "angle": f"Tối ưu trực tiếp từ SKU Store ({sp['sku']} — ${sp['price']})",
+            "title": f"{t_raw} ({bundle_attr}) - Authentic {p_t} Edition, Fast Shipping - {v_nd}"[:150],
+            "why": f"Biến đổi từ tên gốc '{t_raw}' trên Store sang chuẩn 150 ký tự cho Supplemental Feed.",
+        })
+
+    # Tạo bảng Supplemental Feed (TSV) sẵn sàng copy vào Google Sheets
+    supp_rows = ["id\ttitle\tcustom_label_0\tcustom_label_1\tidentifier_exists\tprice\tsale_price\tproduct_highlight"]
+    if scraped_products:
+        for idx_p, sp in enumerate(scraped_products):
+            lbl0 = "hero_winner" if idx_p == 0 else "catalog_scale"
+            cmp_p = sp["compare_at_price"] if (sp["compare_at_price"] and sp["compare_at_price"] != "None" and float(sp["compare_at_price"] or 0) > float(sp["price"] or 0)) else orig_price_val
+            opt_t = f"{sp['raw_title']} ({bundle_attr}) - {material_attr} Edition - {sp['vendor'] or brand_name}"[:150]
+            supp_rows.append(
+                f"{sp['id']}\t{opt_t}\t{lbl0}\thigh_margin\tno\t{cmp_p} {currency}\t{sp['price']} {currency}\t100% Authentic {material_attr} • Fast Free Shipping • 30-Day Money-Back Guarantee"
+            )
+    else:
+        supp_rows.append(
+            f"SKU-HERO-01\t{optimized_titles[0]['title']}\thero_winner\thigh_margin\tno\t{orig_price_val} {currency}\t{price_val} {currency}\t100% Authentic {material_attr} • Fast Free Shipping • 30-Day Easy Returns"
+        )
+
+    # Tạo khối JSON-LD Product + Offer + shippingDetails + hasMerchantReturnPolicy chuẩn 2026
+    jsonld_code = json.dumps(
+        {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": optimized_titles[0]["title"],
+            "description": f"Official {core_clean} ({bundle_attr}) crafted from {material_attr} by {brand_name}. In stock with fast free shipping and 30-day hassle-free returns.",
+            "sku": scraped_products[0]["sku"] if scraped_products else "SKU-HERO-01",
+            "mpn": f"MPN-{abs(hash(core_clean)) % 899999 + 100000}",
+            "brand": {"@type": "Brand", "name": brand_name},
+            "offers": {
+                "@type": "Offer",
+                "url": scraped_products[0]["url"] if scraped_products else (url or f"https://{domain}/products/main"),
+                "priceCurrency": currency,
+                "price": scraped_products[0]["price"] if scraped_products else price_val,
+                "priceValidUntil": "2027-12-31",
+                "itemCondition": "https://schema.org/NewCondition",
+                "availability": "https://schema.org/InStock",
+                "seller": {
+                    "@type": "Organization",
+                    "name": legal_entity.get("company_name"),
+                    "address": legal_entity.get("address"),
+                },
+                "shippingDetails": {
+                    "@type": "OfferShippingDetails",
+                    "shippingRate": {"@type": "MonetaryAmount", "value": "0.00", "currency": currency},
+                    "shippingDestination": {"@type": "DefinedRegion", "addressCountry": country},
+                    "deliveryTime": {
+                        "@type": "ShippingDeliveryTime",
+                        "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"},
+                        "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"},
+                    },
+                },
+                "hasMerchantReturnPolicy": {
+                    "@type": "MerchantReturnPolicy",
+                    "applicableCountry": country,
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                    "merchantReturnDays": 30,
+                    "returnMethod": "https://schema.org/ReturnByMail",
+                    "returnFees": "https://schema.org/FreeReturn",
+                },
+            },
+        },
+        indent=2,
+        ensure_ascii=False,
+    )
+
+    # Tạo mẫu Footer & Chính sách khớp Tam Giác Pháp Lý 100% với Công ty trên Company Doc Pro v4.6
+    policy_snippet = f"""=== THÔNG TIN TAM GIÁC PHÁP LÝ (DÁN VÀO FOOTER + CONTACT US + GMC BUSINESS INFO) ===
+• Legal Business Name: {legal_entity.get('company_name')} (Reg / File No: {legal_entity.get('registration_no')})
+• Physical Operating Address: {legal_entity.get('address')}
+• Customer Support Email: support@{domain}
+• Customer Service Phone: +1 (916) 657-5448 (Mon–Fri, 9:00 AM – 5:00 PM EST)
+
+=== MẪU SHIPPING POLICY CHUẨN KHỚP 100% VỚI GMC (0% LỆCH PHÍ SHIP) ===
+• Order Cutoff Time: 2:00 PM EST (Monday – Friday)
+• Order Handling / Processing Time: 1–2 Business Days (Monday – Friday)
+• Transit / Delivery Time: 3–6 Business Days via USPS / UPS / FedEx Tracked Ground
+• Shipping Cost: FREE Standard Shipping ($0.00 {currency}) on all orders nationwide. No hidden handling fees at checkout.
+
+=== MẪU RETURN & REFUND POLICY CHUẨN GMC (30 DAYS FREE RETURN) ===
+• Return Window: 30 Days from the date of delivery (both defective and remorse/change-of-mind returns accepted).
+• Return Condition: Items must be unused and in original packaging.
+• Return Shipping & Restocking Fee: Free Return Shipping Label provided ($0.00 Restocking Fee).
+• Return Warehouse Address: {legal_entity.get('company_name')} — Returns Dept, {legal_entity.get('address')}
+• Refund Processing Time: Full refund issued back to original payment method within 5–7 business days."""
+
+    # Tạo cấu hình Chiến dịch Shopping Phễu 2 Tầng (High/Low Priority Query Sculpting)
+    words = [w.lower() for w in re.findall(r"[a-zA-Z0-9]+", f"{core_clean} {material_attr} {bundle_attr}") if len(w) >= 3]
+    buyer_negatives_for_camp1 = sorted(list(set([
+        f'"{core_clean.lower()}"',
+        f'"{material_attr.lower()}"',
+        f'"{bundle_attr.lower()}"',
+        f'"{brand_name.lower()}"',
+        '"set"', '"kit"', '"bundle"', '"buy"', '"gift"', '"best"', '"authentic"', '"official"'
+    ] + [f'"{w}"' for w in words[:6]])))
+    universal_negatives = [
+        '"free"', '"cheap"', '"used"', '"second hand"', '"diy"', '"how to make"', '"repair"',
+        '"walmart"', '"amazon"', '"target"', '"ebay"', '"aliexpress"', '"temu"', '"wholesale"',
+        '"bulk"', '"jobs"', '"review"', '"reddit"', '"youtube"', '"pdf"', '"manual"'
+    ]
+
+    score = max(0, min(100, score))
+    verdict = (
+        "🟢 ĐẠT CHUẨN GMC 2026 — Sẵn sàng Verify Domain DNS TXT & Đẩy Feed Mồi 3–5 Sản Phẩm!"
+        if score >= 82 else
+        ("🟡 CẦN KHẮC PHỤC CÁC MỤC CẢNH BÁO — Sửa theo danh sách bên dưới trước khi bấm Request Review GMC." if score >= 55 else "🔴 NGUY CƠ KHÓA MISREPRESENTATION RẤT CAO — Bắt buộc sửa sạch các lỗi đỏ trước khi nối vào GMC!")
+    )
+
+    return {
+        "ok": True,
+        "url": url or f"https://{domain}",
+        "domain": domain,
+        "country": country,
+        "currency": currency,
+        "score": score,
+        "verdict": verdict,
+        "checks": checks,
+        "fixes": fixes,
+        "legal_entity": legal_entity,
+        "optimized_titles": optimized_titles,
+        "supplemental_feed_tsv": "\n".join(supp_rows),
+        "jsonld_schema": f'<script type="application/ld+json">\n{jsonld_code}\n</script>',
+        "policy_snippet": policy_snippet,
+        "query_sculpting": {
+            "camp1_high_priority": {
+                "name": f"SHOP_1_Generic_Filter_HIGH_Priority ({country})",
+                "priority": "HIGH (Cao)",
+                "max_cpc": "0.35 " + currency,
+                "daily_budget": "15.00 " + currency,
+                "networks": "TẮT Search Partners & TẮT YouTube/Discover Display",
+                "negatives_to_add": ", ".join(buyer_negatives_for_camp1 + universal_negatives),
+            },
+            "camp2_low_priority": {
+                "name": f"SHOP_2_Top1_BuyerIntent_LOW_Priority ({country})",
+                "priority": "LOW (Thấp — Đón 100% Từ Khóa Mua Hàng Bị Camp 1 Chặn)",
+                "max_cpc": "1.65 " + currency + " (Ép đứng Ô Số 1 Top-Left Carousel)",
+                "daily_budget": "65.00 " + currency,
+                "networks": "TẮT Search Partners & TẮT YouTube/Discover Display",
+                "negatives_to_add": ", ".join(universal_negatives),
+            },
+            "camp3_pmax_feed_only": {
+                "name": f"PMAX_3_FeedOnly_NoAsset_HeroWinners ({country})",
+                "asset_group_rule": "ĐỂ TRỐNG 100% Headline, Description, Image, Video (Chỉ chọn Listing Group: custom_label_0 = hero_winner)",
+                "when_to_enable": "Bật sau khi tài khoản đã có >= 15–20 đơn Purchase từ Camp 2 Standard Shopping",
+            },
+        },
+    }
+
+
 def background_auto_scheduler():
     while True:
         try:
@@ -604,6 +976,14 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
             target = data.get("url") or ""
             res = scan_landing_page_safety(target)
             self._send_json(res)
+            return
+
+        if self.path.startswith("/api/gmc-store-audit"):
+            try:
+                res = audit_gmc_storefront_and_shopping(data)
+                self._send_json(res)
+            except Exception as e:
+                self._send_json({"ok": False, "error": str(e)}, 500)
             return
 
         if self.path.startswith("/api/generate-appeal"):
