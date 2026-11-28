@@ -740,7 +740,8 @@
     <div class="sidebar-nav-list">
       <div class="nav-group-label" style="color:#34d399;">🛒 GOOGLE MERCHANT &amp; SHOPPING (MỚI)</div>
       <button class="nav-btn active" onclick="switchTab('tab-gmc', this)" style="border-color:#10b981;background:rgba(16,185,129,0.22);color:#ffffff;font-weight:800;">🛒 16. Toàn Tập GMC SLL &amp; Shopping</button>
-      <button class="nav-btn" onclick="switchTab('tab-academy', this)" style="border-color:#f59e0b;background:rgba(245,158,11,0.16);color:#fcd34d;font-weight:800;">🎓 17. Học Viện 10 Nền Tảng Google &amp; Thi</button>
+      <button class="nav-btn" onclick="switchTab('tab-academy', this)" style="border-color:#f59e0b;background:rgba(245,158,11,0.16);color:#fcd34d;font-weight:800;">🎓 17. Học Viện 10 Nền Tảng &amp; Gia Sư</button>
+      <button class="nav-btn" onclick="switchTab('tab-metrics', this)">📊 18. Giải Phẫu 24 Chỉ Số &amp; Cài Chuyển Đổi</button>
 
       <div class="nav-group-label">🗝️ TẠO TÀI KHOẢN &amp; LÁCH QUÉT</div>
       <button class="nav-btn" onclick="openSecretCatFromSidebar('cat-1', this)" style="border-color:rgba(52,211,153,0.4);color:#6ee7b7;">🗝️ 1. Link Tạo Tài Khoản Bí Mật</button>
@@ -1628,10 +1629,25 @@
           </select>
         </div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <button class="btn-main" style="background:#0284c7;font-weight:800;" onclick="sendStudyLessonToTelegram(this)">🚀 Bắn Ngay Bài Học + Checklist Thực Hành Về Telegram</button>
-        <button class="btn-sub" onclick="saveTelegramConfigHub(this)">💾 Lưu Cấu Hình Telegram</button>
-        <button class="btn-sub" onclick="resetAllReadProgress()" style="color:#f87171;border-color:rgba(248,113,113,0.4);">🔄 Reset Toàn Bộ Đánh Dấu Đã Đọc</button>
+        <button class="btn-sub" onclick="saveTelegramConfigHub(this)">💾 Lưu Cấu Hình &amp; Lịch Gửi Tự Động</button>
+        <button class="btn-sub" onclick="resetAllReadProgress()" style="color:var(--accent-red);border-color:var(--accent-red);">🔄 Reset Toàn Bộ Đánh Dấu Đã Đọc</button>
+      </div>
+      <div style="padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);margin-top:8px;">
+        <div style="font-size:13.5px;font-weight:800;color:var(--text-bold);margin-bottom:6px;">⏰ LỊCH TỰ ĐỘNG GỬI TELEGRAM 4 CA HỌC MỖI NGÀY (CHIA THỜI GIAN ĐỂ HỌC &amp; CẬP NHẬT TIN MỚI LIÊN TỤC):</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <label style="font-size:13px;font-weight:700;">🌅 Ca 1 (Sáng - Chỉ số &amp; Bản chất): <input id="tg-slot-0" type="text" value="08:30" style="width:68px;padding:4px 7px;border-radius:6px;border:1px solid var(--border);font-weight:800;"></label>
+          <label style="font-size:13px;font-weight:700;">☀️ Ca 2 (Trưa - Checklist 76 Điểm GMC): <input id="tg-slot-1" type="text" value="12:30" style="width:68px;padding:4px 7px;border-radius:6px;border:1px solid var(--border);font-weight:800;"></label>
+          <label style="font-size:13px;font-weight:700;">🌤️ Ca 3 (Chiều - Tin Hội Nhóm Kín): <input id="tg-slot-2" type="text" value="16:30" style="width:68px;padding:4px 7px;border-radius:6px;border:1px solid var(--border);font-weight:800;"></label>
+          <label style="font-size:13px;font-weight:700;">🌙 Ca 4 (Tối - Tổng kết Đã học/Chưa học): <input id="tg-slot-3" type="text" value="21:00" style="width:68px;padding:4px 7px;border-radius:6px;border:1px solid var(--border);font-weight:800;"></label>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-sub" onclick="triggerScheduledSlotNow(0, this)">🌅 Bắn Thử Ca Sáng Ngay</button>
+          <button class="btn-sub" onclick="triggerScheduledSlotNow(1, this)">☀️ Bắn Thử Ca Trưa Ngay</button>
+          <button class="btn-sub" onclick="triggerScheduledSlotNow(2, this)">🌤️ Bắn Thử Ca Chiều Ngay</button>
+          <button class="btn-sub" onclick="triggerScheduledSlotNow(3, this)">🌙 Bắn Thử Ca Tối Ngay</button>
+        </div>
       </div>
       <div id="tg-send-result" style="display:none;margin-top:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-code);font-size:14px;"></div>
     </div>
@@ -1660,6 +1676,152 @@
       </div>
     </div>
     <div class="card-grid" id="container-google-10platforms"></div>
+  </div>
+
+  <!-- TAB 18: TỪ ĐIỂN TRỰC QUAN 24 CHỈ SỐ GOOGLE ADS (KÈM SƠ ĐỒ HÌNH ẢNH MÔ PHỎNG DASHBOARD) & HƯỚNG DẪN CÀI ĐẶT CHUYỂN ĐỔI TỪ A–Z -->
+  <div class="tab-panel" id="tab-metrics">
+    <div class="top-bar" style="border-left-color:#1d4ed8;">
+      <div>
+        <h1>📊 TỪ ĐIỂN TRỰC QUAN 24 CHỈ SỐ GOOGLE ADS (CÓ SƠ ĐỒ MÔ PHỎNG BẢNG ĐIỀU KHIỂN THỰC TẾ) &amp; CẨM NANG CÀI ĐẶT CHUYỂN ĐỔI (GTM, ENHANCED CONVERSIONS, POAS PIXEL, CONSENT MODE V2) TỪ A–Z</h1>
+        <p>Giúp Anh nhìn vào màn hình Google Ads thực tế là nhận diện được ngay lập tức ý nghĩa của từng cột chỉ số, biết con số bao nhiêu là Tốt (Xanh) / Nguy hiểm (Đỏ), hiểu công thức đấu giá ngầm bằng sơ đồ trực quan và tự tay cài đặt toàn bộ hệ thống đo lường chuyển đổi chuẩn 2026 kèm mã code Copy 1-Click.</p>
+      </div>
+    </div>
+
+    <!-- HÌNH ẢNH SƠ ĐỒ TRỰC QUAN #1: MÔ PHỎNG BẢNG ĐIỀU KHIỂN GOOGLE ADS THỰC TẾ (BẤM VÀO TỪNG CỘT ĐỂ XEM GIẢI PHẪU) -->
+    <div class="step-card" style="border:2px solid #1d4ed8;border-left:6px solid #1d4ed8;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">🖥️ 1. HÌNH ẢNH MÔ PHỎNG TRỰC QUAN BẢNG ĐIỀU KHIỂN CHIẾN DỊCH GOOGLE ADS THỰC TẾ (BẤM VÀO TỪNG CỘT CHỈ SỐ ĐỂ XEM THẦY GIẢI PHẪU)</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Đây là giao diện bảng số liệu thực tế trong Google Ads khi Anh bật bộ cột chuẩn Chuyên gia. Hãy <b>bấm chuột vào bất kỳ tiêu đề cột nào</b> ở bảng dưới đây để xem giải thích trực quan ngay bên dưới!</div>
+        </div>
+        <span class="step-badge">Interactive Visual Dashboard</span>
+      </div>
+
+      <div style="overflow-x:auto;border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;">
+        <table style="width:100%;border-collapse:collapse;font-size:13.8px;background:var(--bg-card);">
+          <thead>
+            <tr style="background:#1e3a8a;color:#ffffff;text-align:left;">
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('status')">⚡ Status (Trạng thái) 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('impr')">👀 Impr. (Hiển thị) 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('ctr')">🖱️ CTR (%) 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('cpc')">💵 Avg. CPC 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('qs')">⭐ Qual. Score 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('sis')">📊 Search IS 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('abstop')">🏆 Abs. Top IS 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('conv')">🛍️ Conversions 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('cvr')">🎯 Conv. Rate 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;border-right:1px solid #3b82f6;" onclick="explainVisualColumn('cpa')">💰 Cost / Conv. 👆</th>
+              <th style="padding:10px 12px;cursor:pointer;" onclick="explainVisualColumn('roas')">🚀 Conv. Value/Cost (ROAS) 👆</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);background:rgba(16,185,129,0.08);">
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">🟢 Eligible (Chuẩn Top 1)</td>
+              <td style="padding:10px 12px;font-weight:700;">14,820</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">3.85% (Tốt)</td>
+              <td style="padding:10px 12px;font-weight:700;">$0.88</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">9/10 ★</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">78.4%</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">64.2% (Top 1)</td>
+              <td style="padding:10px 12px;font-weight:800;">21.00</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">3.68%</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">$23.91 (Lãi lớn)</td>
+              <td style="padding:10px 12px;font-weight:800;color:#047857;">365% (POAS 2.25x)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);background:rgba(239,68,68,0.06);">
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">🔴 Limited by budget / Rank</td>
+              <td style="padding:10px 12px;font-weight:700;">6,100</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">1.12% (Kém)</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">$2.15 (Đắt)</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">4/10 ⚠️</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">22.0%</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">11.5% (Đứng dưới)</td>
+              <td style="padding:10px 12px;font-weight:700;">1.00</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">1.46%</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">$146.85 (Lỗ nặng)</td>
+              <td style="padding:10px 12px;font-weight:800;color:#b91c1c;">51% (POAS 0.34x)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="visual-column-inspector" style="padding:13px 16px;border-radius:9px;border-left:5px solid #1d4ed8;background:var(--bg-code);font-size:15px;">
+        👆 <b>Hãy bấm vào tên một cột bất kỳ trên thanh tiêu đề màu xanh đậm ở trên</b> (ví dụ: <code>Qual. Score</code>, <code>Abs. Top IS</code>, <code>Cost / Conv.</code>, <code>ROAS</code>...) để xem giải phẫu trực quan bản chất chỉ số đó!
+      </div>
+    </div>
+
+    <!-- HÌNH ẢNH SƠ ĐỒ TRỰC QUAN #2: ĐỒ HỌA SVG GIẢI PHẪU THUẬT TOÁN ĐẤU GIÁ TOP 1 & LUỒNG BẮN CHUYỂN ĐỔI SERVER-SIDE -->
+    <div class="step-card" style="border-left-color:#047857;margin-bottom:20px;">
+      <div class="step-head">
+        <div class="step-title">🖼️ 2. SƠ ĐỒ HÌNH ẢNH TRỰC QUAN: CƠ CHẾ ĐẤU GIÁ LÊN TOP 1 RẺ HƠN ĐỐI THỦ &amp; KIẾN TRÚC BẮN CHUYỂN ĐỔI (GTM + ENHANCED CONVERSIONS + POAS)</div>
+        <span class="step-badge" style="color:#047857;border-color:#047857;">Visual Infographic</span>
+      </div>
+      <div style="overflow-x:auto;padding:8px;background:var(--bg-code);border-radius:10px;border:1px solid var(--border);">
+        <svg viewBox="0 0 980 280" style="width:100%;min-width:740px;height:auto;font-family:'Be Vietnam Pro',sans-serif;">
+          <!-- Khối 1 -->
+          <rect x="12" y="20" width="215" height="240" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+          <rect x="12" y="20" width="215" height="40" rx="10" fill="#1d4ed8"/>
+          <text x="119" y="45" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">1. PHIÊN ĐẤU GIÁ GOOGLE</text>
+          <text x="24" y="82" fill="#0f172a" font-size="12.5" font-weight="700">• Công thức Ad Rank Top 1:</text>
+          <text x="24" y="104" fill="#1e3a8a" font-size="12" font-weight="800">Ad Rank = Max CPC × QS</text>
+          <text x="24" y="132" fill="#047857" font-size="12" font-weight="700">✅ ANH (QS = 10/10):</text>
+          <text x="24" y="150" fill="#0f172a" font-size="11.5">Bid $1.00 × 10 = 100 điểm (TOP 1)</text>
+          <text x="24" y="168" fill="#047857" font-size="11.5" font-weight="800">&rarr; Chỉ phải trả thực tế: $0.61!</text>
+          <text x="24" y="196" fill="#b91c1c" font-size="12" font-weight="700">❌ ĐỐI THỦ (QS = 4/10):</text>
+          <text x="24" y="214" fill="#0f172a" font-size="11.5">Bid $1.50 × 4 = 60 điểm (Đứng #2)</text>
+          <text x="24" y="232" fill="#b91c1c" font-size="11.5">&rarr; Trả đắt gấp đôi vẫn thua Anh!</text>
+
+          <!-- Mũi tên 1 -> 2 -->
+          <path d="M232 140 L262 140" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow)"/>
+
+          <!-- Khối 2 -->
+          <rect x="266" y="20" width="220" height="240" rx="12" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+          <rect x="266" y="20" width="220" height="40" rx="10" fill="#047857"/>
+          <text x="376" y="45" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">2. KHÁCH CLICK (?gclid=...)</text>
+          <text x="278" y="82" fill="#0f172a" font-size="12.5" font-weight="700">• Google gắn mã định danh:</text>
+          <text x="278" y="102" fill="#1e3a8a" font-size="12" font-weight="800">?gclid=CjwKCAiA... (90 ngày)</text>
+          <text x="278" y="128" fill="#0f172a" font-size="12" font-weight="700">• Thẻ Conversion Linker (GTM):</text>
+          <text x="278" y="148" fill="#0f172a" font-size="11.5">Lưu gclid vào First-Party Cookie</text>
+          <text x="278" y="166" fill="#047857" font-size="11.5" font-weight="800">_gcl_aw trên chính domain Anh</text>
+          <text x="278" y="194" fill="#0f172a" font-size="12" font-weight="700">• Chuỗi Micro-Events GA4:</text>
+          <text x="278" y="214" fill="#0f172a" font-size="11.5">view_item &rarr; add_to_cart</text>
+          <text x="278" y="232" fill="#0f172a" font-size="11.5">&rarr; begin_checkout &rarr; purchase</text>
+
+          <!-- Mũi tên 2 -> 3 -->
+          <path d="M490 140 L520 140" stroke="#047857" stroke-width="3"/>
+
+          <!-- Khối 3 -->
+          <rect x="524" y="20" width="220" height="240" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="524" y="20" width="220" height="40" rx="10" fill="#b45309"/>
+          <text x="634" y="45" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">3. CHECKOUT &amp; BĂM SHA-256</text>
+          <text x="536" y="82" fill="#0f172a" font-size="12.5" font-weight="700">• Enhanced Conversions:</text>
+          <text x="536" y="102" fill="#0f172a" font-size="11.5">Băm SHA-256 Email + SĐT khách</text>
+          <text x="536" y="120" fill="#047857" font-size="11.5" font-weight="800">&rarr; Khôi phục 35% đơn bị iOS chặn!</text>
+          <text x="536" y="148" fill="#0f172a" font-size="12.5" font-weight="700">• Công thức POAS Pixel:</text>
+          <text x="536" y="168" fill="#1e3a8a" font-size="12" font-weight="800">Value gửi Google = AOV - COGS</text>
+          <text x="536" y="188" fill="#0f172a" font-size="11.5">VD: Đơn $78 - Vốn $24 = Lãi $54</text>
+          <text x="536" y="212" fill="#b91c1c" font-size="11.5" font-weight="800">• Kèm transaction_id = order_id</text>
+          <text x="536" y="230" fill="#0f172a" font-size="11.5">(Chống đếm trùng 100% khi F5)</text>
+
+          <!-- Mũi tên 3 -> 4 -->
+          <path d="M748 140 L778 140" stroke="#b45309" stroke-width="3"/>
+
+          <!-- Khối 4 -->
+          <rect x="782" y="20" width="186" height="240" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+          <rect x="782" y="20" width="186" height="40" rx="10" fill="#6d28d9"/>
+          <text x="875" y="45" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">4. AI SMART BIDDING</text>
+          <text x="794" y="84" fill="#0f172a" font-size="12" font-weight="700">• AI Google nhận được:</text>
+          <text x="794" y="104" fill="#047857" font-size="11.5" font-weight="800">1. Chính xác ai vừa mua</text>
+          <text x="794" y="122" fill="#047857" font-size="11.5" font-weight="800">2. Đơn đó lãi thực bao nhiêu</text>
+          <text x="794" y="150" fill="#0f172a" font-size="12" font-weight="700">• Hiệu quả tự động:</text>
+          <text x="794" y="170" fill="#0f172a" font-size="11.5">Tự tìm thêm hàng nghìn</text>
+          <text x="794" y="188" fill="#0f172a" font-size="11.5">khách giống hệt người mua</text>
+          <text x="794" y="212" fill="#1e3a8a" font-size="12" font-weight="800">&rarr; Khóa chặt TOP 1 &amp; X3 Lãi!</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card-grid" id="container-metrics-master"></div>
   </div>
 
 </div>
@@ -3613,6 +3775,17 @@ const DATA_GMC_SHOPPING = [
       "<b>Ca #9 — Đang chạy ngon lành trên Top 1 thì đối thủ bơm Click tặc hoặc copy y hệt tiêu đề sản phẩm:</b><br>&bull; <i>Cách xử lý:</i> (1) Trong GA4, tạo tệp Audience chặn toàn bộ User có `Session Duration &lt; 3 giây` hoặc `Clicks &ge; 3 lần/phút` và đưa vào danh sách Loại trừ (Exclusion) của chiến dịch Shopping; (2) Kích hoạt `Automated Discounts` + Huy hiệu `Special Offer` + `Google Customer Reviews (Sao vàng)` để đối thủ dù copy tiêu đề cũng không thể thắng được tỷ lệ CTR của Anh.",
       "<b>Ca #10 — Tài khoản Google Ads liên kết với GMC bị khóa <i>Suspicious Payment</i> hoặc kẹt <i>XMDT</i> làm gián đoạn chiến dịch Shopping:</b><br>&bull; <i>Cách xử lý:</i> Tuyệt đối không liên kết GMC đang sống khỏe vào một CID Google Ads chưa xác minh! Luôn tạo sẵn 2–3 CID Google Ads dự phòng đã hoàn tất **Live Xác Minh (XMDT)** bằng giấy ĐKKD Chính phủ v4.6 của cùng công ty đó. Nếu CID số 1 gặp sự cố thanh toán, chỉ cần Unlink CID số 1 trong GMC và Link sang CID số 2 đã Live XMDT — chiến dịch Google Shopping chạy lại Top 1 trong đúng 15 phút mà GMC vẫn an toàn 100%!"
     ]
+  },
+  {
+    badge: "Phần 19 • Checklist 76 Điểm Từ Google Sheet Của Anh",
+    title: "1️⃣9️⃣ 🔥 [PHÂN TÍCH TRỌN BỘ GOOGLE SHEET 111 DÒNG CỦA ANH] CHECKLIST 76 HẠNG MỤC KHÁNG &amp; FIX LỖI GMC + CỔNG KHÁNG THỦ CÔNG ĐÍNH KÈM FILE",
+    bullets: [
+      "<b>1. Bộ 4 Công Cụ Kiểm Định Kỹ Thuật Bắt Buộc Trước Khi Nối GMC (`General Checks` — Dòng 13–16 trong Sheet):</b><br>&bull; (1) <b>Kiểm tra Email Doanh nghiệp tồn tại thật (`Business Email Valid`):</b> Mở <code>https://email-checker.net/</code> gõ `support@tendomain.com` đảm bảo MX Server trả về `Valid / Deliverable` (tuyệt đối cấm dùng `@gmail.com`).<br>&bull; (2) <b>Quét sạch Link gãy 404 (`Broken Pages`):</b> Mở <code>https://www.deadlinkchecker.com/</code> quét toàn bộ domain đảm bảo `0 Broken Links`.<br>&bull; (3) <b>Tốc độ tải trang (`Google PageSpeed Score`):</b> Kiểm tra tại <code>https://pagespeed.web.dev/</code> đạt điểm xanh tốt cho cả Mobile &amp; Desktop.<br>&bull; (4) <b>Quét mã độc &amp; Blacklist tên miền (`Website Malware`):</b> Kiểm tra tại <code>https://www.virustotal.com/gui/home/url</code> đảm bảo `0/90` cảnh báo đỏ.",
+      "<b>2. Chuẩn Hóa Cấu Trúc Header 5 Mục &amp; Footer 13 Mục (`Dòng 31–35 &amp; Dòng 76–88 trong Sheet`):</b><br>&bull; <b>Header Menu bắt buộc có đủ 5 nút:</b> <code>Home page</code> | <code>All products</code> | <code>About us</code> | <code>Contact us</code> | <code>Track your order</code>.<br>&bull; <b>Footer Menu bắt buộc có đủ 13 mục:</b> (1) `Privacy policy`; (2) `Shipping policy`; (3) `Return policy`; (4) `Payment policy`; (5) `Terms of service`; (6) `Contact us` (có cả thông tin liên hệ + Contact Form); (7) `Customer support`; (8) `About us`; (9) `Track order`; (10) `Company name / Logo` (tên trên Logo phải trùng khớp 100% với tên trong GMC Business Info); (11) `FAQs` (thông tin thời gian ship/đổi trả trong FAQ phải khớp 100% với trang Policy); (12) `Social media profiles`; (13) `Payment method icons` (Visa, Mastercard, Maestro, Amex, PayPal — phải khớp đúng các cổng thực tế có ở trang Checkout!).",
+      "<b>3. 5 Điểm Chết Bí Mật Trong Nội Dung Trang Policy Mà 95% Người Làm GMC Bỏ Sót (`Extra Attention Points — Dòng 41–108 trong Sheet`):</b><br>&bull; <b>Điểm #1 — Cấm tuyệt đối viết chữ <i>'No Tax (Không thu thuế)'</i> trên web (`Dòng 93`):</b> Cấu hình thuế phải chuẩn xác, tuyệt đối không được viết câu *'We charge no sales tax'* trên trang sản phẩm hay trang Policy vì bot GMC sẽ đánh lỗi <i>Tax Setup Misrepresentation</i> ngay lập tức!<br>&bull; <b>Điểm #2 — Kiểm tra lỗi thừa dấu chấm sau đuôi email (`Dòng 103`):</b> Nhiều người copy mẫu câu để dính dấu chấm cuối câu liền vào địa chỉ email (ví dụ: <code>support@website.com.</code>) &rarr; `StoreBot-Google` parse link `mailto:` bị lỗi `Invalid Email Syntax` và đánh trượt!<br>&bull; <b>Điểm #3 — Chèn đường link trực tiếp tới trang Contact (`https://website.com/pages/contact`) vào cuối tất cả 5 trang Pháp lý (`Dòng 104`):</b> Ở cuối mỗi trang `Privacy Policy`, `Shipping Policy`, `Return Policy`, `Payment Policy`, `Terms of Service` đều phải ghi rõ đầy đủ khối thông tin chuẩn mẫu Dòng 108:<br><code>Address: [Street + Number], [City], [Area/State/Province], [Zipcode], [Country] | E-Mail: support@domain.com | Contact Form: https://domain.com/pages/contact | Phone: +1-XXX-XXX-XXXX | Company Number: [Mã ĐKKD từ Company Doc Pro v4.6] | Customer Service: Our customer service is available from Monday to Friday between 9:00 am to 5:00 pm.</code><br>&bull; <b>Điểm #4 — Trang `Return Policy` phải ghi rõ chi phí đổi trả cho cả 2 trường hợp (`Dòng 56–57`):</b> Phải nêu rõ thời hạn `30 Days` kể từ ngày nhận hàng (`once arrived`), nêu rõ chi phí trả hàng khi **hàng bị lỗi/vỡ (`broken/defective item`)** VÀ khi **khách đổi ý không hài lòng (`if not satisfied / remorse return`)**.<br>&bull; <b>Điểm #5 — Không dùng Fake Trust Elements &amp; Không Overpromising (`Dòng 92 &amp; 94`):</b> Xóa sạch các huy hiệu báo chí giả (*'As seen on Forbes/CNN'*), sao đánh giá cứng bằng HTML tĩnh không có nguồn thật và các câu cam kết quá đà (*'100% Best in the World / Instant Cure'*).",
+      "<b>4. Bí Quyết Vàng Dòng 111 — Tuyệt Đối Không Bấm Nút 'Request Review' Trống Không Khi Bị Check Thủ Công, Hãy Dùng Cổng Kháng Đính Kèm File (`support.google.com/merchants/contact/suspended`):</b><br>&bull; Như ghi chú cực kỳ chuẩn xác ở **Dòng 9 &amp; Dòng 111** trong Google Sheet của Anh: Nút *Request Review* mặc định bên trong GMC **không cho phép Anh viết giải trình và không cho đính kèm tài liệu/giấy phép LLC**!<br>&bull; <i>Cách làm đạt tỷ lệ về cao nhất:</i> Chuẩn bị **1 bộ Giấy ĐKKD LLC Chính phủ gốc (từ `Company Doc Pro v4.6`) + Passport / Driver License / CCCD + File Checklist 76 hạng mục đã sửa xong trên web**, sau đó mở thẳng cổng kháng chuyên viên thủ công: <b><code>https://support.google.com/merchants/contact/suspended</code></b> để nộp kèm toàn bộ tài liệu giải trình!"
+    ],
+    copyUrl: "https://support.google.com/merchants/contact/suspended"
   }
 ];
 
@@ -3992,6 +4165,99 @@ const TELEGRAM_STUDY_TOPICS = [
 ];
 
 renderSimpleCards("container-google-10platforms", GOOGLE_10_PLATFORMS_MASTER);
+
+const DATA_METRICS_AND_CONVERSIONS_MASTER = [
+  {
+    badge: "Nhóm Chỉ Số 1/8 • Hiển Thị & Sức Hút (Impr, Clicks, CTR, Avg. CPC)",
+    title: "1️⃣ GIẢI PHẪU NHÓM CHỈ SỐ HIỂN THỊ &amp; SỨC HÚT: `IMPRESSIONS`, `CLICKS`, `CTR (%)` &amp; `AVG. CPC` — CÁCH NHÌN CON SỐ BIẾT NGAY QUẢNG CÁO ĐANG ĐẮT HAY RẺ",
+    bullets: [
+      "<b>1. `Impressions (Impr. / Lượt hiển thị)`:</b> Số lần mẫu quảng cáo Search hoặc thẻ sản phẩm Google Shopping của Anh xuất hiện trên màn hình người tìm kiếm.<br>&bull; <i>Dấu hiệu bệnh:</i> Nếu chiến dịch đã `Eligible` sau 24h mà `Impr. = 0` hoặc `&lt; 20`, nguyên nhân 90% là do: (1) Trần giá thầu `Max CPC` đặt quá thấp so với giá sàn ngành; (2) Dùng PMax ngay trên tài khoản mới tinh (nên đổi sang `Standard Shopping Priority = HIGH` với `Manual CPC $0.85–$1.40`); hoặc (3) Sản phẩm trong GMC chỉ mới duyệt cho `Free Listings` mà chưa xanh mục `Shopping Ads`.",
+      "<b>2. `CTR (Click-Through Rate / Tỷ lệ nhấp = Clicks ÷ Impressions × 100%)`:</b> Chỉ số đo độ hấp dẫn của thẻ sản phẩm/mẫu chữ của Anh so với các đối thủ đứng cạnh.<br>&bull; <b>Ngưỡng chuẩn Chuyên gia:</b><br>&nbsp;&nbsp;+ <i>Google Shopping Carousel:</i> Dưới `1.2%` là Kém (Đỏ) | Từ `1.8% – 3.5%` là Tốt (Xanh) | Trên `4.0%` là Siêu Việt (Top 1).<br>&nbsp;&nbsp;+ <i>Google Search Ads (Chữ):</i> Dưới `3.0%` là Kém (Đỏ) | Từ `5.0% – 9.0%` là Tốt (Xanh) | Trên `10%` là Đỉnh Cao.<br>&bull; <i>Cách kéo CTR tăng gấp đôi trong 24h:</i> Với Shopping, dùng công thức **Đè giá đối thủ `-$0.05` (`Below Benchmark`) + Chồng 2 huy hiệu `Price drop` &amp; `Special Offer` + Đưa từ khóa chính vào 65 ký tự đầu của `title`**. Với Search, ghim cứng từ khóa vào `Headline 1` và ghim giá bán/ưu đãi thật vào `Headline 2`.",
+      "<b>3. `Avg. CPC (Average Cost Per Click / Giá trung bình 1 cú nhấp)`:</b> Số tiền thực tế Google trừ khi khách bấm vào quảng cáo.<br>&bull; <i>Bản chất ngầm ít người biết:</i> Anh KHÔNG bao giờ phải trả đúng bằng mức `Max CPC` Anh đặt! Công thức trừ tiền thật của Google là:<br><code>CPC Thực Tế = (Ad Rank của Đối thủ đứng ngay dưới Anh ÷ Điểm Chất Lượng QS của Anh) + $0.01</code><br>&bull; Nghĩa là: Khi Điểm Chất Lượng (`Quality Score` hoặc `Feed Quality`) của Anh tăng từ `5/10` lên `10/10`, **giá CPC thực tế Anh phải trả tự động giảm đi 50% mà vị trí vẫn đứng Top 1**!"
+    ]
+  },
+  {
+    badge: "Nhóm Chỉ Số 2/8 • Điểm Chất Lượng (Quality Score 10/10)",
+    title: "2️⃣ GIẢI PHẪU 3 THÀNH PHẦN CỦA ĐIỂM CHẤT LƯỢNG (`QUALITY SCORE 1–10`): `EXPECTED CTR`, `AD RELEVANCE` &amp; `LANDING PAGE EXPERIENCE`",
+    bullets: [
+      "<b>1. Cách bật 3 cột ẩn của Điểm chất lượng trong Google Ads:</b> Vào mục `Keywords` &rarr; Bấm nút `Columns (Cột) &gt; Modify columns &gt; Quality Score` &rarr; Tích chọn đủ 4 cột: <code>Quality Score</code>, <code>Expected CTR (CTR dự kiến)</code>, <code>Ad Relevance (Mức độ liên quan của quảng cáo)</code>, và <code>Landing Page Experience (Trải nghiệm trang đích)</code>.",
+      "<b>2. Cách đọc 3 trạng thái (`Below Average` / `Average` / `Above Average`) và thuốc đặc trị từng cột:</b><br>&bull; <b>Nếu `Ad Relevance = Below Average (Dưới trung bình)`:</b> Do 1 nhóm quảng cáo nhồi quá nhiều từ khóa khác nghĩa nhau. <i>Cách chữa:</i> Tách thành các nhóm tinh gọn (mỗi nhóm chỉ 3–5 từ khóa cùng 1 ý định mua) và đưa nguyên cụm từ khóa đó vào `Headline 1` + `Description 1` + `Path 1 (/san-pham)` &rarr; Lên `Above Average` ngay lập tức!<br>&bull; <b>Nếu `Expected CTR = Below Average`:</b> Mẫu quảng cáo thiếu con số cụ thể và thiếu Tiện ích mở rộng (`Assets`). <i>Cách chữa:</i> Bổ sung đủ **6 Sitelinks, 6 Callouts, 2 Structured Snippets, Ảnh đại diện (Image Asset), Giá (Price Asset) và Khuyến mãi (Promotion Asset)**.<br>&bull; <b>Nếu `Landing Page Experience = Below Average`:</b> Trang đích tải chậm trên Mobile (&gt; 2.5s) hoặc tiêu đề H1 trên trang web không khớp với từ khóa quảng cáo. <i>Cách chữa:</i> Nén ảnh WebP, bật Cloudflare Cache và đặt thẻ `<h1>` đầu trang trùng khớp 100% với tiêu đề quảng cáo!"
+    ]
+  },
+  {
+    badge: "Nhóm Chỉ Số 3/8 • Thị Phần Top 1 (Impression Share & Lost IS)",
+    title: "3️⃣ GIẢI PHẪU 6 CHỈ SỐ THỊ PHẦN ĐẤU GIÁ TOP 1: `SEARCH IS`, `TOP IS`, `ABS. TOP IS`, `LOST IS (BUDGET)`, `LOST IS (RANK)` &amp; `CLICK SHARE`",
+    bullets: [
+      "<b>1. Bộ 3 chỉ số đo Vị trí Thống trị trên trang tìm kiếm (`Competitive Metrics`):</b><br>&bull; <code>Search Impression Share (Search IS / Tỷ lệ hiển thị):</code> Trong 100 người tìm sản phẩm trên Google, quảng cáo của Anh hiện được bao nhiêu lần? (Ví dụ `Search IS = 75%` là cứ 100 lượt tìm Anh xuất hiện 75 lần).<br>&bull; <code>Search Top IS (Tỷ lệ hiển thị đầu trang):</code> Tỷ lệ quảng cáo của Anh nằm ở cụm phía trên kết quả SEO tự nhiên.<br>&bull; <code>Search Absolute Top IS (Abs. Top IS / Tỷ lệ hiển thị Tuyệt đối ở Vị trí Số 1):</code> **Đây là chỉ số VUA để biết Anh đã lên Top 1 hay chưa!** Trong Google Search, `Abs. Top IS` là vị trí dòng chữ đầu tiên trên cùng; trong Google Shopping, `Abs. Top IS` chính là **Ô Số 1 bên trái cùng (Top-Left Slot #1) trên băng chuyền Shopping**! Mục tiêu cho sản phẩm Hero: **`Abs. Top IS >= 60% – 75%`**.",
+      "<b>2. Bộ 2 chỉ số báo lý do tại sao Anh bị mất Top 1 (`Lost IS Budget` vs `Lost IS Rank`):</b><br>&bull; <b><code>Search Lost IS (budget)</code> (Mất hiển thị do thiếu Ngân sách):</b> Nếu cột này báo `&gt; 20%` trong khi chiến dịch đang có lãi (`POAS &ge; 1.4x`), nghĩa là ngân sách ngày đang quá nhỏ khiến quảng cáo bị tắt sớm từ buổi chiều! <i>Hành động:</i> Nâng ngân sách thêm `+20% mỗi 48h`.<br>&bull; <b><code>Search Lost IS (rank)</code> (Mất hiển thị do Xếp hạng Ad Rank thấp):</b> Nếu cột này báo `&gt; 35%`, nghĩa là Anh đang thua đối thủ trong phiên đấu giá. <i>Hành động:</i> (1) Với Shopping: Hạ giá SKU mồi thấp hơn đối thủ `-$0.05`, tối ưu 65 ký tự đầu Title và tăng CPC tầng `LOW Priority` thêm 15–20%; (2) Với Search: Nâng Điểm chất lượng lên 9–10/10."
+    ]
+  },
+  {
+    badge: "Nhóm Chỉ Số 4/8 • Chuyển Đổi & Lãi Thực (Conversions, CPA, ROAS, POAS)",
+    title: "4️⃣ GIẢI PHẪU NHÓM CHỈ SỐ TIỀN TỆ &amp; LỢI NHUẬN: `CONVERSIONS` vs `ALL CONV.`, `COST / CONV. (CPA)`, `CONV. RATE (CVR)`, `ROAS` &amp; `POAS`",
+    bullets: [
+      "<b>1. Phân biệt rõ `Conversions (Lượt chuyển đổi chính)` và `All Conv. (Tất cả chuyển đổi)` — Sai lầm làm 80% tài khoản dạy sai cho AI:</b><br>&bull; Cột <code>Conversions</code> chỉ đếm các hành động được Anh đặt là **<code>Primary (Chính)</code>** để AI Smart Bidding tối ưu theo. Còn cột <code>All Conv.</code> đếm cả các hành động **<code>Secondary (Phụ — Chỉ quan sát)</code>**.<br>&bull; <i>Quy tắc sống còn:</i> Với E-commerce / Google Shopping, **CHỈ ĐẶT DUY NHẤT hành động `Purchase (Mua hàng thành công ở trang Thank You)` là `Primary`**! Các hành động `Add to Cart (Thêm vào giỏ)`, `Begin Checkout`, `Page View` bắt buộc phải chỉnh sang **`Secondary (Observe only)`**. Nếu Anh để cả `Add to Cart` là `Primary`, AI Google sẽ tưởng khách bỏ vào giỏ là đã bán được hàng nên chỉ đi tìm những người thích bấm giỏ hàng ảo mà không thanh toán!",
+      "<b>2. Bộ 4 chỉ số đo hiệu quả sinh lời:</b><br>&bull; <code>Conv. Rate (CVR / Tỷ lệ chuyển đổi = Conversions ÷ Clicks × 100%):</code> Chuẩn E-commerce đạt từ **`2.5% – 5.0%`**.<br>&bull; <code>Cost / Conv. (CPA / Chi phí trên mỗi đơn hàng = Cost ÷ Conversions):</code> Phải luôn **nhỏ hơn Lợi nhuận gộp 1 đơn hàng (`AOV - COGS`)**.<br>&bull; <code>Conv. Value / Cost (ROAS = Doanh thu ÷ Chi phí quảng cáo):</code> Ví dụ bỏ $100 thu về $350 doanh thu thì Google hiển thị là `3.50` (tức `350%`).<br>&bull; <code>POAS (Profit On Ad Spend = Lợi nhuận gộp ÷ Chi phí quảng cáo):</code> Khi Anh cài đặt **POAS Custom Pixel** (ở Mục 7 bên dưới) gửi thẳng số tiền lãi (`AOV - COGS`) vào trường `value`, cột `Conv. Value / Cost` trên Google Ads sẽ biến thành **Hệ số Lãi Thực POAS** (chỉ cần cột này `&gt; 1.00` là chắc chắn có lãi ròng, đạt `1.80 – 2.50` là siêu lợi nhuận!)."
+    ]
+  },
+  {
+    badge: "Hướng Dẫn Cài Đặt 5/8 • Cấu Hình Chuẩn Trong Giao Diện Google Ads",
+    title: "5️⃣ HƯỚNG DẪN CÀI ĐẶT CHUYỂN ĐỔI TRONG GOOGLE ADS TỪ A–Z (7 THÔNG SỐ BẮT BUỘC PHẢI CHỌN ĐÚNG 100%)",
+    bullets: [
+      "<b>Đường dẫn trong giao diện Google Ads 2026:</b> Bấm biểu tượng <code>Goals (Mục tiêu)</code> ở cột menu trái &rarr; <code>Conversions &gt; Summary &gt; + New conversion action &gt; Website</code>.",
+      "<b>7 Thông số cấu hình bắt buộc phải đặt chuẩn Chuyên gia cho hành động `Purchase (Mua hàng)`:</b><br>&bull; <b>1. Goal and action optimization:</b> Chọn danh mục <code>Purchase (Mua hàng)</code> và chọn <b><code>Primary action used for bidding optimization (Hành động chính)</code></b>.<br>&bull; <b>2. Value (Giá trị chuyển đổi):</b> Chọn <b><code>Use different values for each conversion (Sử dụng các giá trị khác nhau cho mỗi lượt chuyển đổi)</code></b> để nhận đúng giá trị đơn hàng/lợi nhuận động từ web.<br>&bull; <b>3. Count (Số lượng đếm):</b> Với `Purchase (Mua hàng)` bắt buộc chọn <b><code>Every (Mỗi lượt)</code></b> (vì 1 khách mua 2 đơn thì tính cả 2 đơn). Còn nếu chạy `Lead / Điền Form` thì chọn <b><code>One (Một lượt)</code></b>.<br>&bull; <b>4. Click-through conversion window (Thời hạn chuyển đổi sau nhấp chuột):</b> Kéo lên tối đa <b><code>90 days (90 ngày)</code></b> để không mất đơn của những khách cân nhắc lâu.<br>&bull; <b>5. Engaged-view &amp; View-through window:</b> Đặt `3 days` (Xem video) và `1 day` (Xem hiển thị).<br>&bull; <b>6. Attribution model (Mô hình phân bổ):</b> Chọn <b><code>Data-driven (Theo hướng dữ liệu AI của Google)</code></b>.<br>&bull; <b>7. Enhanced conversions (Chuyển đổi nâng cao):</b> Tích bật <b><code>Turn on enhanced conversions</code></b> &rarr; Chọn phương thức <code>Google Tag</code> hoặc <code>Google Tag Manager</code>.<br>&bull; Sau khi bấm Lưu, Anh copy lại 2 mã: <b><code>Conversion ID (VD: AW-1654321890)</code></b> và <b><code>Conversion Label (VD: AbCdEfGhIjKlMnOpQr)</code></b> để dán vào bước tiếp theo!"
+    ]
+  },
+  {
+    badge: "Hướng Dẫn Cài Đặt 6/8 • Google Tag Manager (GTM) & Conversion Linker",
+    title: "6️⃣ HƯỚNG DẪN CÀI ĐẶT GOOGLE TAG MANAGER (GTM): 3 THẺ BẮT BUỘC (`CONVERSION LINKER`, `GOOGLE TAG` &amp; `PURCHASE EVENT TAG`) + CÁCH TEST `TAG ASSISTANT`",
+    bullets: [
+      "<b>1. Thẻ số 1 (Quan trọng sống còn — Không có thẻ này sẽ mất 60% đơn hàng): `Conversion Linker (Trình liên kết chuyển đổi)`</b><br>&bull; Vào GTM (`tagmanager.google.com`) &rarr; `Tags &gt; New &gt; Tag Configuration &gt; Chọn Conversion Linker`.<br>&bull; Tích chọn <i>Enable linking on all page URLs</i> và <i>Enable linking across domains</i> (nếu trang Checkout có tên miền phụ).<br>&bull; Phần `Triggering (Trình kích hoạt)`: Chọn <b><code>All Pages (Tất cả các trang)</code></b>. Thẻ này có nhiệm vụ đọc mã `?gclid=...` khi khách vừa bấm quảng cáo và lưu vào First-Party Cookie `_gcl_aw` trên chính domain của Anh!",
+      "<b>2. Thẻ số 2: `Google Tag (Thẻ cấu hình gốc AW-XXXXXXXXX)`</b><br>&bull; Tạo thẻ mới &rarr; Chọn `Google Tag` &rarr; Điền mã `Tag ID` là `AW-1654321890` (hoặc `G-XXXXXXXX` của GA4) &rarr; Trigger chọn `Initialization - All Pages`.",
+      "<b>3. Thẻ số 3: `Google Ads Conversion Tracking (Thẻ bắn đơn hàng Purchase + Chống đếm trùng Transaction ID)`</b><br>&bull; Tạo thẻ mới &rarr; Chọn `Google Ads &gt; Google Ads Conversion Tracking`:<br>&nbsp;&nbsp;+ `Conversion ID`: Điền `1654321890` (bỏ chữ AW-).<br>&nbsp;&nbsp;+ `Conversion Label`: Điền chuỗi `AbCdEfGhIjKlMnOpQr`.<br>&nbsp;&nbsp;+ `Conversion Value`: Gắn biến Data Layer <code>{{dlv - value}}</code>.<br>&nbsp;&nbsp;+ `Transaction ID`: Gắn biến Data Layer <code>{{dlv - transaction_id}}</code> (**Bắt buộc phải có `Transaction ID` để khi khách bấm F5 tải lại trang Thank You 5 lần, Google Ads vẫn chỉ đếm đúng 1 đơn hàng duy nhất!**).<br>&nbsp;&nbsp;+ `Currency Code`: Gắn biến <code>{{dlv - currency}}</code> (VD: `USD`).<br>&nbsp;&nbsp;+ Tích chọn ô **<code>Include user-provided data from your website (Enhanced Conversions)</code>** và chọn biến chứa `email`, `phone_number`, `address` từ Data Layer.<br>&nbsp;&nbsp;+ Phần `Trigger`: Chọn `Custom Event` có tên sự kiện là <b><code>purchase</code></b>.",
+      "<b>4. Cách tự kiểm tra xem thẻ đã bắn chuẩn 100% chưa trước khi chạy tiền thật (`Tag Assistant Preview Mode`):</b><br>&bull; Bấm nút <b><code>Preview</code></b> ở góc phải trên cùng của GTM &rarr; Nhập URL website của Anh &rarr; Thực hiện 1 đơn đặt hàng thử nghiệm đi tới trang *Thank You*.<br>&bull; Nhìn sang cửa sổ `Tag Assistant`: Tại sự kiện `purchase`, thẻ `Google Ads Conversion Tracking` phải nằm ở mục **<code>Tags Fired (Thẻ đã kích hoạt)</code>** kèm hiển thị rõ `value: 54.00`, `transaction_id: #1001`, và trạng thái trong Google Ads sẽ chuyển từ *Inactive* sang **<code>Active / Recording conversions (Đang ghi nhận chuyển đổi)</code>**!"
+    ]
+  },
+  {
+    badge: "Hướng Dẫn Cài Đặt 7/8 • Code Shopify Custom Pixel (POAS + Enhanced Conversions)",
+    title: "7️⃣ 🔥 [MÃ NGUỒN COPY 1-CLICK] CODE `SHOPIFY CUSTOM PIXEL` TỰ ĐỘNG BẮN CẢ DOANH THU (ROAS) LẪN LỢI NHUẬN GỘP (POAS) + ENHANCED CONVERSIONS SHA-256",
+    bullets: [
+      "<b>Tại sao trên Shopify năm 2026 bắt buộc phải dùng `Customer Events (Custom Pixel)` thay vì `Additional Scripts` cũ?</b><br>&bull; Shopify đã khóa hoàn toàn ô `Checkout Additional Scripts` cũ và chuyển sang kiến trúc **`Customer Events Sandbox (Web Pixels API)`**. Đoạn code dưới đây do Thầy viết sẵn cho Anh: chỉ cần vào `Shopify Admin &gt; Settings &gt; Customer events &gt; Add custom pixel`, dán đoạn code này vào và bấm **Connect** là tự động bắn đủ **Transaction ID + Lợi nhuận thực POAS + Email/SĐT/Địa chỉ khách hàng (Enhanced Conversions)** về thẳng Google Ads!",
+      "<pre style=\"background:var(--bg-code);padding:12px;border-radius:8px;border:1.5px solid var(--border);color:var(--text-body);font-size:12.5px;overflow-x:auto;margin-top:6px;\">// SHOPIFY CUSTOM PIXEL 2026: GOOGLE ADS PURCHASE + ENHANCED CONVERSIONS + POAS PROFIT TRACKING\nconst AW_CONVERSION_ID = 'AW-1654321890'; // Thay bằng Conversion ID của Anh\nconst AW_PURCHASE_LABEL = 'AbCdEfGhIjKlMnOpQr'; // Thay bằng Conversion Label của Anh\nconst USE_POAS_PROFIT_MODE = true; // true = Gửi Lợi Nhuận Gộp (64% giá bán), false = Gửi Tổng Doanh Thu\nconst DEFAULT_COGS_RATIO = 0.36; // Tỷ lệ giá vốn 36% (Lãi gộp 64%)\n\nconst script = document.createElement('script');\nscript.async = true;\nscript.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW_CONVERSION_ID;\ndocument.head.appendChild(script);\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', AW_CONVERSION_ID, { 'allow_enhanced_conversions': true });\n\nanalytics.subscribe('checkout_completed', (event) => {\n  const c = event.data.checkout;\n  if (!c) return;\n  const rawTotal = parseFloat(c.totalPrice?.amount || 0);\n  const netProfit = Math.max(1.0, parseFloat((rawTotal * (1 - DEFAULT_COGS_RATIO)).toFixed(2)));\n  const finalValue = USE_POAS_PROFIT_MODE ? netProfit : rawTotal;\n  const addr = c.shippingAddress || c.billingAddress || {};\n\n  gtag('set', 'user_data', {\n    email: (c.email || '').trim().toLowerCase(),\n    phone_number: (c.phone || addr.phone || '').trim(),\n    address: {\n      first_name: (addr.firstName || '').trim().toLowerCase(),\n      last_name: (addr.lastName || '').trim().toLowerCase(),\n      street: (addr.address1 || '').trim().toLowerCase(),\n      city: (addr.city || '').trim().toLowerCase(),\n      region: (addr.provinceCode || addr.province || '').trim().toLowerCase(),\n      postal_code: (addr.zip || '').trim(),\n      country: (addr.countryCode || 'US').trim().toUpperCase()\n    }\n  });\n\n  gtag('event', 'conversion', {\n    send_to: AW_CONVERSION_ID + '/' + AW_PURCHASE_LABEL,\n    value: finalValue,\n    currency: c.currencyCode || 'USD',\n    transaction_id: String(c.order?.id || c.token || Date.now())\n  });\n});</pre>"
+    ],
+    copyUrl: "const AW_CONVERSION_ID = 'AW-1654321890'; const AW_PURCHASE_LABEL = 'AbCdEfGhIjKlMnOpQr'; const USE_POAS_PROFIT_MODE = true; const DEFAULT_COGS_RATIO = 0.36; const script = document.createElement('script'); script.async = true; script.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW_CONVERSION_ID; document.head.appendChild(script); window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', AW_CONVERSION_ID, { 'allow_enhanced_conversions': true }); analytics.subscribe('checkout_completed', (event) => { const c = event.data.checkout; if (!c) return; const rawTotal = parseFloat(c.totalPrice?.amount || 0); const netProfit = Math.max(1.0, parseFloat((rawTotal * (1 - DEFAULT_COGS_RATIO)).toFixed(2))); const finalValue = USE_POAS_PROFIT_MODE ? netProfit : rawTotal; const addr = c.shippingAddress || c.billingAddress || {}; gtag('set', 'user_data', { email: (c.email || '').trim().toLowerCase(), phone_number: (c.phone || addr.phone || '').trim(), address: { first_name: (addr.firstName || '').trim().toLowerCase(), last_name: (addr.lastName || '').trim().toLowerCase(), street: (addr.address1 || '').trim().toLowerCase(), city: (addr.city || '').trim().toLowerCase(), region: (addr.provinceCode || addr.province || '').trim().toLowerCase(), postal_code: (addr.zip || '').trim(), country: (addr.countryCode || 'US').trim().toUpperCase() } }); gtag('event', 'conversion', { send_to: AW_CONVERSION_ID + '/' + AW_PURCHASE_LABEL, value: finalValue, currency: c.currencyCode || 'USD', transaction_id: String(c.order?.id || c.token || Date.now()) }); });"
+  },
+  {
+    badge: "Hướng Dẫn Cài Đặt 8/8 • Offline Conversions (OCT) & Consent Mode v2",
+    title: "8️⃣ CÀI ĐẶT `OFFLINE CONVERSION TRACKING (OCT QUA GCLID)` &amp; `GOOGLE CONSENT MODE V2` — BẢO VỆ 100% DỮ LIỆU CHUYỂN ĐỔI TRÊN MỌI TRÌNH DUYỆT",
+    bullets: [
+      "<b>1. Kỹ thuật `Offline Conversion Tracking (OCT — Nhập chuyển đổi ngoại tuyến bằng mã GCLID)`:</b><br>&bull; Khi khách bấm vào quảng cáo, URL trang đích luôn có đuôi <code>?gclid=CjwKCAiA...</code>. Nếu khách đặt hàng qua điện thoại, nhắn tin hoặc thanh toán sau (COD / Chuyển khoản / B2B), hãy lưu mã `GCLID` đó vào cột ẩn của đơn hàng.<br>&bull; Khi đơn hàng thanh toán thật thành công (và loại trừ các đơn hủy/hoàn tiền), hệ thống tự động đẩy file Google Sheets chứa 3 cột: <code>Google Click ID (GCLID)</code> | <code>Conversion Name</code> | <code>Conversion Value (Lợi nhuận thực)</code> | <code>Conversion Time</code> lên mục `Goals &gt; Uploads` trong Google Ads mỗi đêm &rarr; Giúp AI Google Ads chỉ học trên **100% khách thanh toán thật (0% đơn ảo/đơn bom)**!",
+      "<b>2. Đoạn mã `Google Consent Mode v2 (Advanced Mode)` bắt buộc đặt ở `<head>` trước thẻ GTM khi chạy thị trường US / UK / EU:</b><br>&bull; Giúp Google Ads vẫn mô hình hóa và khôi phục được chuyển đổi bằng AI (`Behavioral &amp; Conversion Modeling`) ngay cả khi khách ở Châu Âu/Mỹ bấm từ chối Cookie Banner!",
+      "<pre style=\"background:var(--bg-code);padding:10px;border-radius:8px;border:1px solid var(--border);color:var(--text-body);font-size:12.5px;overflow-x:auto;margin-top:6px;\">&lt;script&gt;\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('consent', 'default', {\n  'ad_storage': 'granted',\n  'ad_user_data': 'granted',\n  'ad_personalization': 'granted',\n  'analytics_storage': 'granted',\n  'url_passthrough': true,\n  'ads_data_redaction': false\n});\n&lt;/script&gt;</pre>"
+    ]
+  }
+];
+
+renderSimpleCards("container-metrics-master", DATA_METRICS_AND_CONVERSIONS_MASTER);
+
+function explainVisualColumn(colKey) {
+  const box = document.getElementById("visual-column-inspector");
+  if (!box) return;
+  const dict = {
+    status: "⚡ <b>Cột Status (Trạng thái chiến dịch/từ khóa):</b><br>• <code>Eligible (Đủ điều kiện):</code> Đã duyệt sạch, đang phân phối bình thường.<br>• <code>Eligible (Learning):</code> AI đang học trong 5 ngày đầu — tuyệt đối không sửa giá thầu/ngân sách quá 20% trong lúc này.<br>• <code>Limited by budget:</code> Ngân sách ngày đang nhỏ hơn nhu cầu tìm kiếm (nếu POAS > 1.3x thì tăng ngân sách +20% mỗi 48h).<br>• <code>Limited by bid strategy / Low Ad Rank:</code> Điểm chất lượng hoặc giá thầu CPC quá thấp.",
+    impr: "👀 <b>Cột Impr. (Impressions — Lượt hiển thị):</b><br>• Là số lần quảng cáo của Anh hiện ra trên màn hình khách hàng. Mỗi lượt hiển thị tốn <b>$0.00</b> (chỉ khi khách bấm vào mới tốn tiền). Nếu có hiển thị mà ít click là do ảnh/tiêu đề/giá chưa hấp dẫn.",
+    ctr: "🖱️ <b>Cột CTR (Click-Through Rate = Clicks ÷ Impr. × 100%):</b><br>• Đo tỷ lệ người nhìn thấy và bấm vào quảng cáo. CTR càng cao thì Điểm Chất Lượng (Quality Score) càng cao và giá CPC Google thu của Anh càng rẻ! Chuẩn tốt: Shopping &ge; 2.2%, Search &ge; 5.0%.",
+    cpc: "💵 <b>Cột Avg. CPC (Giá trung bình 1 lượt nhấp):</b><br>• Công thức: <code>Cost ÷ Clicks</code>. Muốn hạ Avg. CPC mà vẫn giữ Top 1: Nâng Quality Score lên 9–10/10 (Search) hoặc hạ giá bán SKU mồi thấp hơn Benchmark Price đối thủ -$0.05 (Shopping).",
+    qs: "⭐ <b>Cột Qual. Score (Điểm chất lượng từ 1/10 đến 10/10):</b><br>• Cấu thành từ 3 yếu tố: (1) <i>Expected CTR</i>; (2) <i>Ad Relevance</i>; (3) <i>Landing Page Experience</i>. Điểm 9–10/10 được Google giảm tới 50% giá thầu CPC so với mức chuẩn 5/10!",
+    sis: "📊 <b>Cột Search IS (Search Impression Share — Thị phần hiển thị):</b><br>• Cho biết Anh đang chiếm bao nhiêu % tổng số lượt tìm kiếm có thật trên thị trường. Nếu Search IS = 78% nghĩa là cứ 100 khách tìm mua thì 78 người nhìn thấy Anh!",
+    abstop: "🏆 <b>Cột Abs. Top IS (Search Absolute Top Impression Share — Tỷ lệ đứng Vị trí Số 1 Tuyệt Đối):</b><br>• Đây là cột quan trọng nhất để biết Anh đã lên <b>TOP 1</b> hay chưa! Với Shopping, nó là tỷ lệ sản phẩm của Anh nằm ở <b>Ô Số 1 đầu tiên bên trái băng chuyền</b>. Mục tiêu cho sản phẩm Hero: &ge; 60%.",
+    conv: "🛍️ <b>Cột Conversions (Số đơn hàng / Chuyển đổi chính):</b><br>• Chỉ đếm những hành động được đặt là <code>Primary (Chính)</code>. Với bán hàng E-com/Shopping, chỉ đặt duy nhất <code>Purchase (Mua hàng thành công)</code> là Primary!",
+    cvr: "🎯 <b>Cột Conv. Rate (CVR = Conversions ÷ Clicks × 100%):</b><br>• Cứ 100 người bấm vào web thì có bao nhiêu người rút thẻ thanh toán? Chuẩn tốt: &ge; 2.5% – 4.5%. Nếu CVR thấp (&lt; 1.8%), phải mở ngay <code>Search Terms</code> để phủ định từ khóa rác và tối ưu tốc độ trang Checkout.",
+    cpa: "💰 <b>Cột Cost / Conv. (CPA = Tổng tiền tiêu ÷ Số đơn hàng):</b><br>• Chi phí quảng cáo để có được 1 đơn hàng. Con số này bắt buộc phải <b>nhỏ hơn Lợi nhuận gộp 1 đơn (Giá bán AOV − Giá vốn COGS)</b> thì Anh mới có lãi!",
+    roas: "🚀 <b>Cột Conv. Value / Cost (ROAS hoặc POAS):</b><br>• Nếu gửi Doanh thu về Google: <code>365% (3.65)</code> nghĩa là bỏ $1 quảng cáo thu về $3.65 doanh thu.<br>• Nếu cài <b>POAS Custom Pixel (Mục 7 bên dưới)</b> gửi Lợi nhuận gộp về Google: Con số này chính là <b>Hệ số Lãi Thực (POAS)</b> — lớn hơn 1.0x (100%) là có lãi ròng, đạt 2.0x (200%) là bỏ $1 đút túi $2 tiền lãi thực!"
+  };
+  box.innerHTML = dict[colKey] || "";
+}
 
 function decorateAllStepCardsWithReadCheckboxes() {
   const cards = document.querySelectorAll(".step-card");
@@ -4501,9 +4767,16 @@ async function initStudyAndTelegramHub() {
       const pill = document.getElementById("tg-status-pill");
       const cidInp = document.getElementById("tg-chat-id-inp");
       if (cidInp && dTg.chat_id) cidInp.value = dTg.chat_id;
+      if (Array.isArray(dTg.schedule_slots)) {
+        dTg.schedule_slots.forEach((sVal, sIdx) => {
+          const sEl = document.getElementById("tg-slot-" + sIdx);
+          if (sEl && sVal) sEl.value = sVal;
+        });
+      }
       if (pill) {
         if (dTg.has_token) {
-          pill.innerHTML = `🟢 Telegram Học Tập: Đã nối Chat ID ${dTg.chat_id} (${dTg.masked_token})`;
+          const slotsTxt = (dTg.schedule_slots || ["08:30", "12:30", "16:30", "21:00"]).join(" • ");
+          pill.innerHTML = `🟢 Telegram 4 Ca/Ngày (${slotsTxt}): Chat ID ${dTg.chat_id}`;
         } else {
           pill.innerHTML = "⚠️ Telegram Học Tập: Chưa cấu hình Token";
         }
@@ -4516,19 +4789,57 @@ initStudyAndTelegramHub();
 async function saveTelegramConfigHub(btnEl) {
   const tok = (document.getElementById("tg-bot-token-inp")?.value || "").trim();
   const cid = (document.getElementById("tg-chat-id-inp")?.value || "").trim();
+  const slots = [0, 1, 2, 3].map(i => (document.getElementById("tg-slot-" + i)?.value || "").trim()).filter(Boolean);
   try {
     const r = await fetch("/api/telegram/save-config", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: tok, chat_id: cid, auto_daily: true })
+      body: JSON.stringify({ token: tok, chat_id: cid, auto_daily: true, schedule_slots: slots })
     });
     const d = await r.json();
     if (d && d.ok) {
-      showToast("✅ Đã lưu cấu hình Bot Telegram nhận bài học!");
+      showToast("✅ Đã lưu cấu hình Bot Telegram & Lịch nhắc học 4 Ca/Ngày (" + slots.join(", ") + ")!");
       initStudyAndTelegramHub();
     }
   } catch (e) {
     showToast("❌ Lỗi lưu cấu hình Telegram: " + e.message);
+  }
+}
+
+async function triggerScheduledSlotNow(slotIdx, btnEl) {
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  const oldTxt = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Đang bắn Ca học...";
+  }
+  try {
+    const r = await fetch("/api/telegram/send-slot-now", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        slot_idx: slotIdx,
+        read_map: __readProgressMap,
+        quiz_scores: __quizAnswersMap,
+        catalog: stats.catalog
+      })
+    });
+    const d = await r.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    if (d && d.ok) {
+      showToast(`📲 Đã bắn thành công bài học Ca #${slotIdx + 1} về Telegram Chat ID ${d.chat_id}!`);
+    } else {
+      showToast("❌ Lỗi gửi Telegram: " + ((d && d.error) || "Không rõ"));
+    }
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    showToast("❌ Lỗi kết nối API Telegram: " + e.message);
   }
 }
 
