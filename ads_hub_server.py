@@ -1585,6 +1585,105 @@ Hãy thiết kế bộ chiến dịch Search Ads chuẩn Điểm Chất Lượng
             self._send_json({"answer": ans or f"⚠️ {err}"})
             return
 
+        if self.path.startswith("/api/tutor-optimize"):
+            camp_type = (data.get("campaign_type") or "Shopping / Search").strip()
+            daily_budget = float(re.sub(r"[^0-9.]", "", str(data.get("daily_budget") or "50")) or 50)
+            cpc = float(re.sub(r"[^0-9.]", "", str(data.get("cpc") or "1.20")) or 1.20)
+            ctr = float(re.sub(r"[^0-9.]", "", str(data.get("ctr") or "2.5")) or 2.5)
+            cvr = float(re.sub(r"[^0-9.]", "", str(data.get("cvr") or "2.8")) or 2.8)
+            aov = float(re.sub(r"[^0-9.]", "", str(data.get("aov") or "75")) or 75)
+            cogs = float(re.sub(r"[^0-9.]", "", str(data.get("cogs") or "25")) or 25)
+            is_share = float(re.sub(r"[^0-9.]", "", str(data.get("impression_share") or "45")) or 45)
+            notes = (data.get("notes") or "").strip()
+
+            gross_profit = max(0.01, aov - cogs)
+            gross_margin_pct = round((gross_profit / max(0.01, aov)) * 100.0, 1)
+            breakeven_roas = round((aov / gross_profit) * 100.0, 1)
+            breakeven_cpa = round(gross_profit, 2)
+            target_cpa_25pct_net = round(gross_profit * 0.65, 2)
+            expected_cpa = round(cpc / max(0.001, (cvr / 100.0)), 2)
+            expected_roas = round((aov / max(0.01, expected_cpa)) * 100.0, 1)
+            expected_poas = round((gross_profit / max(0.01, expected_cpa)), 2)
+            max_safe_cpc = round(target_cpa_25pct_net * (cvr / 100.0), 2)
+
+            bottlenecks = []
+            action_plan = []
+
+            if ctr < 1.8:
+                bottlenecks.append(f"🔴 [NÚT THẮT TẦNG 1 — CTR THẤP ({ctr}%)]: Thẻ sản phẩm / Mẫu quảng cáo chưa thu hút trên SERP (Chuẩn Top 1: Shopping >= 2.2%, Search >= 4.5%).")
+                action_plan.append("1. Tối ưu lại 65 ký tự đầu tiên của Title theo công thức [Core Keyword + Bundle] - [Material] - [Brand], hạ giá SKU mồi thấp hơn đối thủ -$0.05 để lấy cờ 'Below Benchmark', và chồng 2 huy hiệu 'Price drop' + 'Special Offer'.")
+            else:
+                bottlenecks.append(f"🟢 [TẦNG 1 — CTR TỐT ({ctr}%)]: Sức hút thẻ sản phẩm/mẫu quảng cáo đạt chuẩn.")
+
+            if cvr < 2.2:
+                bottlenecks.append(f"🔴 [NÚT THẮT TẦNG 2 — TỶ LỆ CHUYỂN ĐỔI CVR THẤP ({cvr}%)]: Lưu lượng click chưa đúng ý định mua hoặc Trang đích (Landing Page) chưa đủ chốt đơn.")
+                action_plan.append("2. Mở ngay Báo cáo 'Search Terms (Cụm từ tìm kiếm)': Đưa toàn bộ từ khóa chung chung vào Negative Keywords của tầng HIGH Priority để chỉ lọc từ khóa mua hàng 4–7 chữ rơi xuống tầng LOW Priority; trên trang đích bật Guest Checkout + Apple Pay/PayPal Express 1-Click.")
+            else:
+                bottlenecks.append(f"🟢 [TẦNG 2 — CHUYỂN ĐỔI CVR TỐT ({cvr}%)]: Trang đích và tệp từ khóa có ý định mua hàng cao.")
+
+            if expected_cpa > breakeven_cpa:
+                bottlenecks.append(f"🔴 [NÚT THẮT TẦNG 3 — LỖ VỐN (CPA Thực tế ${expected_cpa} > CPA Hòa vốn ${breakeven_cpa} | POAS = {expected_poas}x < 1.0x)]: Giá thầu CPC hiện tại (${cpc}) đang quá cao so với tỷ lệ chuyển đổi {cvr}%.")
+                action_plan.append(f"3. Hạ trần giá thầu Max CPC từ ${cpc} xuống mức an toàn có lãi là <= ${max_safe_cpc} (hoặc tăng AOV từ ${aov} lên ${round(aov*1.25, 2)} bằng gói Bundle 2-Pack / Gift Box).")
+            else:
+                bottlenecks.append(f"🟢 [TẦNG 3 — CÓ LÃI THỰC (CPA ${expected_cpa} < Hòa vốn ${breakeven_cpa} | ROAS {expected_roas}% | POAS {expected_poas}x)]: Mỗi $1 quảng cáo mang về ${expected_poas} lợi nhuận gộp!")
+
+            if is_share < 60 and expected_poas >= 1.3:
+                bottlenecks.append(f"🟡 [NÚT THẮT TẦNG 4 — ĐANG BỎ LỠ THỊ PHẦN TOP 1 (Impression Share = {is_share}% < 60%)]: Chiến dịch đang có lãi tốt (POAS {expected_poas}x) nhưng mới chiếm {is_share}% hiển thị.")
+                action_plan.append(f"4. SCALE LÊN TOP 1: Áp dụng quy tắc tăng ngân sách +20% mỗi 48h (từ ${daily_budget}/ngày lên ${round(daily_budget*1.2, 2)}/ngày), nhân bản 4 biến thể SKU để chiếm 4/5 ô đầu tiên trên băng chuyền Shopping và bật chiến dịch PMax Feed-Only cho SKU Hero.")
+            elif is_share < 35:
+                action_plan.append("4. Tăng điểm Chất lượng Feed (bổ sung GTIN hoặc identifier_exists=no, JSON-LD Schema, product_highlight, cost_of_goods_sold + auto_pricing_min_price) để mở rộng Impression Share mà không cần tăng CPC.")
+
+            tutor_explanation = (
+                f"👨‍🏫 [BÀI GIẢNG 1-KÈM-1 CỦA THẦY GIA SƯ GOOGLE ADS CHO CA CỦA ANH]:\n"
+                f"• Bản chất Toán học đơn hàng của Anh: Giá bán AOV = ${aov}, Giá vốn COGS = ${cogs} => Lợi nhuận gộp mỗi đơn = ${gross_profit} (Biên lợi nhuận {gross_margin_pct}%).\n"
+                f"• Ngưỡng Hòa Vốn (Break-Even): Anh chỉ hòa vốn khi CPA <= ${breakeven_cpa} (tương đương ROAS hòa vốn = {breakeven_roas}%). Để đút túi lợi nhuận ròng 35% sau quảng cáo, CPA mục tiêu phải <= ${target_cpa_25pct_net} và trần CPC tối đa cho phép là ${max_safe_cpc}.\n"
+                f"• Hiện trạng chiến dịch ({camp_type}): Với CPC = ${cpc} và CVR = {cvr}%, cứ {int(round(100.0/max(0.1, cvr)))} cú click Anh mới có 1 đơn hàng => CPA dự kiến = ${expected_cpa} (ROAS = {expected_roas}%, Hệ số Lợi nhuận thực POAS = {expected_poas}x)."
+            )
+
+            if notes and load_deepseek_key():
+                ai_p = (
+                    f"Đóng vai Người Thầy Gia Sư Google Ads & GMC Shopping 1-kèm-1 dạy cho học trò là Anh Tuấn. "
+                    f"Thông số camp: Loại={camp_type}, Ngân sách=${daily_budget}/ngày, CPC=${cpc}, CTR={ctr}%, CVR={cvr}%, AOV=${aov}, Giá vốn=${cogs}, Impression Share={is_share}%. "
+                    f"Câu hỏi / Ghi chú của Anh Tuấn: {notes}. "
+                    f"Hãy giải thích thật dễ hiểu từ BẢN CHẤT THUẬT TOÁN, chỉ rõ 3 việc cần làm ngay trong hôm nay để nuôi và tối ưu camp lên Top 1 bền vững."
+                )
+                ai_ans, _ = call_deepseek_api([
+                    {"role": "system", "content": "Bạn là Người Thầy Gia Sư Google Ads & Google Shopping thực chiến số 1, giảng bài sâu sắc, đi thẳng vào bản chất toán học và thuật toán của Google."},
+                    {"role": "user", "content": ai_p}
+                ], temperature=0.25, max_tokens=1500)
+                if ai_ans:
+                    tutor_explanation += "\n\n🤖 [PHÂN TÍCH CHUYÊN SÂU TỪ GIA SƯ AI THEO CÂU HỎI CỦA ANH]:\n" + ai_ans
+
+            res_obj = {
+                "ok": True,
+                "metrics": {
+                    "gross_profit": gross_profit,
+                    "gross_margin_pct": gross_margin_pct,
+                    "breakeven_roas": breakeven_roas,
+                    "breakeven_cpa": breakeven_cpa,
+                    "target_cpa": target_cpa_25pct_net,
+                    "expected_cpa": expected_cpa,
+                    "expected_roas": expected_roas,
+                    "expected_poas": expected_poas,
+                    "max_safe_cpc": max_safe_cpc,
+                },
+                "bottlenecks": bottlenecks,
+                "action_plan": action_plan,
+                "tutor_explanation": tutor_explanation,
+            }
+            if data.get("send_telegram"):
+                tg_msg = (
+                    f"👨‍🏫 <b>[GIA SƯ GOOGLE ADS 1-KÈM-1 — PHÁC ĐỒ TỐI ƯU CAMP CỦA ANH]</b>\n"
+                    f"📌 Loại Camp: <b>{camp_type}</b> | Ngân sách: <b>${daily_budget}/ngày</b>\n"
+                    f"💰 Lợi nhuận gộp/đơn: <b>${gross_profit} ({gross_margin_pct}%)</b> | ROAS Hòa vốn: <b>{breakeven_roas}%</b>\n"
+                    f"📊 CPA Thực tế: <b>${expected_cpa}</b> (CPA Mục tiêu có lãi: <b>&le; ${target_cpa_25pct_net}</b>) | POAS: <b>{expected_poas}x</b> | Trần CPC tối đa: <b>${max_safe_cpc}</b>\n\n"
+                    f"🔍 <b>Chẩn đoán 4 Tầng Nút Thắt:</b>\n" + "\n".join(bottlenecks) + "\n\n"
+                    f"🛠️ <b>Phác đồ Thầy giao Anh thực hành ngay:</b>\n" + "\n".join(action_plan)
+                )
+                send_telegram_message(tg_msg)
+            self._send_json(res_obj)
+            return
+
         if self.path.startswith("/api/company-doc/search"):
             q = (data.get("query") or data.get("q") or "").strip()
             cc = (data.get("country") or data.get("country_code") or "ALL").strip().upper()

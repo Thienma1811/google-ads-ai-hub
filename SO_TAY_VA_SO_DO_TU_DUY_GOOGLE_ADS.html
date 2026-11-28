@@ -80,15 +80,20 @@
     letter-spacing: 0.1px;
     -webkit-font-smoothing: antialiased;
   }
-  /* ĐỒNG BỘ MÀU CHỮ TRÊN SIDEBAR & TOÀN TRANG: KHÔNG DÙNG MÀU PASTEL NHẠT MỜ */
+  /* ĐỒNG BỘ MÀU CHỮ TRÊN SIDEBAR & TOÀN TRANG: HIỂN THỊ ĐẦY ĐỦ 100% CHỮ KHÔNG BỊ CẮT (NO TRUNCATION) */
   .sidebar .nav-btn {
     color: var(--text-body) !important;
     background: var(--bg-card) !important;
     border: 1px solid var(--border) !important;
     font-weight: 700 !important;
-    font-size: 13.8px !important;
-    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    padding: 9px 11px !important;
     margin-bottom: 6px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
   }
   .sidebar .nav-btn:hover {
     border-color: var(--accent-blue) !important;
@@ -179,10 +184,10 @@
 
   /* SIDEBAR */
   .sidebar {
-    width: 300px;
+    width: 318px;
     background: var(--bg-sidebar);
     border-right: 1px solid var(--border);
-    padding: 18px 14px;
+    padding: 16px 12px;
     position: fixed;
     top: 0; left: 0; bottom: 0;
     overflow-y: auto;
@@ -270,11 +275,11 @@
 
   /* MAIN AREA */
   .main {
-    margin-left: 300px;
+    margin-left: 318px;
     flex: 1;
     min-width: 0;
-    max-width: calc(100vw - 300px);
-    padding: 26px 36px;
+    max-width: calc(100vw - 318px);
+    padding: 24px 32px;
   }
   .tab-panel { display: none; min-width: 0; max-width: 100%; }
   .tab-panel.active { display: block; }
@@ -1532,6 +1537,66 @@
         <h1>🎓 HỌC VIỆN CHUYÊN GIA TOÀN DIỆN 10 NỀN TẢNG GOOGLE (2026) — HIỂU BẢN CHẤT GỐC RỄ, BÀI THI SÁT HẠCH NHỚ LÂU &amp; NHẮC HỌC TELEGRAM</h1>
         <p>Muốn trở thành Chuyên gia số 1 về Google trên mọi nền tảng (Google Ads, GMC &amp; Shopping, Google Tag Manager &amp; Server-Side Tagging, GA4 &amp; BigQuery, Google Search Console &amp; SEO Entity, Google Business Profile Local Maps, Google Play Console &amp; D-U-N-S, Google Cloud &amp; Vertex AI, YouTube Studio &amp; AdMob/AdSense, Google Payments &amp; Risk Graph), Anh không học vẹt theo kiểu "bấm nút nào" mà phải nắm được <b>Bản Chất Kiến Trúc Ngầm (First Principles)</b> của Google, tự làm <b>Bài Thi Sát Hạch Thực Chiến</b> bên dưới và nhận <b>Bản Tin Nhắc Học &amp; Case Study Về Telegram</b> mỗi ngày.</p>
       </div>
+    </div>
+
+    <!-- KHỐI 0: PHÒNG GIA SƯ 1-KÈM-1 CHẨN ĐOÁN SỐ LIỆU CAMP & DẠY TƯ DUY NUÔI / TỐI ƯU CAMP THỰC CHIẾN (/api/tutor-optimize) -->
+    <div class="step-card" style="border:2px solid #047857;border-left:6px solid #047857;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">👨‍🏫 0. PHÒNG GIA SƯ 1-KÈM-1: NHẬP SỐ LIỆU CAMP ĐỂ THẦY CHẨN ĐOÁN NÚT THẮT, TÍNH ĐIỂM HÒA VỐN (POAS) &amp; RA PHÁC ĐỒ TỐI ƯU NGAY</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Anh nhập thông số chiến dịch đang chạy (hoặc bấm 1 trong 3 ca mẫu bên phải). Thầy Gia Sư AI sẽ tính chính xác Điểm Hòa Vốn (`Break-Even CPA/ROAS`), chỉ ra nút thắt ở tầng nào (`CTR`, `CVR`, `CPC` hay `Impression Share`) và dạy Anh từng bước xử lý!</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-sub" onclick="fillTutorPreset('shopping_loss')">🔴 Ca 1: Shopping Click Nhiều Nhưng Lỗ</button>
+          <button class="btn-sub" onclick="fillTutorPreset('shopping_scale')">🟢 Ca 2: Camp Đang Lãi Muốn Scale Top 1</button>
+          <button class="btn-sub" onclick="fillTutorPreset('search_low_ctr')">🟡 Ca 3: Search CPC Đắt &amp; CTR Thấp</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">📌 Loại Chiến Dịch:</label>
+          <select id="tutor-camp-type" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+            <option value="Google Shopping (Standard High/Low)">🛒 Google Shopping (Standard High/Low)</option>
+            <option value="Performance Max (Feed-Only)">⚡ Performance Max (Feed-Only)</option>
+            <option value="Google Search Ads (Exact/Phrase)">🔍 Google Search Ads (Exact/Phrase)</option>
+            <option value="YouTube / Demand Gen Ads">🎬 YouTube / Demand Gen Ads</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">💵 Ngân Sách Ngày ($):</label>
+          <input id="tutor-budget" type="text" value="50" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">🖱️ Giá Click CPC ($):</label>
+          <input id="tutor-cpc" type="text" value="1.15" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">👀 Tỷ Lệ Click CTR (%):</label>
+          <input id="tutor-ctr" type="text" value="2.6" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">🛍️ Tỷ Lệ Chốt Đơn CVR (%):</label>
+          <input id="tutor-cvr" type="text" value="3.2" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">💰 Giá Bán TB AOV ($):</label>
+          <input id="tutor-aov" type="text" value="75" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">📦 Giá Vốn COGS ($):</label>
+          <input id="tutor-cogs" type="text" value="24" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">📈 Tỷ Lệ Hiển Thị IS (%):</label>
+          <input id="tutor-is" type="text" value="42" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <input id="tutor-notes" type="text" placeholder="Hỏi thêm Thầy Gia Sư (VD: Camp anh đang chạy ngày thứ 4, có 6 đơn nhưng chiều nay thấy CPC tăng, anh nên chỉnh gì?)..." style="flex:1;min-width:260px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-size:14.5px;">
+        <button class="btn-main" style="background:#047857;font-weight:800;" onclick="runTutorCampaignOptimizer(false, this)">👨‍🏫 Thầy Chẩn Đoán &amp; Dạy Cách Tối Ưu Ngay</button>
+        <button class="btn-main" style="background:#1d4ed8;font-weight:800;" onclick="runTutorCampaignOptimizer(true, this)">📲 Chẩn Đoán + Gửi Bài Giảng Về Telegram</button>
+      </div>
+      <div id="tutor-opt-result" style="display:none;margin-top:12px;padding:14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-code);"></div>
     </div>
 
     <!-- KHỐI 1: BẢNG ĐIỀU KHIỂN TELEGRAM HỌC TẬP & THEO DÕI TIẾN ĐỘ ĐỌC HIỂU -->
@@ -3645,6 +3710,34 @@ const GOOGLE_10_PLATFORMS_MASTER = [
       "<b>1. Bản chất của `payments.google.com` (Trái tim tài chính của mọi dịch vụ Google):</b><br>&bull; Mọi lệnh khóa thanh toán (<code>Suspicious Payment</code>), ép nạp trước (<code>65 SGD</code>) hay xác minh nhà quảng cáo (<code>XMDT</code>) đều gắn với mã <b><code>Payments Profile ID (12 chữ số)</code></b> trên <code>payments.google.com</code> chứ không phải gắn với giao diện Google Ads.",
       "<b>2. Kỹ thuật Đảo chiều Vị thế (`Publisher Trust Inversion`):</b><br>&bull; Khi Anh đăng ký <b>Google AdMob (`admob.google.com/v2/signup`)</b> hoặc <b>YouTube Studio Promotions</b> trước, hệ thống Google xếp tài khoản vào nhóm <b>Nhà phát hành / Đối tác kiếm tiền cùng Google (`PUBLISHER_HOUSE_ADS`)</b>.<br>&bull; Kết hợp với việc sử dụng lại (Kế thừa) một <b>Payments Profile đã Verified</b> cho nhiều tài khoản Google Ads con trong MCC giúp tài khoản mới sinh ra đã có sẵn tích xanh **Live Xác Minh (XMDT)** trong 0 giây!"
     ]
+  },
+  {
+    badge: "Giáo Án Gia Sư #11 • Tư Duy Toán Học & Phễu 4 Tầng Tối Ưu Camp",
+    title: "1️⃣1️⃣ 👨‍🏫 [BÀI GIẢNG GIA SƯ #1] TƯ DUY TOÁN HỌC CỦA BẬC THẦY TỐI ƯU CAMP: PHƯƠNG TRÌNH LỢI NHUẬN RÒNG (`POAS`) &amp; PHỄU CHẨN ĐOÁN 4 TẦNG NÚT THẮT",
+    bullets: [
+      "<b>1. Bài học đầu tiên Thầy muốn Anh khắc cốt ghi tâm — Đừng bao giờ nhìn một chiến dịch bằng cảm tính, hãy nhìn bằng Phương Trình 4 Biến Số:</b><br>&bull; Mọi chiến dịch Google Ads hay Google Shopping trên thế giới đều tuân theo đúng 1 công thức toán học:<br>&nbsp;&nbsp;<code>Chi Phí 1 Đơn Hàng (CPA) = Giá 1 Click (CPC) ÷ Tỷ Lệ Chốt Đơn (CVR %)</code><br>&nbsp;&nbsp;<code>Lợi Nhuận Thực Trên $1 Quảng Cáo (POAS) = (Giá Bán AOV − Giá Vốn COGS) ÷ CPA</code><br>&bull; <i>Ví dụ thực tế:</i> Anh bán bộ bình rượu giá <code>AOV = $75</code>, giá vốn + ship <code>COGS = $25</code> &rarr; Mỗi đơn hàng Anh lãi gộp đúng <b><code>$50</code></b>.<br>&nbsp;&nbsp;+ Nếu <code>CPA = $50</code> &rarr; Anh hòa vốn (<code>POAS = 1.0x</code>, <code>ROAS hòa vốn = $75 / $50 = 150%</code>).<br>&nbsp;&nbsp;+ Để mỗi đơn đút túi ít nhất <code>$20</code> lãi ròng, <code>CPA mục tiêu</code> phải <b><code>&le; $30</code></b>. Nếu trang web của Anh cứ 100 người vào có 3 người mua (<code>CVR = 3%</code>), thì giá thầu tối đa Anh được phép trả cho Google là: <code>Max Safe CPC = $30 × 3% = $0.90/click</code>!",
+      "<b>2. Phễu Chẩn Đoán 4 Tầng Nút Thắt (Khi camp không ra đơn hoặc lỗ, Anh chỉ cần tra đúng 4 chỉ số này từ trái sang phải):</b><br>&bull; <b>Tầng 1 — <code>Impressions &amp; Impression Share (IS %)</code> thấp (&lt; 25%):</b> Do giá thầu CPC đặt thấp hơn ngưỡng sàn đấu giá, hoặc sản phẩm trong GMC chưa đạt điểm Feed Quality (thiếu 65 ký tự đầu, thiếu GTIN/`identifier_exists=no`, thiếu JSON-LD).<br>&bull; <b>Tầng 2 — <code>CTR (Tỷ lệ nhấp)</code> thấp (Shopping &lt; 1.8%, Search &lt; 4.0%):</b> Khách có nhìn thấy quảng cáo của Anh nhưng lại bấm vào đối thủ bên cạnh! <i>Thuốc chữa:</i> Đè giá thấp hơn `Benchmark Price` của đối thủ `-$0.05`, chồng 2 huy hiệu `Price drop` + `Special Offer`, đổi ảnh chính sang góc chụp sắc nét tương phản cao.<br>&bull; <b>Tầng 3 — <code>CVR (Tỷ lệ chuyển đổi mua hàng)</code> thấp (&lt; 2.0%):</b> Khách bấm vào rất nhiều nhưng không mua! Có 2 nguyên nhân: (a) 70% là do **Từ khóa tìm kiếm (Search Terms) bị loãng** (khách gõ từ khóa tham khảo/giá rẻ chứ không phải từ khóa mua hàng &rarr; Phải phủ định ngay ở tầng HIGH Priority); (b) 30% là do **Trang đích tải chậm &gt; 2.5 giây hoặc bước Checkout bắt tạo tài khoản/cộng thêm phí Ship ẩn**.<br>&bull; <b>Tầng 4 — <code>AOV (Giá trị đơn hàng trung bình)</code> thấp:</b> Khách chỉ mua 1 món lẻ nên biên lợi nhuận mỏng. <i>Thuốc chữa:</i> Trên trang sản phẩm luôn tạo 3 lựa chọn gói: `1 Bộ ($64.95)` | `Combo Hộp Quà Gỗ + 2 Ly ($79.95 - Best Seller)` | `Combo 2 Bộ Giảm 20% ($114.95)` để đẩy AOV lên `$85+`!"
+    ]
+  },
+  {
+    badge: "Giáo Án Gia Sư #12 • Quy Trình Nuôi Camp 4 Giai Đoạn",
+    title: "1️⃣2️⃣ 👨‍🏫 [BÀI GIẢNG GIA SƯ #2] PHÁC ĐỒ NUÔI CHIẾN DỊCH &amp; TÀI KHOẢN 4 GIAI ĐOẠN (TỪ NGÀY 1 ĐẾN NGÀY 30) — KHÔNG BAO GIỜ Vỡ HỌC MÁY HAY SỐC NGÂN SÁCH",
+    bullets: [
+      "<b>1. Tại sao 80% người chạy Google Ads thấy camp đang ra đơn ngon, vừa tăng ngân sách gấp đôi là ngày hôm sau camp 'chết lâm sàng' (đốt tiền 0 đơn hoặc bị khóa tài khoản)?</b><br>&bull; Vì thuật toán AI của Google (`Smart Bidding / Auction-Time Bidding`) hoạt động theo một vùng phân phối xác suất gọi là **<code>Learning Cohort (Tệp học máy)</code>**. Khi Anh tăng ngân sách quá **25–30% trong 1 lần** hoặc đổi chiến lược giá thầu đột ngột, AI bị ép thoát khỏi tệp khách hàng chất lượng cao và phải xả ngân sách ra tệp mở rộng (`Cold Broad Inventory`) làm CPA tăng vọt gấp 3 lần, đồng thời kích hoạt bộ lọc `Budget-to-Threshold Velocity Shock` của hệ thống Billing!",
+      "<b>2. Phác Đồ Nuôi Camp 4 Giai Đoạn Chuẩn Chuyên Gia (Áp dụng cho cả Search lẫn Google Shopping):</b><br>&bull; <b>Giai đoạn 1 — Khởi động Tàng Hình (Ngày 1 – Ngày 3 | <code>Seed &amp; Trust Phase</code>):</b><br>&nbsp;&nbsp;+ Tạo camp ở trạng thái <code>PAUSED</code> ở số dư <code>0.00đ</code> &rarr; Đợi 4–6h cho Ad duyệt <code>Eligible</code> &rarr; Bật <code>Enabled</code> với ngân sách nhỏ (<code>$5 – $15/ngày</code> hoặc <code>1–2 SGD/ngày</code> ở ngày đầu), dùng <b><code>Manual CPC</code> (tắt Enhanced CPC, tắt Search Partners, tắt Display Network)</b>.<br>&nbsp;&nbsp;+ <i>Quy tắc sắt:</i> Trong 72 giờ đầu tiên khi camp vừa cắn tiền, **ĐÓNG BĂNG 100% CẤU HÌNH** (không sửa URL, không sửa tiêu đề, không đổi thẻ, chỉ thêm từ khóa phủ định nếu thấy từ khóa rác).<br>&bull; <b>Giai đoạn 2 — Lọc Phễu &amp; Chạm Mốc 15 Đơn Hàng Đầu Tiên (Ngày 4 – Ngày 10 | <code>Query Sculpting Phase</code>):</b><br>&nbsp;&nbsp;+ Tăng ngân sách nhẹ nhàng <b>+20% mỗi 48 giờ</b> (ví dụ: `$15` &rarr; `$18` &rarr; `$22` &rarr; `$27` &rarr; `$33`).<br>&nbsp;&nbsp;+ Mỗi sáng dành đúng 10 phút mở tab <b><code>Search Terms (Cụm từ tìm kiếm)</code></b>: Từ khóa nào có &ge; 15 clicks mà 0 đơn (hoặc không đúng ý định mua) &rarr; Bấm <i>Add as negative keyword</i> ngay lập tức. Từ khóa nào ra đơn &rarr; Copy đưa sang nhóm Exact Match hoặc đẩy xuống tầng `Shopping LOW Priority` với CPC cao hơn 30% để giành Top 1.<br>&bull; <b>Giai đoạn 3 — Cắt Tỉa 80/20 &amp; Chuyển Giao Cho AI Smart Bidding (Ngày 11 – Ngày 20 | <code>AI Handover Phase</code>):</b><br>&nbsp;&nbsp;+ Khi chiến dịch đã tích lũy đủ **&ge; 25 – 30 chuyển đổi (Purchases) thật**, mở tab <i>Products</i>: Tách Top 15–20% sản phẩm bán chạy nhất gắn nhãn <code>custom_label_0 = hero_winner</code>; các sản phẩm ăn quá `1.5 × CPA mục tiêu` mà `0 đơn` gắn nhãn `villain` và hạ CPC xuống `$0.10` hoặc tắt.<br>&nbsp;&nbsp;+ Lúc này mới chuyển chiến dịch Hero sang <b><code>Maximize Conversion Value (tROAS)</code></b> (đặt mức tROAS mục tiêu thấp hơn ROAS thực tế 7 ngày qua khoảng 10% — ví dụ thực tế đang đạt ROAS 320% thì đặt tROAS = `290%` để AI không bị bóp nghẹt hiển thị!).<br>&bull; <b>Giai đoạn 4 — Scale Ngang &amp; Độc Chiếm Toàn Thị Trường (Ngày 21 – Ngày 30+ | <code>Horizontal &amp; Carousel Monopoly Scale</code>):</b><br>&nbsp;&nbsp;+ Khi ngân sách 1 camp đã chạm mức `$150–$300/ngày` và Impression Share đạt &gt; 70%, đừng cố nhồi ngân sách lên `$1.000/ngày` vào 1 camp duy nhất (sẽ làm giảm ROAS).<br>&nbsp;&nbsp;+ Hãy <b>Scale Ngang (Horizontal Scaling)</b>: (1) Nhân bản 4 biến thể SKU (Standard / Gift Box / 2-Pack / Limited) để chiếm 4/5 ô đầu tiên trên băng chuyền Shopping; (2) Bật thêm chiến dịch **`PMax Feed-Only (Zero-Asset)`** chạy riêng cho `hero_winner`; (3) Bật thêm 1 chiến dịch **Search Exact Match (`SERP Double-Pinning`)** và mở rộng sang 5 nước Tier-1 nói tiếng Anh (`US, UK, CA, AU, NZ`) trên các tài khoản con độc lập trong MCC!"
+    ]
+  },
+  {
+    badge: "Giáo Án Gia Sư #13 • Lịch Làm Việc 15 Phút Mỗi Ngày",
+    title: "1️⃣3️⃣ 👨‍🏫 [BÀI GIẢNG GIA SƯ #3] THÓI QUEN CỦA CHUYÊN GIA: CHECKLIST 15 PHÚT KHÁM CAMP MỖI SÁNG — NHÌN ĐÚNG 5 BÁO CÁO NÀY LÀ THẮNG 99% ĐỐI THỦ",
+    bullets: [
+      "<b>Người mới mở Google Ads lên không biết nhìn vào đâu, cứ bấm sửa lung tung mỗi giờ làm hỏng thuật toán. Là học trò của Thầy, mỗi sáng Anh chỉ cần dành đúng 15 phút kiểm tra theo thứ tự 5 mục sau:</b>",
+      "<b>1. Phút 1–3 — Kiểm tra Sức khỏe GMC &amp; Giá Đối Thủ (`GMC Diagnostics &amp; Price Competitiveness`):</b><br>&bull; Mở GMC &rarr; Vào <code>Products &gt; Needs attention</code> xem có SKU nào bị báo vàng/đỏ (lệch giá, thiếu GTIN) không.<br>&bull; Mở <code>Analytics &gt; Pricing (Price Competitiveness)</code> xem `Benchmark Price` của đối thủ hôm nay là bao nhiêu &rarr; Đảm bảo SKU mồi của Anh luôn giữ mức xanh lá **`Below Benchmark (-$0.05 đến -2%)`**.",
+      "<b>2. Phút 4–7 — Lọc Báo cáo Cụm từ tìm kiếm (`Search Terms Report` — Quan trọng số 1):</b><br>&bull; Mở Google Ads &rarr; `Insights and reports &gt; Search terms` (chọn khung thời gian Hôm qua &amp; 7 ngày qua).<br>&bull; Phủ định (Negative) toàn bộ từ khóa không mang ý định mua hàng. Ở tầng `Shopping HIGH Priority`, nếu thấy xuất hiện từ khóa mua hàng mới cực ngon, thêm nó vào Negative của tầng `HIGH` để ép nó chảy xuống tầng `LOW Priority (Top 1 Bid)`.",
+      "<b>3. Phút 8–10 — Kiểm tra Thông tin Đấu giá (`Auction Insights — Soi Đối Thủ Đang Đè Mình`):</b><br>&bull; Bấm vào chiến dịch &rarr; `Insights and reports &gt; Auction insights`.<br>&bull; Nhìn 3 cột: <code>Impression Share (Tỷ lệ hiển thị)</code>, <code>Overlap Rate (Tỷ lệ đụng độ đối thủ)</code> và <code>Outranking Share (Tỷ lệ đè trên đối thủ)</code>. Nếu thấy 1 đối thủ mới vượt lên trên Anh ở sản phẩm Hero, mở thẳng Google tìm từ khóa đó xem họ đang để giá bao nhiêu và tiêu đề/ảnh của họ có gì để dùng kỹ thuật `Undercut -$0.05 + Badge Stacking` đè lại ngay!",
+      "<b>4. Phút 11–13 — Kiểm tra Phân bổ Thiết bị, Khung giờ &amp; Vị trí địa lý (`Devices, Ad Schedule &amp; Locations`):</b><br>&bull; Sau 14 ngày chạy, vào mục `Devices (Thiết bị)` và `Locations (Bang/Thành phố)`: Nếu thấy Tablet hoặc một số bang tiêu tiền lớn mà ROAS &lt; 100%, giảm giá thầu <code>-30% đến -50% Bid Adjustment</code> ở thiết bị/vùng đó; ngược lại nếu Mobile hoặc các bang giàu (California, Texas, Florida, New York) có ROAS &gt; 350%, tăng giá thầu <code>+15% đến +25%</code> vào khung giờ vàng khách hay mua nhất (thường là `8:00 AM – 11:00 PM` giờ địa phương).",
+      "<b>5. Phút 14–15 — Kiểm tra Ngưỡng Thanh Toán (`Billing Summary`) &amp; Tích Đánh Dấu Đã Học Trên Web Hub:</b><br>&bull; Đảm bảo số dư trong thẻ luôn lớn hơn gấp đôi ngưỡng Auto-charge sắp tới (`Quy tắc 0 Declined`).<br>&bull; Cuối cùng, bấm nút **`📲 Bắn Thống Kê Đã Học / Chưa Học Về Telegram Ngay`** để lưu nhật ký tiến bộ của Anh trong ngày!"
+    ]
   }
 ];
 
@@ -3911,6 +4004,7 @@ function decorateAllStepCardsWithReadCheckboxes() {
     if (!head || !titleEl) return;
     const rawTitle = (titleEl.innerText || "").trim();
     if (
+      rawTitle.startsWith("👨‍🏫 0. PHÒNG GIA SƯ 1-KÈM-1") ||
       rawTitle.startsWith("📲 1. TRUNG TÂM NHẮC HỌC") ||
       rawTitle.startsWith("🏆 2. PHÒNG THI SÁT HẠCH") ||
       rawTitle.startsWith("📡 RADAR QUÉT TỰ ĐỘNG HỘI NHÓM KÍN")
@@ -4239,6 +4333,136 @@ async function sendDailyAuditReminderToTelegram(btnEl = null) {
       btnEl.innerHTML = oldTxt;
     }
     showToast("❌ Lỗi kết nối API Telegram: " + e.message);
+  }
+}
+
+function fillTutorPreset(kind) {
+  const tEl = document.getElementById("tutor-camp-type");
+  const bEl = document.getElementById("tutor-budget");
+  const cpcEl = document.getElementById("tutor-cpc");
+  const ctrEl = document.getElementById("tutor-ctr");
+  const cvrEl = document.getElementById("tutor-cvr");
+  const aovEl = document.getElementById("tutor-aov");
+  const cogsEl = document.getElementById("tutor-cogs");
+  const isEl = document.getElementById("tutor-is");
+  const nEl = document.getElementById("tutor-notes");
+  if (kind === "shopping_loss") {
+    if (tEl) tEl.value = "Google Shopping (Standard High/Low)";
+    if (bEl) bEl.value = "60";
+    if (cpcEl) cpcEl.value = "1.45";
+    if (ctrEl) ctrEl.value = "1.4";
+    if (cvrEl) cvrEl.value = "1.6";
+    if (aovEl) aovEl.value = "65";
+    if (cogsEl) cogsEl.value = "25";
+    if (isEl) isEl.value = "32";
+    if (nEl) nEl.value = "Camp Shopping click tốn tiền nhưng ít đơn, đang bị lỗ vốn, chỉ rõ giúp anh nút thắt ở đâu và sửa thế nào?";
+  } else if (kind === "shopping_scale") {
+    if (tEl) tEl.value = "Google Shopping (Standard High/Low)";
+    if (bEl) bEl.value = "80";
+    if (cpcEl) cpcEl.value = "0.95";
+    if (ctrEl) ctrEl.value = "3.1";
+    if (cvrEl) cvrEl.value = "3.8";
+    if (aovEl) aovEl.value = "78";
+    if (cogsEl) cogsEl.value = "24";
+    if (isEl) isEl.value = "44";
+    if (nEl) nEl.value = "Camp đang có lãi tốt nhưng mới chiếm 44% hiển thị, dạy anh cách scale ngân sách lên gấp 3 và khóa Top 1 mà không bị vỡ máy học!";
+  } else if (kind === "search_low_ctr") {
+    if (tEl) tEl.value = "Google Search Ads (Exact/Phrase)";
+    if (bEl) bEl.value = "45";
+    if (cpcEl) cpcEl.value = "2.10";
+    if (ctrEl) ctrEl.value = "2.2";
+    if (cvrEl) cvrEl.value = "2.5";
+    if (aovEl) aovEl.value = "85";
+    if (cogsEl) cogsEl.value = "28";
+    if (isEl) isEl.value = "38";
+    if (nEl) nEl.value = "Camp Search giá thầu CPC đắt quá ($2.10) mà CTR thấp, làm sao nâng Điểm Chất Lượng lên 10/10 để giảm một nửa CPC?";
+  }
+  runTutorCampaignOptimizer(false, null);
+}
+
+async function runTutorCampaignOptimizer(sendTg = false, btnEl = null) {
+  const box = document.getElementById("tutor-opt-result");
+  if (!box) return;
+  box.style.display = "block";
+  const oldTxt = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = "⏳ Thầy Gia Sư đang tính toán & phân tích nút thắt...";
+  }
+  box.innerHTML = "⏳ Đang chạy mô hình Toán học Đơn hàng (Unit Economics / POAS) và chẩn đoán 4 tầng nút thắt chiến dịch của Anh...";
+  const payload = {
+    campaign_type: document.getElementById("tutor-camp-type")?.value || "Google Shopping",
+    daily_budget: document.getElementById("tutor-budget")?.value || "50",
+    cpc: document.getElementById("tutor-cpc")?.value || "1.15",
+    ctr: document.getElementById("tutor-ctr")?.value || "2.6",
+    cvr: document.getElementById("tutor-cvr")?.value || "3.2",
+    aov: document.getElementById("tutor-aov")?.value || "75",
+    cogs: document.getElementById("tutor-cogs")?.value || "24",
+    impression_share: document.getElementById("tutor-is")?.value || "42",
+    notes: document.getElementById("tutor-notes")?.value || "",
+    send_telegram: Boolean(sendTg)
+  };
+  try {
+    const r = await fetch("/api/tutor-optimize", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    if (!d || !d.ok) {
+      box.innerHTML = "❌ Lỗi phân tích: " + ((d && d.error) || "Không rõ");
+      return;
+    }
+    const m = d.metrics || {};
+    const bHtml = (d.bottlenecks || []).map(b => `<li style="margin-bottom:6px;">${b}</li>`).join("");
+    const aHtml = (d.action_plan || []).map(a => `<li style="margin-bottom:6px;font-weight:700;color:var(--text-bold);">${a}</li>`).join("");
+    const expFmt = formatMarkdownToHtml(d.tutor_explanation || "");
+    box.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px;">
+        <div style="padding:10px;border-radius:8px;background:var(--bg-card);border:1.5px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">LỢI NHUẬN GỘP / ĐƠN</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-green);">$${m.gross_profit} (${m.gross_margin_pct}%)</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;background:var(--bg-card);border:1.5px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">CPA HÒA VỐN / ROAS HÒA VỐN</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-amber);">$${m.breakeven_cpa} (${m.breakeven_roas}%)</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;background:var(--bg-card);border:1.5px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">CPA DỰ KIẾN HIỆN TẠI</div>
+          <div style="font-size:18px;font-weight:800;color:${m.expected_cpa <= m.breakeven_cpa ? "var(--accent-green)" : "var(--accent-red)"};">$${m.expected_cpa} (ROAS ${m.expected_roas}%)</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;background:var(--bg-card);border:1.5px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">HỆ SỐ LÃI THỰC (POAS)</div>
+          <div style="font-size:18px;font-weight:800;color:${m.expected_poas >= 1.0 ? "var(--accent-green)" : "var(--accent-red)"};">${m.expected_poas}x</div>
+        </div>
+        <div style="padding:10px;border-radius:8px;background:var(--bg-card);border:1.5px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">TRẦN CPC TỐI ĐA CÓ LÃI</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-blue);">&le; $${m.max_safe_cpc}/click</div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;padding:12px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);">
+        <div style="font-size:15.5px;font-weight:800;color:var(--text-heading);margin-bottom:6px;">🔍 1. Chẩn Đoán 4 Tầng Nút Thắt Của Chiến Dịch:</div>
+        <ul style="padding-left:20px;">${bHtml}</ul>
+      </div>
+      <div style="margin-bottom:10px;padding:12px;border-radius:8px;background:var(--bg-card);border:1.5px solid #047857;">
+        <div style="font-size:15.5px;font-weight:800;color:#047857;margin-bottom:6px;">🛠️ 2. Phác Đồ Thực Hành Tối Ưu Thầy Giao Anh Làm Ngay:</div>
+        <ul style="padding-left:20px;">${aHtml}</ul>
+      </div>
+      <div style="padding:12px;border-radius:8px;background:var(--bg-card);border-left:5px solid #1d4ed8;font-size:15px;line-height:1.75;">
+        ${expFmt}
+      </div>
+    `;
+    showToast(sendTg ? "👨‍🏫 Đã chẩn đoán & gửi bài giảng Gia Sư 1-kèm-1 về Telegram của Anh!" : "👨‍🏫 Thầy Gia Sư đã chẩn đoán xong phác đồ tối ưu camp cho Anh!");
+  } catch (e) {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = oldTxt;
+    }
+    box.innerHTML = "❌ Lỗi kết nối API Gia Sư: " + e.message;
   }
 }
 
