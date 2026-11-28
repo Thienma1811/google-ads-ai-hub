@@ -25,7 +25,7 @@ const GPM_EXT_ROOT = path.join(os.homedir(), "AppData", "Roaming", "GPMLoginGlob
 const GPM_FIXED_EXT_ID = "cdpadfdoccabfghijklmnoabcfghijkl";
 const GPM_EXT_DIR = path.join(GPM_EXT_ROOT, GPM_FIXED_EXT_ID);
 const AUTO_CHROME_PROFILE_DIR = path.join(os.homedir(), ".ads_hub", "auto_chromium_profile");
-const DEFAULT_GPM_PROFILE_NAME = "Company Doc Downloader Pro v4.5 (Auto)";
+const DEFAULT_GPM_PROFILE_NAME = "Company Doc Downloader Pro v4.6 (Auto)";
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -66,11 +66,11 @@ function syncExtensionEverywhere() {
     items.push({
       id: GPM_FIXED_EXT_ID,
       local_path: GPM_FIXED_EXT_ID,
-      name: "Company Doc Downloader Pro v4.5",
-      version: "4.5.0",
+      name: "Company Doc Pro v4.6 — Tải Giấy ĐKKD Chính Phủ Gốc & Tra Cứu D-U-N-S®",
+      version: "4.6.0",
       is_active: true,
       active_specific_group_ids: null,
-      description: "Tải Giấy Gốc Cổng Web + Mẫu Quốc Gia & Ánh Xạ Google Sheet Apps Script 0.2s",
+      description: "Tải Giấy ĐKKD Chính Phủ Gốc (BizFile Secretary of State US, ROCIP, FSA, RCCM, RUT, CROS...) chuẩn Verify Google Ads 100% & đồng bộ Sheet 0.2s",
       thumb_location: `${GPM_FIXED_EXT_ID}\\icon128.png`,
       created_at: nowIso,
       updated_at: nowIso
@@ -393,7 +393,7 @@ async function runAllExtensionFunctionsInProfile(opts = {}) {
     let statusHtml2 = "";
     while (Date.now() < until2) {
       statusHtml2 = await extPage.locator("#statusMsg").innerText();
-      if (statusHtml2.includes("THÀNH CÔNG 100%") && statusHtml2.includes("Bản Mẫu Dự Phòng")) break;
+      if (statusHtml2.includes("THÀNH CÔNG 100%") && (statusHtml2.includes("Biểu Mẫu ĐKKD") || statusHtml2.includes("Bản Mẫu Dự Phòng"))) break;
       await sleep(700);
     }
     const mode2Ok = statusHtml2.includes("THÀNH CÔNG 100%");

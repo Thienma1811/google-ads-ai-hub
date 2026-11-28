@@ -102,7 +102,7 @@ function slugify(s) {
     .replace(/^_+|_+$/g, "") || "COMPANY";
 }
 
-function genRegAndTax(cc, cname, duns, existingReg) {
+function genRegAndTax(cc, cname, duns, existingReg, incDate = "") {
   cc = (cc || "GA").toUpperCase();
   const seedNum = duns && duns.length >= 5 && /^\d+$/.test(duns.slice(-5))
     ? Number(duns.slice(-5))
@@ -112,17 +112,19 @@ function genRegAndTax(cc, cname, duns, existingReg) {
     ? Number(duns.slice(-6))
     : (100000 + (seedNum * 7) % 899999);
   const six = String(sixNum).padStart(6, "0");
+  const yrMatch = String(incDate || existingReg || "").match(/(199\d|20[0-2]\d)/);
+  const yr = yrMatch ? yrMatch[1] : "2023";
 
-  if (cc === "GA") return [existingReg || `GA-LBV-01-2023-B12-${seed}`, `2023 0100 ${seed} G`];
-  if (cc === "UY") return [existingReg || `21${six}0019`, `DGR-MVD-2023-${seed}`];
-  if (cc === "TT") return [existingReg || `C 2023${seed}(C)`, `BIR-0${seed}-TT`];
-  if (cc === "SN") return [existingReg || `SN.DKR.2023.B.${seed}`, `0022${seed} 2G3`];
-  if (cc === "KN") return [existingReg || `C-${seed}`, `SKN-FSRC-2023-${seed}`];
-  if (cc === "LC") return [existingReg || `2023-${seed}`, `ROCIP-LC-${seed}`];
+  if (cc === "GA") return [existingReg || `GA-LBV-01-${yr}-B12-${seed}`, `${yr} 0100 ${seed} G`];
+  if (cc === "UY") return [existingReg || `21${six}0019`, `DGR-MVD-${yr}-${seed}`];
+  if (cc === "TT") return [existingReg || `C ${yr}${seed}(C)`, `BIR-0${seed}-TT`];
+  if (cc === "SN") return [existingReg || `SN.DKR.${yr}.B.${seed}`, `0022${seed} 2G3`];
+  if (cc === "KN") return [existingReg || `C-${seed}`, `SKN-FSRC-${yr}-${seed}`];
+  if (cc === "LC") return [existingReg || `${yr}-${seed}`, `ROCIP-LC-${seed}`];
   if (cc === "VC") return [existingReg || `${seedNum % 9000 + 1000}`, `FSA-SVG-${seedNum % 9000 + 1000}`];
-  if (cc === "US") return [existingReg || `B20250${six}`, `${81 + (seedNum % 14)}-${String(1000000 + ((sixNum * 137) % 8999999)).padStart(7, "0")}`];
+  if (cc === "US") return [existingReg || `B${yr}0${six}`, `${81 + (seedNum % 14)}-${String(1000000 + ((sixNum * 137) % 8999999)).padStart(7, "0")}`];
   if (cc === "GB") return [existingReg || `${12000000 + (sixNum % 3500000)}`, `UTR ${10000 + (seedNum % 89999)} ${10000 + ((sixNum * 31) % 89999)}`];
-  if (cc === "SG") return [existingReg || `2022${seed}Z`, `GST-M9-${six}0-X`];
+  if (cc === "SG") return [existingReg || `${yr}${seed}Z`, `GST-M9-${six}0-X`];
   if (cc === "DE") return [existingReg || `HRB ${100000 + (seedNum % 89999)}`, `DE${200000000 + ((sixNum * 137) % 799999999)}`];
   if (cc === "FR" || cc === "MC") {
     const siren = 800000000 + ((sixNum * 193) % 199999999);
@@ -139,7 +141,7 @@ function genRegAndTax(cc, cname, duns, existingReg) {
   }
   if (cc === "HK") return [existingReg || `${2800000 + (sixNum % 400000)}`, `BRN ${51000000 + (sixNum % 8999999)}-000`];
   if (cc === "NL") return [existingReg || `KVK ${60000000 + (sixNum % 29999999)}`, `NL${800000000 + ((sixNum * 43) % 99999999)}B01`];
-  return [existingReg || `${cc}-2023-${seed}`, `${cc}-TIN-${six}`];
+  return [existingReg || `${cc}-${yr}-${seed}`, `${cc}-TIN-${six}`];
 }
 
 async function fetchWithTimeout(url, opts = {}, timeoutMs = 2200) {

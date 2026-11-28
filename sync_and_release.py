@@ -31,6 +31,9 @@ HUB_DIR = r"C:\Users\Tung\.ads_hub"
 HUB_EXT_DIR = os.path.join(HUB_DIR, "company-doc-downloader-ext")
 DESKTOP_DIR = r"C:\Users\Tung\Desktop"
 DESKTOP_EXT_DIR = os.path.join(DESKTOP_DIR, "Company-Doc-Downloader-Ext")
+GPM_EXT_ROOT = os.path.join(os.path.expanduser("~"), "AppData", "Roaming", "GPMLoginGlobal", "Extensions")
+GPM_FIXED_EXT_ID = "cdpadfdoccabfghijklmnoabcfghijkl"
+GPM_EXT_DIR = os.path.join(GPM_EXT_ROOT, GPM_FIXED_EXT_ID)
 
 ZIP_V45_NAME = "Company-Doc-Downloader-Pro-v4.5-Latest.zip"
 ZIP_V46_NAME = "Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip"
@@ -99,18 +102,64 @@ def ensure_two_distinct_zips():
 
 def sync_runtime_directories():
     os.makedirs(HUB_DIR, exist_ok=True)
-    for fn in ("company_doc_engine.py", "ads_hub_server.py", "apps_script_company_doc_sheet.gs", "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html", "DASHBOARD_COPY_1_CLICK.html"):
+    for fn in (
+        "company_doc_engine.py",
+        "ads_hub_server.py",
+        "apps_script_company_doc_sheet.gs",
+        "auto_open_profile_and_run.cjs",
+        "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html",
+        "DASHBOARD_COPY_1_CLICK.html",
+    ):
         src = os.path.join(REPO_DIR, fn)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(HUB_DIR, fn))
 
-    for target_ext in (HUB_EXT_DIR, DESKTOP_EXT_DIR):
+    ext_targets = [HUB_EXT_DIR, DESKTOP_EXT_DIR]
+    if os.path.isdir(GPM_EXT_ROOT):
+        ext_targets.append(GPM_EXT_DIR)
+
+    for target_ext in ext_targets:
         os.makedirs(target_ext, exist_ok=True)
         for fn in os.listdir(EXT_SRC_DIR):
             sp = os.path.join(EXT_SRC_DIR, fn)
             if os.path.isfile(sp):
                 shutil.copy2(sp, os.path.join(target_ext, fn))
-    print(f"[3/6] Đã đồng bộ code sang {HUB_DIR} và {DESKTOP_EXT_DIR}")
+
+    # Cập nhật metadata GPM-Login Global Extensions để toàn bộ 1.061+ Profile GPM nhận bản v4.6.0
+    if os.path.isdir(GPM_EXT_ROOT):
+        try:
+            with open(os.path.join(GPM_EXT_DIR, "commandline_extension_load_with_store_extension_global"), "w", encoding="utf-8") as f:
+                f.write("")
+            with open(os.path.join(GPM_EXT_DIR, "gpm_extension_fixed_id_global"), "w", encoding="utf-8") as f:
+                f.write(GPM_FIXED_EXT_ID)
+            dat_path = os.path.join(GPM_EXT_ROOT, "extension_data.dat")
+            items = []
+            if os.path.isfile(dat_path):
+                try:
+                    with open(dat_path, "r", encoding="utf-8") as f:
+                        items = json.load(f)
+                except Exception:
+                    items = []
+            items = [x for x in items if isinstance(x, dict) and x.get("id") != GPM_FIXED_EXT_ID]
+            now_iso = datetime.now().isoformat()
+            items.append({
+                "id": GPM_FIXED_EXT_ID,
+                "local_path": GPM_FIXED_EXT_ID,
+                "name": "Company Doc Pro v4.6 — Tải Giấy ĐKKD Chính Phủ Gốc & Tra Cứu D-U-N-S®",
+                "version": "4.6.0",
+                "is_active": True,
+                "active_specific_group_ids": None,
+                "description": "Tải Giấy ĐKKD Chính Phủ Gốc (BizFile Secretary of State US, ROCIP, FSA, RCCM, RUT, CROS...) chuẩn Verify Google Ads 100% & đồng bộ Sheet 0.2s",
+                "thumb_location": f"{GPM_FIXED_EXT_ID}\\icon128.png",
+                "created_at": now_iso,
+                "updated_at": now_iso,
+            })
+            with open(dat_path, "w", encoding="utf-8") as f:
+                json.dump(items, f, ensure_ascii=False)
+        except Exception as e:
+            print(f"[!] Lưu ý cập nhật GPM Global metadata: {e}")
+
+    print(f"[3/6] Đã đồng bộ code sang {HUB_DIR}, {DESKTOP_EXT_DIR} và GPM-Login Global ({GPM_EXT_DIR})")
 
 
 def restart_and_verify_local_server():

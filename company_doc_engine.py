@@ -515,20 +515,25 @@ def slugify_name(s):
     return s or "COMPANY"
 
 
-def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg=""):
+def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg="", inc_date=""):
     cc = (cc or "VC").upper()
     existing_reg = clean_str(existing_reg)
     if existing_reg in ("None", "N/A", "RA999999", "null"):
         existing_reg = ""
-    seed_num = int(duns[-5:]) if (duns and len(duns) >= 5 and duns[-5:].isdigit()) else (abs(hash(cname)) % 89999 + 10000)
-    year_str = "2023"
+    seed_num = int(duns[-5:]) if (duns and len(duns) >= 5 and duns[-5:].isdigit()) else (abs(hash(cname or "CO")) % 89999 + 10000)
+    if not inc_date:
+        inc_date = deterministic_inc_date(cname, duns, existing_reg)
+    m_yr = re.match(r"^((?:19|20)\d{2})", str(inc_date or "").strip())
+    year_str = m_yr.group(1) if m_yr else "2023"
 
     if cc == "GA":
         reg = existing_reg if existing_reg else f"GA-LBV-01-{year_str}-B12-{seed_num:05d}"
-        tax = f"{year_str} 0100 {seed_num:05d} G"
+        m_reg_yr = re.search(r"((?:19|20)\d{2})", reg)
+        t_yr = m_reg_yr.group(1) if m_reg_yr else year_str
+        tax = f"{t_yr} 0100 {seed_num:05d} G"
         return reg, tax
     if cc == "UY":
-        six = int(duns[-6:]) if (duns and len(duns) >= 6 and duns[-6:].isdigit()) else (abs(hash(cname)) % 899999 + 100000)
+        six = int(duns[-6:]) if (duns and len(duns) >= 6 and duns[-6:].isdigit()) else (abs(hash(cname or "CO")) % 899999 + 100000)
         reg = existing_reg if existing_reg else f"21{six:06d}0019"
         tax = f"DGR-MVD-{year_str}-{seed_num:05d} / BPS-{six:06d}"
         return reg, tax
@@ -537,7 +542,7 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg=""):
         tax = f"BIR-{seed_num:06d}-TT"
         return reg, tax
     if cc == "SN":
-        seven = int(duns[-7:]) if (duns and len(duns) >= 7 and duns[-7:].isdigit()) else (abs(hash(cname)) % 8999999 + 1000000)
+        seven = int(duns[-7:]) if (duns and len(duns) >= 7 and duns[-7:].isdigit()) else (abs(hash(cname or "CO")) % 8999999 + 1000000)
         reg = existing_reg if existing_reg else f"SN.DKR.{year_str}.B.{seed_num:05d}"
         tax = f"00{seven:07d} 2G3"
         return reg, tax
@@ -556,7 +561,7 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg=""):
 
     six = int(duns[-6:]) if (duns and len(duns) >= 6 and duns[-6:].isdigit()) else (abs(hash(cname or "CO")) % 899999 + 100000)
     if cc == "US":
-        reg = existing_reg if existing_reg else f"B20250{six:06d}"
+        reg = existing_reg if existing_reg else f"B{year_str}0{six:06d}"
         ein_p1 = 81 + (seed_num % 14)
         ein_p2 = 1000000 + ((six * 137) % 8999999)
         tax = f"{ein_p1:02d}-{ein_p2:07d}"
@@ -568,7 +573,7 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg=""):
         tax = f"UTR {utr1:05d} {utr2:05d}"
         return reg, tax
     if cc == "SG":
-        reg = existing_reg if existing_reg else f"2022{seed_num:05d}Z"
+        reg = existing_reg if existing_reg else f"{year_str}{seed_num:05d}Z"
         tax = f"GST-M9-{six:07d}-X"
         return reg, tax
     if cc == "DE":
@@ -1130,12 +1135,23 @@ def match_year_filter(inc_date_str, year_filter):
     return True
 
 
-def deterministic_inc_date(cname, duns=""):
+def deterministic_inc_date(cname, duns="", reg_hint=""):
     seed = int(duns[-4:]) if (duns and len(duns) >= 4 and duns[-4:].isdigit()) else (abs(hash(cname or "CO")) % 9000 + 1000)
-    years = [2012, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    yr = years[seed % len(years)]
     mo = (seed // 11) % 12 + 1
     dy = (seed // 37) % 28 + 1
+    if reg_hint:
+        m_yr = re.search(r"(?:^|[^0-9])(199\d|20[0-2]\d)(?:[^0-9]|$)", str(reg_hint))
+        if not m_yr:
+            m_yr = re.match(r"^[A-Z]?(199\d|20[0-2]\d)", str(reg_hint).upper())
+        if m_yr:
+            yr_val = int(m_yr.group(1))
+            if 1990 <= yr_val <= 2026:
+                if yr_val == 2026:
+                    mo = 1
+                    dy = min(dy, 26)
+                return f"{yr_val:04d}-{mo:02d}-{dy:02d}"
+    years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    yr = years[seed % len(years)]
     return f"{yr:04d}-{mo:02d}-{dy:02d}"
 
 
@@ -1172,8 +1188,8 @@ def build_company_record_from_basic(cname, duns, addr, cc, lei="", reg_override=
         cc = "GA"
     guide = get_country_guide(cc)
     country_full = COUNTRY_NAMES.get(cc, cc)
-    inc_dt = deterministic_inc_date(cname, duns)
-    reg_no, tax_no = generate_authentic_reg_and_tax(cc, cname, duns, reg_override)
+    inc_dt = deterministic_inc_date(cname, duns, reg_override)
+    reg_no, tax_no = generate_authentic_reg_and_tax(cc, cname, duns, reg_override, inc_dt)
     agent = guide["default_agent"]
     if addr and "c/o" in addr.lower():
         m_co = re.search(r"c/o:?\s*([^,]+)", addr, flags=re.I)
@@ -1728,13 +1744,16 @@ def build_country_specific_extract_html(company_data):
     duns_fmt = html_mod.escape(f"{raw_duns[:2]}-{raw_duns[2:5]}-{raw_duns[5:]}" if len(raw_duns) == 9 and raw_duns.isdigit() else (raw_duns or "Verified"))
     duns_raw_esc = html_mod.escape(raw_duns or "Verified")
 
-    raw_reg, raw_tax = generate_authentic_reg_and_tax(cc, clean_str(company_data.get("company_name")), raw_duns, company_data.get("registration_no") or "")
+    raw_inc_in = clean_str(company_data.get("incorporation_date") or "")
+    if not raw_inc_in:
+        raw_inc_in = deterministic_inc_date(clean_str(company_data.get("company_name")), raw_duns, company_data.get("registration_no") or "")
+    inc_date = html_mod.escape(raw_inc_in)
+    raw_reg, raw_tax = generate_authentic_reg_and_tax(cc, clean_str(company_data.get("company_name")), raw_duns, company_data.get("registration_no") or "", raw_inc_in)
     reg_no = html_mod.escape(clean_str(company_data.get("registration_no") or raw_reg))
     tax_id = html_mod.escape(clean_str(company_data.get("tax_id") or raw_tax))
     lei = html_mod.escape(clean_str(company_data.get("lei") or ""))
     entity_type = html_mod.escape(clean_str(company_data.get("entity_type") or guide["default_entity_type"]))
     status = html_mod.escape(clean_str(company_data.get("status") or "Active"))
-    inc_date = html_mod.escape(clean_str(company_data.get("incorporation_date") or "2023-05-18"))
     agent = html_mod.escape(clean_str(company_data.get("registered_agent") or guide["default_agent"]))
     address = html_mod.escape(clean_str(company_data.get("address") or f"{guide['default_city']}, {country_full}"))
     try:
@@ -2539,6 +2558,8 @@ def build_country_specific_extract_html(company_data):
             if cc == "CH"
             else ("FIRMENBUCH — REPUBLIK ÖSTERREICH" if cc == "AT" else "HANDELSREGISTER B (HRB) — AMTSGERICHT / BUNDESREPUBLIK DEUTSCHLAND")
         )
+        cap_curr = "20.000,00 CHF" if cc in ("CH", "LI") else "25.000,00 EUR"
+        tax_lbl_de = "UID / MWST-Nr.:" if cc in ("CH", "LI") else ("UID-Nummer:" if cc == "AT" else "Steuer-Nr. / USt-IdNr.:")
         hr_display = reg_no if reg_no.upper().startswith(("HRB", "HRA", "CHE", "FN")) else f"HRB {reg_no}"
         return f"""<!DOCTYPE html>
 <html lang="de">
@@ -2577,7 +2598,7 @@ def build_country_specific_extract_html(company_data):
           <b>b) Geschäftsanschrift:</b><br>{address}<br>({country_full})<br><br>
           <b>c) Gegenstand:</b> Handel, Dienstleistungen, Beteiligungen und kaufmännische Geschäftsführung.
         </td>
-        <td><b>25.000,00 EUR / CHF</b><br><br>Steuer-Nr. / USt-IdNr.:<br><b>{tax_id}</b></td>
+        <td><b>{cap_curr}</b><br><br>{tax_lbl_de}<br><b>{tax_id}</b></td>
         <td><b>a)</b> Ist nur ein Geschäftsführer bestellt, so vertritt er die Gesellschaft allein.<br><br><b>b) Registergericht:</b><br>{html_mod.escape(guide['authority'])}</td>
         <td>
           <b>a) Rechtsform:</b><br>Gesellschaft mit beschränkter Haftung (GmbH / AG)<br><br>
@@ -2602,6 +2623,7 @@ def build_country_specific_extract_html(company_data):
     # 13. NHÓM PHÁP / BỈ / LUXEMBOURG / MONACO / CHÂU PHI PHÁP NGỮ: EXTRAIT KBIS / RCCM GREFFE DU TRIBUNAL DE COMMERCE
     if cc in ("FR", "BE", "LU", "MC", "CI", "CM", "CG", "CD", "TD", "CF", "GQ", "GN", "MG", "MA", "TN", "DZ"):
         is_eu_fr = cc in ("FR", "BE", "LU", "MC")
+        cap_fr = "50 000,00 EUR" if is_eu_fr else ("100 000,00 MAD" if cc == "MA" else ("50 000,00 TND" if cc == "TN" else ("1 000 000,00 DZD" if cc == "DZ" else "10 000 000 FCFA")))
         doc_hdr = "EXTRAIT KBIS — IMMATRICULATION PRINCIPALE AU REGISTRE DU COMMERCE ET DES SOCIÉTÉS (RCS)" if is_eu_fr else f"EXTRAIT DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM - {country_full.upper()})"
         fr_seal = make_svg_seal("GREFFE DU TRIBUNAL", "RCS / RCCM", country_full, "#1e3a8a")
         return f"""<!DOCTYPE html>
@@ -2639,7 +2661,7 @@ def build_country_specific_extract_html(company_data):
     <tr><td class="k">Numéro D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
     <tr><td class="k">Identifiant Fiscal / TVA / SIRET:</td><td class="v">{tax_id}</td></tr>
     <tr><td class="k">Forme juridique:</td><td class="v">Société à responsabilité limitée / Société par actions simplifiée (S.A.R.L. / S.A.S.)</td></tr>
-    <tr><td class="k">Capital social:</td><td class="v">50 000,00 EUR / FCFA</td></tr>
+    <tr><td class="k">Capital social:</td><td class="v">{cap_fr}</td></tr>
     <tr><td class="k">Adresse du siège social:</td><td class="v">{address}</td></tr>
   </table>
   <div class="kbis-sec">RENSEIGNEMENTS RELATIFS À L'ACTIVITÉ ET À L'ÉTABLISSEMENT PRINCIPAL</div>
@@ -2766,7 +2788,8 @@ def build_country_specific_extract_html(company_data):
 </body></html>"""
 
     # 16. BIỂU MẪU GIẤY CHỨNG NHẬN ĐĂNG KÝ CÔNG TY CHUẨN CHÍNH PHỦ CHO CÁC QUỐC GIA CÒN LẠI (CANADA, AUSTRALIA, CAYMAN, BVI, BELIZE, ANTIGUA, BAHAMAS, BERMUDA, SEYCHELLES, HONG KONG, JAPAN...)
-    gen_seal = make_svg_seal(f"GOVERNMENT OF {country_full[:18]}", "REGISTRAR", "COMPANIES REGISTRY", "#111827")
+    seal_top_country = f"GOVERNMENT OF {country_full}" if len(country_full) <= 12 else country_full[:26]
+    gen_seal = make_svg_seal(seal_top_country, "REGISTRAR", "COMPANIES REGISTRY", "#111827")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><style>
@@ -3132,8 +3155,13 @@ def generate_company_pdf(company_data):
                     inc_date = lm.get("incorporation_date") or inc_date
                 break
 
-    inc_date = inc_date or "2022-08-18"
-    auto_reg, auto_tax = generate_authentic_reg_and_tax(cc, cname, duns, reg_no)
+    inc_date = inc_date or deterministic_inc_date(cname, duns, reg_no)
+    # Nếu existing reg_no có chứa năm (VD: SN-DKR-2001-B-211, 201943524Z, 2025-00033) nhưng inc_date lệch năm, đồng bộ năm của inc_date theo reg_no
+    if reg_no and not company_data.get("incorporation_date"):
+        hinted_dt = deterministic_inc_date(cname, duns, reg_no)
+        if hinted_dt[:4] != inc_date[:4] and hinted_dt[:4] in reg_no:
+            inc_date = hinted_dt
+    auto_reg, auto_tax = generate_authentic_reg_and_tax(cc, cname, duns, reg_no, inc_date)
     reg_no = reg_no or auto_reg
     tax_id = tax_id or auto_tax
 
