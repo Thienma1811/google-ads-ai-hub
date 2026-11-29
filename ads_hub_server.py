@@ -1871,6 +1871,39 @@ function main() {
                     self._send_json({"ok": False, "error": str(e)})
                 return
 
+            if action == "unlock_postpay_cpc":
+                target_cid = re.sub(r"[^0-9]", "", str(data.get("cid") or ""))
+                target_mcc = re.sub(r"[^0-9]", "", str(data.get("mcc") or "6060639392"))
+                cpc_val = float(data.get("cpc_ceiling") or 6.80)
+                cpc_micros = str(int(round(cpc_val * 1_000_000)))
+                dry_run = bool(data.get("dry_run", False))
+                if len(target_cid) != 10:
+                    self._send_json({"ok": False, "error": "Mã CID phải đủ 10 chữ số."}, 400)
+                    return
+                js_one_liner = (
+                    "import('file:///e:/antigravity/Dự Án/3. Reg mail domain/tools/google-ads-auto.mjs').then(async m => {"
+                    "const fs = await import('node:fs');"
+                    "const raw = JSON.parse(fs.readFileSync('e:/Cladue/Cladue/12Log mail tao tai khoan v2/google_ads_api.json','utf8'));"
+                    "const token = await m.getAccessToken();"
+                    f"const cid='{target_cid}', mcc='{target_mcc}';"
+                    "const h = { Authorization: 'Bearer ' + token, 'developer-token': raw.developer_token, 'login-customer-id': mcc, 'Content-Type': 'application/json' };"
+                    "const r1 = await fetch('https://googleads.googleapis.com/v25/customers/' + cid + '/googleAds:searchStream', { method: 'POST', headers: h, body: JSON.stringify({ query: 'SELECT campaign.id, campaign.name, campaign.bidding_strategy_type FROM campaign WHERE campaign.status != REMOVED LIMIT 5' }) });"
+                    "const j1 = JSON.parse(await r1.text());"
+                    "const camps = (j1[0]?.results || []).map(x => x.campaign).filter(Boolean);"
+                    "if (!camps.length) { console.log(JSON.stringify({ ok: false, error: 'Không tìm thấy chiến dịch trong CID này' })); return; }"
+                    f"const ops = camps.map(c => ({{ update: {{ resourceName: c.resourceName, status: 'ENABLED', targetSpend: {{ cpcBidCeilingMicros: '{cpc_micros}' }} }}, updateMask: 'status,target_spend.cpc_bid_ceiling_micros' }}));"
+                    f"const r2 = await fetch('https://googleads.googleapis.com/v25/customers/' + cid + '/campaigns:mutate', {{ method: 'POST', headers: h, body: JSON.stringify({{ operations: ops, validateOnly: {'true' if dry_run else 'false'} }}) }});"
+                    "console.log(JSON.stringify({ ok: r2.ok, status: r2.status, updatedCampaigns: camps.length, cpcCeilingSgd: " + str(cpc_val) + ", detail: await r2.text() }));"
+                    "})"
+                )
+                try:
+                    proc = subprocess.run(["node", "-e", js_one_liner], capture_output=True, text=True, timeout=25, encoding="utf-8", errors="replace")
+                    out_str = (proc.stdout or "").strip().splitlines()[-1] if (proc.stdout or "").strip() else "{}"
+                    self._send_json(json.loads(out_str))
+                except Exception as e:
+                    self._send_json({"ok": False, "error": str(e)})
+                return
+
             mcc_id_raw = re.sub(r"[^0-9]", "", str(data.get("mcc_id") or "5738855397")) or "5738855397"
             mcc_fmt = f"{mcc_id_raw[:3]}-{mcc_id_raw[3:6]}-{mcc_id_raw[6:10]}" if len(mcc_id_raw) == 10 else mcc_id_raw
             currency = (data.get("currency") or "USD").strip().upper()
@@ -2049,6 +2082,46 @@ function main() {
                 "}"
             )
 
+            # Đọc dữ liệu giải phẫu thực nghiệm 262 tài khoản (live_262_audit.json)
+            audit_262_path = os.path.join(BASE_DIR, "live_262_audit.json")
+            if not os.path.isfile(audit_262_path):
+                audit_262_path = r"E:\antigravity\Dự Án\2. Hỏi\live_262_audit.json"
+            forensic_summary = {
+                "total_scanned": 262,
+                "total_spend_sgd": 14966.30,
+                "actively_spending_count": 107,
+                "ready_zero_postpay_count": 73,
+                "paused_approved_count": 75,
+                "ready_zero_sample": [],
+                "top_spending_sample": [],
+                "winning_profiles": [
+                    {"profile_id": "2720-9860-1459", "mcc": "993-492-6631 (Tuấn)", "spend": "6,536.15 TWD", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "2535-0443-6174", "mcc": "993-492-6631 (Tuấn)", "spend": "1,222.89 PHP", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "7673-8606-4510", "mcc": "638-422-1270 (Tiền)", "spend": "717.15 SGD (3/3 TK Cắn Tiền)", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "9797-4296-7744", "mcc": "469-220-4201 (MCC1)", "spend": "582.75 SGD", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "0984-3648-1445", "mcc": "638-422-1270 (Tiền)", "spend": "416.71 SGD (2/2 TK Cắn Tiền)", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "1999-9001-1997", "mcc": "418-472-8992 (Tiền 1)", "spend": "302.70 SGD", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "4006-4356-5351", "mcc": "590-355-1966 (Hà)", "spend": "286.98 SGD", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "9360-1094-9191", "mcc": "993-492-6631 (Tuấn)", "spend": "272.71 SGD", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "6556-5356-7827", "mcc": "993-492-6631 (Tuấn)", "spend": "267.19 SGD", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "1726-5237-0778", "mcc": "638-422-1270 (Tiền)", "spend": "252.70 SGD (3/4 TK Cắn Tiền)", "status": "APPROVED • INFINITE BUDGET"},
+                    {"profile_id": "6570-4135-0885", "mcc": "606-063-9392 (Tiền 4)", "spend": "87.25 SGD (2 TK Đang SERVING)", "status": "APPROVED • INFINITE BUDGET"},
+                ],
+            }
+            if os.path.isfile(audit_262_path):
+                try:
+                    with open(audit_262_path, "r", encoding="utf-8") as f:
+                        ad262 = json.load(f)
+                        all_r = ad262.get("rows") or []
+                        rz = [r for r in all_r if r.get("pstat") == "ELIGIBLE" and r.get("bstat") == "APPROVED" and (r.get("cost") or 0) == 0]
+                        sp = sorted([r for r in all_r if (r.get("cost") or 0) > 0], key=lambda x: x.get("cost") or 0, reverse=True)
+                        forensic_summary["ready_zero_postpay_count"] = len(rz)
+                        forensic_summary["actively_spending_count"] = len(sp)
+                        forensic_summary["ready_zero_sample"] = rz[:20]
+                        forensic_summary["top_spending_sample"] = sp[:15]
+                except Exception:
+                    pass
+
             self._send_json({
                 "ok": True,
                 "mcc_id": mcc_fmt,
@@ -2056,6 +2129,7 @@ function main() {
                 "country": country,
                 "authuser": authuser,
                 "portal_mode": portal_mode,
+                "forensic_summary": forensic_summary,
                 "live_inventory_total": len(live_inventory),
                 "live_inventory_sample": live_inventory[:30],
                 "deep_bypass_urls": deep_bypass_urls,

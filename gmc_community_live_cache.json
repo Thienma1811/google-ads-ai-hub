@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "ts": 1795954466.5258884,
-  "updated_at": "19:14:26 29/11/2026",
+  "ts": 1795975655.0045395,
+  "updated_at": "01:07:35 30/11/2026",
   "total": 22,
   "items": [
     {
@@ -9,7 +9,7 @@
       "source": "Tut Ngầm #A — Cứu Store Bị Treo Misrepresentation Do Địa Chỉ Virtual Office / Registered Agent Đại Trà",
       "title": "Xử lý khi địa chỉ LLC trên Footer bị trùng với hàng nghìn shop Dropshipping khác (Flagged Registered Agent Address)",
       "summary": "Khi dùng địa chỉ Registered Agent phổ biến (như 30 N Gould St Sheridan WY hoặc 1209 Orange St Wilmington DE), bot GMC đánh cờ 'Shared High-Risk Address'. Cách fix của các hội kín: Lấy 1 công ty California BizFile thật trong Company Doc Pro v4.6 có địa chỉ Suite/Street riêng biệt (ví dụ 13L ABC LLC hoặc Allied Pacific Corp), đồng bộ 100% lên Footer + Contact Us + GMC Business Info + Trang Return Warehouse.",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "url": "https://support.google.com/merchants/answer/6149970",
       "id": 1
     },
@@ -18,7 +18,7 @@
       "source": "Tut Ngầm #B — Xử Lý Trường Hợp GMC Đã Xanh (Approved) Nhưng Đẩy Thêm Sản Phẩm Mới Lập Tức Bị Quét Lại",
       "title": "Kỹ thuật 'Drip-Feed 15% Rule (Châm Nhỏ Giọt)' chống kích hoạt vòng quét Account Re-Review khi scale số lượng SKU",
       "summary": "Nếu tài khoản GMC mới duyệt xanh với 10 sản phẩm mồi mà Anh đổ ập 500 sản phẩm vào trong 1 phút, hệ thống coi là 'Catalog Hijack / Sudden Inventory Spike' và khóa ngay lập tức. Quy tắc vàng từ các nhóm kín: Mỗi 24h chỉ thêm tối đa 15–25 SKU mới qua Supplemental Feed, luôn giữ nguyên 10 SKU mồi đã xanh đầu tiên (không bao giờ xóa đột ngột).",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "url": "https://www.reddit.com/r/PPC/",
       "id": 2
     },
@@ -27,7 +27,7 @@
       "source": "Tut Ngầm #C — Xử Lý Trường Hợp Sản Phẩm Lên Xanh Active Nhưng Chiến Dịch Shopping 0 Impression Sau 24h",
       "title": "5 nguyên nhân khiến GMC xanh, Google Ads Eligible nhưng Shopping 0 hiển thị & Cách thông luồng trong 30 phút",
       "summary": "(1) Kiểm tra tab 'Products > Needs attention' xem sản phẩm có bị dính 'Limited status / Under price benchmark review' không; (2) Chuyển chiến dịch đầu tiên từ PMax (hay bị ngâm Learning 3–5 ngày) sang 'Standard Shopping — Manual CPC ($0.85–$1.45) — Priority = HIGH' tắt Search Partners; (3) Kiểm tra mục Shipping trong GMC đã phủ đúng quốc gia Target của chiến dịch Google Ads chưa.",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "url": "https://merchants.google.com/mc/overview",
       "id": 3
     },
@@ -36,7 +36,7 @@
       "source": "Tut Ngầm #D — Xử Lý Khi GMC Bật Cờ 'Verify Your Identity / Business Operations Verification' (Đòi Hóa Đơn Kho Hàng & Nhà Cung Cấp)",
       "title": "Bộ Hồ Sơ 4 Tài Liệu Gộp 1 File PDF Duy Nhất Để Vượt Xác Minh Hoạt Động Kinh Doanh (BOV) Trong GMC & Google Ads",
       "summary": "Khi GMC hoặc Google Ads yêu cầu chứng minh chuỗi cung ứng (Supply Chain / Inventory Proof): Gộp đúng 4 trang vào 1 file PDF: (Trang 1) Giấy ĐKKD Chính phủ gốc từ Company Doc Pro v4.6; (Trang 2) Hóa đơn mua tên miền (Namecheap/Cloudflare Invoice) đứng tên công ty đó; (Trang 3) Commercial Invoice / Packing List nhập hàng có đóng dấu Paid; (Trang 4) Ảnh chụp kiện hàng thực tế trên bàn có tờ giấy in tên Domain + Ngày tháng đặt cạnh kiện hàng.",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "url": "https://support.google.com/google-ads/answer/9702665",
       "id": 4
     },
@@ -61,28 +61,28 @@
     {
       "platform": "BlackHatWorld & Underground Forums",
       "source": "BlackHatWorld & Underground Forums",
-      "title": "Pharmacy Can’t Shed Oral GLP-1 Misrepresentation Class Lawsuit - Bloomberg Law News",
-      "summary": "Pharmacy Can’t Shed Oral GLP-1 Misrepresentation Class Lawsuit Bloomberg Law News",
-      "date": "Thu, 19 Nov 2026 08:00",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcjkzaVNNODVqTEhfVkZJYzRYbkxnanRmMjBRcEN6cC1vZGFLZXp1ZmtjM3NVS0RJcV92TTNLT3JsMHBuTkV0YzlTNDIySFZNVnF5N3VHeUpyNElpUHpDckZES0N6WFVjb2k4U1EyeUo4TnpJVjVpV0V4emNRYmh0YTNHdzQ2ZGhmelQ0UGQ1dDBhTEUyR2p5Tl9EeFJNX3JwTzJmRlpUdl9ieEpjZG5XOEZrbTBIR0V5cDc1cWIxMVVZUQ?oc=5",
+      "title": "QPS claims Breach of Contract and Negligent Misrepresentation in lawsuit over HVAC systems at several schools - Muddy River News",
+      "summary": "QPS claims Breach of Contract and Negligent Misrepresentation in lawsuit over HVAC systems at several schools Muddy River News",
+      "date": "Fri, 20 Nov 2026 00:38",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTU52clI3aEx0Z1VUdFZoT0ZNenVRblVOZ0Z1d2NNS2VaNlpRalBsR3dVck80RExiV0NGWHpvZjIxd3haTkljQzZ0eFBiQUk4YW11MjFTeUkyVjBXcW5PSVhDNGNsbWVIM2lXOE1Hbjg2QzRSTWk5TnZYd0NkaXNGQXZUdW9XNmVfQWRqRi1rMzhWNEpTNmI1b0NlX1ZEeGlGUV8yWnVZQVAwM08wa1ZYTmY5X1VwZ2Nad0ZQaEFIbUYtdU1SaGVGamN1NVFSb1RnZkpKdHJzMXBUN3NPbGtGakRBa2RBQ1UxaFlQa3dld05aYlRNLTM4?oc=5",
       "id": 7
     },
     {
       "platform": "BlackHatWorld & Underground Forums",
       "source": "BlackHatWorld & Underground Forums",
-      "title": "Bristol-Myers Can't Kick Firm Off Drug Misrepresentation Case - Law360",
-      "summary": "Bristol-Myers Can't Kick Firm Off Drug Misrepresentation Case Law360",
-      "date": "Fri, 20 Nov 2026 03:26",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSG41RjlsaTNLam5SUUlrSVRZdVo1d2Q2QjBDZ3ZxVUMzb2FsMkpDQkRGZm14b2dqeThscnZpeXY2cHh4cm9IUVJHMUtXaEdCYk5FaTJLNl9xTkoxb0R4bmtLcmVkZGc4dXdWdzlIRElDNUtNVGk1clRqSGVkV0JRRXJfaXJSS3Fkb0xtcm9xQ3g4Uzh6Wm90Mk9sUEVISVF3bGczNW5PSS1Ndi1oNm9nYdIBVkFVX3lxTE1yU2JTTzh1d19DVk1nSXNwYlUwNEYySFdhdnJfWlNCN1Z5YkMyNXl5MlZadUN2MWxvM2loWUc4QVVuY21RVnI0bGVNOWVTNGNrSkU4U09n?oc=5",
+      "title": "Pharmacy Can’t Shed Oral GLP-1 Misrepresentation Class Lawsuit - Bloomberg Law News",
+      "summary": "Pharmacy Can’t Shed Oral GLP-1 Misrepresentation Class Lawsuit Bloomberg Law News",
+      "date": "Thu, 19 Nov 2026 08:00",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcjkzaVNNODVqTEhfVkZJYzRYbkxnanRmMjBRcEN6cC1vZGFLZXp1ZmtjM3NVS0RJcV92TTNLT3JsMHBuTkV0YzlTNDIySFZNVnF5N3VHeUpyNElpUHpDckZES0N6WFVjb2k4U1EyeUo4TnpJVjVpV0V4emNRYmh0YTNHdzQ2ZGhmelQ0UGQ1dDBhTEUyR2p5Tl9EeFJNX3JwTzJmRlpUdl9ieEpjZG5XOEZrbTBIR0V5cDc1cWIxMVVZUQ?oc=5",
       "id": 8
     },
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
       "source": "X (Twitter) & E-com Arbitrage PPC",
-      "title": "Google Shopping Guide for Enterprise Ecommerce (2026) - Shopify",
-      "summary": "Google Shopping Guide for Enterprise Ecommerce (2026) Shopify",
-      "date": "Wed, 05 Aug 2026 23:17",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSERGNFRfdUQ2Um9mWVlSX21lNTJMWnhsem5LVzBfNncxeTFvVFpfWUxNYk5xSDRrQzVnT01wSmZMNkM3d1d4R0t5blowMndxdlc2T25UM3ZKMFVEU254RDVGc1BkMWk4V1FJb0hzVEZQQlpYZVhzSEEzdXFLeGtZbzY0YXg?oc=5",
+      "title": "What Is Google Merchant Center? Features + Tips (2026) - Shopify",
+      "summary": "What Is Google Merchant Center? Features + Tips (2026) Shopify",
+      "date": "Wed, 16 Sep 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90T1hiN1ZZRkJoeUZkMV9Bdmw4Z0hnUGsyaHpaaXUyTURHYm1vdlA2c2ZMTTJyLTV3SzdMcTNhdFFOU2Y4UnBaR3hoc2FORE9LSjRVTXpwZFFRMVhCX3JvTEhMQVJFaHgzZEpj?oc=5",
       "id": 9
     },
     {
@@ -97,55 +97,55 @@
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
       "source": "X (Twitter) & E-com Arbitrage PPC",
-      "title": "AI shopping starts with your product feed, not your product page - Search Engine Land",
-      "summary": "AI shopping starts with your product feed, not your product page Search Engine Land",
-      "date": "Fri, 31 Jul 2026 07:00",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwV3FUVXZpSHU2cXE4OHhTMFpNWE1PZENGM2RndXk2cmNQMTA0cWZkYVd3RFUzVmhiYTZOZTZTZ0tnVS1OTDRmc1ZqM2hnWjh2NjBZS1ppT0xSb25vQmJTanFrVGd0YW9uUzBoWkYxblM1X0E?oc=5",
+      "title": "The holidays come early: what a Google Shopping feed audit uncovers - The Independent",
+      "summary": "The holidays come early: what a Google Shopping feed audit uncovers The Independent",
+      "date": "Wed, 26 Aug 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOd0dpbDZyRG1Eam5FMkhDcVVHZ01TMkIwLTJmSWVSd3pwYUc4RnVwVm1hRExjSlRCNFZpS2JGakFOSnIyRWhDZkJMeFk3SmlBdkJtbGo3bHJ0QXVlS2gwMzdsYWRvbTZKcmphUk1VM3BsMm5DNFVJZ094ZFRFUVl0UFhKODRhR1EwbnZSQlIwaWZRYnZ6X01ISUdGMndwWUNDNkZYTURnaDdVMDhnUmxXZFhfaHgxUDRnUFl4S2ZLOE8zSE0?oc=5",
       "id": 11
     },
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
       "source": "X (Twitter) & E-com Arbitrage PPC",
-      "title": "The holidays come early: what a Google Shopping feed audit uncovers - The Independent",
-      "summary": "The holidays come early: what a Google Shopping feed audit uncovers The Independent",
-      "date": "Wed, 26 Aug 2026 07:00",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOd0dpbDZyRG1Eam5FMkhDcVVHZ01TMkIwLTJmSWVSd3pwYUc4RnVwVm1hRExjSlRCNFZpS2JGakFOSnIyRWhDZkJMeFk3SmlBdkJtbGo3bHJ0QXVlS2gwMzdsYWRvbTZKcmphUk1VM3BsMm5DNFVJZ094ZFRFUVl0UFhKODRhR1EwbnZSQlIwaWZRYnZ6X01ISUdGMndwWUNDNkZYTURnaDdVMDhnUmxXZFhfaHgxUDRnUFl4S2ZLOE8zSE0?oc=5",
+      "title": "AI shopping starts with your product feed, not your product page - Search Engine Land",
+      "summary": "AI shopping starts with your product feed, not your product page Search Engine Land",
+      "date": "Fri, 31 Jul 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwV3FUVXZpSHU2cXE4OHhTMFpNWE1PZENGM2RndXk2cmNQMTA0cWZkYVd3RFUzVmhiYTZOZTZTZ0tnVS1OTDRmc1ZqM2hnWjh2NjBZS1ppT0xSb25vQmJTanFrVGd0YW9uUzBoWkYxblM1X0E?oc=5",
       "id": 12
     },
     {
       "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
       "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Mọi thứ bạn cần biết về Google Shopping cho năm 2025 - Advertising Vietnam",
-      "summary": "Mọi thứ bạn cần biết về Google Shopping cho năm 2025 Advertising Vietnam",
-      "date": "Fri, 13 Dec 2024 08:00",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdEpVQlhGT2t4anI2M1VwbUZLaHZiRE9qRmJhMTliUEE3bnN3QUhCRG1EazRYQ0tWamZpSVc4ZzdFaThNYVlQR1JVdGwtNGRvYk1EWHl6WkNXbUFpaExnLVRHUWpTMzhsUG9uMmJzVVRRRXROYUQ1bmJ0VVlZb3BYWDBKd2lJSm5uVDg5eFNOQWNzUnp5WmtKNDI1Z01ySTA?oc=5",
+      "title": "Tải ngay Google Ads Megasales Playbook 2026 - Google Business Profile",
+      "summary": "Tải ngay Google Ads Megasales Playbook 2026 Google Business Profile",
+      "date": "Sun, 18 Oct 2026 13:27",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbEJtbDg1UFQ1ekZjbEk5andyU2tJQ0ZrZTNseEU3OEFERVNYLUw2Um10Y3dyTTdoS1BfWXluT1k4OHh1eEszNThpa0czS3VnRGdqUFZ3RTVOel9sWHp2MmVfd2w0dHJyWVJDYXhsTVVvWkQ4aVpYQ3pCVnMwQld5aVpKZzZRVE5TV3pCT0VEY3NEemtrSlE?oc=5",
       "id": 13
     },
     {
       "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
       "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Accelerate with Google VN - Khám phá các thông báo mới nhất về sản phẩm của Google Ads - Google Business Profile",
-      "summary": "Accelerate with Google VN - Khám phá các thông báo mới nhất về sản phẩm của Google Ads Google Business Profile",
-      "date": "Thu, 06 Nov 2025 04:00",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84NUw0XzRVTWh4cVdNdi1lSDc2NDdDSmc0V0FjYldyUG1aR0ZKU1R2ZlNYVnF3em8xV19vMEc3NFM3Qmd4TVd2OTdTWmVqUlpIQ0ZGU1dDdXE3RS1YZ0RjekpQUG1WeWRCa0l3Vw?oc=5",
+      "title": "Nano Banana Pro hiện đã có trên Google Ads! - Google Business Profile",
+      "summary": "Nano Banana Pro hiện đã có trên Google Ads! Google Business Profile",
+      "date": "Tue, 14 Apr 2026 23:53",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUmo1UzQyZnN1OGpNRjJnY3FsSWllVDZLdkJycVJwUDBVQkRJcXRPZlI5WDlLZ0w3Wm5MVEZSNnZkaVJrQ2llN3FYcHFrMjJjUVliYkgzTU1hdHlDZjA3SHAtNU9fWEVBMUtKVTNWeWY0SkV2TmJ6V2tORnZyb2U0THkxQ2xmRDZhenVtc1gtZFpnTmZScHc?oc=5",
       "id": 14
     },
     {
       "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
       "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Google Shopping miễn phí danh sách hiển thị sản phẩm - Brands Vietnam",
-      "summary": "Google Shopping miễn phí danh sách hiển thị sản phẩm Brands Vietnam",
-      "date": "Wed, 29 Apr 2020 07:00",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOM2VBY2EtQ1Y0eUhENTRieGxETzJRUFFnWXEtUVlyOXV3cXY1WERGSjNyaUEtVGxCM1lGNktJQ3MzeDNqeHNhZzBMa241eHRWWjlhQjBxMHhyRFdiQkUtU2NMV3ZIV05jWU5aSGNTUHFpMXNrdUJtNUY2TXUwYmRKR3hBZ190ZDRKYVI1NFZuMzZXcWFuV0F2Wno1QlBtZm5KQk9pNk1R?oc=5",
+      "title": "Google Ads Masterclass: Tăng Trưởng Thương Hiệu - Tăng Tốc Đón Hè - Google Business Profile",
+      "summary": "Google Ads Masterclass: Tăng Trưởng Thương Hiệu - Tăng Tốc Đón Hè Google Business Profile",
+      "date": "Sun, 12 Apr 2026 07:22",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRVFobVhOU21EWXZWYWQ4WWxUV01fMnhWTjhaN1JhbElJdnYxZWhwc3VuUVpOcVVaR1VJNjZtcDdYcXJxRldWQmpTYjFvNGpVODhJVW9iZ1NnZ1BESHB1c3Q2WHV4VHdYUU1DaHczcW5Lc29fVTdFVDFSYk1kUktLMXhyMDl4cWJpN3MxRHhLdkROcmhXZUlrMVB2SkdlTTh1WlA4WTJoTnNPSjRlMlVSRFJOZmdOdUd5cF9R?oc=5",
       "id": 15
     },
     {
       "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
       "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Google ra mắt tính năng thử giày ảo bằng AI trên Google Shopping - Phong Vũ",
-      "summary": "Google ra mắt tính năng thử giày ảo bằng AI trên Google Shopping Phong Vũ",
-      "date": "Fri, 10 Oct 2025 07:00",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE83OXotVmhnSGZ4Rm1RWWt5Smd6UUlLbTd4RUNWYkpLd2tvckM4QWhNRTJ2UWFuWldaaWJ4VFJsSHBZV2hCdnpFTzA1cnZRNU1LQjdYZ3BPOFdtandJamljR0N1bVVYV0R6WkxJYVAzajNLMFE0LWRHbWFyTUI?oc=5",
+      "title": "Hướng dẫn của Google Ads: Bộ tính năng Tối đa hoá AI cho chiến dịch Tìm kiếm - Google Business Profile",
+      "summary": "Hướng dẫn của Google Ads: Bộ tính năng Tối đa hoá AI cho chiến dịch Tìm kiếm Google Business Profile",
+      "date": "Thu, 29 Jan 2026 09:35",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMkk5anlHVDJXbWhMdmlpWUp4V3JrZ2F2NFoydExWdXJlM1lFU0ZIT3B2eGNVYm5vZzBJQUljc2NqWmgxVWFXS0g5MVZRcnhUUGp1cTRKV19zQXpyR3EyRTBjazJsMHBoa0Exd2xlZGktTl9fRkZwclh1dGo2VXdRNjFOdUpSREd2dmpzZ3g1YmZiT3c?oc=5",
       "id": 16
     },
     {
@@ -153,7 +153,7 @@
       "source": "Telegram @cparip (CPA.RIP)",
       "title": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки....",
       "summary": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки. BIN под ваш сервис подберет @LuckyCards_Supp . А еще мы пишем в блогах CPA.RIP и разбираем платежные вопросы: почему карта не привязывается к кабинету, как выбрать карту для рекламы и как не переплатить за зарубежные сервисы. Для подписчиков CPARIP: по промокоду CPAR 50 карт бесплатно и 3% за пополнение навсегда. #партнёрский_пост",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "url": "https://t.me/cparip/4133",
       "id": 17
     },
@@ -162,7 +162,7 @@
       "source": "Telegram @cparip (CPA.RIP)",
       "title": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.ri...",
       "summary": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.rip/facebook/ads-warning-scale/ 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "url": "https://t.me/cparip/4134",
       "id": 18
     },
@@ -187,19 +187,19 @@
     {
       "platform": "Telegram Arbitrage Kín",
       "source": "Telegram @thepartnerkin",
-      "title": "🌴 GTA VI — огромный пласт трафика и денег на ближайшие 10 лет GTA V вышел в 2013 году, и в него до сих пор еще игра...",
-      "summary": "🌴 GTA VI — огромный пласт трафика и денег на ближайшие 10 лет GTA V вышел в 2013 году, и в него до сих пор еще играют. Хотя автор не прошел даже сюжетку, времени не было. Спустя несколько лет начали появляться RP (Roleplay) сервера. Как я понимаю, это хакнутые исходники игры, поднятые частными разрабами, с накинутыми на них модами: \"Криминальная Россия\" / \"Звездные войны\" / Гонки на тачках и прочие тематические сервера. Google говорит, что такие сервера делаются через эту софтину . Даже в такие убогие пиратки кто-то донатит, слышал, что америко",
-      "date": "2026-11-29",
-      "url": "https://t.me/thepartnerkin/9117",
+      "title": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что при...",
+      "summary": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что привлекает игроков и что они сами про это говорят. В статье — данные по реальным игрокам chicken-игр и их живые отзывы: кто играет, почему уходит и что показывать в креативе. Читать: https://partnerkin.com/tribuna/blog-clickkingsapps/kurica-klassnaya-no-yeto-ne-mo 🟪 LuckyCards — надежные виртуальные карты для рекламы . Промо \"PARTNERKIN\" на 50 бесплатных карт Все каналы Партнеркина | #блоги",
+      "date": "2026-11-30",
+      "url": "https://t.me/thepartnerkin/9118",
       "id": 21
     },
     {
       "platform": "Telegram Arbitrage Kín",
       "source": "Telegram @thepartnerkin",
-      "title": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что при...",
-      "summary": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что привлекает игроков и что они сами про это говорят. В статье — данные по реальным игрокам chicken-игр и их живые отзывы: кто играет, почему уходит и что показывать в креативе. Читать: https://partnerkin.com/tribuna/blog-clickkingsapps/kurica-klassnaya-no-yeto-ne-mo 🟪 LuckyCards — надежные виртуальные карты для рекламы . Промо \"PARTNERKIN\" на 50 бесплатных карт Все каналы Партнеркина | #блоги",
-      "date": "2026-11-29",
-      "url": "https://t.me/thepartnerkin/9118",
+      "title": "✍️ Аффа лишили контракта из-за «слишком молодого» AI-актера А вот и такое теперь бывает. Limay Media запустил в Tik...",
+      "summary": "✍️ Аффа лишили контракта из-за «слишком молодого» AI-актера А вот и такое теперь бывает. Limay Media запустил в TikTok рекламу бука Midnite, в которой сгенерированный парень предлагал поставить £10 и получить £30 фрибетами. Буквально после пары часов открута крео флаганула система AI-мониторинга британского рекламного регулятора ASA. Причина — одна ИИ-шка посмотрела визуал и решила, что фейковому актеру от другой ИИ-шки якобы нет 25 лет, а значит нарушены местные правила рекламы гемблы. У персонажа якобы слишком: - Молодые черты лица. - Гладкая",
+      "date": "2026-11-30",
+      "url": "https://t.me/thepartnerkin/9119",
       "id": 22
     }
   ]

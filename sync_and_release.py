@@ -123,6 +123,7 @@ def sync_runtime_directories():
         "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html",
         "DASHBOARD_COPY_1_CLICK.html",
         "GoogleAds_AlwaysOn_Watchdog.vbs",
+        "live_262_audit.json",
     ):
         src = os.path.join(REPO_DIR, fn)
         if os.path.isfile(src):
