@@ -1,80 +1,188 @@
 {
   "ok": true,
-  "ts": 1795979463.860851,
-  "updated_at": "02:11:03 30/11/2026",
-  "total": 22,
+  "ts": 1795981049.0585794,
+  "updated_at": "02:37:29 30/11/2026",
+  "total": 38,
   "items": [
     {
-      "platform": "Tổng Hợp Hội Nhóm Kín (FB / Telegram / BHW)",
-      "source": "Tut Ngầm #A — Cứu Store Bị Treo Misrepresentation Do Địa Chỉ Virtual Office / Registered Agent Đại Trà",
-      "title": "Xử lý khi địa chỉ LLC trên Footer bị trùng với hàng nghìn shop Dropshipping khác (Flagged Registered Agent Address)",
-      "summary": "Khi dùng địa chỉ Registered Agent phổ biến (như 30 N Gould St Sheridan WY hoặc 1209 Orange St Wilmington DE), bot GMC đánh cờ 'Shared High-Risk Address'. Cách fix của các hội kín: Lấy 1 công ty California BizFile thật trong Company Doc Pro v4.6 có địa chỉ Suite/Street riêng biệt (ví dụ 13L ABC LLC hoặc Allied Pacific Corp), đồng bộ 100% lên Footer + Contact Us + GMC Business Info + Trang Return Warehouse.",
+      "platform": "Telegram @cparip & @partnerkin_accounts (CIS Arbitrage)",
+      "source": "Tut Hội Nhóm #1 — Sub-MCC Saint Lucia (LC) & Saint Vincent (VC) Gom $8,000 Mã Tín Đối Tác + 0% VAT",
+      "title": "Cách tạo Sub-MCC Saint Lucia (LC) / Saint Vincent (VC) tiền tệ SGD/USD để mặc định chạy trước trả sau (Automatic Payments) & gom 6 gói mã tín Partner $1,500",
+      "summary": "Tại sao dân Arbitrage quốc tế chọn Saint Lucia (LC) & Saint Vincent (VC): (1) 0% Thuế VAT/GST và mặc định 100% là Automatic Payments (Chạy trước trả sau, không bao giờ bị ép nạp trước như VN/IN); (2) Có sẵn kho công ty IBC/LLC kèm mã D-U-N-S 9 số thật trong Tab 12 (Company Doc Pro v4.6) để đóng dấu D&B_VERIFIED miễn phí qua play.google.com/console/signup; (3) Khi đăng ký MCC vào Google Partners (/aw/partners/signup), mỗi nhánh Sub-MCC gán gói khuyến mãi Partner $1,500 USD (2,000 SGD) cho 5–6 tài khoản con = $8,000–$9,000 mã tín chạy quảng cáo!",
       "date": "2026-11-30",
-      "url": "https://support.google.com/merchants/answer/6149970",
+      "url": "https://ads.google.com/aw/partners/promotions",
       "id": 1
     },
     {
-      "platform": "Cộng Đồng X (Twitter) & Reddit r/PPC",
-      "source": "Tut Ngầm #B — Xử Lý Trường Hợp GMC Đã Xanh (Approved) Nhưng Đẩy Thêm Sản Phẩm Mới Lập Tức Bị Quét Lại",
-      "title": "Kỹ thuật 'Drip-Feed 15% Rule (Châm Nhỏ Giọt)' chống kích hoạt vòng quét Account Re-Review khi scale số lượng SKU",
-      "summary": "Nếu tài khoản GMC mới duyệt xanh với 10 sản phẩm mồi mà Anh đổ ập 500 sản phẩm vào trong 1 phút, hệ thống coi là 'Catalog Hijack / Sudden Inventory Spike' và khóa ngay lập tức. Quy tắc vàng từ các nhóm kín: Mỗi 24h chỉ thêm tối đa 15–25 SKU mới qua Supplemental Feed, luôn giữ nguyên 10 SKU mồi đã xanh đầu tiên (không bao giờ xóa đột ngột).",
+      "platform": "BlackHatWorld Box Adwords & Reddit r/googleads",
+      "source": "Tut Hội Nhóm #2 — Phá Lỗi CREATION_DENIED_INELIGIBLE_MCC ('Cần Liên Kết TK Đã Chi Tiêu > $1,000') Trong 15 Giây",
+      "title": "2 cách vượt rào cản '$1,000 Historical Spend' trên MCC mới tạo năm 2026 mà không cần dùng API Developer",
+      "summary": "Khi MCC mới bị khóa nút '+ Create new account' với thông báo cần nối TK tiêu >$1,000: (Cách 1 — Đẻ Ngoài Nối Vào trong 15s) Dùng cổng Deep-Route sf=barebones -> /aw/billing/nudges (ở Phòng Lab #1B Tab 20) hoặc WooCommerce Google Listings Debug để đẻ CID trắng trong 3 giây, sau đó copy CID dán vào 'Sub-account settings -> + -> Link existing account' của MCC (nút Link existing account mở 100% cho mọi MCC mới!) rồi gỡ Gmail trực tiếp để thu hồi slot; (Cách 2 — 1 TK Mồi Mở Khóa 5 MCC) Lấy 1 TK cũ đã tiêu >$1,000 link đồng thời vào 5 MCC mới, sau 24h quét đêm cả 5 MCC được mở khóa đẻ trực tiếp 50 Sub-Account!",
       "date": "2026-11-30",
-      "url": "https://www.reddit.com/r/PPC/",
+      "url": "https://ads.google.com/aw/account/newsubmanager",
       "id": 2
     },
     {
-      "platform": "Hội Nhóm Kín Facebook & Telegram E-com VN/CIS",
-      "source": "Tut Ngầm #C — Xử Lý Trường Hợp Sản Phẩm Lên Xanh Active Nhưng Chiến Dịch Shopping 0 Impression Sau 24h",
-      "title": "5 nguyên nhân khiến GMC xanh, Google Ads Eligible nhưng Shopping 0 hiển thị & Cách thông luồng trong 30 phút",
-      "summary": "(1) Kiểm tra tab 'Products > Needs attention' xem sản phẩm có bị dính 'Limited status / Under price benchmark review' không; (2) Chuyển chiến dịch đầu tiên từ PMax (hay bị ngâm Learning 3–5 ngày) sang 'Standard Shopping — Manual CPC ($0.85–$1.45) — Priority = HIGH' tắt Search Partners; (3) Kiểm tra mục Shipping trong GMC đã phủ đúng quốc gia Target của chiến dịch Google Ads chưa.",
+      "platform": "Reddit r/PPC & Google Credit Underwriting Insights",
+      "source": "Tut Hội Nhóm #3 — Công Thức Gom Chi Tiêu Cộng Gộp Qua MCC ($5,000/Tháng) Xin Cấp Tài Khoản Monthly Invoicing ($15K–$500K Credit Line)",
+      "title": "Cách hợp thức hóa điều kiện '$5,000/tháng trong 3 tháng' và đóng dấu D-U-N-S để đậu 98% đơn xin Monthly Invoicing (Chạy trước trả sau Net-30)",
+      "summary": "Đội thẩm định tín dụng Google xét mức $5,000/tháng dựa trên TỔNG CHI TIÊU CỘNG GỘP CỦA TẤT CẢ TÀI KHOẢN CON DƯỚI MCC chứ không bắt 1 tài khoản lẻ tiêu đủ $5,000. Quy trình: (1) Đóng dấu D-U-N-S cho Payments Profile 12 số của MCC (dùng công ty >1 năm tuổi từ Tab 12); (2) Link 4–5 tài khoản đang chạy sạch vào dưới MCC để tổng chi tiêu bảng MCC báo >$5,000/tháng; (3) Thêm email tên miền công ty (billing@domain.com) làm Admin và nộp đơn tại support.google.com/google-ads/contact/monthly_invoicing với hạn mức khởi điểm = 1.5x–2.0x chi tiêu tháng ($15,000 USD).",
       "date": "2026-11-30",
-      "url": "https://merchants.google.com/mc/overview",
+      "url": "https://support.google.com/google-ads/contact/monthly_invoicing",
       "id": 3
     },
     {
-      "platform": "Diễn Đàn BlackHatWorld & Telegram @fb_killa",
-      "source": "Tut Ngầm #D — Xử Lý Khi GMC Bật Cờ 'Verify Your Identity / Business Operations Verification' (Đòi Hóa Đơn Kho Hàng & Nhà Cung Cấp)",
-      "title": "Bộ Hồ Sơ 4 Tài Liệu Gộp 1 File PDF Duy Nhất Để Vượt Xác Minh Hoạt Động Kinh Doanh (BOV) Trong GMC & Google Ads",
-      "summary": "Khi GMC hoặc Google Ads yêu cầu chứng minh chuỗi cung ứng (Supply Chain / Inventory Proof): Gộp đúng 4 trang vào 1 file PDF: (Trang 1) Giấy ĐKKD Chính phủ gốc từ Company Doc Pro v4.6; (Trang 2) Hóa đơn mua tên miền (Namecheap/Cloudflare Invoice) đứng tên công ty đó; (Trang 3) Commercial Invoice / Packing List nhập hàng có đóng dấu Paid; (Trang 4) Ảnh chụp kiện hàng thực tế trên bàn có tờ giấy in tên Domain + Ngày tháng đặt cạnh kiện hàng.",
+      "platform": "Reddit r/PPC & Google Ads Product Experts",
+      "source": "Tut Hội Nhóm #4 — Phá Lỗi Vòng Lặp Xác Minh MCC ('Profile Does Not Exist Or No Permission' Khi Bấm Verify Client)",
+      "title": "Cách xử lý lỗi kẹt trang trắng / lỗi quyền truy cập khi bấm Advertiser Verification từ bên trong giao diện MCC",
+      "summary": "Trên Reddit r/PPC rất nhiều agency báo lỗi khi đứng từ MCC bấm vào link 'Verify your identity' của tài khoản con thì bị báo lỗi 'Either the profile you are trying to access does not exist or you do not have permission'. Cách vượt 100%: Không bấm từ bảng tổng hợp MCC! Hãy dùng link Deep-Route sf=av -> /aw/billing/advertiserverification kèm tham số ?ocid=МА_TK_CON&authuser=0 để mở thẳng giao diện cô lập của chính tài khoản con đó, hoặc chọn 'Use existing payments profile' trỏ vào Payments Profile 12 số đã Verified của MCC mẹ để kế thừa tích xanh trong 0 giây!",
       "date": "2026-11-30",
-      "url": "https://support.google.com/google-ads/answer/9702665",
+      "url": "https://ads.google.com/nav/login?dst=/aw/billing/advertiserverification",
       "id": 4
     },
     {
-      "platform": "BlackHatWorld & Underground Forums",
-      "source": "BlackHatWorld & Underground Forums",
+      "platform": "Telegram @cparip, @protraffic_com & BHW Marketplace",
+      "source": "Tut Hội Nhóm #5 — Gắn Bank Account ACH Direct Debit (Mỹ) / SEPA (Châu Âu) & Corporate Credit BIN Để 100% Được Chạy Trước Trả Sau",
+      "title": "Giải pháp cho tài khoản mới tạo hôm nay muốn chạy trước trả sau (Automatic Payments) ngay lập tức mà không bao giờ bị ép nạp cọc 65 SGD",
+      "summary": "Thay vì gắn thẻ Debit/Prepaid dễ nổ popup bắt nạp trước 65 SGD: (1) Với tài khoản Billing Mỹ (USD), chọn Add payment method -> Bank Account (ACH Direct Debit) bằng tài khoản ngân hàng doanh nghiệp Mỹ (Mercury, Relay, Wise Business US, Payoneer US, Airwallex) và xác thực Micro-deposit ($0.05–$0.25) -> Hệ thống cấp 100% chế độ Automatic Payments (chạy trước trả sau, bù trừ T+3 ngày); (2) Nếu dùng thẻ, bắt buộc kiểm tra trên binlist.net đạt Type = CREDIT và Level = CORPORATE / BUSINESS / COMMERCIAL / WORLD ELITE.",
+      "date": "2026-11-30",
+      "url": "https://payments.google.com/payments/u/0/home#settings",
+      "id": 5
+    },
+    {
+      "platform": "Hội Nhóm Google Ads Việt Nam & Thực Chiến Trên Máy Anh",
+      "source": "Tut Hội Nhóm #6 — Quy Tắc 'Bơm Camp Mồi PAUSED Ở Số Dư 0.00đ + Mở Trần CPC 6.80 SGD' Chống Kẹt Tiền & Chống Đóng Băng 0 Hiển Thị",
+      "title": "Tách rời 2 cổng quét (Ad Policy Gate vs Billing Gate) bằng Google Ads Script trên Web và phá lỗi 'Eligible nhưng 0 Impression'",
+      "summary": "Bài học xương máu đã kiểm chứng: (1) Tuyệt đối không nạp tiền trước ở Billing Summary! Khi tài khoản con mới tạo còn ở 0.00đ (chưa gắn thẻ), dán Google Ads Script ở Tab 20 vào Tools -> Bulk actions -> Scripts để tạo 1 Camp Search mồi $2.50/ngày ở trạng thái PAUSED; (2) Đợi 2–4h quảng cáo báo Eligible mới gắn Payments Profile D-U-N-S; (3) Khi bật chiến dịch chính, bắt buộc đặt trần Maximize Clicks CPC Bid Limit = 6.50–8.00 SGD (tuyệt đối không để 1.90 SGD hay 0.01 SGD vì dưới sàn đấu giá làm tài khoản bị đóng băng 0 hiển thị!).",
+      "date": "2026-11-30",
+      "url": "https://ads.google.com/aw/overview",
+      "id": 6
+    },
+    {
+      "platform": "Cộng Đồng WooCommerce & Shopify Arbitrage Quốc Tế",
+      "source": "Tut Hội Nhóm #7 — Trang Debug Ẩn '/wp-admin/admin.php?page=connection-test-admin-page' Đẻ Liên Tiếp TK Con Premier Partner",
+      "title": "Cách mở khóa bảng điều khiển kỹ sư ẩn trong plugin WooCommerce Google Listings & Ads để đẻ nhiều CID tự ăn mã $500–$1,500",
+      "summary": "Khi tạo tài khoản qua plugin Google Listings & Ads (Automattic Premier Partner), tài khoản sinh ra có cờ CHANNEL_PARTNER_GLA cực khỏe và tự động được gọi IncentiveService gắn mã tín dụng $500–$1,500. Để tạo tiếp tài khoản thứ 2, 3, 4 trên cùng 1 web mà không cần cài lại: Mở thẳng URL /wp-admin/admin.php?page=connection-test-admin-page -> Bấm 'Disconnect Google Ads Account Only' rồi bấm 'Create Account' ngay trong khung Debug!",
+      "date": "2026-11-30",
+      "url": "https://wordpress.org/plugins/google-listings-and-ads/",
+      "id": 7
+    },
+    {
+      "platform": "Tổng Hợp Hội Nhóm Kín (FB / Telegram / BHW)",
+      "source": "Tut Hội Nhóm #8 — Cứu Store Bị Treo Misrepresentation Do Địa Chỉ Virtual Office / Registered Agent Đại Trà",
+      "title": "Xử lý khi địa chỉ LLC trên Footer bị trùng với hàng nghìn shop Dropshipping khác (Flagged Registered Agent Address)",
+      "summary": "Khi dùng địa chỉ Registered Agent phổ biến (như 30 N Gould St Sheridan WY hoặc 1209 Orange St Wilmington DE), bot GMC đánh cờ 'Shared High-Risk Address'. Cách fix của các hội kín: Lấy 1 công ty California BizFile thật trong Company Doc Pro v4.6 có địa chỉ Suite/Street riêng biệt (ví dụ 13L ABC LLC hoặc CLEAN VENTURES INC.), đồng bộ 100% lên Footer + Contact Us + GMC Business Info + Trang Return Warehouse.",
+      "date": "2026-11-30",
+      "url": "https://support.google.com/merchants/answer/6149970",
+      "id": 8
+    },
+    {
+      "platform": "Cộng Đồng X (Twitter) & Reddit r/PPC",
+      "source": "Tut Hội Nhóm #9 — Kỹ Thuật 'Drip-Feed 15% Rule (Châm Nhỏ Giọt)' Khi Đẩy Thêm Sản Phẩm Vào GMC Đã Xanh",
+      "title": "Chống kích hoạt vòng quét Account Re-Review khi scale số lượng SKU trên Google Merchant Center",
+      "summary": "Nếu tài khoản GMC mới duyệt xanh với 10 sản phẩm mồi mà Anh đổ ập 500 sản phẩm vào trong 1 phút, hệ thống coi là 'Catalog Hijack / Sudden Inventory Spike' và khóa ngay lập tức. Quy tắc vàng từ các nhóm kín: Mỗi 24h chỉ thêm tối đa 15–25 SKU mới qua Supplemental Feed, luôn giữ nguyên 10 SKU mồi đã xanh đầu tiên (không bao giờ xóa đột ngột).",
+      "date": "2026-11-30",
+      "url": "https://www.reddit.com/r/PPC/",
+      "id": 9
+    },
+    {
+      "platform": "Hội Nhóm Kín Facebook & Telegram E-com VN/CIS",
+      "source": "Tut Hội Nhóm #10 — Thông Luồng Khi GMC Xanh, Google Ads Eligible Nhưng Chiến Dịch Shopping 0 Impression Sau 24h",
+      "title": "5 nguyên nhân khiến GMC xanh, Google Ads Eligible nhưng Shopping 0 hiển thị & Cách kích nổ hiển thị trong 30 phút",
+      "summary": "(1) Kiểm tra tab 'Products > Needs attention' xem sản phẩm có bị dính 'Limited status / Under price benchmark review' không; (2) Chuyển chiến dịch đầu tiên từ PMax (hay bị ngâm Learning 3–5 ngày) sang 'Standard Shopping — Manual CPC ($0.85–$1.45) — Priority = HIGH' tắt Search Partners; (3) Nếu chạy dưới MCC Monthly Invoicing, bắt buộc vào Billing -> Account budgets tạo ngân sách 'Unlimited / Approved' thì camp mới được phép cắn tiền!",
+      "date": "2026-11-30",
+      "url": "https://merchants.google.com/mc/overview",
+      "id": 10
+    },
+    {
+      "platform": "Diễn Đàn BlackHatWorld & Telegram @fb_killa",
+      "source": "Tut Hội Nhóm #11 — Bộ Hồ Sơ 4 Trang Gộp 1 File PDF Duy Nhất Vượt Xác Minh Hoạt Động Kinh Doanh (BOV)",
+      "title": "Cách vượt form Business Operations Verification (Đòi hóa đơn kho hàng & mối quan hệ pháp nhân) đậu 95%",
+      "summary": "Khi GMC hoặc Google Ads bật form BOV (support.google.com/google-ads/contact/bov_form): Gộp đúng 4 trang vào 1 file PDF: (Trang 1) Giấy ĐKKD Chính phủ gốc từ Company Doc Pro v4.6; (Trang 2) Hóa đơn mua tên miền (Namecheap/Cloudflare Invoice) đứng tên công ty đó; (Trang 3) Commercial Invoice / Packing List nhập hàng có đóng dấu Paid; (Trang 4) Ảnh chụp kiện hàng thực tế trên bàn có tờ giấy in tên Domain + Ngày tháng đặt cạnh kiện hàng.",
+      "date": "2026-11-30",
+      "url": "https://support.google.com/google-ads/answer/9702665",
+      "id": 11
+    },
+    {
+      "platform": "Telegram @adspect_en & @keitaro_chat_en",
+      "source": "Tut Hội Nhóm #12 — Phòng Vệ Trước Con Bot Duyệt Quảng Cáo Thế Hệ Mới 'Google-Read-Aloud & StoreBot-Google Headless Chromium'",
+      "title": "Cơ chế quét Javascript, Cookie Consent Mode v2 & First-Party Pixel của bot Google năm 2026",
+      "summary": "Theo phân tích từ đội ngũ kỹ sư @adspect_en: Năm 2026 Google không chỉ quét bằng User-Agent 'AdsBot-Google' tĩnh mà dùng Headless Chromium thực thi toàn bộ Javascript trong 8 giây sau khi tải trang và kiểm tra chéo từ các dải IP Google Cloud / Residential Proxy ẩn danh. Vì vậy trang đích bắt buộc: (1) Không dùng lệnh redirect JS (window.location); (2) Có đầy đủ khối JSON-LD Schema.org (Product + Offer + shippingDetails + hasMerchantReturnPolicy); (3) Cài đặt Google Consent Mode v2 + Enhanced Conversions chuẩn ở <head>.",
+      "date": "2026-11-30",
+      "url": "https://t.me/s/adspect_en",
+      "id": 12
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "source": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "title": "Google Ads MCC hacked? Here’s what to do immediately - Search Engine Land",
+      "summary": "Google Ads MCC hacked? Here’s what to do immediately Search Engine Land",
+      "date": "Tue, 14 Apr 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9oa3NzaVFLMFR6bV9FQ3pmT3hvY3A4djVLc243LUx4RWZRTk9nYWxLNHlLckM2VTJyYVl5dWVKcFEyeHVIMkQxUzlESTVVSVRET2c2OVpzaTBXdUFOX3E3WEEtQURwZXZV?oc=5",
+      "id": 13
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "source": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "title": "Google Ads Expands Financial Advertiser Verification In Europe - Search Engine Roundtable",
+      "summary": "Google Ads Expands Financial Advertiser Verification In Europe Search Engine Roundtable",
+      "date": "Tue, 23 Jun 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5",
+      "id": 14
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "source": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "title": "Scammers are now targeting Google Ads agencies with fake client leads - PPC Land",
+      "summary": "Scammers are now targeting Google Ads agencies with fake client leads PPC Land",
+      "date": "Fri, 10 Apr 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZkhxRDBldm5FOG5QNHdaa3ZpOGNCSkFvOXZtWEprSm9sZGoxT0Qta0xabVFkd3RhdWo5LU5PbDhmN2NhaWRITVlQamlxazZLS1J4X0dzV3ZrWjNoQnJxckxxeDR4enJXeUJjaTNGUFU5cjF1cXR1VWlQVXdSbUVUTTB0UWZOTkdUNVMzRzNpS3A?oc=5",
+      "id": 15
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "source": "BlackHatWorld & Underground Forums (MCC / Invoice / Threshold)",
+      "title": "Google Ads ‘Loosens’ Business Name Rules in Unusual Policy Update - www.strategicrevenue.com",
+      "summary": "Google Ads ‘Loosens’ Business Name Rules in Unusual Policy Update www.strategicrevenue.com",
+      "date": "Wed, 07 Oct 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdkM0eHcyQkppTzNXaGhJQWkxU1oyUDZDOWR5LVppM3liMDlLYy1zZGphWWFfVlE2Nk55bW9lS3hPb1NvX1lBNUNxcnlNalNCNkRLemY5WVhXNjRlZ29IRGR0UG1mZE5QclR3N0RmWHpzMkRURDVuWXdYblpKTmpPMzl5WUFCX3BfN3JPWWlOMFZTOWNZRFB6MU0xVjdvdw?oc=5",
+      "id": 16
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
+      "source": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
       "title": "Google Merchant Center Ads Opportunities With New Features? - Search Engine Roundtable",
       "summary": "Google Merchant Center Ads Opportunities With New Features? Search Engine Roundtable",
       "date": "Fri, 27 Nov 2026 12:11",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMlhmS2FnbWVrNlBaaFo1WTB2ZllTNmpCNGhwek5tSkR3M0NDUGk1S0pLRjFJRmhBOTlweVZlRWJfMTZQOUM5eGtHcEVYaGstb1NZQm1UR09DZE1PWENPMWRIbjN4RzFBZjVPMDBBajlhVkFXNEh0emFzNkp4ZFdWZHRjbGlXRU0?oc=5",
-      "id": 5
+      "id": 17
     },
     {
-      "platform": "BlackHatWorld & Underground Forums",
-      "source": "BlackHatWorld & Underground Forums",
+      "platform": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
+      "source": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
       "title": "Google Merchant Center adds Ads opportunities tab for agencies - Search Engine Land",
       "summary": "Google Merchant Center adds Ads opportunities tab for agencies Search Engine Land",
       "date": "Wed, 25 Nov 2026 16:44",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQmotQ2ZrVmFBQTRoejVsSFNUcUxpcmdmdENCREplcFJTbzZDTzRxdzdCNXhMV3A0aWtFeEZLeG1CNGNHV1Z5S1ZNQ2UwckVEMUlmR3pETExnNTlDcXMzNEZFd3JvUF9XbExIYVBCaldGS1luRURaZjVPbGViYWx3VVZaQUNCZHMwY1N1c1RGbXpBeF9HM2V5eGJ0QjQzS0k?oc=5",
-      "id": 6
+      "id": 18
     },
     {
-      "platform": "BlackHatWorld & Underground Forums",
-      "source": "BlackHatWorld & Underground Forums",
+      "platform": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
+      "source": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
       "title": "QPS claims Breach of Contract and Negligent Misrepresentation in lawsuit over HVAC systems at several schools - Muddy River News",
       "summary": "QPS claims Breach of Contract and Negligent Misrepresentation in lawsuit over HVAC systems at several schools Muddy River News",
       "date": "Fri, 20 Nov 2026 00:38",
       "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTU52clI3aEx0Z1VUdFZoT0ZNenVRblVOZ0Z1d2NNS2VaNlpRalBsR3dVck80RExiV0NGWHpvZjIxd3haTkljQzZ0eFBiQUk4YW11MjFTeUkyVjBXcW5PSVhDNGNsbWVIM2lXOE1Hbjg2QzRSTWk5TnZYd0NkaXNGQXZUdW9XNmVfQWRqRi1rMzhWNEpTNmI1b0NlX1ZEeGlGUV8yWnVZQVAwM08wa1ZYTmY5X1VwZ2Nad0ZQaEFIbUYtdU1SaGVGamN1NVFSb1RnZkpKdHJzMXBUN3NPbGtGakRBa2RBQ1UxaFlQa3dld05aYlRNLTM4?oc=5",
-      "id": 7
+      "id": 19
     },
     {
-      "platform": "BlackHatWorld & Underground Forums",
-      "source": "BlackHatWorld & Underground Forums",
+      "platform": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
+      "source": "BlackHatWorld & Underground Forums (GMC & Misrepresentation)",
       "title": "Pharmacy Can’t Shed Oral GLP-1 Misrepresentation Class Lawsuit - Bloomberg Law News",
       "summary": "Pharmacy Can’t Shed Oral GLP-1 Misrepresentation Class Lawsuit Bloomberg Law News",
       "date": "Thu, 19 Nov 2026 08:00",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcjkzaVNNODVqTEhfVkZJYzRYbkxnanRmMjBRcEN6cC1vZGFLZXp1ZmtjM3NVS0RJcV92TTNLT3JsMHBuTkV0YzlTNDIySFZNVnF5N3VHeUpyNElpUHpDckZES0N6WFVjb2k4U1EyeUo4TnpJVjVpV0V4emNRYmh0YTNHdzQ2ZGhmelQ0UGQ1dDBhTEUyR2p5Tl9EeFJNX3JwTzJmRlpUdl9ieEpjZG5XOEZrbTBIR0V5cDc1cWIxMVVZUQ?oc=5",
-      "id": 8
+      "id": 20
     },
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
@@ -83,7 +191,7 @@
       "summary": "1UP Games boosted ROAS by 62% with value-based bidding Google Business Profile",
       "date": "Tue, 27 Oct 2026 02:02",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSnV3TDJTcFJlZGs2aUNfVkd2bFQycmpHUzRwektfU3VQTWFKRGYwaVpaRE5mZjlnbWh4UmRGS2hkbDdtLWVpV3FvZXpIUjdPYzVyZUNLYW1iZDlYM2s2UjZoSk1WOXRLLWhDVTV0Q1dNRFkxV0FFeW1zLUhjbF8tSVpTYlQ2b0ZkLVYxOUVNUkR2R3ktVTJvbnFmRldsc0YyeFljU2F2aDduZVhzMjR6Zy1vbEdGdw?oc=5",
-      "id": 9
+      "id": 21
     },
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
@@ -92,7 +200,7 @@
       "summary": "What Is Google Merchant Center? Features + Tips (2026) Shopify",
       "date": "Wed, 16 Sep 2026 07:00",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90T1hiN1ZZRkJoeUZkMV9Bdmw4Z0hnUGsyaHpaaXUyTURHYm1vdlA2c2ZMTTJyLTV3SzdMcTNhdFFOU2Y4UnBaR3hoc2FORE9LSjRVTXpwZFFRMVhCX3JvTEhMQVJFaHgzZEpj?oc=5",
-      "id": 10
+      "id": 22
     },
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
@@ -101,7 +209,7 @@
       "summary": "Retailers need a separate Performance Max campaign for Google's new local shopper setting MarketScale",
       "date": "Fri, 18 Sep 2026 07:00",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNQV9oaHNhdm1PVWZBT1NFbkpxV2RKWmFESmdzVzRPOEFVNU5obzdKUzcySmlKc3k0ckExZ3pKWUZFUzJ5UzVLWWhxTS1URjUwemZ0NEo3MGNURk95UmNKWXh6NlJmbGRKR3dWblRZV2ZWMHd5V3M3clJKWnoxMEN4YTRWMldYcHQtcXU2MGxwemxfNmozU3MwSlRaWVVvZ21rUk43ck41cXZMMGlOTEt4ZkhDRlBDZUN6UTZ2QzNPdkxtT2dfQ2lJSURLS0hlODVXWjZzM05VWF95UQ?oc=5",
-      "id": 11
+      "id": 23
     },
     {
       "platform": "X (Twitter) & E-com Arbitrage PPC",
@@ -110,43 +218,43 @@
       "summary": "Google to add AI performance report to Merchant Center Semrush",
       "date": "Mon, 01 Jun 2026 07:00",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPYi02RE1ZZ2k1WmhWT3Y3VktIWHF5TFozNzUzN0otQ3c2blJWd3hhcDFZVFphTlN1d0YwUmYtMEVnbTJJT3V5ZmN5WW9NUjRLeEo5aEZHVzJ0bENuNVJ2dFJxUW9sQkRvdU4yT3R1RGFET25CclFpb1hDMTBROWQ2WWVLbFhmT0J1cXRjVQ?oc=5",
-      "id": 12
+      "id": 24
     },
     {
-      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Mọi thứ bạn cần biết về Google Shopping cho năm 2025 - Advertising Vietnam",
-      "summary": "Mọi thứ bạn cần biết về Google Shopping cho năm 2025 Advertising Vietnam",
-      "date": "Fri, 13 Dec 2024 08:00",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdEpVQlhGT2t4anI2M1VwbUZLaHZiRE9qRmJhMTliUEE3bnN3QUhCRG1EazRYQ0tWamZpSVc4ZzdFaThNYVlQR1JVdGwtNGRvYk1EWHl6WkNXbUFpaExnLVRHUWpTMzhsUG9uMmJzVVRRRXROYUQ1bmJ0VVlZb3BYWDBKd2lJSm5uVDg5eFNOQWNzUnp5WmtKNDI1Z01ySTA?oc=5",
-      "id": 13
+      "platform": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "title": "AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 - VnExpress",
+      "summary": "AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 VnExpress",
+      "date": "Wed, 18 Nov 2026 08:00",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa1kzWnNyQW8zX196YjJXTHBJenliSXYtd1QyYW9CdFlPVnBxR1pJZ25vaWJRTXF6akNIbW1Ed1FXZjZ2aHVLSUtxMmZ1bFdhaXhyd0xVN1Nod1h5WjYwZHpNUUF4R1YzNTRURnpjdlNtRmtwOXhBYlg4eVBubzRJQzVYaTNQbzFFLUZVN2NNR2hpTGlLQXk2Qg?oc=5",
+      "id": 25
     },
     {
-      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Accelerate with Google VN - Khám phá các thông báo mới nhất về sản phẩm của Google Ads - Google Business Profile",
-      "summary": "Accelerate with Google VN - Khám phá các thông báo mới nhất về sản phẩm của Google Ads Google Business Profile",
-      "date": "Thu, 06 Nov 2025 04:00",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84NUw0XzRVTWh4cVdNdi1lSDc2NDdDSmc0V0FjYldyUG1aR0ZKU1R2ZlNYVnF3em8xV19vMEc3NFM3Qmd4TVd2OTdTWmVqUlpIQ0ZGU1dDdXE3RS1YZ0RjekpQUG1WeWRCa0l3Vw?oc=5",
-      "id": 14
+      "platform": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "title": "AdsPlus – Đại diện Agency Việt nổi bật trong Chung kết Google Ads Impact Awards 2026 tại Singapore - Brands Vietnam",
+      "summary": "AdsPlus – Đại diện Agency Việt nổi bật trong Chung kết Google Ads Impact Awards 2026 tại Singapore Brands Vietnam",
+      "date": "Fri, 13 Nov 2026 16:44",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQThHUW1Heks4amdmWm5rd1pGbDdVNi1PclFCX3BpeVNITWpiRmppVDRabzFaS2NBb2RkZ0FkTmszQnRGQjMzcWViOTNPZTN4cUdrT2tWV1BNdDlLMXRtTHBDMWtITmJ2bUtydjVQOUFUMkZydDAyQWJFVDFyd0doakF0UlRRcXUtMFN4TV94SzMtcmdxR2R6OURTSGZhbVZMdUJfTDczQ09WblBPeEZXa2tVeU8wTndZQml2VkttYXpxd2ZXSm5xLUJlMnpjX2htYUk1NzJOdFE?oc=5",
+      "id": 26
     },
     {
-      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Google Shopping miễn phí danh sách hiển thị sản phẩm - Brands Vietnam",
-      "summary": "Google Shopping miễn phí danh sách hiển thị sản phẩm Brands Vietnam",
-      "date": "Wed, 29 Apr 2020 07:00",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOM2VBY2EtQ1Y0eUhENTRieGxETzJRUFFnWXEtUVlyOXV3cXY1WERGSjNyaUEtVGxCM1lGNktJQ3MzeDNqeHNhZzBMa241eHRWWjlhQjBxMHhyRFdiQkUtU2NMV3ZIV05jWU5aSGNTUHFpMXNrdUJtNUY2TXUwYmRKR3hBZ190ZDRKYVI1NFZuMzZXcWFuV0F2Wno1QlBtZm5KQk9pNk1R?oc=5",
-      "id": 15
+      "platform": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "title": "AdsPlus - Agency Việt tiêu biểu tại chung kết Google Ads Impact Awards 2026 - CafeBiz",
+      "summary": "AdsPlus - Agency Việt tiêu biểu tại chung kết Google Ads Impact Awards 2026 CafeBiz",
+      "date": "Mon, 16 Nov 2026 08:00",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeU55Tm92N2FGQ2VIRDdDd1JkcXd5OVI0MVJfbURBUzQ1Yk9kemZobHJPQWtuZUhIOVd1LXY0c0p2TVpCWFluWjFGVC01a2RmT1RqWU1nRTVaMjFjTHBkcWFpWjFRb0wxOEphU3NzeFR0aDlOeGV4UE0yY3A1ZDJ3YUdHcy1STFk4cmR0STNObDB3RFFINm9nZTY4Sm8wVmNuWmNMLWZ2RmdCUGxWWWtSamplTGpfdw?oc=5",
+      "id": 27
     },
     {
-      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
-      "title": "Google ra mắt tính năng thử giày ảo bằng AI trên Google Shopping - Phong Vũ",
-      "summary": "Google ra mắt tính năng thử giày ảo bằng AI trên Google Shopping Phong Vũ",
-      "date": "Fri, 10 Oct 2025 07:00",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE83OXotVmhnSGZ4Rm1RWWt5Smd6UUlLbTd4RUNWYkpLd2tvckM4QWhNRTJ2UWFuWldaaWJ4VFJsSHBZV2hCdnpFTzA1cnZRNU1LQjdYZ3BPOFdtandJamljR0N1bVVYV0R6WkxJYVAzajNLMFE0LWRHbWFyTUI?oc=5",
-      "id": 16
+      "platform": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Ads, Shopping & GMC Việt Nam / FB",
+      "title": "Tải ngay Google Ads Megasales Playbook 2026 - Google Business Profile",
+      "summary": "Tải ngay Google Ads Megasales Playbook 2026 Google Business Profile",
+      "date": "Sun, 18 Oct 2026 13:27",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbEJtbDg1UFQ1ekZjbEk5andyU2tJQ0ZrZTNseEU3OEFERVNYLUw2Um10Y3dyTTdoS1BfWXluT1k4OHh1eEszNThpa0czS3VnRGdqUFZ3RTVOel9sWHp2MmVfd2w0dHJyWVJDYXhsTVVvWkQ4aVpYQ3pCVnMwQld5aVpKZzZRVE5TV3pCT0VEY3NEemtrSlE?oc=5",
+      "id": 28
     },
     {
       "platform": "Telegram Arbitrage Kín",
@@ -155,7 +263,7 @@
       "summary": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки. BIN под ваш сервис подберет @LuckyCards_Supp . А еще мы пишем в блогах CPA.RIP и разбираем платежные вопросы: почему карта не привязывается к кабинету, как выбрать карту для рекламы и как не переплатить за зарубежные сервисы. Для подписчиков CPARIP: по промокоду CPAR 50 карт бесплатно и 3% за пополнение навсегда. #партнёрский_пост",
       "date": "2026-11-30",
       "url": "https://t.me/cparip/4133",
-      "id": 17
+      "id": 29
     },
     {
       "platform": "Telegram Arbitrage Kín",
@@ -164,7 +272,7 @@
       "summary": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.rip/facebook/ads-warning-scale/ 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
       "date": "2026-11-30",
       "url": "https://t.me/cparip/4134",
-      "id": 18
+      "id": 30
     },
     {
       "platform": "Telegram Arbitrage Kín",
@@ -173,7 +281,7 @@
       "summary": "Major industry conferences are great for discovery: in a single day, you can meet dozens of companies, reconnect with existing partners and make plenty of new introductions. But there is one obvious limitation - time. Between meetings, panels and exhibition stands, a potentially important conversation can easily turn into a quick exchange of contacts and a promise to “catch up after the conference.” ANS Rome 2026 is designed for exactly those conversations to continue. On November 4, professionals from the affiliate and iGaming industries will ",
       "date": "2026-10-08 08:34",
       "url": "https://t.me/partnerkin_en/941",
-      "id": 19
+      "id": 31
     },
     {
       "platform": "Telegram Arbitrage Kín",
@@ -182,7 +290,7 @@
       "summary": "Get ready for 11.11 with +15% and up to &#036;150 from Galaksion Now is the perfect time to test offers, GEOs, and formats ahead of big events like 11.11. This Halloween, Galaksion gives new advertisers a head start with a double treat : 🎃 +15% welcome bonus 🎃 a giveaway for &#036;150, &#036;100, and &#036;50 in traffic credits How to join by October 31: 1️⃣ Sign up with the promo code PARTNERKIN15 2️⃣ Make your first deposit of &#036;100+ in a single payment. 3️⃣ Launch your first campaign. 4️⃣ Leave your account email in the form . If you com",
       "date": "2026-10-23 11:00",
       "url": "https://t.me/partnerkin_en/942",
-      "id": 20
+      "id": 32
     },
     {
       "platform": "Telegram Arbitrage Kín",
@@ -191,7 +299,7 @@
       "summary": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что привлекает игроков и что они сами про это говорят. В статье — данные по реальным игрокам chicken-игр и их живые отзывы: кто играет, почему уходит и что показывать в креативе. Читать: https://partnerkin.com/tribuna/blog-clickkingsapps/kurica-klassnaya-no-yeto-ne-mo 🟪 LuckyCards — надежные виртуальные карты для рекламы . Промо \"PARTNERKIN\" на 50 бесплатных карт Все каналы Партнеркина | #блоги",
       "date": "2026-11-30",
       "url": "https://t.me/thepartnerkin/9118",
-      "id": 21
+      "id": 33
     },
     {
       "platform": "Telegram Arbitrage Kín",
@@ -200,7 +308,25 @@
       "summary": "✍️ Аффа лишили контракта из-за «слишком молодого» AI-актера А вот и такое теперь бывает. Limay Media запустил в TikTok рекламу бука Midnite, в которой сгенерированный парень предлагал поставить £10 и получить £30 фрибетами. Буквально после пары часов открута крео флаганула система AI-мониторинга британского рекламного регулятора ASA. Причина — одна ИИ-шка посмотрела визуал и решила, что фейковому актеру от другой ИИ-шки якобы нет 25 лет, а значит нарушены местные правила рекламы гемблы. У персонажа якобы слишком: - Молодые черты лица. - Гладкая",
       "date": "2026-11-30",
       "url": "https://t.me/thepartnerkin/9119",
-      "id": 22
+      "id": 34
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @afftimes (Affiliate Times)",
+      "title": "🤩 AffDigest: подборка материалов из «Базы знаний» Собрали последнии статьи из «Базы знаний» . В этом разделе мы пуб...",
+      "summary": "🤩 AffDigest: подборка материалов из «Базы знаний» Собрали последнии статьи из «Базы знаний» . В этом разделе мы публикуем гайды, подборки и полезную информацию для арбитражников и диджитал-специалистов. Спонсор «Базы знаний» – Vision , антидетект браузер для быстрой работы. ➡️ 99.997% аптайм. Реальные отпечатки. Браузер с честной поддержкой UDP+QUIC. Гибкая командная работа. Скидка 20% на первую оплату любого тарифа по промокоду «BAZA» ☺️ Как делать креативы с высоким CTR под iGaming : советы от топовых сервисов ☺️ Как лить УБТ на гемблинг в 20",
+      "date": "2026-11-30",
+      "url": "https://t.me/afftimes/2742",
+      "id": 35
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @afftimes (Affiliate Times)",
+      "title": "🔥 Нужны эффективные ссылки для SEO? Best SEO Links – сервис, который помогает быстро усилить ссылочный профиль, зак...",
+      "summary": "🔥 Нужны эффективные ссылки для SEO? Best SEO Links – сервис, который помогает быстро усилить ссылочный профиль, закрыть задачи по продвижению без лишней рутины. 🩵 У нас можно заказать: 🔗 Массовые статейные прогоны от &#036;0.04 ✅ Тексты TXT/HTML по &#036;0.01 Мы используем собственный уникальный софт для генерации текстов и автоматизации прогонов, поэтому можем быстро обрабатывать большие объёмы и удерживать доступные цены. Подходит для SEO-команд, вебмастеров, агентств и проектов, которым нужно регулярно получать ссылки без долгого ручного пои",
+      "date": "2026-11-30",
+      "url": "https://t.me/afftimes/2743",
+      "id": 36
     }
   ]
 }

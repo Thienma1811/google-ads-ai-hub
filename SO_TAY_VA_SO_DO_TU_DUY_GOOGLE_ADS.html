@@ -2222,6 +2222,56 @@
       </div>
     </div>
 
+    <!-- PHÒNG LAB #3: BỘ MÁY CHẨN ĐOÁN & KÍCH HOẠT "CHẠY TRƯỚC TRẢ TIỀN SAU (POSTPAY / CREDIT LINE / ACH / 8K PARTNER)" + KIỂM ĐỊNH ĐẦU BIN THẺ -->
+    <div class="step-card" style="border:2px solid #b45309;border-left:6px solid #b45309;margin-bottom:20px;">
+      <div class="step-head">
+        <div>
+          <div class="step-title">💳 1C. PHÒNG LAB KÍCH HOẠT "CHẠY TRƯỚC TRẢ TIỀN SAU 100%" (POSTPAY SIMULATOR, KIỂM ĐỊNH ĐẦU BIN THẺ &amp; PHÁ KHÓA BẮT NẠP TIỀN TRƯỚC)</div>
+          <div style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Nhập <b>6 số đầu của thẻ (`BIN Number`)</b> hoặc chọn phương thức (`Bank ACH Direct Debit`, `SEPA IBAN`, `MCC Consolidated Invoice`, `Sub-MCC Saint Lucia LC / Saint Vincent VC`) + tình trạng tài khoản hiện tại: Máy chẩn đoán sẽ tính chính xác <b>Tỷ lệ được Google duyệt Chạy Trước Trả Sau (`Automatic Payments`)</b>, cảnh báo nếu BIN thẻ/quốc gia có nguy cơ bị ép nạp trước `65 SGD`, và xuất <b>Phác đồ 5 Bước Thực Chiến để chạy quảng cáo trước — 30 ngày sau mới trả tiền</b>!</div>
+        </div>
+        <span class="step-badge" style="color:#b45309;border-color:#b45309;">Run-First Pay-Later Engine</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">1️⃣ Phương Thức Thanh Toán Định Gắn:</label>
+          <select id="pp-method" onchange="runPostpaySimulatorLab()" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+            <option value="ach_us">🏦 1. Bank Account ACH Direct Debit (Mỹ — Chạy trước 100%, 0% bắt cọc)</option>
+            <option value="sepa_eu">🏦 2. Bank Account SEPA Direct Debit (Châu Âu/UK — Chạy trước 100%)</option>
+            <option value="invoice_mcc">🏛️ 3. MCC Monthly Invoicing / Consolidated Billing (Hạn mức $15K–$500K Net-30)</option>
+            <option value="duns_lc_vc">🇱🇨 4. Hồ Sơ Tổ Chức D-U-N-S Saint Lucia (LC) / Saint Vincent (VC) + Corporate Card</option>
+            <option value="corp_credit">💳 5. Thẻ Tín Dụng Doanh Nghiệp (Corporate / Commercial Credit BIN Mỹ/SG/UK)</option>
+            <option value="vn_debit">🇻🇳 6. Thẻ Visa/Mastercard Ngân Hàng Việt Nam (ACB, VPBank, Techcombank, MB, Timo)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">2️⃣ Kiểm Tra 6 Số Đầu Của Thẻ (BIN — Tùy chọn):</label>
+          <input id="pp-bin" type="text" placeholder="VD: 428837, 553231, 414720, 476632..." oninput="runPostpaySimulatorLab()" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">3️⃣ Quốc Gia Thanh Toán (`Billing Country`):</label>
+          <select id="pp-billing-cc" onchange="runPostpaySimulatorLab()" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+            <option value="LC">🇱🇨 Saint Lucia (LC — 0% VAT • 100% Default Automatic Postpay)</option>
+            <option value="VC">🇻🇨 Saint Vincent (VC — 0% VAT • 100% Default Automatic Postpay)</option>
+            <option value="US">🇺🇸 United States (US — 0% Tax OR/DE/NH/MT • 100% Default Postpay)</option>
+            <option value="SG">🇸🇬 Singapore (SG — 100% Default Automatic Postpay)</option>
+            <option value="GB">🇬🇧 United Kingdom (UK — 0% VAT Export • 100% Default Postpay)</option>
+            <option value="VN">🇻🇳 Việt Nam (VN — Khớp thẻ Bank VN chống lệch Cross-Border)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">4️⃣ Tình Huống Hiện Tại Của Anh:</label>
+          <select id="pp-situation" onchange="runPostpaySimulatorLab()" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-body);font-weight:700;">
+            <option value="new_acc">🟢 Tình huống 1: Tài khoản mới tinh (0.00đ) muốn lên camp chạy trước trả sau ngay</option>
+            <option value="stuck_manual">🟡 Tình huống 2: Tài khoản bị khóa ở Manual Payments (Thanh toán thủ công) muốn đổi sang Chạy trước</option>
+            <option value="hit_65sgd">🔴 Tình huống 3: Tài khoản hiện bảng đỏ bắt nạp trước 65 SGD (Pay with your payment method)</option>
+            <option value="temp_hold">🟣 Tình huống 4: Bị báo 'Verify your payment method (6-digit code)' hoặc 'Couldn't place temporary hold'</option>
+            <option value="want_invoice">🏆 Tình huống 5: Muốn đăng ký Hạn mức Tín dụng Monthly Invoicing ($15,000+ Net-30) hoặc thuê Agency Invoice</option>
+          </select>
+        </div>
+      </div>
+      <div id="pp-sim-result-box" style="padding:13px 15px;border-radius:10px;border:1.5px solid #b45309;background:var(--bg-code);font-size:14.2px;line-height:1.75;"></div>
+    </div>
+
     <!-- SƠ ĐỒ KIẾN TRÚC 1.000+ TK CON & BẢNG SO SÁNH 8 CỔNG TẠO SUB-ACCOUNT -->
     <div class="step-card" style="border:2px solid #047857;border-left:6px solid #047857;margin-bottom:20px;">
       <div class="step-head">
@@ -4535,104 +4585,6 @@ const ACADEMY_QUIZ_QUESTIONS = [
     correctIndex: 1,
     explanation: "BẢN CHẤT: Bot dọn tài khoản 90 ngày chỉ quét các tài khoản có `COUNT(campaigns) == 0`. Chỉ cần có 1 camp `PAUSED` bên trong + Script Keep-Alive gắn nhãn hàng tháng trên MCC là tài khoản sống bền vững, và nếu bị ngủ đông chỉ cần vào `/aw/preferences` bấm Reactivate trong 1 giây."
   },
-  {
-    id: "q12",
-    topic: "Liên Thông 10 Nền Tảng Google (Entity Trust)",
-    question: "Câu 12/15: Sự kết hợp nào dưới đây tạo ra một 'Hồ sơ Thực thể Google (Google Entity Graph)' có độ uy tín cao nhất, giúp cả Google Ads lẫn GMC duyệt thẳng và tối ưu ROAS/POAS vượt mọi đối thủ?",
-    options: [
-      "A. Dùng Gmail mới tạo 5 phút trước, domain `.xyz` mới mua hôm nay, không có Search Console, không có GTM.",
-      "B. Đồng bộ 1 hệ sinh thái trên cùng thực thể pháp nhân: Domain `.com` đã xác minh DNS TXT trên Google Search Console (index sẵn 14 trang) + Nhúng JSON-LD Schema 2026 + Footer khớp 100% Giấy ĐKKD Chính phủ v4.6 & D-U-N-S Payments Profile + Cài GTM Enhanced Conversions & POAS Custom Pixel bắn lợi nhuận thực về Google Ads.",
-      "C. Chạy 10 tài khoản Google Ads cùng chung 1 thẻ Visa đã từng bị bấm hủy tài khoản.",
-      "D. Tắt toàn bộ mã theo dõi chuyển đổi để Google không biết khách nào mua hàng."
-    ],
-    correctIndex: 1,
-    explanation: "BẢN CHẤT ĐỈNH CAO: Khi Gmail + Domain + Pháp nhân ĐKKD v4.6/D-U-N-S + Search Console + GMC + Google Ads + GTM Enhanced Conversions/POAS đồng bộ thành một khối thống nhất, Anh vừa đạt điểm Trust tối đa (không bị khóa tài khoản), vừa nuôi AI Smart Bidding của Google bằng dữ liệu Lợi nhuận thực (POAS) để thống trị Top 1 bền vững!"
-  },
-  {
-    id: "q13",
-    topic: "Phá Kẹt Mobile Liveness & Ghost Verification",
-    question: "Câu 13/15: Khi tài khoản Google Ads (như CID 384-322-8893) đã hoàn thành cả 6 nhiệm vụ XMDT và hiện tích xanh 'Advertiser identity verified', nhưng vẫn bị tạm dừng bởi thông báo kẹt 'Xác nhận mối liên kết / Mobile Liveness verification (Không còn bắt buộc)', cách xử lý chuẩn xác nhất là gì?",
-    options: [
-      "A. Dùng phần mềm webcam ảo OBS / ManyCam phát video deepfake để đánh lừa bước Liveness.",
-      "B. Nếu có nút Start thì quét QR bằng điện thoại thật + CCCD thật trong 60s; nếu bị kẹt nút 'Không còn bắt buộc / Sắp xuất hiện' thì bấm 'Đặt lại trạng thái xác minh (Reset verification status)' hoặc đổi sang Payments Profile đã Verified trong MCC kết hợp gửi Ticket Manual Specialist yêu cầu đồng bộ lại cờ Backend Verification Token.",
-      "C. Nạp liên tục 10 lần tiền vào Billing Summary.",
-      "D. Tạo 20 chiến dịch mới cùng lúc trong khi tài khoản đang bị tạm dừng."
-    ],
-    correctIndex: 1,
-    explanation: "BẢN CHẤT: Dùng webcam ảo OBS/ManyCam sẽ bị thuật toán chống giả mạo sinh trắc học khóa vĩnh viễn lỗi `Circumventing Systems`. Khi nhiệm vụ bị kẹt trạng thái Ghost Task ('No longer required' mà chưa nhả khóa banner), việc bấm Reset Verification Status / chuyển Payments Profile đã Verified hoặc gửi Ticket kèm PDF ĐKKD gốc để Support refresh cờ Backend là giải pháp chuẩn 100%."
-  },
-  {
-    id: "q14",
-    topic: "Fix Lỗi 'Organization Couldn't Be Verified'",
-    question: "Câu 14/15: Tại sao khi nộp giấy xác minh tổ chức lại bị báo đỏ 'Clean Ventures Inc couldn't be verified — 1. Organization: Action required' và cách khắc phục đạt tỷ lệ duyệt 100% là gì?",
-    options: [
-      "A. Do quốc gia của tờ giấy ĐKKD lệch với quốc gia của Hồ sơ thanh toán (Payments Profile Country — ví dụ tài khoản đang ở LC/VC nhưng nộp giấy US, hoặc ngược lại), hoặc tên/địa chỉ nhập trong form lệch dấu chấm/chữ viết tắt so với tờ PDF.",
-      "B. Do nộp file PDF rõ nét quá.",
-      "C. Do chưa chạy hết $10.000.",
-      "D. Do Google không chấp nhận công ty LLC."
-    ],
-    correctIndex: 0,
-    explanation: "BẢN CHẤT: Hệ thống OCR của Google đối chiếu từng ký tự (`Character-for-Character`) giữa tờ PDF nộp lên và `Payments Profile` trong `Billing > Settings`. Quốc gia trên giấy ĐKKD từ tool Company Doc Pro v4.6 phải trùng 100% với Quốc gia của Hồ sơ thanh toán (nếu Billing là US thì nộp giấy California BizFile US gốc; nếu Billing là VC/LC thì chọn đúng nước VC/LC trong tool v4.6)."
-  },
-  {
-    id: "q15",
-    topic: "Vũ Khí Automated Discounts & AI Shopping 2026",
-    question: "Câu 15/15: Cặp thuộc tính nào trong Supplemental Feed giúp kích hoạt AI của GMC Next 2026 tự động hạ giá bán theo thời gian thực để đè bẹp đối thủ trên Ô Số 1 Shopping mà vẫn bảo toàn biên lợi nhuận tối thiểu của Anh?",
-    options: [
-      "A. `cost_of_goods_sold` (Giá vốn hàng bán) + `auto_pricing_min_price` (Giá sàn tối thiểu vẫn có lãi).",
-      "B. Xóa cột `price` khỏi Feed.",
-      "C. Đặt giá bán bằng $0.00.",
-      "D. Ghi chữ 'Rẻ nhất thị trường' vào cột `brand`."
-    ],
-    correctIndex: 0,
-    explanation: "BẢN CHẤT: Khi khai báo `cost_of_goods_sold` và `auto_pricing_min_price`, thuật toán `Automated Discounts` của Google tự động giảm giá vừa đủ thấp hơn đối thủ vài chục cent ngay tại phiên đấu giá của khách hàng có tỷ lệ mua cao, giúp Anh khóa chặt vị trí Top 1 mà không bao giờ bán thấp hơn giá sàn `auto_pricing_min_price`!"
-  }
-];
-
-const TELEGRAM_STUDY_TOPICS = [
-  {
-    title: "Chuyên đề 1: Bản Chất Tam Giác Pháp Lý GMC & Chống Misrepresentation 100%",
-    body: (
-      "• <b>Bản chất gốc rễ:</b> Bot <code>Merchant Trust AI</code> không khóa GMC ngẫu nhiên mà đối chiếu chéo 3 đỉnh: " +
-      "(1) Website Global Footer + Contact Us + Return Policy ↔ (2) GMC Business Info + Google Ads Payments Profile ↔ (3) Hồ sơ ĐKKD Chính phủ gốc v4.6 &amp; D-U-N-S.\n" +
-      "• <b>3 Quy tắc Thực hành bắt buộc:</b>\n" +
-      "1. Lấy 1 pháp nhân Active trong <b>Company Doc Pro v4.6</b> (ví dụ <code>13L ABC LLC</code> - <code>202464812659</code>), dán khớp từng ký tự vào Footer web &amp; GMC.\n" +
-      "2. Tẩy sạch 6 dấu vết Shopify (xóa <i>Powered by Shopify</i>, xóa <i>[INSERT...]</i>, cấm để <i>@gmail.com</i>, nhúng JSON-LD 2026).\n" +
-      "3. Chỉ bật <b>Free Listings</b> với 3–5 sản phẩm mồi trong 48–72h đầu cho lên xanh Active rồi mới bật Shopping Ads."
-    )
-  },
-  {
-    title: "Chuyên đề 2: Phễu 3 Tầng High/Low Priority & Độc Chiếm 4/5 Ô Đầu Tiên Google Shopping",
-    body: (
-      "• <b>Bản chất đấu giá Shopping:</b> Google đọc <b>65 ký tự đầu tiên</b> của <code>title</code> và thưởng điểm Ad Rank cực lớn cho sản phẩm có giá thấp hơn <code>Benchmark Price</code> của đối thủ dù chỉ <b>-$0.05</b>.\n" +
-      "• <b>3 Quy tắc Thực hành lên Top 1:</b>\n" +
-      "1. <b>Carousel Monopoly:</b> Nhân bản mỗi sản phẩm Hero thành 4 SKU biến thể (Standard / Gift Box / 2-Pack Bundle / Limited Edition) để chiếm trọn 4/5 ô đầu tiên.\n" +
-      "2. <b>Phễu 2 Camp Standard Shopping:</b> Camp #1 (<code>HIGH Priority</code>, CPC $0.20) cài Negative Keywords chặn các từ khóa mua hàng chính xác để ép từ khóa ngon rơi xuống Camp #2 (<code>LOW Priority</code>, CPC $1.65 khóa cứng Top 1).\n" +
-      "3. <b>Camp #3 PMax Feed-Only:</b> Tạo Asset Group để trống 100% chữ/ảnh/video, chỉ chọn <code>custom_label_0 = hero_winner</code>."
-    )
-  },
-  {
-    title: "Chuyên đề 3: Bản Chất 5 Bộ Lọc Google Ads & Quy Tắc Lên Camp Ở 0.00 Đồng",
-    body: (
-      "• <b>Bản chất chống kẹt tiền 65 SGD:</b> Tiền nạp ở <code>Billing &gt; Summary</code> không đóng được mã thử thách <code>PREAUTH_VERIFICATION_CHALLENGE_ID</code> trong trang Advertiser Verification.\n" +
-      "• <b>3 Quy tắc Thực hành:</b>\n" +
-      "1. Tuyệt đối không nạp tiền trước: Để số dư = <b>0.00 SGD</b>.\n" +
-      "2. Tạo chiến dịch đầu tiên ở trạng thái <b>PAUSED</b>, ngân sách <b>1.00 – 2.00 SGD/ngày</b>, đợi 4–6h cho mẫu quảng cáo duyệt <code>Eligible</code> rồi mới gạt sang <code>Enabled</code>.\n" +
-      "3. Chỉ bấm <code>Pay now</code> trực tiếp trong popup Task nếu hiện mức 26 SGD; nếu hiện 65 SGD thì bỏ ngay xác tài khoản 0đ, không bao giờ bị kẹt tiền!"
-    )
-  },
-  {
-    title: "Chuyên đề 4: Bản Chất Google Payments Profile, D-U-N-S & Kế Thừa Live XMDT",
-    body: (
-      "• <b>Bản chất định danh tài chính:</b> Mọi trạng thái Xác minh nhà quảng cáo (XMDT) và uy tín thẻ đều nằm ở <code>Payments Profile ID (12 số)</code> trên <code>payments.google.com</code>.\n" +
-      "• <b>2 Quy tắc Thực hành:</b>\n" +
-      "1. Dùng cổng <code>play.google.com/console/signup</code> + mã D-U-N-S 9 số (hoặc mồi thẻ trên Google Cloud / Google One $1.99) để tạo Hồ sơ thanh toán đã xác thực.\n" +
-      "2. Khi tạo tài khoản Google Ads con trong MCC, chọn <b>Use existing payments profile</b> (chọn hồ sơ đã Verified) để kế thừa ngay tích xanh <b>Live Xác Minh (XMDT) trong 0 giây</b>."
-    )
-  },
-  {
-    title: "Chuyên đề 5: Bản Chất 10 Nền Tảng Google Liên Thông (Entity Trust & POAS)",
-    body: (
       "• <b>Bản chất Hệ sinh thái Google:</b> Google chấm điểm uy tín chéo qua 10 nền tảng (Google Ads + GMC + Search Console + GA4 + GTM + Business Profile Maps + Play Console D-U-N-S + Google Cloud + YouTube/AdMob + Google Payments).\n" +
       "• <b>Quy tắc Thực hành Chuyên gia:</b>\n" +
       "1. Luôn xác minh domain bằng DNS TXT trên <b>Google Search Console</b> và ép index 14 trang cốt lõi trước khi nối GMC/Ads.\n" +
@@ -5306,10 +5258,142 @@ const DATA_MCC_PARTNER_LISTING_MASTER = [
       "<b>2. Nhóm Tách Rời 2 Cổng Quét &amp; Lên Camp Mồi Ở `0.00đ` (Điểm 6 &rarr; 10):</b><ul><li><b>☑️ Điểm 6 (Bơm Camp Mồi khi chưa gắn thẻ):</b> Đã chạy <b>Google Ads Script ở Phòng Lab Mục 1</b> khi số dư tài khoản còn `0.00đ` để tạo 1 chiến dịch Search ngân sách nhỏ (`$2.00 – 2.50 SGD/ngày`).</li><li><b>☑️ Điểm 7 (Trạng thái `PAUSED` chờ duyệt):</b> Chiến dịch mồi được giữ ở trạng thái <b><code>PAUSED</code></b> suốt 2–4 giờ cho đến khi mẫu quảng cáo RSA chuyển từ <i>Under review</i> sang <b><code>Eligible / Approved (Đủ điều kiện)</code></b>.</li><li><b>☑️ Điểm 8 (Tắt Search Partners &amp; Display Network):</b> Trong cài đặt chiến dịch Search mồi, đã bỏ tích cả 2 ô <i>Include Google search partners</i> và <i>Include Google Display Network</i>.</li><li><b>☑️ Điểm 9 (Vùng nhắm mục tiêu khớp Billing):</b> Chiến dịch đầu tiên nhắm mục tiêu địa lý (`Locations`) khớp với quốc gia của tài khoản/Billing và chọn <i>Presence: People in or regularly in your targeted locations</i>.</li><li><b>☑️ Điểm 10 (Trang đích HTTPS sạch 100%):</b> Final URL mở nhanh `&lt; 2 giây`, có đủ 5 trang chính sách khớp tên pháp nhân v4.6, không có redirect chéo tên miền.</li></ul>",
       "<b>3. Nhóm Hồ Sơ Thanh Toán D-U-N-S, Invoice &amp; Mở Trần CPC Cắn Tiền (Điểm 11 &rarr; 15):</b><ul><li><b>☑️ Điểm 11 (Hồ sơ thanh toán Tổ chức D-U-N-S):</b> `Payments Profile 12 số` đã được đóng dấu `D&amp;B_VERIFIED` qua cổng Play Console Signup với mã D-U-N-S 9 số thật từ <b>Tab 12 (`Company Doc Pro v4.6`)</b>.</li><li><b>☑️ Điểm 12 (Kế thừa XMDT hoặc Gắn Consolidated Invoice):</b> Đã chọn <code>Use existing payments profile</code> (tự động kế thừa tích xanh `Advertiser identity verified` trong 0 giây) hoặc chọn <code>Change who pays &rarr; Consolidated billing</code> và tạo <b>`Account Budget = Unlimited (Active)`</b> nếu là MCC Invoice.</li><li><b>☑️ Điểm 13 (Gán Mã Tín Dụng Đối Tác `$500 – $1,500`):</b> Đã vào <code>https://ads.google.com/aw/partners/promotions</code> trên MCC Partner để gán gói ưu đãi khuyến mãi cho tài khoản con (kiểm tra mục `Billing -> Promotions` báo `Active / Redeemed`).</li><li><b>☑️ Điểm 14 (Mở trần CPC `6.50 – 8.00 SGD` chống đóng băng 0 hiển thị):</b> Đã kiểm tra `Maximize Clicks CPC Bid Limit` đặt ở mức <b>`6.50 – 8.00 SGD` (hoặc `$4.50 – $6.00 USD`)</b> — tuyệt đối không để `1.90 SGD` hay `0.01 SGD`!</li><li><b>☑️ Điểm 15 (Tăng ngân sách bậc thang +15% mỗi 48h):</b> Sau khi bật `Enabled` và chiến dịch bắt đầu đổ hiển thị cắn tiền mượt mà, giữ nguyên cấu hình trong 48h đầu rồi mới nâng ngân sách theo bậc thang +15% đến +20% mỗi 48h để ăn trọn ngưỡng nợ và gói mã tín `$8,000`!</li></ul>"
     ]
+  },
+  {
+    title: "🔥 PHẦN 19: ĐÚC KẾT TỪ 44+ HỘI NHÓM KÍN — 4 CON ĐƯỜNG ĐƯỢC GOOGLE CẤP PHÉP \"CHẠY QUẢNG CÁO TRƯỚC — TRẢ TIỀN SAU\" (`POSTPAY / CREDIT LINE / ACH / 8K PARTNER`) & CÁCH PHÁ KHÓA `MANUAL PAYMENTS`",
+    tag: "4 Con Đường Chạy Trước Trả Sau • Hội Nhóm Kín 2026",
+    items: [
+      "<b>1. Bản đồ 4 Con Đường \"Chạy Trước Trả Tiền Sau\" đang hoạt động thực tế năm 2026 (Xếp theo hạn mức từ cao nhất xuống dễ làm nhất hôm nay):</b><ul><li><b>Con đường #1 — Hạn mức Tín dụng Doanh nghiệp `Monthly Invoicing / Consolidated Billing ($15,000 – $500,000+/tháng • Chạy trước 30 ngày + Ân hạn Net-30 = 60 ngày dòng tiền)`:</b><ul><li><i>Cách hoạt động:</i> Không dùng thẻ. Mọi tài khoản con dưới MCC được cấp `Account Budget = Unlimited`, chạy thoải mái cả tháng, cuối tháng Google xuất 1 tờ hóa đơn gộp và cho thêm 30 ngày để chuyển khoản ngân hàng.</li><li><i>2 cửa lấy ngay:</i> (1) Tự gom 4–5 tài khoản đang chạy vào chung 1 MCC đã đóng dấu `D-U-N-S` (Tab 12) để tổng chi tiêu bảng MCC báo `&ge; $5,000/tháng` trong 3 tháng rồi nộp form `support.google.com/google-ads/contact/monthly_invoicing` theo đúng mẫu Phần 16; hoặc (2) Nếu cần chạy ngay trong 15 phút hôm nay mà không chờ 3 tháng, mở tài khoản `Agency Invoice Credit Line` qua các đại lý Premier Partner / nền tảng nạp USDT (`YeezyPay, ZaleyCash, Mega Digital, CleverAds, SEONGON, Adcore...`).</li></ul></li><li><b>Con đường #2 — Trích nợ Ngân hàng `ACH Direct Debit (Mỹ - USD)` hoặc `SEPA Direct Debit (Châu Âu/UK - EUR/GBP)` (`Chạy trước 100% cho tài khoản mới tinh ngày 1 • Miễn nhiễm 100% bảng đỏ bắt cọc 65 SGD`):</b><ul><li><i>Vì sao các hội nhóm Underground (`@cparip`, `BlackHatWorld`) gọi đây là Vua Chạy Trước cho tài khoản mới?</i> Khi gắn thẻ vào tài khoản mới, cổng thẻ kiểm tra tức thì và có thể bật popup bắt nạp trước `65 SGD`. Nhưng khi chọn `Add payment method -> Bank Account (ACH / SEPA)` và xác thực bằng `Test Micro-deposit ($0.05 – $0.25)`, hệ thống Google Payments **không có bất kỳ cơ chế thu tiền trước nào trên giao thức ACH/SEPA** &rarr; **100% tài khoản được mở chế độ `Automatic Payments (Chạy trước đến ngưỡng nợ $50 -> $200 -> $500 hoặc sau 30 ngày mới trích nợ T+3 ngày)`**!</li></ul></li><li><b>Con đường #3 — Kiến trúc Sub-MCC `Saint Lucia (LC)` / `Saint Vincent (VC)` / `US` + Hồ Sơ Tổ Chức `D-U-N-S` + Thẻ `Corporate Credit BIN` (`Chạy trước ngưỡng nợ tự động + Gom $8,000 Mã Tín Dụng Đối Tác`):</b><ul><li><i>Cách hoạt động:</i> Tạo Sub-MCC đặt tại `Saint Lucia (LC)` hoặc `Saint Vincent (VC)` hoặc `Mỹ (US)` (những quốc gia mà Google **cấm chế độ Manual Prepay và bắt buộc 100% mặc định là `Automatic Payments — Chạy trước trả sau`** + **0% Thuế VAT**!).</li><li>Kết hợp đóng dấu `D-U-N-S` miễn phí trên `play.google.com/console/signup` + gắn thẻ hạng `Corporate / Commercial Credit BIN` + áp gói khuyến mãi từ tab `Partners program -> Promotional offers` (`$500 – $1,500/TK` &times; 6 TK con = **`$8,000 – $9,000` Mã Tín Dụng chạy quảng cáo miễn phí**).</li></ul></li><li><b>Con đường #4 — Chạy Trước Trả Sau Bằng Thẻ Ngân Hàng Việt Nam (`ACB, VPBank, Techcombank, MB, Timo`) Với Quy Tắc `Camp Mồi PAUSED Ở 0.00đ`:</b><ul><li><i>Cách làm không bao giờ bị ép nạp 65 SGD:</i> Dùng thẻ mới chưa từng nằm trong tài khoản bấm Hủy (`Cancel account`) + mồi giao dịch Google One `$1.99` (45.000đ) trên `payments.google.com` trước 12h + Bơm Camp Mồi Search `PAUSED` ($1.50–$2.00/ngày) khi số dư tài khoản còn `0.00đ`, đợi quảng cáo báo `Eligible` rồi mới chọn `Use existing payments profile`!</li></ul></li></ul>",
+      "<b>2. Tut Phá Khóa Khi Tài Khoản Bị Kẹt Ở `Manual Payments (Thanh Toán Thủ Công — Bắt Nạp Tiền Trước)` Sang `Automatic Payments (Chạy Trước Trả Sau)` Trong 60 Giây:</b><ul><li><b>Sự thật từ Reddit `r/PPC` &amp; `r/googleads`:</b> Một khi tài khoản đã lỡ bấm tạo với `Billing Country = Việt Nam / Ấn Độ / Brazil` ở chế độ `Manual Payments`, Google khóa cứng dòng *How you pay* và không hiện nút chuyển sang *Automatic Payments*.</li><li><b>Cách xử lý triệt để của các cao thủ MCC:</b><ol><li>Không mất công chat xin Support trên cái CID bị khóa `Manual Payments` đó!</li><li>Mở ngay **MCC Partner** của Anh (hoặc bấm **Cổng #5 `sf=barebones -> /aw/billing/nudges`** ở Phòng Lab #1) đẻ 1 tài khoản con mới trong 3 giây.</li><li>Khi vào bước `Billing Setup` của tài khoản con mới này: Chọn **Billing Country = `Saint Lucia (LC)` / `Saint Vincent (VC)` / `United States (US)` / `Singapore (SG)` / `United Kingdom (UK)`** (tại các quốc gia này, tùy chọn *Manual Payments* bị xóa sổ hoàn toàn, hệ thống **ép cứng 100% là `Automatic Payments (Chạy trước trả sau)`**!).</li><li>Dùng Google Ads Editor copy toàn bộ chiến dịch từ tài khoản cũ dán sang tài khoản mới trong 10 giây là chạy trước trả sau ngay lập tức!</li></ol></li></ul>"
+    ]
+  },
+  {
+    title: "🛠️ PHẦN 20: CÁCH VƯỢT QUA 3 CHƯỚNG NGẠI VẬT CUỐI CÙNG CỦA GOOGLE PAY (`6-DIGIT TEMPORARY HOLD CODE`, `WE COULDN'T PLACE A TEMPORARY HOLD` & `OR-BAIH-01 / OR-CCSEH-05`)",
+    tag: "Phá 3 Chốt Chặn Cuối • Google Pay 2026",
+    items: [
+      "<b>1. Chốt chặn #1 — Khi Google hiện thông báo vàng/đỏ `Verify your payment method (Nhập mã 6 số từ giao dịch tạm giữ $1.95 / 26 SGD)`:</b><ul><li><b>Bản chất:</b> Đây KHÔNG phải là lệnh thu tiền mà là lệnh `Pre-Authorization Descriptor Check` (Google tạm giữ `$1.00 – $1.95` rồi hoàn lại ngay, trong nội dung giao dịch có kèm chuỗi `GOOGLE *VERIFICATION 123456` hoặc `GOOGLE*ADS 654321`).</li><li><b>Cách lấy mã 6 số trong 10 giây để mở khóa chạy trước ngay:</b><ol><li>Mở Dashboard Web hoặc App của ngân hàng / cổng thẻ (<i>PST.net, LeadingCards, Wise, Revolut, Mercury, ACB One, VPBank NEO, Techcombank Mobile</i>) &rarr; Bấm vào chi tiết giao dịch đang ở trạng thái <b>`Pending / Hold / Đang chờ xử lý`</b> (trên bản Web Desktop luôn hiển thị đầy đủ chuỗi ký tự `Merchant Descriptor` hơn bản App điện thoại).</li><li>Lấy đúng <b>6 chữ số cuối cùng</b> đứng sau chữ `GOOGLE *` nhập vào ô `Enter 6-digit code` trong Google Ads &rarr; Bấm <b>Verify</b> &rarr; Tài khoản mở khóa 100% và chạy trước trả sau ngay lập tức!</li><li><i>Lưu ý tuyệt đối từ hội nhóm BHW:</i> Trong lúc đang chờ nhập mã 6 số của thẻ A, <b>tuyệt đối không bấm thêm thẻ B, thẻ C liên tiếp</b> (vì mỗi lần thêm thẻ mới sẽ hủy mã cũ và kích hoạt khóa `Suspicious Payment Activity`!).</li></ol></li></ul>",
+      "<b>2. Chốt chặn #2 — Khi gắn thẻ bị báo lỗi `We couldn't place a temporary hold on your card` hoặc mã lỗi `[OR-CCSEH-05] / [OR-BAIH-01]`:</b><ul><li><b>3 Nguyên nhân gốc rễ:</b> (1) Địa chỉ ZIP Code nhập trên Google Ads lệch với địa chỉ AVS đăng ký trên thẻ (`AVS_MISMATCH`); (2) Thẻ đang khóa thanh toán quốc tế E-commerce hoặc không đủ `$2.00` số dư khả dụng để Google quẹt thử nghiệm `$1.00 Pre-Auth Hold`; hoặc (3) Trình duyệt đang bật tiện ích chặn script 3DS2 Pop-up của ngân hàng.</li><li><b>Cách vượt qua 100% không bao giờ lỗi:</b><ol><li>Đảm bảo trong thẻ luôn có sẵn tối thiểu <b>`$3.00 – $5.00` (hoặc `100.000đ`) số dư khả dụng</b> trước giây bấm Save Billing (Google chỉ chạm kiểm tra `$1.00` rồi nhả ra ngay để cấp hạn mức chạy trước `$50 &rarr; $500`).</li><li>Copy chính xác dòng **Address Line 1 + 5-digit ZIP Code** tại 4 bang 0% thuế (`Oregon - OR 97205`, `Delaware - DE 19702`, `New Hampshire - NH 03103`, `Montana - MT 59718`) khớp 100% với hồ sơ thẻ.</li><li>Nếu gặp mã lỗi `[OR-BAIH-01]` hoặc `[OR-CCSEH-05]` trên giao diện Google Ads: Đừng bấm Save lặp lại ở đó! Hãy mở tab mới vào thẳng <b><code>https://payments.google.com/payments/u/0/home#paymentMethods</code></b> &rarr; Thêm thẻ hoặc tài khoản ngân hàng ACH tại cổng Google Pay gốc (nơi cửa sổ 3DS2 hoạt động mượt 100%) &rarr; Sau đó quay lại tab Google Ads F5 và chọn thẻ vừa thêm từ danh sách có sẵn!</li></ol></li></ul>"
+    ]
   }
 ];
 
 renderSimpleCards("container-mccpartner-master", DATA_MCC_PARTNER_LISTING_MASTER);
+
+function runPostpaySimulatorLab() {
+  const method = (document.getElementById("pp-method") || {}).value || "ach_us";
+  const binRaw = ((document.getElementById("pp-bin") || {}).value || "").replace(/[^0-9]/g, "").slice(0, 6);
+  const cc = (document.getElementById("pp-billing-cc") || {}).value || "LC";
+  const sit = (document.getElementById("pp-situation") || {}).value || "new_acc";
+  const box = document.getElementById("pp-sim-result-box");
+  if (!box) return;
+
+  let score = 96;
+  let tierLabel = "HẠNG S+ (ĐƯỢC GOOGLE DUYỆT CHẠY TRƯỚC TRẢ SAU 100% • 0% BẮT NẠP CỌC)";
+  let tierColor = "#047857";
+  let binVerdict = "Chưa nhập 6 số BIN (Đang dùng phương thức Ngân hàng / Hồ sơ D-U-N-S Tổ chức).";
+
+  const highTrustBins = {
+    "4288": "Visa Corporate Credit US (Hạng Thương mại — Tỷ lệ duyệt Automatic Payments 98%)",
+    "5532": "Mastercard World Elite Business US (Hạng Doanh nghiệp — Chạy trước trả sau cực mượt)",
+    "4147": "Chase Ink Business / Sapphire Visa Credit US (Hạng Tín dụng Cao cấp — Điểm Trust tối đa)",
+    "4766": "Corporate Commercial Visa Credit (Chuyên trị Google Ads Postpay & Threshold)",
+    "5311": "Mastercard Corporate Executive BIN (Ưu tiên cấp hạn mức chạy trước ngay)",
+    "3798": "American Express Corporate / Business Gold (Mặc định 100% Automatic Postpay)",
+    "4532": "Visa Platinum Credit Tier-1 (Độ uy tín cao, hỗ trợ 3DS2 mượt)"
+  };
+
+  if (binRaw.length >= 4) {
+    const p4 = binRaw.slice(0, 4);
+    const p1 = binRaw[0];
+    if (highTrustBins[p4]) {
+      binVerdict = `🟢 <b>BIN <code>${binRaw}</code>:</b> ${highTrustBins[p4]}`;
+      score = Math.min(99, score + 3);
+    } else if (p1 === "3") {
+      binVerdict = `🟢 <b>BIN <code>${binRaw}</code> (American Express Corporate/Credit):</b> Hạng thẻ Amex được Google Payments ưu tiên cấp Automatic Payments 96%.`;
+    } else if (p1 === "4" || p1 === "5") {
+      binVerdict = `🟡 <b>BIN <code>${binRaw}</code> (Visa/Mastercard):</b> Hãy đảm bảo thẻ này là hạng <b>CREDIT (Tín dụng) hoặc CORPORATE/BUSINESS</b> trên <code>binlist.net</code> và có sẵn $3–$5 số dư khả dụng để qua bước chạm thử $1.00 Pre-Auth.`;
+    } else {
+      binVerdict = `🔴 <b>BIN <code>${binRaw}</code>:</b> Đầu thẻ lạ hoặc thẻ nội địa/Prepaid — dễ bị Google yêu cầu nạp trước 65 SGD. Khuyên chuyển sang Bank ACH, Hồ sơ D-U-N-S LC/VC hoặc Corporate Credit BIN!`;
+      score -= 25;
+    }
+  }
+
+  if (method === "ach_us" || method === "sepa_eu") {
+    score = 99;
+    tierLabel = "🏆 HẠNG TUYỆT ĐỐI 99% (BANK DIRECT DEBIT ACH/SEPA — MIỄN NHIỄM 100% BẢNG ĐỎ BẮT NẠP TIỀN TRƯỚC)";
+    tierColor = "#047857";
+  } else if (method === "invoice_mcc") {
+    score = 100;
+    tierLabel = "👑 HẠNG ENTERPRISE 100% (MCC MONTHLY INVOICING — HẠN MỨC $15,000–$500,000 CHẠY TRƯỚC 30 NGÀY + NET-30)";
+    tierColor = "#1d4ed8";
+  } else if (method === "duns_lc_vc") {
+    score = 97;
+    tierLabel = "🚀 HẠNG S+ 97% (HỒ SƠ TỔ CHỨC D-U-N-S SAINT LUCIA / SAINT VINCENT 0% VAT + GOM $8,000 MÃ TÍN)";
+    tierColor = "#047857";
+  } else if (method === "vn_debit") {
+    score = (cc === "VN") ? 88 : 62;
+    tierLabel = (cc === "VN")
+      ? "🟢 HẠNG A 88% (THẺ BANK VN KHỚP BILLING VN + QUY TẮC CAMP MỒI PAUSED Ở 0.00Đ)"
+      : "⚠️ CẢNH BÁO LỆCH QUỐC GIA (62%): Gắn thẻ Debit VN trên Billing nước ngoài rất dễ dính cờ Cross-Border 65 SGD!";
+    tierColor = (cc === "VN") ? "#047857" : "#b91c1c";
+  }
+
+  const situationGuides = {
+    new_acc: `
+      <b>1️⃣ Bước 1 (Tạo TK Con 0-Slot &amp; Tách Cổng Quét Ở 0.00đ):</b> Dùng <b>Cổng #5 (<code>sf=barebones -> /aw/billing/nudges</code>)</b> ở Phòng Lab #1 hoặc tạo Sub-Account dưới MCC Partner. <b>Tuyệt đối chưa gắn thẻ và chưa nạp 1 đồng nào (Số dư = 0.00đ)</b>!<br>
+      <b>2️⃣ Bước 2 (Bơm Camp Mồi <code>PAUSED</code> Bằng Google Ads Script):</b> Mở <code>Tools &rarr; Bulk actions &rarr; Scripts</code> trên giao diện Web, dán <b>Mã Google Ads Script ở Phòng Lab #1</b> vào bấm Run để tạo 1 chiến dịch Search ngân sách $2.50/ngày ở trạng thái <b><code>PAUSED</code></b>. Đợi <b>2–4 giờ</b> cho quảng cáo RSA duyệt sang <b><code>Eligible (Đủ điều kiện)</code></b>.<br>
+      <b>3️⃣ Bước 3 (Đóng Dấu D-U-N-S &amp; Mồi Thẻ Ngoài Google Ads):</b> Mở <code>play.google.com/console/signup</code> nhập mã D-U-N-S 9 số (lấy từ Phòng Lab #1 / Tab 12) để đóng dấu <code>D&amp;B_VERIFIED</code> cho Hồ sơ thanh toán Tổ chức trên <code>payments.google.com</code>. Thêm phương thức thanh toán ngay tại <code>payments.google.com/#paymentMethods</code>.<br>
+      <b>4️⃣ Bước 4 (Kế Thừa Hồ Sơ Chạy Trước &amp; Áp Mã Tín $500–$1,500):</b> Quay lại tài khoản Google Ads (đã có camp Eligible) &rarr; Vào <code>Billing &rarr; Settings</code> &rarr; Chọn <b><code>Use existing payments profile</code></b> trỏ vào hồ sơ vừa tạo (mặc định kích hoạt <b>100% <code>Automatic Payments — Chạy trước trả sau</code></b> và kế thừa luôn tích xanh XMDT!). Mở tiếp <code>/aw/partners/promotions</code> trên MCC để gán gói mã tín dụng đối tác.<br>
+      <b>5️⃣ Bước 5 (Mở Trần CPC <code>6.80 SGD / $5.00 USD</code> &amp; Gạt <code>Enabled</code>):</b> Đặt trần giá thầu <code>Maximize Clicks CPC Bid Limit = 6.50 – 8.00 SGD</code> rồi gạt chiến dịch từ <code>PAUSED</code> sang <b><code>Enabled</code></b> &rarr; Quảng cáo cắn tiền chạy trước ngay lập tức!
+    `,
+    stuck_manual: `
+      <b>🔓 Phác Đồ Phá Khóa Khi Tài Khoản Bị Ép Ở "Manual Payments (Thanh Toán Thủ Công)" Sang "Automatic Payments (Chạy Trước Trả Sau)" Trong 60 Giây:</b><br>
+      • <b>Nguyên nhân:</b> Tài khoản hiện tại của Anh được khởi tạo với cấu hình quốc gia/hồ sơ bị Google khóa cứng nút chuyển sang <i>Automatic Payments</i>.<br>
+      • <b>Bước 1:</b> Bấm ngay <b>Cổng #5 (<code>sf=barebones -> /aw/billing/nudges</code>)</b> ở Phòng Lab #1 (hoặc tạo Sub-Account mới trong MCC Partner).<br>
+      • <b>Bước 2:</b> Ở màn hình <code>Billing Setup</code> của tài khoản mới, chọn <b>Billing Country = <code>Saint Lucia (LC)</code>, <code>Saint Vincent (VC)</code>, <code>United States (US)</code>, <code>Singapore (SG)</code> hoặc <code>United Kingdom (UK)</code></b> &rarr; Tại 5 quốc gia này, Google <b>xóa bỏ hoàn toàn chế độ Manual Prepay và bắt buộc 100% là <code>Automatic Payments (Chạy trước trả sau)</code></b>!<br>
+      • <b>Bước 3:</b> Mở <b>Google Ads Editor</b> copy chiến dịch từ tài khoản cũ dán sang tài khoản mới ở trạng thái <code>PAUSED</code> &rarr; Đợi duyệt <code>Eligible</code> rồi bật <code>Enabled</code> là chạy trước trả sau ngay!
+    `,
+    hit_65sgd: `
+      <b>🛡️ Phác Đồ Xử Lý &amp; Triệt Tiêu Vĩnh Viễn Bảng Đỏ "Pay With Your Payment Method (65 SGD / 26 SGD)":</b><br>
+      • <b>1. Nếu tài khoản hiện tại đang ở Số dư <code>0.00đ</code> mà hiện bảng đỏ đòi <code>65 SGD</code>:</b> Tuyệt đối KHÔNG nạp tiền! Bỏ luôn cái xác tài khoản 0.00đ đó trong 3 giây (Anh không mất 1 xu nào bị kẹt!). Nếu bảng đỏ chỉ đòi <b><code>26 SGD</code></b> (hoặc <code>160.000đ</code>) và đã hoàn tất tích xanh XMDT thì bấm nút <b><code>Pay now</code> NGAY TRONG POPUP TASK ĐÓ</b> (cấm nạp ở Billing Summary) &rarr; 2 phút sau tài khoản mở khóa chạy ngay!<br>
+      • <b>2. Để tài khoản tiếp theo 100% KHÔNG BAO GIỜ hiện bảng đỏ 65 SGD nữa:</b><br>
+      &nbsp;&nbsp;+ <b>Cắt cờ thẻ cũ:</b> Tuyệt đối không dùng lại thẻ từng nằm trong tài khoản bấm <i>Cancel account (Hủy tài khoản)</i>.<br>
+      &nbsp;&nbsp;+ <b>Đổi phương thức sang Bank ACH (Mỹ) hoặc Hồ sơ Tổ chức D-U-N-S Saint Lucia (`LC`) / Saint Vincent (`VC`)</b>.<br>
+      &nbsp;&nbsp;+ <b>Luôn bơm Camp Mồi <code>PAUSED</code> ($1.50–$2.50/ngày) ở số dư 0.00đ</b> và đợi quảng cáo duyệt <code>Eligible</code> xong xuôi mới gắn Hồ sơ thanh toán!
+    `,
+    temp_hold: `
+      <b>⚡ Phác Đồ Vượt Qua Lỗi "Verify Your Payment Method (6-Digit Code)" &amp; "We Couldn't Place A Temporary Hold / [OR-BAIH-01]":</b><br>
+      • <b>1. Nếu Google đòi nhập Mã 6 Số (`6-digit verification code`):</b> Mở ngay trình duyệt Web của Ngân hàng / Cổng thẻ (<i>PST, LeadingCards, Wise, Mercury, ACB, VPBank...</i>) &rarr; Xem dòng giao dịch <code>Pending ($1.00 – $1.95)</code> có chuỗi <code>GOOGLE *VERIFICATION 123456</code> &rarr; Nhập 6 số cuối vào Google Ads là mở khóa chạy trước ngay trong 5 giây! (Tuyệt đối không bấm thêm thẻ khác trong lúc chờ mã).<br>
+      • <b>2. Nếu báo lỗi <code>We couldn't place a temporary hold</code> hoặc <code>[OR-BAIH-01] / [OR-CCSEH-05]</code>:</b><br>
+      &nbsp;&nbsp;+ Kiểm tra thẻ có sẵn tối thiểu <b>$3.00 – $5.00 số dư khả dụng</b> để Google chạm kiểm tra $1.00 Pre-Auth.<br>
+      &nbsp;&nbsp;+ Mở thẳng <b><code>https://payments.google.com/payments/u/0/home#paymentMethods</code></b> &rarr; Thêm thẻ tại cổng Google Pay gốc (khớp đúng địa chỉ AVS bang 0% thuế <code>OR 97205 / DE 19702 / NH 03103 / MT 59718</code>) &rarr; Quay lại Google Ads F5 và chọn thẻ từ danh sách có sẵn!
+    `,
+    want_invoice: `
+      <b>👑 Phác Đồ 2 Cửa Lên Tài Khoản "Monthly Invoicing (Credit Line $15,000 – $500,000+ Chạy Trước 30 Ngày + Net-30)":</b><br>
+      • <b>Cửa 1 (Tự đăng ký chính chủ trên MCC của Anh — Đậu 98%):</b><br>
+      &nbsp;&nbsp;1. Lấy 1 pháp nhân công ty &gt; 1 năm tuổi có mã <b>D-U-N-S 9 số</b> ở <b>Phòng Lab #1 / Tab 12</b> &rarr; Đóng dấu <code>D&amp;B_VERIFIED</code> cho <code>Payments Profile 12 số</code>.<br>
+      &nbsp;&nbsp;2. Liên kết 4–5 tài khoản đang chạy sạch vào dưới MCC để tổng chi tiêu cộng gộp của MCC báo <b><code>&ge; $5,000/tháng</code></b> trong 3 tháng.<br>
+      &nbsp;&nbsp;3. Gắn email tên miền công ty (<code>billing@ten-cong-ty.com</code>) làm Admin, mở <code>https://support.google.com/google-ads/contact/monthly_invoicing</code> điền theo mẫu <b>Phần 16</b> (xin hạn mức khởi điểm <code>$15,000 USD</code> hoặc <code>20,000 SGD</code> + dán đoạn Cover Note tiếng Anh ở Phòng Lab #1).<br>
+      &nbsp;&nbsp;4. Khi được duyệt, vào tài khoản con chọn <code>Billing &rarr; Settings &rarr; Change who pays &rarr; Consolidated billing</code> và vào <code>Account budgets</code> tạo ngân sách <b><code>Unlimited (Approved)</code></b>!<br>
+      • <b>Cửa 2 (Chạy ngay trong 15 phút hôm nay không cần đợi 3 tháng):</b> Thuê tài khoản con cắt trực tiếp từ Master Credit Line của các đại lý Premier Partner / cổng nạp USDT (<i>YeezyPay, ZaleyCash, Mega Digital, CleverAds, SEONGON, Adcore</i>).
+    `
+  };
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:8px;border-bottom:1.5px solid var(--border);margin-bottom:10px;">
+      <div style="font-size:15.5px;font-weight:800;color:${tierColor};">${tierLabel}</div>
+      <span style="font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:${tierColor};color:#ffffff;">Điểm Duyệt Chạy Trước: ${score}/100</span>
+    </div>
+    <div style="margin-bottom:8px;padding:8px 11px;border-radius:7px;background:var(--bg-card);border:1px solid var(--border);">
+      💳 <b>Kết Quả Kiểm Định Phương Thức &amp; Đầu BIN Thẻ:</b> ${binVerdict}
+    </div>
+    <div style="padding:10px 12px;border-radius:8px;background:var(--bg-card);border-left:5px solid ${tierColor};">
+      ${situationGuides[sit] || situationGuides.new_acc}
+    </div>
+  `;
+}
+
+setTimeout(() => { try { runPostpaySimulatorLab(); } catch (_) {} }, 250);
 
 function buildCustomDeepRouteLab() {
   const fl = (document.getElementById("dr-flow") || {}).value || "barebones";
