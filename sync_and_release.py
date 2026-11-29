@@ -102,6 +102,11 @@ def ensure_two_distinct_zips():
 
 def sync_runtime_directories():
     os.makedirs(HUB_DIR, exist_ok=True)
+    # Đồng bộ SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html sang index.html để đọc Online 24/7 trên GitHub Pages
+    html_src = os.path.join(REPO_DIR, "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html")
+    if os.path.isfile(html_src):
+        shutil.copy2(html_src, os.path.join(REPO_DIR, "index.html"))
+
     for fn in (
         "company_doc_engine.py",
         "ads_hub_server.py",
@@ -109,10 +114,29 @@ def sync_runtime_directories():
         "auto_open_profile_and_run.cjs",
         "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html",
         "DASHBOARD_COPY_1_CLICK.html",
+        "GoogleAds_AlwaysOn_Watchdog.vbs",
     ):
         src = os.path.join(REPO_DIR, fn)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(HUB_DIR, fn))
+
+    # Cài đặt tự khởi động cùng Windows (Startup Folder + Registry HKCU Run + Desktop 1-Click Shortcut)
+    watchdog_src = os.path.join(REPO_DIR, "GoogleAds_AlwaysOn_Watchdog.vbs")
+    startup_dir = os.path.join(os.environ.get("APPDATA", r"C:\Users\Tung\AppData\Roaming"), r"Microsoft\Windows\Start Menu\Programs\Startup")
+    if os.path.isfile(watchdog_src) and os.path.isdir(startup_dir):
+        shutil.copy2(watchdog_src, os.path.join(startup_dir, "GoogleAds_Daily_Hub.vbs"))
+
+    if os.path.isdir(DESKTOP_DIR):
+        launcher_cmd = os.path.join(DESKTOP_DIR, "Mo_Hoc_Vien_Google_Ads_8686.cmd")
+        with open(launcher_cmd, "w", encoding="utf-8") as f:
+            f.write(
+                "@echo off\r\n"
+                "chcp 65001 >nul\r\n"
+                "echo Dang khoi dong Google Ads AI Hub 24/7 tren cong 8686...\r\n"
+                "start \"\" wscript.exe \"C:\\Users\\Tung\\.ads_hub\\GoogleAds_AlwaysOn_Watchdog.vbs\"\r\n"
+                "timeout /t 2 /nobreak >nul\r\n"
+                "start \"\" \"http://localhost:8686/\"\r\n"
+            )
 
     ext_targets = [HUB_EXT_DIR, DESKTOP_EXT_DIR]
     if os.path.isdir(GPM_EXT_ROOT):
@@ -163,37 +187,50 @@ def sync_runtime_directories():
 
 
 def restart_and_verify_local_server():
-    subprocess.run(
-        [
-            "powershell",
-            "-NoProfile",
-            "-Command",
-            "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*ads_hub_server*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
-        ],
-        capture_output=True,
-    )
-    time.sleep(1)
-    pythonw = sys.executable.replace("python.exe", "pythonw.exe")
+    pythonw = r"C:\Users\Tung\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\pythonw.exe"
+    if not os.path.isfile(pythonw):
+        pythonw = sys.executable.replace("python.exe", "pythonw.exe")
     if not os.path.isfile(pythonw):
         pythonw = sys.executable
-    subprocess.Popen(
-        [pythonw, os.path.join(HUB_DIR, "ads_hub_server.py")],
-        cwd=HUB_DIR,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        close_fds=True,
-        creationflags=getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
-    )
-    time.sleep(2)
 
-    req = urllib.request.Request(
-        "http://localhost:8686/api/company-doc/search",
-        data=json.dumps({"query": "", "country": "US", "limit": 3}).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
+    server_py = os.path.join(HUB_DIR, "ads_hub_server.py")
+    watchdog_vbs = os.path.join(HUB_DIR, "GoogleAds_AlwaysOn_Watchdog.vbs")
+
+    wscript_exe = r"C:\Windows\System32\wscript.exe"
+    ps_script = f"""
+    Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -ne $PID -and $_.Name -match 'python|wscript|cscript' -and ($_.CommandLine -like '*ads_hub_server*' -or $_.CommandLine -like '*GoogleAds_AlwaysOn_Watchdog*' -or $_.CommandLine -like '*GoogleAds_Daily_Hub*') }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}
+    Start-Sleep -Milliseconds 600
+    Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'GoogleAdsAIHub8686' -Value '"{wscript_exe}" "{watchdog_vbs}"' -ErrorAction SilentlyContinue
+    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{{
+        CommandLine = '"{pythonw}" "{server_py}"';
+        CurrentDirectory = '{HUB_DIR}'
+    }} | Out-Null
+    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{{
+        CommandLine = '"{wscript_exe}" "{watchdog_vbs}"';
+        CurrentDirectory = '{HUB_DIR}'
+    }} | Out-Null
+    """
+    subprocess.run(
+        ["powershell", "-NoProfile", "-Command", ps_script],
+        capture_output=True,
     )
-    resp = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8"))
+
+    resp = None
+    for _ in range(15):
+        time.sleep(1)
+        try:
+            req = urllib.request.Request(
+                "http://localhost:8686/api/company-doc/search",
+                data=json.dumps({"query": "", "country": "US", "limit": 3}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            resp = json.loads(urllib.request.urlopen(req, timeout=5).read().decode("utf-8"))
+            break
+        except Exception:
+            continue
+    if not resp:
+        raise RuntimeError("Local Hub Server 8686 did not respond within 15s")
     first = (resp.get("results") or [{}])[0]
     print(
         f"[4/6] Local Hub Server (port 8686) ONLINE — US Top #1: {first.get('company_name')} "
