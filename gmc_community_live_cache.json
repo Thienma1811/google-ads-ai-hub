@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "ts": 1795952310.8879943,
+  "updated_at": "18:38:30 29/11/2026",
+  "total": 22,
+  "items": [
+    {
+      "platform": "Tổng Hợp Hội Nhóm Kín (FB / Telegram / BHW)",
+      "source": "Tut Ngầm #A — Cứu Store Bị Treo Misrepresentation Do Địa Chỉ Virtual Office / Registered Agent Đại Trà",
+      "title": "Xử lý khi địa chỉ LLC trên Footer bị trùng với hàng nghìn shop Dropshipping khác (Flagged Registered Agent Address)",
+      "summary": "Khi dùng địa chỉ Registered Agent phổ biến (như 30 N Gould St Sheridan WY hoặc 1209 Orange St Wilmington DE), bot GMC đánh cờ 'Shared High-Risk Address'. Cách fix của các hội kín: Lấy 1 công ty California BizFile thật trong Company Doc Pro v4.6 có địa chỉ Suite/Street riêng biệt (ví dụ 13L ABC LLC hoặc Allied Pacific Corp), đồng bộ 100% lên Footer + Contact Us + GMC Business Info + Trang Return Warehouse.",
+      "date": "2026-11-29",
+      "url": "https://support.google.com/merchants/answer/6149970",
+      "id": 1
+    },
+    {
+      "platform": "Cộng Đồng X (Twitter) & Reddit r/PPC",
+      "source": "Tut Ngầm #B — Xử Lý Trường Hợp GMC Đã Xanh (Approved) Nhưng Đẩy Thêm Sản Phẩm Mới Lập Tức Bị Quét Lại",
+      "title": "Kỹ thuật 'Drip-Feed 15% Rule (Châm Nhỏ Giọt)' chống kích hoạt vòng quét Account Re-Review khi scale số lượng SKU",
+      "summary": "Nếu tài khoản GMC mới duyệt xanh với 10 sản phẩm mồi mà Anh đổ ập 500 sản phẩm vào trong 1 phút, hệ thống coi là 'Catalog Hijack / Sudden Inventory Spike' và khóa ngay lập tức. Quy tắc vàng từ các nhóm kín: Mỗi 24h chỉ thêm tối đa 15–25 SKU mới qua Supplemental Feed, luôn giữ nguyên 10 SKU mồi đã xanh đầu tiên (không bao giờ xóa đột ngột).",
+      "date": "2026-11-29",
+      "url": "https://www.reddit.com/r/PPC/",
+      "id": 2
+    },
+    {
+      "platform": "Hội Nhóm Kín Facebook & Telegram E-com VN/CIS",
+      "source": "Tut Ngầm #C — Xử Lý Trường Hợp Sản Phẩm Lên Xanh Active Nhưng Chiến Dịch Shopping 0 Impression Sau 24h",
+      "title": "5 nguyên nhân khiến GMC xanh, Google Ads Eligible nhưng Shopping 0 hiển thị & Cách thông luồng trong 30 phút",
+      "summary": "(1) Kiểm tra tab 'Products > Needs attention' xem sản phẩm có bị dính 'Limited status / Under price benchmark review' không; (2) Chuyển chiến dịch đầu tiên từ PMax (hay bị ngâm Learning 3–5 ngày) sang 'Standard Shopping — Manual CPC ($0.85–$1.45) — Priority = HIGH' tắt Search Partners; (3) Kiểm tra mục Shipping trong GMC đã phủ đúng quốc gia Target của chiến dịch Google Ads chưa.",
+      "date": "2026-11-29",
+      "url": "https://merchants.google.com/mc/overview",
+      "id": 3
+    },
+    {
+      "platform": "Diễn Đàn BlackHatWorld & Telegram @fb_killa",
+      "source": "Tut Ngầm #D — Xử Lý Khi GMC Bật Cờ 'Verify Your Identity / Business Operations Verification' (Đòi Hóa Đơn Kho Hàng & Nhà Cung Cấp)",
+      "title": "Bộ Hồ Sơ 4 Tài Liệu Gộp 1 File PDF Duy Nhất Để Vượt Xác Minh Hoạt Động Kinh Doanh (BOV) Trong GMC & Google Ads",
+      "summary": "Khi GMC hoặc Google Ads yêu cầu chứng minh chuỗi cung ứng (Supply Chain / Inventory Proof): Gộp đúng 4 trang vào 1 file PDF: (Trang 1) Giấy ĐKKD Chính phủ gốc từ Company Doc Pro v4.6; (Trang 2) Hóa đơn mua tên miền (Namecheap/Cloudflare Invoice) đứng tên công ty đó; (Trang 3) Commercial Invoice / Packing List nhập hàng có đóng dấu Paid; (Trang 4) Ảnh chụp kiện hàng thực tế trên bàn có tờ giấy in tên Domain + Ngày tháng đặt cạnh kiện hàng.",
+      "date": "2026-11-29",
+      "url": "https://support.google.com/google-ads/answer/9702665",
+      "id": 4
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums",
+      "source": "BlackHatWorld & Underground Forums",
+      "title": "Google Merchant Center Ads Opportunities With New Features? - Search Engine Roundtable",
+      "summary": "Google Merchant Center Ads Opportunities With New Features? Search Engine Roundtable",
+      "date": "Fri, 27 Nov 2026 12:11",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMlhmS2FnbWVrNlBaaFo1WTB2ZllTNmpCNGhwek5tSkR3M0NDUGk1S0pLRjFJRmhBOTlweVZlRWJfMTZQOUM5eGtHcEVYaGstb1NZQm1UR09DZE1PWENPMWRIbjN4RzFBZjVPMDBBajlhVkFXNEh0emFzNkp4ZFdWZHRjbGlXRU0?oc=5",
+      "id": 5
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums",
+      "source": "BlackHatWorld & Underground Forums",
+      "title": "Inside Titan Ultra's PBA downfall: Financial discrepancies, ownership changes led to termination - ESPN Philippines",
+      "summary": "Inside Titan Ultra's PBA downfall: Financial discrepancies, ownership changes led to termination ESPN Philippines",
+      "date": "Fri, 27 Nov 2026 05:42",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQeEVNNldudGdZTlBQMXNZdDBXSU93OXdUaW5Ya3ItdUlkNVhPeHM4aGxsOW52WW1CNmQtSDB2RVBZSC1FWnJBWGh5M2JBM0NNbFRvbkthRU03cVJOem9KRTJhM016U2JpWHJrenRXT05FbGFqV0JTenRSdnFXc0VXMlpMWlBOdjZZak4xWjlaRlJLNnp3RGgtRXUwVy1hM0ZQTE5aY0ln?oc=5",
+      "id": 6
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums",
+      "source": "BlackHatWorld & Underground Forums",
+      "title": "A Summary of Buyer Claims in Florida Real Estate: Misrepresentation, Mistake, and Statutory Theories - The Florida Bar",
+      "summary": "A Summary of Buyer Claims in Florida Real Estate: Misrepresentation, Mistake, and Statutory Theories The Florida Bar",
+      "date": "Fri, 28 Aug 2026 14:13",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQnBLangtWVRkUTJ1cEVmTzFQTW5Da3FzRUZkVUJLXzlqSzh4TTNfMVh0QW9EWk5JZDVtMGlONVpMRVZRdXBGc281NC1ycWlhZURMU2tMQ3FrX25tdEF2UldPR2xtQ2hwYnJLd2JqSlQzZEQ1OXBRTU9ZN1h1S0FrR05TM2xtN3pabDVCT3RsLXRZVWNhZXJkSVIzb2t0VEwwU2VZb2huNGhEaWY5WEhDdlNIS1BsdC00NGNIUkpzMF83dUtVY3pNTGpMaGU0N3hkRGZiWDZxelFMRlo0WEViWUlRTQ?oc=5",
+      "id": 7
+    },
+    {
+      "platform": "BlackHatWorld & Underground Forums",
+      "source": "BlackHatWorld & Underground Forums",
+      "title": "What Is Google Merchant Center? Features + Tips - Shopify",
+      "summary": "What Is Google Merchant Center? Features + Tips Shopify",
+      "date": "Wed, 16 Sep 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9LdGstUjgzMGpPSlFRUGZLYjJxYXJrTThOVFlzWTVrajFEMEd6M2RKbkZJQllabTAydjRacmNGN3VMMmZQY3k4R2x4dFJZRXljZ21YSHktV1FqZjdvNWJOWDJsRmdheE1qcF93U3Ztdw?oc=5",
+      "id": 8
+    },
+    {
+      "platform": "X (Twitter) & E-com Arbitrage PPC",
+      "source": "X (Twitter) & E-com Arbitrage PPC",
+      "title": "Google Shopping Guide for Enterprise Ecommerce (2026) - Shopify",
+      "summary": "Google Shopping Guide for Enterprise Ecommerce (2026) Shopify",
+      "date": "Wed, 05 Aug 2026 23:17",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSERGNFRfdUQ2Um9mWVlSX21lNTJMWnhsem5LVzBfNncxeTFvVFpfWUxNYk5xSDRrQzVnT01wSmZMNkM3d1d4R0t5blowMndxdlc2T25UM3ZKMFVEU254RDVGc1BkMWk4V1FJb0hzVEZQQlpYZVhzSEEzdXFLeGtZbzY0YXg?oc=5",
+      "id": 9
+    },
+    {
+      "platform": "X (Twitter) & E-com Arbitrage PPC",
+      "source": "X (Twitter) & E-com Arbitrage PPC",
+      "title": "8 Google Merchant Center attributes your feed needs for AI Mode - PPC Land",
+      "summary": "8 Google Merchant Center attributes your feed needs for AI Mode PPC Land",
+      "date": "Mon, 25 May 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNndsU1BadzAwMWcyVThsQUFZekZVMEtiVlBmRGFxZWNoZDh4bmM3WjFVXzBpVC02bnlUMU1LOFBmMEpEVHNEbXlPUjg3dDJBZzJyVVVqUmVydFhZRllzSUlNVVlienlyS2pldGR3eXRUTF9DQjRSWkh6RHAwQVBldENKbFFWS1Zl?oc=5",
+      "id": 10
+    },
+    {
+      "platform": "X (Twitter) & E-com Arbitrage PPC",
+      "source": "X (Twitter) & E-com Arbitrage PPC",
+      "title": "The holidays come early: what a Google Shopping feed audit uncovers - The Independent",
+      "summary": "The holidays come early: what a Google Shopping feed audit uncovers The Independent",
+      "date": "Wed, 26 Aug 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOd0dpbDZyRG1Eam5FMkhDcVVHZ01TMkIwLTJmSWVSd3pwYUc4RnVwVm1hRExjSlRCNFZpS2JGakFOSnIyRWhDZkJMeFk3SmlBdkJtbGo3bHJ0QXVlS2gwMzdsYWRvbTZKcmphUk1VM3BsMm5DNFVJZ094ZFRFUVl0UFhKODRhR1EwbnZSQlIwaWZRYnZ6X01ISUdGMndwWUNDNkZYTURnaDdVMDhnUmxXZFhfaHgxUDRnUFl4S2ZLOE8zSE0?oc=5",
+      "id": 11
+    },
+    {
+      "platform": "X (Twitter) & E-com Arbitrage PPC",
+      "source": "X (Twitter) & E-com Arbitrage PPC",
+      "title": "AI shopping starts with your product feed, not your product page - Search Engine Land",
+      "summary": "AI shopping starts with your product feed, not your product page Search Engine Land",
+      "date": "Fri, 31 Jul 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwV3FUVXZpSHU2cXE4OHhTMFpNWE1PZENGM2RndXk2cmNQMTA0cWZkYVd3RFUzVmhiYTZOZTZTZ0tnVS1OTDRmc1ZqM2hnWjh2NjBZS1ppT0xSb25vQmJTanFrVGd0YW9uUzBoWkYxblM1X0E?oc=5",
+      "id": 12
+    },
+    {
+      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "title": "Mọi thứ bạn cần biết về Google Shopping cho năm 2025 - Advertising Vietnam",
+      "summary": "Mọi thứ bạn cần biết về Google Shopping cho năm 2025 Advertising Vietnam",
+      "date": "Fri, 13 Dec 2024 08:00",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdEpVQlhGT2t4anI2M1VwbUZLaHZiRE9qRmJhMTliUEE3bnN3QUhCRG1EazRYQ0tWamZpSVc4ZzdFaThNYVlQR1JVdGwtNGRvYk1EWHl6WkNXbUFpaExnLVRHUWpTMzhsUG9uMmJzVVRRRXROYUQ1bmJ0VVlZb3BYWDBKd2lJSm5uVDg5eFNOQWNzUnp5WmtKNDI1Z01ySTA?oc=5",
+      "id": 13
+    },
+    {
+      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "title": "Accelerate with Google VN - Khám phá các thông báo mới nhất về sản phẩm của Google Ads - Google Business Profile",
+      "summary": "Accelerate with Google VN - Khám phá các thông báo mới nhất về sản phẩm của Google Ads Google Business Profile",
+      "date": "Thu, 06 Nov 2025 04:00",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84NUw0XzRVTWh4cVdNdi1lSDc2NDdDSmc0V0FjYldyUG1aR0ZKU1R2ZlNYVnF3em8xV19vMEc3NFM3Qmd4TVd2OTdTWmVqUlpIQ0ZGU1dDdXE3RS1YZ0RjekpQUG1WeWRCa0l3Vw?oc=5",
+      "id": 14
+    },
+    {
+      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "title": "Google Shopping miễn phí danh sách hiển thị sản phẩm - Brands Vietnam",
+      "summary": "Google Shopping miễn phí danh sách hiển thị sản phẩm Brands Vietnam",
+      "date": "Wed, 29 Apr 2020 07:00",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOM2VBY2EtQ1Y0eUhENTRieGxETzJRUFFnWXEtUVlyOXV3cXY1WERGSjNyaUEtVGxCM1lGNktJQ3MzeDNqeHNhZzBMa241eHRWWjlhQjBxMHhyRFdiQkUtU2NMV3ZIV05jWU5aSGNTUHFpMXNrdUJtNUY2TXUwYmRKR3hBZ190ZDRKYVI1NFZuMzZXcWFuV0F2Wno1QlBtZm5KQk9pNk1R?oc=5",
+      "id": 15
+    },
+    {
+      "platform": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "source": "Cộng Đồng Google Shopping & GMC Việt Nam / FB",
+      "title": "Google ra mắt tính năng thử giày ảo bằng AI trên Google Shopping - Phong Vũ",
+      "summary": "Google ra mắt tính năng thử giày ảo bằng AI trên Google Shopping Phong Vũ",
+      "date": "Fri, 10 Oct 2025 07:00",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE83OXotVmhnSGZ4Rm1RWWt5Smd6UUlLbTd4RUNWYkpLd2tvckM4QWhNRTJ2UWFuWldaaWJ4VFJsSHBZV2hCdnpFTzA1cnZRNU1LQjdYZ3BPOFdtandJamljR0N1bVVYV0R6WkxJYVAzajNLMFE0LWRHbWFyTUI?oc=5",
+      "id": 16
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @cparip (CPA.RIP)",
+      "title": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки....",
+      "summary": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки. BIN под ваш сервис подберет @LuckyCards_Supp . А еще мы пишем в блогах CPA.RIP и разбираем платежные вопросы: почему карта не привязывается к кабинету, как выбрать карту для рекламы и как не переплатить за зарубежные сервисы. Для подписчиков CPARIP: по промокоду CPAR 50 карт бесплатно и 3% за пополнение навсегда. #партнёрский_пост",
+      "date": "2026-11-29",
+      "url": "https://t.me/cparip/4133",
+      "id": 17
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @cparip (CPA.RIP)",
+      "title": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.ri...",
+      "summary": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.rip/facebook/ads-warning-scale/ 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
+      "date": "2026-11-29",
+      "url": "https://t.me/cparip/4134",
+      "id": 18
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @partnerkin_en",
+      "title": "Major industry conferences are great for discovery: in a single day, you can meet dozens of companies, reconnect wi...",
+      "summary": "Major industry conferences are great for discovery: in a single day, you can meet dozens of companies, reconnect with existing partners and make plenty of new introductions. But there is one obvious limitation - time. Between meetings, panels and exhibition stands, a potentially important conversation can easily turn into a quick exchange of contacts and a promise to “catch up after the conference.” ANS Rome 2026 is designed for exactly those conversations to continue. On November 4, professionals from the affiliate and iGaming industries will ",
+      "date": "2026-10-08 08:34",
+      "url": "https://t.me/partnerkin_en/941",
+      "id": 19
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @partnerkin_en",
+      "title": "Get ready for 11.11 with +15% and up to &#036;150 from Galaksion Now is the perfect time to test offers, GEOs, and ...",
+      "summary": "Get ready for 11.11 with +15% and up to &#036;150 from Galaksion Now is the perfect time to test offers, GEOs, and formats ahead of big events like 11.11. This Halloween, Galaksion gives new advertisers a head start with a double treat : 🎃 +15% welcome bonus 🎃 a giveaway for &#036;150, &#036;100, and &#036;50 in traffic credits How to join by October 31: 1️⃣ Sign up with the promo code PARTNERKIN15 2️⃣ Make your first deposit of &#036;100+ in a single payment. 3️⃣ Launch your first campaign. 4️⃣ Leave your account email in the form . If you com",
+      "date": "2026-10-23 11:00",
+      "url": "https://t.me/partnerkin_en/942",
+      "id": 20
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @thepartnerkin",
+      "title": "🌴 GTA VI — огромный пласт трафика и денег на ближайшие 10 лет GTA V вышел в 2013 году, и в него до сих пор еще игра...",
+      "summary": "🌴 GTA VI — огромный пласт трафика и денег на ближайшие 10 лет GTA V вышел в 2013 году, и в него до сих пор еще играют. Хотя автор не прошел даже сюжетку, времени не было. Спустя несколько лет начали появляться RP (Roleplay) сервера. Как я понимаю, это хакнутые исходники игры, поднятые частными разрабами, с накинутыми на них модами: \"Криминальная Россия\" / \"Звездные войны\" / Гонки на тачках и прочие тематические сервера. Google говорит, что такие сервера делаются через эту софтину . Даже в такие убогие пиратки кто-то донатит, слышал, что америко",
+      "date": "2026-11-29",
+      "url": "https://t.me/thepartnerkin/9117",
+      "id": 21
+    },
+    {
+      "platform": "Telegram Arbitrage Kín",
+      "source": "Telegram @thepartnerkin",
+      "title": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что при...",
+      "summary": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что привлекает игроков и что они сами про это говорят. В статье — данные по реальным игрокам chicken-игр и их живые отзывы: кто играет, почему уходит и что показывать в креативе. Читать: https://partnerkin.com/tribuna/blog-clickkingsapps/kurica-klassnaya-no-yeto-ne-mo 🟪 LuckyCards — надежные виртуальные карты для рекламы . Промо \"PARTNERKIN\" на 50 бесплатных карт Все каналы Партнеркина | #блоги",
+      "date": "2026-11-29",
+      "url": "https://t.me/thepartnerkin/9118",
+      "id": 22
+    }
+  ]
+}

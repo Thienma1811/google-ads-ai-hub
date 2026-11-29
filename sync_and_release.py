@@ -102,10 +102,18 @@ def ensure_two_distinct_zips():
 
 def sync_runtime_directories():
     os.makedirs(HUB_DIR, exist_ok=True)
-    # Đồng bộ SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html sang index.html để đọc Online 24/7 trên GitHub Pages
+    # Đồng bộ SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html sang index.html & copy cache JSON để đọc Online 24/7 trên Điện thoại (GitHub Pages)
     html_src = os.path.join(REPO_DIR, "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html")
     if os.path.isfile(html_src):
         shutil.copy2(html_src, os.path.join(REPO_DIR, "index.html"))
+    for cache_fn in ("gmc_community_live_cache.json", "daily_deepseek_digest.json"):
+        hub_cache = os.path.join(HUB_DIR, cache_fn)
+        if os.path.isfile(hub_cache):
+            shutil.copy2(hub_cache, os.path.join(REPO_DIR, cache_fn))
+    nojekyll_path = os.path.join(REPO_DIR, ".nojekyll")
+    if not os.path.isfile(nojekyll_path):
+        with open(nojekyll_path, "w", encoding="utf-8") as f:
+            f.write("")
 
     for fn in (
         "company_doc_engine.py",
@@ -214,7 +222,6 @@ def restart_and_verify_local_server():
         ["powershell", "-NoProfile", "-Command", ps_script],
         capture_output=True,
     )
-
     resp = None
     for _ in range(15):
         time.sleep(1)
@@ -250,9 +257,17 @@ def git_commit_and_push(commit_msg=""):
     subprocess.run(["git", "commit", "-m", commit_msg], cwd=REPO_DIR, check=False)
     push_res = subprocess.run(["git", "push", "origin", "main"], cwd=REPO_DIR, capture_output=True, text=True)
     if push_res.returncode == 0:
-        print("[6/6] Đã đẩy toàn bộ code & 2 bản ZIP lên GitHub thành công: https://github.com/Thienma1811/taigiaymoiquocgia")
+        print("[6/6] Đã đẩy toàn bộ code & 2 bản ZIP lên GitHub #1 thành công: https://github.com/Thienma1811/taigiaymoiquocgia")
     else:
-        print("[!] Lỗi git push:", push_res.stderr or push_res.stdout)
+        print("[!] Lỗi git push origin:", push_res.stderr or push_res.stdout)
+
+    # Đồng bộ trực tiếp lên cả repo Điện Thoại / GitHub Pages: https://thienma1811.github.io/google-ads-ai-hub/
+    subprocess.run(["git", "remote", "add", "ads-hub", "https://github.com/Thienma1811/google-ads-ai-hub.git"], cwd=REPO_DIR, capture_output=True)
+    push_hub = subprocess.run(["git", "push", "ads-hub", "main", "--force"], cwd=REPO_DIR, capture_output=True, text=True)
+    if push_hub.returncode == 0:
+        print("[6/6] Đã cập nhật trực tiếp lên Link Điện Thoại 24/7: https://thienma1811.github.io/google-ads-ai-hub/")
+    else:
+        print("[!] Lỗi git push ads-hub:", push_hub.stderr or push_hub.stdout)
 
 
 if __name__ == "__main__":
