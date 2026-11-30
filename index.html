@@ -659,6 +659,275 @@
     border-color: var(--accent-blue);
   }
 
+    /* TỐI ƯU GIAO DIỆN ĐỌC SÁCH HIỆN ĐẠI (READING EXPERIENCE & LEARNING ANALYTICS 2026) */
+    #top-scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981, #f59e0b);
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    body.focus-reading-mode .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+    }
+
+    body.focus-reading-mode .main {
+      margin-left: auto !important;
+      margin-right: auto !important;
+      max-width: 960px !important;
+      width: 100% !important;
+      padding: 24px 36px !important;
+    }
+
+    .main {
+      margin-left: 318px;
+      flex: 1;
+      min-width: 0;
+      max-width: calc(100vw - 318px);
+      padding: 20px 32px 60px;
+      transition: margin-left 0.22s ease, max-width 0.22s ease;
+    }
+
+    .main-inner-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-blue);
+      border-radius: 14px;
+      padding: 22px 26px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .step-card:hover {
+      background: var(--bg-card);
+      border-color: var(--accent-blue);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.09);
+    }
+
+    .step-card.card-is-mastered {
+      border-color: #059669 !important;
+      border-left: 6px solid #059669 !important;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, var(--bg-card) 40%);
+    }
+
+    .step-card.card-is-review {
+      border-color: #d97706 !important;
+      border-left: 6px solid #d97706 !important;
+    }
+
+    .step-card.card-is-reading-now {
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 8px 24px rgba(37, 99, 235, 0.12) !important;
+    }
+
+    .step-list {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: var(--font-size-base, 17px);
+      line-height: 1.85;
+      color: var(--text-body);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .step-list li {
+      min-width: 0;
+      max-width: 100%;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+
+    .read-time-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--bg-code);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .mastery-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .mastery-pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .mastery-pill.active-read {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .mastery-pill.active-review {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .mastery-pill.active-mastered {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .nav-prog-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-prog-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .nav-prog-badge.complete {
+      background: #059669 !important;
+      color: #ffffff !important;
+    }
+
+    /* BẢNG ĐIỀU KHIỂN ĐỌC & THỐNG KÊ HIỂU BÀI (READING COMMAND CENTER) */
+    .reading-hud-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .reading-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .reading-kpi-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .reading-kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .reading-kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-top: 2px;
+    }
+
+    .reading-kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .resume-reading-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      font-size: 13.5px;
+    }
+
+    .analytics-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .analytics-modal-backdrop.open {
+      display: flex;
+    }
+
+    .analytics-modal {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 960px) {
+      .reading-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      body.focus-reading-mode .main {
+        padding: 12px 10px 40px !important;
+      }
+    }
+
   /* TỐI ƯU GIAO DIỆN ĐIỆN THOẠI (MOBILE & TABLET RESPONSIVE 100%) */
   @media (max-width: 960px) {
     body {
@@ -725,7 +994,22 @@
 </head>
 <body>
 
+<div id="top-scroll-progress"></div>
 <div class="toast" id="toast">✅ Đã thực hiện thành công!</div>
+
+<!-- MODAL BÁO CÁO THỐNG KÊ TIẾN ĐỘ & MỨC ĐỘ HIỂU BÀI CHI TIẾT THEO 20 CHƯƠNG -->
+<div class="analytics-modal-backdrop" id="analytics-modal-backdrop" onclick="if(event.target===this)toggleAnalyticsModal(false)">
+  <div class="analytics-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1.5px solid var(--border);padding-bottom:12px;margin-bottom:14px;">
+      <div>
+        <div style="font-size:18px;font-weight:800;color:var(--text-heading);">📊 BẢNG THỐNG KÊ TIẾN ĐỘ ĐỌC &amp; MỨC ĐỘ NẮM BẮT KIẾN THỨC (20 CHƯƠNG)</div>
+        <div style="font-size:13.5px;color:var(--text-muted);margin-top:2px;">Theo dõi chính xác Anh đã đọc tới đâu, nắm vững bao nhiêu %, mục nào cần ôn lại và điểm sát hạch thực tế.</div>
+      </div>
+      <button class="btn-sub" onclick="toggleAnalyticsModal(false)" style="font-weight:800;">✕ Đóng</button>
+    </div>
+    <div id="analytics-modal-body"></div>
+  </div>
+</div>
 
 <div class="sidebar">
   <div>
@@ -774,33 +1058,61 @@
 </div>
 
 <div class="main">
+<div class="main-inner-wrap">
 
-  <!-- THANH TÌM KIẾM NHANH TOÀN TRANG, THANH TIẾN ĐỘ ĐỌC HIỂU, BỘ CHỌN MÀU/FONT TIẾNG VIỆT & TELEGRAM HỌC TẬP -->
-  <div class="search-bar-wrap" style="flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);">
+  <!-- THANH ĐIỀU KHIỂN ĐỌC SÁCH HIỆN ĐẠI & BẢNG THỐNG KÊ TIẾN ĐỘ / MỨC ĐỘ HIỂU BÀI -->
+  <div class="reading-hud-card">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <input type="text" id="global-search-input" class="global-search" placeholder="🔍 Gõ từ khóa để lọc nhanh trong trang (ví dụ: GMC, Misrepresentation, 65 SGD, ACB, $500, XMDT, Adspect...)" oninput="filterCurrentTab(this.value)">
+      <input type="text" id="global-search-input" class="global-search" placeholder="🔍 Tìm nhanh trong chương đang mở (VD: Saint Lucia, Invoice, ACH, 65 SGD, GMC, POAS...)" oninput="filterCurrentTab(this.value)">
+      <button class="btn-sub" id="focus-mode-btn" onclick="toggleFocusReadingMode(this)" style="font-weight:800;border-color:#059669;color:var(--accent-green);">🧘 Chế Độ Đọc Tập Trung</button>
       <button class="btn-sub" id="filter-unread-btn" onclick="toggleUnreadFilter(this)" style="font-weight:800;border-color:#38bdf8;color:var(--accent-blue);">📖 Chỉ hiện mục Chưa Đọc</button>
-      <button class="btn-main" id="theme-toggle-btn" style="background:#f59e0b;color:#0f172a;font-weight:800;" onclick="cycleThemeMode()">☀️ Đổi Màu Nền (Tối / Sáng / Giấy Ấm)</button>
+      <button class="btn-main" id="theme-toggle-btn" style="background:#b45309;color:#ffffff;font-weight:800;" onclick="cycleThemeMode()">📜 Nền Giấy Ấm (Sepia)</button>
       <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
         <button class="btn-sub" style="border:none;border-radius:0;padding:8px 11px;font-weight:800;" onclick="changeFontSize(-1)" title="Giảm cỡ chữ">A-</button>
         <button class="btn-sub" style="border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:0;padding:8px 11px;font-weight:800;" onclick="changeFontSize(0)" title="Cỡ chữ chuẩn">A</button>
         <button class="btn-sub" style="border:none;border-radius:0;padding:8px 11px;font-weight:800;" onclick="changeFontSize(1)" title="Tăng cỡ chữ dễ đọc">A+</button>
       </div>
-      <button class="btn-main" style="background:#0284c7;font-weight:800;" onclick="sendStudyLessonToTelegram(this)">📲 Gửi Bài Học &amp; Tiến Độ Về Telegram</button>
+      <button class="btn-main" style="background:#1d4ed8;font-weight:800;" onclick="toggleAnalyticsModal(true)">📊 Xem Báo Cáo Tiến Độ &amp; Độ Hiểu</button>
+      <button class="btn-main" style="background:#0284c7;font-weight:800;" onclick="sendMccPostpayMasterToTelegram(this)">📲 Gửi Về Điện Thoại</button>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;">
-      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:260px;">
-        <span style="font-weight:800;color:var(--text-bold);white-space:nowrap;" id="global-read-counter">📊 Tiến độ Đọc Hiểu Bản Chất: 0/0 mục (0%)</span>
-        <div style="flex:1;height:10px;background:var(--bg-code);border-radius:99px;overflow:hidden;border:1px solid var(--border);max-width:340px;">
-          <div id="global-read-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width 0.25s;"></div>
+
+    <!-- 4 Ô KPI THỐNG KÊ TIẾN ĐỘ & MỨC ĐỘ HIỂU BÀI THỜI GIAN THỰC -->
+    <div class="reading-kpi-grid">
+      <div class="reading-kpi-box">
+        <div class="reading-kpi-lbl">📚 Tiến Độ Đọc Toàn Sổ Tay</div>
+        <div class="reading-kpi-val" id="kpi-read-val" style="color:var(--accent-blue);">0 / 0 (0%)</div>
+        <div style="height:6px;background:var(--bg-card);border-radius:99px;overflow:hidden;border:1px solid var(--border);margin-top:5px;">
+          <div id="global-read-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#2563eb,#10b981);transition:width 0.25s;"></div>
         </div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span id="tg-status-pill" style="font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(16,185,129,0.16);color:#10b981;border:1px solid rgba(16,185,129,0.35);font-weight:700;">🤖 Telegram Học Tập: Đang kiểm tra...</span>
-        <button class="btn-sub" style="padding:5px 11px;font-size:12.5px;font-weight:700;border-color:#2563eb;color:var(--text-bold);" onclick="sendMccPostpayMasterToTelegram(this)">📲 Bắn Sổ Tay MCC 8K &amp; Chạy Trước Trả Sau Về Điện Thoại Ngay</button>
-        <button class="btn-sub" style="padding:5px 11px;font-size:12.5px;font-weight:700;border-color:#f59e0b;color:var(--text-bold);" onclick="switchTab('tab-academy', document.getElementById('nav-btn-17'))">🎓 Mở Bài Thi Sát Hạch &amp; Bản Chất 10 Nền Tảng Google</button>
+      <div class="reading-kpi-box">
+        <div class="reading-kpi-lbl">🧠 Điểm Nắm Vững (Hiểu Sâu)</div>
+        <div class="reading-kpi-val" id="kpi-mastery-val" style="color:var(--accent-green);">0% (0 Đã Hiểu)</div>
+        <div class="reading-kpi-sub" id="kpi-review-sub">0 mục đánh dấu Cần Ôn Lại</div>
+      </div>
+      <div class="reading-kpi-box">
+        <div class="reading-kpi-lbl">🏆 Điểm Thi Sát Hạch Bản Chất</div>
+        <div class="reading-kpi-val" id="kpi-quiz-val" style="color:var(--accent-amber);">0/15 (0%)</div>
+        <div class="reading-kpi-sub" id="kpi-quiz-sub">Bấm Mở Bài Thi ở Tab 17</div>
+      </div>
+      <div class="reading-kpi-box">
+        <div class="reading-kpi-lbl">⏱️ Thời Gian Đọc Ước Tính Còn Lại</div>
+        <div class="reading-kpi-val" id="kpi-eta-val" style="color:var(--accent-purple);">~0 phút</div>
+        <div class="reading-kpi-sub" id="tg-status-pill">🤖 Telegram Học Tập: Đang kết nối...</div>
       </div>
     </div>
+
+    <!-- THANH ĐỌC TIẾP ĐÚNG VỊ TRÍ ĐANG ĐỌC DỞ (RESUME READING BAR) -->
+    <div class="resume-reading-bar" id="resume-reading-bar">
+      <div id="resume-reading-text" style="font-weight:700;color:var(--text-body);">
+        📍 <b>Đang đọc tới:</b> <span id="current-reading-pointer">Mục 20 — Tạo TK Con MCC Partner, Invoice &amp; Chạy Trước Trả Sau</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-sub" id="btn-jump-last-read" onclick="jumpToLastReadPosition()" style="padding:5px 11px;font-size:12.5px;font-weight:800;border-color:#2563eb;color:var(--accent-blue);display:none;">🔖 Nhảy Về Chỗ Đọc Dở Gần Nhất</button>
+        <button class="btn-sub" onclick="switchTab('tab-academy', document.getElementById('nav-btn-17'))" style="padding:5px 11px;font-size:12.5px;font-weight:700;border-color:#f59e0b;color:var(--text-bold);">🎓 Làm Bài Thi Sát Hạch</button>
+      </div>
+    </div>
+    <span id="global-read-counter" style="display:none;"></span>
   </div>
 
   <!-- TAB 1: LỘ TRÌNH 10 BƯỚC CHI TIẾT + GIẢI PHẪU 5 BỘ LỌC CỔNG QUÉT -->
@@ -2303,6 +2615,7 @@
     <div class="card-grid" id="container-mccpartner-master"></div>
   </div>
 
+</div>
 </div>
 
 <script>
@@ -5747,11 +6060,30 @@ function explainVisualColumn(colKey) {
   box.innerHTML = dict[colKey] || "";
 }
 
+let __masteryLevelMap = JSON.parse(localStorage.getItem("gads_mastery_level_v1") || "{}");
+let __lastReadPosition = JSON.parse(localStorage.getItem("gads_last_read_pos_v1") || "null");
+
+function getCardMasteryState(cardKey) {
+  if (__masteryLevelMap[cardKey]) return __masteryLevelMap[cardKey];
+  if (__readProgressMap[cardKey]) return "mastered";
+  return "unread";
+}
+
+function estimateCardMinutes(cardEl) {
+  const words = (cardEl.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.min(12, Math.round(words / 220)));
+}
+
 function decorateAllStepCardsWithReadCheckboxes() {
   const cards = document.querySelectorAll(".step-card");
   let total = 0;
   let readCount = 0;
+  let masteredCount = 0;
+  let reviewCount = 0;
+  let remainingMinutes = 0;
   const catalogList = [];
+  const perTabStats = {};
+
   cards.forEach((card, idx) => {
     const head = card.querySelector(".step-head");
     const titleEl = card.querySelector(".step-title");
@@ -5768,68 +6100,299 @@ function decorateAllStepCardsWithReadCheckboxes() {
       rawTitle.startsWith("🛠️ 4. MÁY QUÉT THẺ CHUYỂN ĐỔI") ||
       rawTitle.startsWith("🏗️ 1. MÁY THIẾT KẾ KIẾN TRÚC") ||
       rawTitle.startsWith("📊 2. BẢNG MA TRẬN SO SÁNH") ||
-      rawTitle.startsWith("🏗️ 1. PHÒNG LAB TẠO TÀI KHOẢN CON") ||
+      rawTitle.startsWith("🏗️ 1. PHÒNG LAB TẠO") ||
+      rawTitle.startsWith("🔗 1B. BỘ MÁY SINH 99") ||
+      rawTitle.startsWith("💳 1C. PHÒNG LAB KÍCH HOẠT") ||
       rawTitle.startsWith("📊 2. SƠ ĐỒ KIẾN TRÚC 1.000+ TÀI KHOẢN CON")
     ) return;
+
     total++;
     const cardKey = "card_" + idx + "_" + rawTitle.slice(0, 28).replace(/[^a-zA-Z0-9]/g, "_");
     card.setAttribute("data-read-key", cardKey);
     const parentPanel = card.closest(".tab-panel");
     const tabId = parentPanel ? parentPanel.id : "tab-gmc";
     const tabMap = {
-      "tab-gmc": "Tab 16 GMC & Shopping",
-      "tab-academy": "Tab 17 Học Viện 10 Nền Tảng",
-      "tab-metrics": "Tab 18 24 Chỉ Số & Chuyển Đổi",
-      "tab-allcamps": "Tab 19 9 Loại Camp & 30 Tut Mới",
-      "tab-mccpartner": "Tab 20 Tạo TK Con MCC Partner & Google Listing",
-      "tab-secrets": "Mục 1-6 Link Mật & Lách Quét",
-      "tab-order": "Tab 7 Quy Trình 10 Bước",
-      "tab-10to500": "Tab 8 Mã $500",
-      "tab-tuts": "Tab 9 12 Mẹo Cứu TK",
-      "tab-18ways": "Tab 10 18 Cách Gắn Thẻ"
+      "tab-secrets": "Mục 1–6: Link Mật & Lách Quét",
+      "tab-order": "Mục 7: Quy Trình 10 Bước",
+      "tab-10to500": "Mục 8: Chơi $10 Chạy Mã $500",
+      "tab-tuts": "Mục 9: 12 Mẹo Lên Camp & Cứu TK",
+      "tab-18ways": "Mục 10: 18 Cách Gắn Thẻ & Billing",
+      "tab-mindmap": "Mục 11: Sơ Đồ Tư Duy 7 Nhánh",
+      "tab-lab": "Mục 12: Phòng Lab AI & Giấy ĐKKD",
+      "tab-ai": "Mục 13: DeepSeek Quét 18 Nguồn",
+      "tab-tools": "Mục 14: Kho 105+ Tool Google Ads",
+      "tab-links": "Mục 15: 44+ Hội Nhóm & 33 Link",
+      "tab-gmc": "Mục 16: Toàn Tập GMC & Shopping",
+      "tab-academy": "Mục 17: Học Viện 10 Nền Tảng",
+      "tab-metrics": "Mục 18: 24 Chỉ Số & Chuyển Đổi",
+      "tab-allcamps": "Mục 19: 9 Loại Camp & 30 Tut Mới",
+      "tab-mccpartner": "Mục 20: MCC Partner, Invoice & Chạy Trước"
     };
+    const mins = estimateCardMinutes(card);
+    const state = getCardMasteryState(cardKey);
+    const isRead = state !== "unread";
+
+    if (!perTabStats[tabId]) perTabStats[tabId] = { label: tabMap[tabId] || tabId, total: 0, read: 0, mastered: 0, review: 0 };
+    perTabStats[tabId].total++;
+
+    if (isRead) {
+      readCount++;
+      perTabStats[tabId].read++;
+    } else {
+      remainingMinutes += mins;
+    }
+    if (state === "mastered") {
+      masteredCount++;
+      perTabStats[tabId].mastered++;
+    } else if (state === "review") {
+      reviewCount++;
+      perTabStats[tabId].review++;
+    }
+
+    card.classList.remove("card-is-read", "card-is-mastered", "card-is-review");
+    if (state === "mastered") card.classList.add("card-is-read", "card-is-mastered");
+    else if (state === "review") card.classList.add("card-is-read", "card-is-review");
+    else if (state === "read") card.classList.add("card-is-read");
+
     catalogList.push({
       key: cardKey,
       title: rawTitle.slice(0, 125),
-      tab: tabMap[tabId] || tabId
+      tab: tabMap[tabId] || tabId,
+      tabId: tabId,
+      state: state,
+      minutes: mins
     });
-    const isRead = Boolean(__readProgressMap[cardKey]);
-    if (isRead) {
-      readCount++;
-      card.classList.add("card-is-read");
-    } else {
-      card.classList.remove("card-is-read");
+
+    // Gắn chip thời gian đọc ước tính & thanh 3 mức độ hiểu (Đã đọc / Cần ôn / Đã hiểu sâu)
+    let ctrlWrap = head.querySelector(".mastery-group");
+    if (!ctrlWrap) {
+      ctrlWrap = document.createElement("div");
+      ctrlWrap.className = "mastery-group";
+      head.appendChild(ctrlWrap);
     }
-    let pill = head.querySelector(".read-toggle-pill");
-    if (!pill) {
-      pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "read-toggle-pill";
-      pill.onclick = function(ev) {
-        ev.stopPropagation();
-        toggleCardReadState(cardKey);
-      };
-      head.appendChild(pill);
-    }
-    pill.className = "read-toggle-pill" + (isRead ? " done" : "");
-    pill.innerHTML = isRead ? "✅ Đã Đọc &amp; Hiểu Bản Chất" : "☑️ Đánh dấu Đã Đọc";
+    ctrlWrap.innerHTML = `
+      <span class="read-time-chip">⏱️ ~${mins} phút</span>
+      <button type="button" class="mastery-pill ${state === "read" ? "active-read" : ""}" onclick="event.stopPropagation();setCardMasteryState('${cardKey}','read')">👁️ Đã Đọc</button>
+      <button type="button" class="mastery-pill ${state === "review" ? "active-review" : ""}" onclick="event.stopPropagation();setCardMasteryState('${cardKey}','review')">🔁 Cần Ôn Lại</button>
+      <button type="button" class="mastery-pill ${state === "mastered" ? "active-mastered" : ""}" onclick="event.stopPropagation();setCardMasteryState('${cardKey}','mastered')">✅ Đã Hiểu Sâu</button>
+    `;
+
     if (__onlyUnreadFilter) {
       card.style.display = isRead ? "none" : "";
     }
   });
-  const pct = total > 0 ? Math.round((readCount * 100) / total) : 0;
+
+  const readPct = total > 0 ? Math.round((readCount * 100) / total) : 0;
+  const masteryPct = total > 0 ? Math.round(((masteredCount * 1.0 + (readCount - masteredCount - reviewCount) * 0.5 + reviewCount * 0.35) * 100) / total) : 0;
+
   const counterEl = document.getElementById("global-read-counter");
   const barEl = document.getElementById("global-read-bar");
-  if (counterEl) {
-    counterEl.innerHTML = `📊 Tiến độ Đọc Hiểu Bản Chất: <span style="color:var(--accent-green);">${readCount}/${total}</span> chuyên đề (${pct}%)`;
+  const kpiRead = document.getElementById("kpi-read-val");
+  const kpiMastery = document.getElementById("kpi-mastery-val");
+  const kpiReviewSub = document.getElementById("kpi-review-sub");
+  const kpiEta = document.getElementById("kpi-eta-val");
+
+  if (counterEl) counterEl.innerHTML = `📊 Tiến độ Đọc: ${readCount}/${total} (${readPct}%)`;
+  if (barEl) barEl.style.width = readPct + "%";
+  if (kpiRead) kpiRead.innerHTML = `${readCount} / ${total} <span style="font-size:14px;">(${readPct}%)</span>`;
+  if (kpiMastery) kpiMastery.innerHTML = `${masteryPct}% <span style="font-size:13.5px;">(${masteredCount} Hiểu sâu)</span>`;
+  if (kpiReviewSub) kpiReviewSub.innerHTML = reviewCount > 0 ? `⚠️ ${reviewCount} mục cần ôn lại` : `✅ Không có mục nào bị tồn đọng`;
+  if (kpiEta) {
+    const hrs = Math.floor(remainingMinutes / 60);
+    const remM = remainingMinutes % 60;
+    kpiEta.innerHTML = remainingMinutes === 0 ? "🎉 Đã đọc xong!" : (hrs > 0 ? `~${hrs}h ${remM}p` : `~${remM} phút`);
   }
-  if (barEl) {
-    barEl.style.width = pct + "%";
-  }
+
+  // Cập nhật huy hiệu % tiến độ trên từng nút menu bên trái
+  const navTabBindings = [
+    ["nav-btn-7", "tab-order"], ["nav-btn-8", "tab-10to500"], ["nav-btn-9", "tab-tuts"],
+    ["nav-btn-10", "tab-18ways"], ["nav-btn-11", "tab-mindmap"], ["nav-btn-12", "tab-lab"],
+    ["nav-btn-14", "tab-tools"], ["nav-btn-15", "tab-links"], ["nav-btn-16", "tab-gmc"],
+    ["nav-btn-17", "tab-academy"], ["nav-btn-18", "tab-metrics"], ["nav-btn-19", "tab-allcamps"],
+    ["nav-btn-20", "tab-mccpartner"]
+  ];
+  navTabBindings.forEach(([btnId, tId]) => {
+    const btn = document.getElementById(btnId);
+    const st = perTabStats[tId];
+    if (!btn || !st || st.total === 0) return;
+    let b = btn.querySelector(".nav-prog-badge");
+    if (!b) {
+      b = document.createElement("span");
+      b.className = "nav-prog-badge";
+      btn.appendChild(b);
+    }
+    const p = Math.round((st.read * 100) / st.total);
+    b.textContent = p === 100 ? "✓ 100%" : `${st.read}/${st.total}`;
+    b.className = "nav-prog-badge" + (p === 100 ? " complete" : "");
+  });
+
   window.__studyCatalogCache = catalogList;
+  window.__perTabStatsCache = perTabStats;
   renderLocalStudyAuditBox(catalogList);
-  return { readCount, total, pct, catalog: catalogList };
+  updateResumeReadingUI();
+  return { readCount, masteredCount, reviewCount, total, pct: readPct, masteryPct, catalog: catalogList };
 }
+
+async function setCardMasteryState(cardKey, newState) {
+  const cur = getCardMasteryState(cardKey);
+  if (cur === newState) {
+    delete __masteryLevelMap[cardKey];
+    delete __readProgressMap[cardKey];
+  } else {
+    __masteryLevelMap[cardKey] = newState;
+    __readProgressMap[cardKey] = true;
+  }
+  localStorage.setItem("gads_mastery_level_v1", JSON.stringify(__masteryLevelMap));
+  localStorage.setItem("gads_read_progress_v2", JSON.stringify(__readProgressMap));
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  const labels = {
+    read: "👁️ Đã đánh dấu Đã Đọc!",
+    review: "🔁 Đã đánh dấu Cần Ôn Lại!",
+    mastered: "✅ Đã đánh dấu Hiểu Sâu Bản Chất!"
+  };
+  showToast(cur === newState ? "↩️ Đã bỏ đánh dấu mục này." : `${labels[newState]} (${stats.readCount}/${stats.total} mục • Độ hiểu ${stats.masteryPct}%)`);
+  try {
+    await fetch("/api/study/save-progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ read_map: __readProgressMap, mastery_map: __masteryLevelMap, quiz_scores: __quizAnswersMap, catalog: stats.catalog })
+    });
+  } catch (e) {}
+}
+
+function toggleFocusReadingMode(btnEl) {
+  const on = document.body.classList.toggle("focus-reading-mode");
+  if (btnEl) {
+    btnEl.innerHTML = on ? "⬅️ Hiện Lại Thanh Menu 1–20" : "🧘 Chế Độ Đọc Tập Trung";
+    btnEl.style.background = on ? "#059669" : "";
+    btnEl.style.color = on ? "#ffffff" : "var(--accent-green)";
+  }
+  showToast(on ? "🧘 Đã bật Chế Độ Đọc Tập Trung (Ẩn sidebar, căn giữa trang sách)!" : "📚 Đã hiện lại Thanh Menu 20 Mục!");
+}
+
+function updateResumeReadingUI() {
+  const ptr = document.getElementById("current-reading-pointer");
+  const jumpBtn = document.getElementById("btn-jump-last-read");
+  if (!ptr) return;
+  if (__lastReadPosition && __lastReadPosition.title) {
+    ptr.innerHTML = `<code>${__lastReadPosition.tabLabel || "Sổ tay"}</code> &rarr; <b>${__lastReadPosition.title.slice(0, 78)}</b> <span style="color:var(--text-muted);font-size:12px;">(${__lastReadPosition.time || "vừa xong"})</span>`;
+    if (jumpBtn) jumpBtn.style.display = "";
+  }
+}
+
+function jumpToLastReadPosition() {
+  if (!__lastReadPosition || !__lastReadPosition.tabId) return;
+  const tabBtnMap = {
+    "tab-order": "nav-btn-7", "tab-10to500": "nav-btn-8", "tab-tuts": "nav-btn-9",
+    "tab-18ways": "nav-btn-10", "tab-mindmap": "nav-btn-11", "tab-lab": "nav-btn-12",
+    "tab-ai": "nav-btn-13", "tab-tools": "nav-btn-14", "tab-links": "nav-btn-15",
+    "tab-gmc": "nav-btn-16", "tab-academy": "nav-btn-17", "tab-metrics": "nav-btn-18",
+    "tab-allcamps": "nav-btn-19", "tab-mccpartner": "nav-btn-20"
+  };
+  const bId = tabBtnMap[__lastReadPosition.tabId];
+  const btn = bId ? document.getElementById(bId) : null;
+  if (btn) switchTab(__lastReadPosition.tabId, btn);
+  setTimeout(() => {
+    const target = document.querySelector(`[data-read-key="${__lastReadPosition.cardKey}"]`);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("card-is-reading-now");
+      setTimeout(() => target.classList.remove("card-is-reading-now"), 2400);
+    }
+  }, 180);
+}
+
+function toggleAnalyticsModal(open) {
+  const bd = document.getElementById("analytics-modal-backdrop");
+  const body = document.getElementById("analytics-modal-body");
+  if (!bd || !body) return;
+  if (!open) {
+    bd.classList.remove("open");
+    return;
+  }
+  const stats = decorateAllStepCardsWithReadCheckboxes();
+  const qStats = renderAcademyInteractiveQuiz() || { correctCount: 0, total: 15, pct: 0 };
+  const perTab = window.__perTabStatsCache || {};
+  const reviewItems = (window.__studyCatalogCache || []).filter(it => it.state === "review");
+
+  const rows = Object.entries(perTab).map(([tId, s]) => {
+    const pRead = s.total > 0 ? Math.round((s.read * 100) / s.total) : 0;
+    const pMast = s.total > 0 ? Math.round((s.mastered * 100) / s.total) : 0;
+    return `
+      <div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-code);margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+          <b style="font-size:14px;color:var(--text-heading);">${s.label}</b>
+          <span style="font-size:12.5px;font-weight:800;color:${pMast >= 80 ? "#059669" : "#1d4ed8"};">Đã đọc: ${s.read}/${s.total} (${pRead}%) • Hiểu sâu: ${s.mastered}/${s.total} (${pMast}%) ${s.review > 0 ? `• 🔁 ${s.review} cần ôn` : ""}</span>
+        </div>
+        <div style="height:8px;background:var(--bg-card);border-radius:99px;overflow:hidden;border:1px solid var(--border);">
+          <div style="width:${pRead}%;height:100%;background:linear-gradient(90deg,#2563eb,#059669);"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const revHtml = reviewItems.length > 0
+    ? reviewItems.map(it => `<li style="margin-bottom:4px;">🔁 <b>[${it.tab}]</b> ${it.title}</li>`).join("")
+    : `<li style="color:var(--accent-green);font-weight:700;">✅ Hiện không có chuyên đề nào bị đánh dấu Cần Ôn Lại.</li>`;
+
+  body.innerHTML = `
+    <div class="reading-kpi-grid" style="margin-top:0;margin-bottom:14px;">
+      <div class="reading-kpi-box"><div class="reading-kpi-lbl">Tổng Mục Đã Đọc</div><div class="reading-kpi-val" style="color:var(--accent-blue);">${stats.readCount}/${stats.total} (${stats.pct}%)</div></div>
+      <div class="reading-kpi-box"><div class="reading-kpi-lbl">Mức Độ Hiểu Sâu</div><div class="reading-kpi-val" style="color:var(--accent-green);">${stats.masteryPct}%</div></div>
+      <div class="reading-kpi-box"><div class="reading-kpi-lbl">Điểm Sát Hạch</div><div class="reading-kpi-val" style="color:var(--accent-amber);">${qStats.correctCount}/${qStats.total} (${qStats.pct}%)</div></div>
+      <div class="reading-kpi-box"><div class="reading-kpi-lbl">Mục Cần Ôn Lại</div><div class="reading-kpi-val" style="color:var(--accent-red);">${stats.reviewCount}</div></div>
+    </div>
+    <div style="font-size:14.5px;font-weight:800;color:var(--text-heading);margin-bottom:8px;">📑 Tiến Độ Chi Tiết Từng Chương:</div>
+    ${rows}
+    <div style="margin-top:14px;padding:12px 14px;border-radius:10px;border:1.5px solid #d97706;background:var(--bg-code);">
+      <div style="font-size:14px;font-weight:800;color:#b45309;margin-bottom:6px;">🔁 Danh Sách Chuyên Đề Anh Đánh Dấu "Cần Ôn Lại":</div>
+      <ul style="padding-left:20px;font-size:13.8px;">${revHtml}</ul>
+    </div>
+  `;
+  bd.classList.add("open");
+}
+
+// Thanh tiến độ cuộn trên đỉnh màn hình & Tự động ghi nhớ chính xác thẻ đang đọc dở
+let __scrollTrackTimer = null;
+window.addEventListener("scroll", () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100))) : 0;
+  const bar = document.getElementById("top-scroll-progress");
+  if (bar) bar.style.width = pct + "%";
+
+  clearTimeout(__scrollTrackTimer);
+  __scrollTrackTimer = setTimeout(() => {
+    const activePanel = document.querySelector(".tab-panel.active");
+    if (!activePanel) return;
+    const visibleCards = activePanel.querySelectorAll(".step-card[data-read-key]");
+    let bestCard = null;
+    let bestDist = Infinity;
+    visibleCards.forEach(c => {
+      const r = c.getBoundingClientRect();
+      if (r.bottom > 80 && r.top < window.innerHeight * 0.75) {
+        const d = Math.abs(r.top - 120);
+        if (d < bestDist) {
+          bestDist = d;
+          bestCard = c;
+        }
+      }
+    });
+    if (bestCard) {
+      const tEl = bestCard.querySelector(".step-title");
+      const activeNav = document.querySelector(".sidebar .nav-btn.active");
+      const nowD = new Date();
+      __lastReadPosition = {
+        tabId: activePanel.id,
+        tabLabel: activeNav ? activeNav.innerText.split("\n")[0].trim().slice(0, 36) : activePanel.id,
+        cardKey: bestCard.getAttribute("data-read-key"),
+        title: tEl ? tEl.innerText.trim() : "",
+        time: `${String(nowD.getHours()).padStart(2, "0")}:${String(nowD.getMinutes()).padStart(2, "0")}`
+      };
+      localStorage.setItem("gads_last_read_pos_v1", JSON.stringify(__lastReadPosition));
+      updateResumeReadingUI();
+    }
+  }, 350);
+}, { passive: true });
 
 function renderLocalStudyAuditBox(catalogList) {
   const box = document.getElementById("daily-study-audit-box");
@@ -5945,6 +6508,10 @@ function renderAcademyInteractiveQuiz() {
   if (badge) {
     badge.innerHTML = `Điểm Sát Hạch: ${correctCount}/${ACADEMY_QUIZ_QUESTIONS.length} (${pct}%) • Đã làm ${answeredCount}/${ACADEMY_QUIZ_QUESTIONS.length}`;
   }
+  const kpiQ = document.getElementById("kpi-quiz-val");
+  const kpiQSub = document.getElementById("kpi-quiz-sub");
+  if (kpiQ) kpiQ.innerHTML = `${correctCount}/${ACADEMY_QUIZ_QUESTIONS.length} <span style="font-size:14px;">(${pct}%)</span>`;
+  if (kpiQSub) kpiQSub.innerHTML = answeredCount > 0 ? `Đã trả lời ${answeredCount}/${ACADEMY_QUIZ_QUESTIONS.length} câu sát hạch` : `Bấm Mở Bài Thi ở Tab 17`;
   return { correctCount, answeredCount, total: ACADEMY_QUIZ_QUESTIONS.length, pct };
 }
 
