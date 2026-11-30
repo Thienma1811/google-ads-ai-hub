@@ -1,26 +1,26 @@
 {
-  "date": "2026-11-30",
-  "updated_at": "00:07:45 30/11/2026",
-  "source_count": 28,
+  "date": "2026-12-01",
+  "updated_at": "00:12:36 01/12/2026",
+  "source_count": 27,
   "has_key": true,
-  "analysis": "# BÁO CÁO PHÂN TÍCH & DỊCH THUẬT GOOGLE ADS — NGÀY 30/11/2026\n\n> ⚠️ **Lưu ý phạm vi dữ liệu:** Báo cáo chỉ tổng hợp từ 24 bài đăng được cung cấp. Một số bài có ngày đăng cũ hơn (tháng 3, 6, 9, 10/2026) hoặc nội dung bị cắt ngắn — được ghi chú rõ. Không có suy diễn ngoài dữ liệu.\n\n---\n\n## 1. 🚨 CÁC TIN TỨC, CHÍNH SÁCH & CẢNH BÁO GOOGLE ADS / TRAFFIC MỚI NHẤT\n\n**a) Google mở rộng Promotion Mode cho Shopping Campaigns**\nGoogle cho biết Promotion Mode giờ đây hỗ trợ Standard Shopping campaigns — cho phép hạ Target ROAS cho các đợt sale ngắn, kèm tùy chọn tăng ngân sách ngày. `[Nguồn #14 - Search Engine Journal](https://www.searchenginejournal.com/google-adds-shopping-campaigns-to-promotion-mode-eligibility/599279/)`\n\n**b) IAB: Paid Search có \"điểm mù AI\" — \"A claim is not credit\"**\nTheo IAB blueprint mới, paid search có thể đang \"ghi công\" những đơn hàng do AI assistant tạo ra. IAB đưa ra 4 bước để kiểm chứng điều này trong Google Ads. `[Nguồn #15 - Search Engine Journal](https://www.searchenginejournal.com/paid-search-has-an-ai-blind-spot-iab-blueprint-says-a-claim-is-not-credit/597307/)`\n\n**c) OpenAI không có kế hoạch báo cáo ChatGPT Ads theo cấp độ prompt**\nNhà quảng cáo trên ChatGPT chỉ thấy kết quả tổng hợp, **không** nhận được báo cáo hiển thị prompt hay intent phía sau quảng cáo. `[Nguồn #16 - Search Engine Journal](https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/)`\n\n**d) Google Ads loại trừ nhắm mục tiêu theo sở thích trong 4 nhóm bị cấm**\nTiêu đề: \"Google Ads rules out targeting by interest in its four banned categories\" — PPC Land. *(Nội dung gốc chỉ có tiêu đề, không có chi tiết đầy đủ.)* `[Nguồn #17 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMilAFBVV95cUxNaTRXcEppaE5aaEFhWVJFSDZ5S0tWVWJVb0JpamdSazNobGNaV2h2OE5YdGZWM1hqcGNtZTJDb3hZRFBhVTZqZG03UlN5NnYxWmx4RS05T0Z4WHkyLXFrRE1NSnE1REFzMk9SN0NmQmRyQndjZFZZcm1zeG5FUTlLZ1h3WEJyWldVM3piS2lRbHRBbzZP?oc=5)`\n\n**e) Google Ads có miễn trừ thương mại mới cho chính sách quảng cáo bầu cử Mỹ**\nTiêu đề: \"Google Ads New Commercial Exemptions To US Election Advertising Policy\" — Search Engine Roundtable. *(Chỉ có tiêu đề.)* `[Nguồn #18 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMijgFBVV95cUxNQkNsanotX09DYW9NQTBJaXhxNHFvZUptWUNjdGVjaXJ2bU1RQVd5cXRlNlF4emF3Zzc0S25DcG9fNExxSmR4MWQzWmZTWjA0cFBiOUI0Y0xTb2s0TU5KNl9FdUE2amkzTVhnX2tYYkZqLV9ZR3BGSEtpdF9ITUdLVHFyUGJyYkhrb2ZkN1Bn?oc=5)`\n\n**f) Hệ thống \"three-strikes\" của Google Ads (bài cũ 03/03/2026)**\nHướng dẫn quản lý cảnh báo, strike và suspension. `[Nguồn #19 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMidkFVX3lxTE11dXM1MmhLMlZNQVcySVRjWjgwXzEzQ2FuUnhEclpEdW9neG01Z2NYVU5NQ2hITDM2eklGeXZ2d1Q1ZnJfajZxWm9tTkJCS1lPOU4wWDIyY2dWQzk4VGxOQkdUamJReXdtUFhwQ2pVY3ExZWFULWc?oc=5)`\n\n**g) Kiến nghị công dân yêu cầu FTC kiểm tra mọi nhà quảng cáo (\"No name, no ad\")**\nTiêu đề: \"No name, no ad: citizen petition asks FTC to check every advertiser\" — PPC Land. *(Chỉ có tiêu đề.)* `[Nguồn #20 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMiiwFBVV95cUxQS3hlNG9hcUZMSmU3NG1tSVR1SjZmUmlsd2c1Z0JUQVZMSWxGZ2pScWdyU0lnYk4yaElRVDFEclZESnhuak9YTElVX1RDWlhfX3VpeDR6eGlRN3g1VzZyaExMV1h2V3otRERudGNxcV95RVY3bDJuX0hJbGJwdjluWUF2RzFzVWoyS19B?oc=5)`\n\n**h) Google Ads mở rộng xác minh nhà quảng cáo tài chính tại châu Âu (bài cũ 23/06/2026)**\n`[Nguồn #21 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5)`\n\n**i) Google Ads Circumventing Systems — chẩn đoán & khắc phục suspension mơ hồ (bài cũ 30/09/2026)**\n`[Nguồn #22 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMihgFBVV95cUxNbklONmRhcHVuR1h4SmpKOWNTbjdNMUJfWDRNQWwxU3pBSEx6cDVpaU9Fb1JmQ21nYnVuekJEb242Q3lLV242QkFNeElDdnNqR3NTSm1MY2hNczBBaVRPTjVnei1ZU2RqUkNTOHRnRW5FbXU4NDdTMGwxMjBSRGs3RG5sX2s0QQ?oc=5)`\n\n**j) Tin Việt Nam:** AdsPlus lọt Chung kết Google Ads Impact Awards 2026 tại Singapore `[Nguồn #23 - Google News Việt Nam](https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQThHUW1Heks4amdmWm5rd1pGbDdVNi1PclFCX3BpeVNITWpiRmppVDRabzFaS2NBb2RkZ0FkTmszQnRGQjMzcWViOTNPZTN4cUdrT2tWV1BNdDlLMXRtTHBDMWtITmJ2bUtydjVQOUFUMkZydDAyQWJFVDFyd0doakF0UlRRcXUtMFN4TV94SzMtcmdxR2R6OURTSGZhbVZMdUJfTDczQ09WblBPeEZXa2tVeU8wTndZQml2VkttYXpxd2ZXSm5xLUJlMnpjX2htYUk1NzJOdFE?oc=5)` — và Google Ads Megasales Playbook 2026 `[Nguồn #24 - Google News Việt Nam](https://news.google.com/rss/articles/CBMilgFBVV95cUxQbEJtbDg1UFQ1ekZjbEk5andyU2tJQ0ZrZTNseEU3OEFERVNYLUw2Um10Y3dyTTdoS1BfWXluT1k4OHh1eEszNThpa0czS3VnRGdqUFZ3RTVOel9sWHp2MmVfd2w0dHJyWVJDYXhsTVVvWkQ4aVpYQ3pCVnMwQld5aVpKZzZRVE5TV3pCT0VEY3NEemtrSlE?oc=5)`\n\n**k) Cảnh báo từ Telegram:** \"Có vẻ đã có thang cảnh báo vi phạm quy tắc quảng cáo mới trong tài khoản FB Ads\" `[Nguồn #2 - CPA.RIP](https://t.me/cparip/4134)`\n\n---\n\n## 2. ⚡ TUT, CASE STUDY, TRACKER, CLOAKING & TÀI KHOẢN TỪ TELEGRAM ARBITRAGE\n\n**a) Thang cảnh báo vi phạm mới trong FB Ads (dịch sát):**\n\"*Có vẻ như đã đưa vào thang cảnh báo mới về vi phạm quy tắc quảng cáo trong tài khoản FB Ads.*\" — kèm link bài viết trên cpa.rip về chủ đề này. `[Nguồn #2 -",
+  "analysis": "# BÁO CÁO PHÂN TÍCH & DỊCH THUẬT GOOGLE ADS — NGÀY 01/12/2026\n\n> ⚠️ **Lưu ý về phạm vi dữ liệu:** Báo cáo này được lập **CHỈ dựa trên 24 bài đăng gốc** được cung cấp. Nhiều bài trong nhóm Google News có ngày đăng **trước ngày 01/12/2026** (từ 03/2026 đến 28/11/2026) — tôi ghi rõ ngày thực tế của từng bài để tránh gây hiểu nhầm là tin \"mới trong hôm nay\". Không có thông tin nào ngoài 24 bài này được đưa vào.\n\n---\n\n## 1. 🚨 CÁC TIN TỨC, CHÍNH SÁCH & CẢNH BÁO GOOGLE ADS / TRAFFIC MỚI NHẤT\n\n**1.1. Google Ads: Promotion Mode nay hỗ trợ Standard Shopping Campaigns** *(đăng 27/11/2026)*\nTheo Search Engine Journal, Google cho biết Promotion Mode giờ đây hỗ trợ cả Standard Shopping campaigns — cho phép hạ Target ROAS cho các đợt sale ngắn, kèm tùy chọn tăng thêm ngân sách hàng ngày. Thông tin được cập nhật trên trang trợ giúp của Google.\n`[Nguồn #13 - Search Engine Journal](https://www.searchenginejournal.com/google-adds-shopping-campaigns-to-promotion-mode-eligibility/599279/)`\n\n**1.2. IAB: Paid Search có \"điểm mù AI\" — \"A Claim Is Not Credit\"** *(đăng 27/11/2026)*\nIAB đưa ra blueprint mới với lập luận rằng paid search có thể đang \"ghi công\" cho những đơn hàng thực chất do các AI assistant tạo ra. Blueprint đề xuất quy trình 4 bước để kiểm chứng điều này trong Google Ads.\n`[Nguồn #14 - Search Engine Journal](https://www.searchenginejournal.com/paid-search-has-an-ai-blind-spot-iab-blueprint-says-a-claim-is-not-credit/597307/)`\n\n**1.3. OpenAI: Không có kế hoạch báo cáo ChatGPT Ads ở cấp độ prompt** *(đăng 26/11/2026)*\nOpenAI cho biết nhà quảng cáo trên ChatGPT chỉ xem được kết quả tổng hợp (aggregate), **không** nhận báo cáo hiển thị prompt hay ý định (intent) phía sau quảng cáo.\n`[Nguồn #15 - Search Engine Journal](https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/)`\n\n**1.4. Google Ads loại trừ nhắm mục tiêu theo sở thích trong 4 nhóm bị cấm** *(đăng 28/11/2026)*\nTheo PPC Land (qua Google News), Google Ads đã loại bỏ khả năng nhắm mục tiêu theo sở thích (interest targeting) trong 4 nhóm danh mục bị cấm.\n`[Nguồn #16 - Google News Global (Billing & Verification)](https://news.google.com/rss/articles/CBMilAFBVV95cUxNaTRXcEppaE5aaEFhWVJFSDZ5S0tWVWJVb0JpamdSazNobGNaV2h2OE5YdGZWM1hqcGNtZTJDb3hZRFBhVTZqZG03UlN5NnYxWmx4RS05T0Z4WHkyLXFrRE1NSnE1REFzMk9SN0NmQmRyQndjZFZZcm1zeG5FUTlLZ1h3WEJyWldVM3piS2lRbHRBbzZP?oc=5)`\n\n**1.5. Google Ads: Miễn trừ thương mại mới cho chính sách quảng cáo bầu cử Mỹ** *(đăng 18/11/2026)*\nSearch Engine Roundtable đưa tin Google Ads có các miễn trừ thương mại (commercial exemptions) mới trong chính sách quảng cáo bầu cử Hoa Kỳ.\n`[Nguồn #17 - Google News Global (Billing & Verification)](https://news.google.com/rss/articles/CBMijgFBVV95cUxNQkNsanotX09DYW9NQTBJaXhxNHFvZUptWUNjdGVjaXJ2bU1RQVd5cXRlNlF4emF3Zzc0S25DcG9fNExxSmR4MWQzWmZTWjA0cFBiOUI0Y0xTb2s0TU5KNl9FdUE2amkzTVhnX2tYYkZqLV9ZR3BGSEtpdF9ITUdLVHFyUGJyYkhrb2ZkN1Bn?oc=5)`\n\n**1.6. Hệ thống \"three-strikes\" của Google Ads: quản lý cảnh báo, strike và đình chỉ** *(đăng 03/03/2026)*\nSearch Engine Land có bài hướng dẫn quản lý hệ thống 3 lần vi phạm (three-strikes) của Google Ads — gồm cảnh báo (warnings), strike và suspension.\n`[Nguồn #18 - Google News Global (Billing & Verification)](https://news.google.com/rss/articles/CBMidkFVX3lxTE11dXM1MmhLMlZNQVcySVRjWjgwXzEzQ2FuUnhEclpEdW9neG01Z2NYVU5NQ2hITDM2eklGeXZ2d1Q1ZnJfajZxWm9tTkJCS1lPOU4wWDIyY2dWQzk4VGxOQkdUamJReXdtUFhwQ2pVY3ExZWFULWc?oc=5)`\n\n**1.7. Google Ads mở rộng xác minh nhà quảng cáo tài chính tại 24 thị trường châu Âu** *(đăng 23/06/2026 — xuất hiện ở 2 nguồn)*\n- Search Engine Roundtable: \"Google Ads Expands Financial Advertiser Verification Across 24 European Markets\"\n`[Nguồn #19 - Google News Global (Paused/Promo/Threshold)](https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5)`\n- Search Engine Land: \"Google expands financial services ad verification across 24 European markets\"\n`[Nguồn #21 - Google News Global (Paused/Promo/Threshold)](https://news.google.com/rss/articles/CBMisgFBVV95cUxPZXppOTdGNWc5TEViS2M5bzFwTTlxbVVUSlpmaUZaOVBpdnN4WHN6cDR3WTNNZVpCdDd1alBEOGhNOTVwb1BGSThhVFJNa1U2cW9YZUxrVDRzM0N3dVBBMjlGblR4dEZ3UG1hcFE1MG9SQVpWN0c0THY1UjJrRktWMUNXLVptM0NxRDZkdW1pS2hwRl9PZ0hIS0IxemRKVWxBeXUwVjFBcGFscHhrSkpENHlR?oc=5)`\n\n**1.8. ⚠️ Cảnh báo bảo mật: Malware Windows/macOS phát tán qua Google Ads giả mạo \"Claude Code\"** *(đăng 11/03/2026)*\nBitdefender cảnh báo malware trên Windows và macOS lây lan qua các quảng cáo Google Ads giả mạo \"Claude Code\".\n`[Nguồn #20 - Google News Global (Paused/Promo/Threshold)](https://news.google.com/rss/articles/CBMihgFBVV95cUxNbWxRbFFxYURlcW9CbDM3SU5Ud0JhR2owRjl2RWFmSUU5aGRjV1Y4OVl2cjMyWVRYNF9qNU9HZEt2OTB0c3Z0TWtNa3FtU1pkd3R0UlByWlZfdU94aHdmaHJNR2dOcFN4aEg0YTl1SVJmWkdGaHVmV2VqWlNkcnZkNm5DR2p5UQ?oc=5)`\n\n**1.9. Tin thị trường Việt Nam: AdsPlus tại Google Ads Impact Awards 2026** *(đăng 18/11/2026 và 13/11/2026)*\n- VnExpress: AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026.\n`[Nguồn #22 - Google News Việt Nam](https://news.google.com/rss/articles/CBMimAFBVV95cUxPa1kzWnNyQW8zX196YjJXTHBJenliSXYtd1QyYW9CdFlPVnBxR1pJZ25vaWJRTXF6akNIbW1Ed1FXZjZ2aHVLSUtxMmZ1bFdhaXhyd0xVN1Nod1h5WjYwZHpNUUF4R1YzNTRURnpjdlNtRmtwOXhBYlg4eVBubzRJQzVYaTNQbzFFLUZVN2NNR2hpTGlLQXk2Qg?oc=5)`\n- Brands Vietnam: AdsPlus là đại diện Agency Việt nổi bật trong Chung kết Google Ads Impact Awards 2026 tại Singapore.\n`[Nguồn #23 - Google News Việt Nam](https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQThHUW1Heks4amdmWm5rd1pGbDdVNi1PclFCX3BpeVNITWpiRmpp",
   "items": [
-    {
-      "title": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки....",
-      "source": "Telegram @cparip (CPA.RIP)",
-      "date": "2026-11-30",
-      "url": "https://t.me/cparip/4133",
-      "original_text": "🟪 Два новых BINа США в LuckyCards Добавили два американских BINа под AI-инструменты, зарубежные сервисы и подписки. BIN под ваш сервис подберет @LuckyCards_Supp . А еще мы пишем в блогах CPA.RIP и разбираем платежные вопросы: почему карта не привязывается к кабинету, как выбрать карту для рекламы и как не переплатить за зарубежные сервисы. Для подписчиков CPARIP: по промокоду CPAR 50 карт бесплатно и 3% за пополнение навсегда. #партнёрский_пост",
-      "vi_translation": "🟪 Hai BIN mới của Hoa Kỳ trong LuckyCards. Đã thêm hai BIN của Hoa Kỳ dành cho các công cụ AI, dịch vụ nước ngoài và đăng ký thuê bao. BIN phù hợp với dịch vụ của bạn sẽ được @LuckyCards_Supp lựa chọn. Ngoài ra, chúng tôi viết trên blog CPA.RIP và phân tích các vấn đề thanh toán: tại sao thẻ không liên kết được với tài khoản, cách chọn thẻ cho quảng cáo và cách không trả quá nhiều cho các dịch vụ nước ngoài. Dành cho người đăng ký CPARIP: theo mã khuyến mại CPAR 50 thẻ miễn phí và 3% khi nạp tiền vĩnh viễn. #bài_đăng_đối_tác",
-      "id": 1
-    },
     {
       "title": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.ri...",
       "source": "Telegram @cparip (CPA.RIP)",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "url": "https://t.me/cparip/4134",
       "original_text": "Похоже, завезли новую шкалу предупреждений о нарушениях рекламных правил в аккаунтах FB Ads. @cparip https://cpa.rip/facebook/ads-warning-scale/ 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
-      "vi_translation": "Có vẻ như đã đưa vào thang cảnh báo mới về vi phạm quy tắc quảng cáo trong các tài khoản FB Ads. @cparip https://cpa.rip/facebook/ads-warning-scale/ 🤩 Adset.Pro — AI-tracker, PWA và landing game tất cả trong một. −50% theo mã khuyến mại CPARIP",
+      "vi_translation": "Có vẻ như đã có thang cảnh báo mới về vi phạm quy tắc quảng cáo trong tài khoản FB Ads. @cparip https://cpa.rip/facebook/ads-warning-scale/ 🤩 Adset.Pro — AI-tracker, PWA và landing game trong một nơi. −50% theo mã khuyến mãi CPARIP",
+      "id": 1
+    },
+    {
+      "title": "Будьте внимательны, после последних массовых угонов сессий в Telegram увели огромное количество менеджерских аккаун...",
+      "source": "Telegram @cparip (CPA.RIP)",
+      "date": "2026-12-01",
+      "url": "https://t.me/cparip/4135",
+      "original_text": "Будьте внимательны, после последних массовых угонов сессий в Telegram увели огромное количество менеджерских аккаунтов&#33; Не переводите никому деньги, если об этом просят в Telegram, никаких предоплат. За последнее время сессии не только уводили, но и закрылась куча команд, а они просто бросали аккаунты, которые со временем удалялись, и username освобождались. Такие username долго без дела не лежат и часто попадают в руки к мошенникам&#33; Тщательно проверяйте своих собеседников, если они просят предоплату и т. д. @cparip Вот недавний такой с",
+      "vi_translation": "Hãy cẩn thận, sau các vụ đánh cắp phiên (session) hàng loạt gần đây trên Telegram, một lượng lớn tài khoản quản lý đã bị chiếm đoạt! Không chuyển tiền cho bất kỳ ai nếu họ yêu cầu qua Telegram, không có bất kỳ khoản trả trước nào. Thời gian gần đây không chỉ phiên bị đánh cắp, mà còn nhiều team đóng cửa, và họ chỉ bỏ rơi các tài khoản mà theo thời gian bị xóa, và username được giải phóng. Những username như vậy không nằm yên lâu mà thường rơi vào tay kẻ gian! Hãy kiểm tra kỹ người đối thoại của bạn nếu họ yêu cầu trả trước, v.v. @cparip Đây là một trường hợp gần đây như v",
       "id": 2
     },
     {
@@ -29,7 +29,7 @@
       "date": "2026-10-08 08:34",
       "url": "https://t.me/partnerkin_en/941",
       "original_text": "Major industry conferences are great for discovery: in a single day, you can meet dozens of companies, reconnect with existing partners and make plenty of new introductions. But there is one obvious limitation - time. Between meetings, panels and exhibition stands, a potentially important conversation can easily turn into a quick exchange of contacts and a promise to “catch up after the conference.” ANS Rome 2026 is designed for exactly those conversations to continue. On November 4, professionals from the affiliate and iGaming industries will ",
-      "vi_translation": "Các hội nghị lớn trong ngành rất tuyệt để khám phá: trong một ngày, bạn có thể gặp hàng chục công ty, kết nối lại với các đối tác hiện có và tạo nhiều mối quan hệ mới. Nhưng có một hạn chế rõ ràng - thời gian. Giữa các cuộc họp, phiên thảo luận và gian hàng triển lãm, một cuộc trò chuyện có thể quan trọng dễ dàng biến thành việc trao đổi nhanh danh bạ và lời hứa \"sẽ liên lạc lại sau hội nghị.\" ANS Rome 2026 được thiết kế chính xác để những cuộc trò chuyện đó tiếp tục. Vào ngày 4 tháng 11, các chuyên gia từ ngành affiliate và iGaming sẽ",
+      "vi_translation": "Các hội nghị lớn trong ngành rất tuyệt để khám phá: trong một ngày, bạn có thể gặp hàng chục công ty, kết nối lại với các đối tác hiện có và tạo nhiều mối quan hệ mới. Nhưng có một hạn chế rõ ràng - thời gian. Giữa các cuộc họp, phiên thảo luận và gian hàng triển lãm, một cuộc trò chuyện có thể quan trọng dễ dàng biến thành việc trao đổi liên hệ nhanh chóng và lời hứa \"gặp lại sau hội nghị.\" ANS Rome 2026 được thiết kế chính xác để những cuộc trò chuyện đó tiếp tục. Vào ngày 4 tháng 11, các chuyên gia từ ngành affiliate và iGaming sẽ",
       "id": 3
     },
     {
@@ -38,89 +38,80 @@
       "date": "2026-10-23 11:00",
       "url": "https://t.me/partnerkin_en/942",
       "original_text": "Get ready for 11.11 with +15% and up to &#036;150 from Galaksion Now is the perfect time to test offers, GEOs, and formats ahead of big events like 11.11. This Halloween, Galaksion gives new advertisers a head start with a double treat : 🎃 +15% welcome bonus 🎃 a giveaway for &#036;150, &#036;100, and &#036;50 in traffic credits How to join by October 31: 1️⃣ Sign up with the promo code PARTNERKIN15 2️⃣ Make your first deposit of &#036;100+ in a single payment. 3️⃣ Launch your first campaign. 4️⃣ Leave your account email in the form . If you com",
-      "vi_translation": "Chuẩn bị cho 11.11 với +15% và lên đến $150 từ Galaksion. Bây giờ là thời điểm hoàn hảo để test các offer, GEO và định dạng trước những sự kiện lớn như 11.11. Nhân dịp Halloween này, Galaksion tặng các nhà quảng cáo mới một khởi đầu thuận lợi với ưu đãi kép: 🎃 +15% tiền thưởng chào mừng 🎃 một chương trình tặng $150, $100 và $50 tín dụng traffic. Cách tham gia trước ngày 31 tháng 10: 1️⃣ Đăng ký với mã khuyến mại PARTNERKIN15 2️⃣ Thực hiện khoản nạp đầu tiên từ $100+ trong một lần thanh toán. 3️⃣ Khởi chạy chiến dịch đầu tiên của bạn. 4️⃣ Để lại email tài khoản của bạn trong biểu mẫu. Nếu bạn hoàn thành",
+      "vi_translation": "Chuẩn bị cho 11.11 với +15% và lên đến $150 từ Galaksion. Bây giờ là thời điểm hoàn hảo để test offer, GEO và định dạng trước các sự kiện lớn như 11.11. Halloween này, Galaksion dành cho các nhà quảng cáo mới một khởi đầu thuận lợi với ưu đãi kép: 🎃 +15% bonus chào mừng 🎃 giveaway $150, $100 và $50 tín dụng traffic. Cách tham gia trước ngày 31 tháng 10: 1️⃣ Đăng ký với mã khuyến mãi PARTNERKIN15 2️⃣ Thực hiện khoản nạp đầu tiên từ $100+ trong một lần thanh toán. 3️⃣ Khởi chạy chiến dịch đầu tiên của bạn. 4️⃣ Để lại email tài khoản của bạn trong biểu mẫu. Nếu bạn hoàn thành",
       "id": 4
     },
     {
-      "title": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что при...",
+      "title": "Как изменился заработок на трафике за 20 лет и как попасть в ИИ-ответы Яндекса — самые интересные посты из пользова...",
       "source": "Telegram @thepartnerkin",
-      "date": "2026-11-30",
-      "url": "https://t.me/thepartnerkin/9118",
-      "original_text": "«Курица классная, но это не мое»: почему Chicken Road приводит депы, но не держит игроков Давайте разберем, что привлекает игроков и что они сами про это говорят. В статье — данные по реальным игрокам chicken-игр и их живые отзывы: кто играет, почему уходит и что показывать в креативе. Читать: https://partnerkin.com/tribuna/blog-clickkingsapps/kurica-klassnaya-no-yeto-ne-mo 🟪 LuckyCards — надежные виртуальные карты для рекламы . Промо \"PARTNERKIN\" на 50 бесплатных карт Все каналы Партнеркина | #блоги",
-      "vi_translation": "«Con gà thì tuyệt, nhưng không phải gu của tôi»: tại sao Chicken Road mang lại dep nhưng không giữ chân người chơi. Hãy cùng phân tích điều gì thu hút người chơi và chính họ nói gì về điều đó. Trong bài viết — dữ liệu về người chơi thật của các game chicken và đánh giá sống động của họ: ai chơi, tại sao rời đi và nên thể hiện gì trong creative. Đọc: https://partnerkin.com/tribuna/blog-clickkingsapps/kurica-klassnaya-no-yeto-ne-mo 🟪 LuckyCards — thẻ ảo đáng tin cậy cho quảng cáo. Khuyến mại \"PARTNERKIN\" cho 50 thẻ miễn phí. Tất cả các kênh của Partnerkin | #blog",
+      "date": "2026-12-01",
+      "url": "https://t.me/thepartnerkin/9123",
+      "original_text": "Как изменился заработок на трафике за 20 лет и как попасть в ИИ-ответы Яндекса — самые интересные посты из пользовательских блогов за октябрь 2026 Весь октябрь вебмастера и арбитражники делились своим опытом и фишками, работающими именно на практике. Партнеркин бережно собрал их в традиционную подборку самых интересных постов из пользовательских блогов. Читать: https://partnerkin.com/blog/stati/kak-izmenilsya-zarabotok 🟪 LuckyCards — надежные виртуальные карты для рекламы . Промо \"PARTNERKIN\" на 50 бесплатных карт Все каналы Партнеркина | #подб",
+      "vi_translation": "Thu nhập từ traffic đã thay đổi như thế nào trong 20 năm và làm sao để lọt vào câu trả lời AI của Yandex — những bài đăng thú vị nhất từ blog người dùng tháng 10 năm 2026. Suốt tháng 10, các webmaster và arbitrageur đã chia sẻ kinh nghiệm và các mẹo chỉ hiệu quả trên thực tế. Partnerkin đã cẩn thận tổng hợp chúng vào tuyển tập truyền thống những bài đăng thú vị nhất từ blog người dùng. Đọc: https://partnerkin.com/blog/stati/kak-izmenilsya-zarabotok 🟪 LuckyCards — thẻ ảo đáng tin cậy cho quảng cáo. Khuyến mãi \"PARTNERKIN\" cho 50 thẻ miễn phí. Tất cả các kênh của Partnerkin | #подб",
       "id": 5
     },
     {
-      "title": "✍️ Аффа лишили контракта из-за «слишком молодого» AI-актера А вот и такое теперь бывает. Limay Media запустил в Tik...",
+      "title": "Бангкок во время Affiliate World Asia 2026: куда идти за знакомствами, сделками и развлечениями В декабре арбитражн...",
       "source": "Telegram @thepartnerkin",
-      "date": "2026-11-30",
-      "url": "https://t.me/thepartnerkin/9119",
-      "original_text": "✍️ Аффа лишили контракта из-за «слишком молодого» AI-актера А вот и такое теперь бывает. Limay Media запустил в TikTok рекламу бука Midnite, в которой сгенерированный парень предлагал поставить £10 и получить £30 фрибетами. Буквально после пары часов открута крео флаганула система AI-мониторинга британского рекламного регулятора ASA. Причина — одна ИИ-шка посмотрела визуал и решила, что фейковому актеру от другой ИИ-шки якобы нет 25 лет, а значит нарушены местные правила рекламы гемблы. У персонажа якобы слишком: - Молодые черты лица. - Гладкая",
-      "vi_translation": "✍️ Affiliate bị tước hợp đồng vì diễn viên AI «quá trẻ». Và giờ điều như vậy cũng xảy ra được. Limay Media chạy quảng cáo trên TikTok cho nhà cái Midnite, trong đó một chàng trai được tạo bằng AI đề nghị đặt £10 và nhận £30 tiền cược miễn phí. Chỉ sau vài giờ chạy creative, hệ thống giám sát AI của cơ quan quản lý quảng cáo Anh ASA đã gắn cờ. Lý do — một AI đã xem hình ảnh và quyết định rằng diễn viên giả do một AI khác tạo ra dường như chưa đủ 25 tuổi, nghĩa là đã vi phạm quy định quảng cáo gambling của địa phương. Nhân vật dường như có: - Đường nét khuôn mặt quá trẻ. - Làn da mịn",
+      "date": "2026-12-01",
+      "url": "https://t.me/thepartnerkin/9124",
+      "original_text": "Бангкок во время Affiliate World Asia 2026: куда идти за знакомствами, сделками и развлечениями В декабре арбитражники со всего мира традиционно слетаются в Бангкок, чтобы бодро и продуктивно закрыть рабочий год, обсудить планы на следующий и, естественно. обзавестись новыми контактами. И как это обычно бывает, большинство слетаются на конфу за несколько дней до начала, чтобы посетить различные митапы, ивенты и мероприятия. Поэтому для наших читателей редакция Партнеркина собрала сайд-ивенты Affiliate World Asia 2026 в одном месте, а заодно под",
+      "vi_translation": "Bangkok trong thời gian diễn ra Affiliate World Asia 2026: đi đâu để kết nối, giao dịch và giải trí. Vào tháng 12, các arbitrageur từ khắp nơi trên thế giới theo truyền thống đổ về Bangkok để kết thúc năm làm việc một cách sôi động và hiệu quả, thảo luận kế hoạch cho năm tới và tất nhiên, tạo thêm các mối quan hệ mới. Và như thường lệ, phần lớn đổ về hội nghị vài ngày trước khi bắt đầu để tham dự các meetup, event và sự kiện khác nhau. Vì vậy, cho độc giả của mình, ban biên tập Partnerkin đã tổng hợp các side-event của Affiliate World Asia 2026 ở một nơi, đồng thời",
       "id": 6
     },
     {
       "title": "🤩 AffDigest: подборка материалов из «Базы знаний» Собрали последнии статьи из «Базы знаний» . В этом разделе мы пуб...",
       "source": "Telegram @afftimes (Affiliate Times)",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "url": "https://t.me/afftimes/2742",
       "original_text": "🤩 AffDigest: подборка материалов из «Базы знаний» Собрали последнии статьи из «Базы знаний» . В этом разделе мы публикуем гайды, подборки и полезную информацию для арбитражников и диджитал-специалистов. Спонсор «Базы знаний» – Vision , антидетект браузер для быстрой работы. ➡️ 99.997% аптайм. Реальные отпечатки. Браузер с честной поддержкой UDP+QUIC. Гибкая командная работа. Скидка 20% на первую оплату любого тарифа по промокоду «BAZA» ☺️ Как делать креативы с высоким CTR под iGaming : советы от топовых сервисов ☺️ Как лить УБТ на гемблинг в 20",
-      "vi_translation": "🤩 AffDigest: tuyển tập tài liệu từ «Cơ sở kiến thức». Đã tổng hợp các bài viết mới nhất từ «Cơ sở kiến thức». Trong mục này chúng tôi xuất bản các hướng dẫn, tuyển tập và thông tin hữu ích cho các arbitrator và chuyên gia digital. Nhà tài trợ của «Cơ sở kiến thức» – Vision, trình duyệt anti-detect để làm việc nhanh. ➡️ Uptime 99.997%. Dấu vân tay thật. Trình duyệt với hỗ trợ trung thực UDP+QUIC. Làm việc nhóm linh hoạt. Giảm 20% cho lần thanh toán đầu tiên của bất kỳ gói nào theo mã khuyến mại «BAZA» ☺️ Cách tạo creative với CTR cao cho iGaming: lời khuyên từ các dịch vụ hàng đầu ☺️ Cách chạy UBT cho gambling trong 20",
+      "vi_translation": "🤩 AffDigest: tuyển tập tài liệu từ «Cơ sở kiến thức». Chúng tôi đã tổng hợp các bài viết mới nhất từ «Cơ sở kiến thức». Trong mục này, chúng tôi xuất bản các hướng dẫn, tuyển tập và thông tin hữu ích cho các arbitrageur và chuyên gia digital. Nhà tài trợ của «Cơ sở kiến thức» – Vision, trình duyệt anti-detect để làm việc nhanh. ➡️ Uptime 99.997%. Dấu vân tay thực. Trình duyệt với hỗ trợ UDP+QUIC trung thực. Làm việc nhóm linh hoạt. Giảm 20% cho lần thanh toán đầu tiên của bất kỳ gói nào theo mã khuyến mãi «BAZA» ☺️ Cách tạo creative với CTR cao cho iGaming: lời khuyên từ các dịch vụ hàng đầu ☺️ Cách chạy UBT cho gambling trong 20",
       "id": 7
     },
     {
       "title": "🔥 Нужны эффективные ссылки для SEO? Best SEO Links – сервис, который помогает быстро усилить ссылочный профиль, зак...",
       "source": "Telegram @afftimes (Affiliate Times)",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "url": "https://t.me/afftimes/2743",
       "original_text": "🔥 Нужны эффективные ссылки для SEO? Best SEO Links – сервис, который помогает быстро усилить ссылочный профиль, закрыть задачи по продвижению без лишней рутины. 🩵 У нас можно заказать: 🔗 Массовые статейные прогоны от &#036;0.04 ✅ Тексты TXT/HTML по &#036;0.01 Мы используем собственный уникальный софт для генерации текстов и автоматизации прогонов, поэтому можем быстро обрабатывать большие объёмы и удерживать доступные цены. Подходит для SEO-команд, вебмастеров, агентств и проектов, которым нужно регулярно получать ссылки без долгого ручного пои",
-      "vi_translation": "🔥 Cần liên kết hiệu quả cho SEO? Best SEO Links – dịch vụ giúp nhanh chóng tăng cường hồ sơ liên kết, giải quyết các nhiệm vụ thúc đẩy mà không cần thủ tục rườm rà. 🩵 Tại chúng tôi bạn có thể đặt: 🔗 Chạy bài viết hàng loạt từ $0.04 ✅ Văn bản TXT/HTML với giá $0.01. Chúng tôi sử dụng phần mềm độc quyền độc đáo để tạo văn bản và tự động hóa các lần chạy, vì vậy có thể nhanh chóng xử lý khối lượng lớn và giữ giá cả phải chăng. Phù hợp cho các nhóm SEO, webmaster, agency và các dự án cần thường xuyên nhận liên kết mà không cần tìm kiếm thủ công lâu",
+      "vi_translation": "🔥 Cần link hiệu quả cho SEO? Best SEO Links – dịch vụ giúp nhanh chóng tăng cường hồ sơ liên kết, giải quyết các nhiệm vụ thúc đẩy mà không cần thủ tục rườm rà. 🩵 Tại đây bạn có thể đặt: 🔗 Chạy bài viết hàng loạt từ $0.04 ✅ Văn bản TXT/HTML với giá $0.01. Chúng tôi sử dụng phần mềm độc quyền độc đáo để tạo văn bản và tự động hóa các lần chạy, vì vậy có thể nhanh chóng xử lý khối lượng lớn và giữ giá phải chăng. Phù hợp cho các team SEO, webmaster, agency và các dự án cần thường xuyên nhận link mà không mất thời gian tìm kiếm thủ công",
       "id": 8
     },
     {
-      "title": "Черная пятница продолжается: забираем бонус от Adsterra 🌟 В честь главной распродажи года рекламная сеть подготовил...",
+      "title": "Размер имеет значение. Особенно когда речь о рекламном бюджете. По всем каналам гремят новости о Black Friday, хоти...",
       "source": "Telegram @protraffic_com (ProTraffic)",
-      "date": "2026-11-30",
-      "url": "https://t.me/protraffic_com/6461",
-      "original_text": "Черная пятница продолжается: забираем бонус от Adsterra 🌟 В честь главной распродажи года рекламная сеть подготовила предложение для новых клиентов-рекламодателей — дополнительные &#036;77 на баланс при первом пополнении на &#036;300 . Плюс четверть к бюджету на ровном месте &#33; Для тех, кто еще не работал с Adsterra: это рекламная сеть с 13-летним опытом, трафиком из 248 ГЕО и четырьмя основными форматами — Popunder, Social Bar, Interstitials и In-Page Push. Среди ключевых вертикалей — iGaming, VPN, дейтинг, софт и мобильные подписки. Куда б",
-      "vi_translation": "Black Friday vẫn tiếp tục: nhận bonus từ Adsterra 🌟 Nhân dịp đợt giảm giá lớn nhất năm, mạng quảng cáo đã chuẩn bị ưu đãi cho các khách hàng nhà quảng cáo mới — thêm $77 vào số dư khi nạp lần đầu $300. Cộng thêm một phần tư vào ngân sách một cách dễ dàng! Dành cho những ai chưa từng làm việc với Adsterra: đây là mạng quảng cáo với 13 năm kinh nghiệm, traffic từ 248 GEO và bốn định dạng chính — Popunder, Social Bar, Interstitials và In-Page Push. Trong các vertical chính — iGaming, VPN, dating, phần mềm và đăng ký di động. Nơi có thể",
+      "date": "2026-11-30 11:10",
+      "url": "https://t.me/protraffic_com/6464",
+      "original_text": "Размер имеет значение. Особенно когда речь о рекламном бюджете. По всем каналам гремят новости о Black Friday, хотим отдельно подсветить выгодную акцию от наших партнеров — рекламной сетки MyBid&#33; Они подготовили специальное предложение: +20% к первому пополнению рекламного баланса — до &#036;300 бонусом. Например: — Пополняете на &#036;300 — получаете &#036;360 на балансе. — Пополняете на &#036;1 500 — получаете &#036;1 800. Дополнительные &#036;&#036;&#036; на балансе — это больше возможностей для тестирования новых источников, запуска кам",
+      "vi_translation": "Kích thước quan trọng. Đặc biệt khi nói về ngân sách quảng cáo. Trên mọi kênh đang rộn ràng tin tức về Black Friday, chúng tôi muốn đặc biệt làm nổi bật ưu đãi hấp dẫn từ đối tác của mình — mạng quảng cáo MyBid! Họ đã chuẩn bị một ưu đãi đặc biệt: +20% cho lần nạp đầu tiên vào số dư quảng cáo — lên đến $300 bonus. Ví dụ: — Nạp $300 — nhận $360 trong số dư. — Nạp $1 500 — nhận $1 800. Thêm $$$ trong số dư — là nhiều cơ hội hơn để test nguồn mới, khởi chạy chiến",
       "id": 9
     },
     {
-      "title": "Хорошие традиции стоит продолжать. Особенно новогодние&#33; 🎄 Уже четвертый год подряд PARI Affiliates и Click2Mone...",
-      "source": "Telegram @protraffic_com (ProTraffic)",
-      "date": "2026-11-30",
-      "url": "https://t.me/protraffic_com/6462",
-      "original_text": "Хорошие традиции стоит продолжать. Особенно новогодние&#33; 🎄 Уже четвертый год подряд PARI Affiliates и Click2Money вместе с арбитражным комьюнити проводят благотворительную акцию «Чудо в дар» &#33; С 23 ноября по 6 декабря собираем подарки для детей из приемных и кризисных семей, а также ребят с особенностями здоровья из Белгорода, Москвы, Смоленска и Ярославля . В этом году все детские пожелания объединили в одном мини-приложении, чтобы стать Дедом Морозом или Снегурочкой было еще проще&#33; Всего три шага: 📌 переходи в приложение акции 📌 вы",
-      "vi_translation": "Những truyền thống tốt đẹp nên được tiếp tục. Đặc biệt là truyền thống năm mới! 🎄 Đã là năm thứ tư liên tiếp PARI Affiliates và Click2Money cùng cộng đồng arbitrage tổ chức chiến dịch từ thiện «Phép màu trao tặng»! Từ ngày 23 tháng 11 đến ngày 6 tháng 12, chúng tôi thu thập quà cho trẻ em từ các gia đình nhận nuôi và gia đình khủng hoảng, cũng như các em có vấn đề sức khỏe đặc biệt từ Belgorod, Moscow, Smolensk và Yaroslavl. Năm nay, tất cả mong ước của trẻ em được tập hợp trong một mini-app để trở thành Ông già Tuyết hoặc Bà Chúa Tuyết trở nên dễ dàng hơn! Chỉ ba bước: 📌 truy cập ứng dụng của chiến dịch 📌 bạn",
+      "title": "🎬 ReelShort и DramaBox заработали по &#036;140 млн за квартал на сериалах по 1 минуте. Что из этого берет байер Мик...",
+      "source": "Telegram @gdetraffic (GdeTraffic)",
+      "date": "2026-11-30 15:49",
+      "url": "https://t.me/gdetraffic/4249",
+      "original_text": "🎬 ReelShort и DramaBox заработали по &#036;140 млн за квартал на сериалах по 1 минуте. Что из этого берет байер Микродрамы — вертикальные сериалы для телефона. За 1-й квартал 2026 года их скачали 850+ млн раз, на 140% больше, чем год назад. Что внутри: ▪️ неделя подписки в американском App Store — &#036;19,99, платит каждый 18-й установивший ▪️ первую подписку продлевают только 31%: деньги приходят в первую неделю ▪️ 1 рекламная страница DramaBox держит ~4100 объявлений, ролики идут по 20–30 минут — в рекламу кладут целые серии ▪️ официальные п",
+      "vi_translation": "🎬 ReelShort và DramaBox kiếm được $140 triệu mỗi quý từ các series dài 1 phút. Buyer lấy gì từ điều này. Microdrama — series dọc cho điện thoại. Trong quý 1 năm 2026, chúng đã được tải xuống 850+ triệu lần, tăng 140% so với năm trước. Bên trong: ▪️ một tuần đăng ký trên App Store Mỹ — $19,99, cứ 18 người cài đặt thì có 1 người trả tiền ▪️ chỉ 31% gia hạn đăng ký đầu tiên: tiền đến trong tuần đầu tiên ▪️ 1 trang quảng cáo của DramaBox chứa ~4100 quảng cáo, các clip chạy 20–30 phút — cả tập được đưa vào quảng cáo ▪️ các p",
       "id": 10
     },
     {
-      "title": "🛍 Black Friday для арбитражника: Dolphin Anty до −80%, NodeMaven x2 трафик и промокоды, которые не сгорают Рекоменд...",
+      "title": "🕵️ Спай-сервис для арбитража: как найти 1 рабочий креатив среди 1000 мусорных Ищешь в спае по слову \"казино\", а пол...",
       "source": "Telegram @gdetraffic (GdeTraffic)",
-      "date": "2026-11-27 13:13",
-      "url": "https://t.me/gdetraffic/4240",
-      "original_text": "🛍 Black Friday для арбитражника: Dolphin Anty до −80%, NodeMaven x2 трафик и промокоды, которые не сгорают Рекомендуем закрыть подписками то, за что платишь каждый месяц: прокси и антидетект. Multilogin за &#036;2.20 и GoLogin за &#036;15.60 — цена только 1-го месяца. А где распродажи нет, работают наши коды: Vision −20%, HilltopAds +20% к пополнению и другие. ▪️ Dolphin Anty — пожизненный тариф до −80%, через менеджера, до 29.11, 23:59 МСК ▪️ NodeMaven — x2 трафик резидентных и мобильных по коду BF26, до 30.11 ▪️ AdsPower — 540 дней −60%: 10 п",
-      "vi_translation": "🛍 Black Friday cho arbitrator: Dolphin Anty giảm đến −80%, NodeMaven x2 traffic và các mã khuyến mại không hết hạn. Chúng tôi khuyên bạn nên đóng gói bằng đăng ký những gì bạn trả hàng tháng: proxy và anti-detect. Multilogin với $2.20 và GoLogin với $15.60 — giá chỉ cho tháng đầu tiên. Và nơi không có giảm giá, các mã của chúng tôi vẫn hoạt động: Vision −20%, HilltopAds +20% khi nạp tiền và các mã khác. ▪️ Dolphin Anty — gói trọn đời giảm đến −80%, qua quản lý, đến 29.11, 23:59 giờ Moscow ▪️ NodeMaven — x2 traffic residential và mobile theo mã BF26, đến 30.11 ▪️ AdsPower — 540 ngày −60%: 10 p",
+      "date": "2026-11-30 16:13",
+      "url": "https://t.me/gdetraffic/4250",
+      "original_text": "🕵️ Спай-сервис для арбитража: как найти 1 рабочий креатив среди 1000 мусорных Ищешь в спае по слову \"казино\", а получаешь рекламу лицензированных брендов. Разобрали в Tyver, как искать иначе: ключи на языке игрока, \"Стран, до 3\", фильтр \"В ссылке\" и раздел \"Вебмастеры\", который показывает всю команду за креативом. Плюс разбор 10 брендов из чатов партнерок. 🎁 А еще в статье подарки: 🎰 +50 свежих гемблинг-креативов на краши (Aviator, Chicken Road, Plinko и др.) и популярные офферы что льются в ноябре, архивом в Dropbox 💊 +50 свежих нутра-креативо",
+      "vi_translation": "🕵️ Dịch vụ spy cho arbitrage: cách tìm 1 creative hiệu quả trong 1000 cái rác. Bạn tìm trong spy bằng từ \"casino\", nhưng nhận được quảng cáo của các thương hiệu có giấy phép. Đã phân tích trong Tyver cách tìm khác: key bằng ngôn ngữ của người chơi, \"Quốc gia, đến 3\", bộ lọc \"Trong link\" và mục \"Webmaster\" hiển thị toàn bộ team đằng sau creative. Cộng thêm phân tích 10 thương hiệu từ chat của các partner network. 🎁 Và còn có quà trong bài viết: 🎰 +50 creative gambling mới cho crash (Aviator, Chicken Road, Plinko, v.v.) và các offer phổ biến đang chạy trong tháng 11, lưu trữ trong Dropbox 💊 +50 creative nutra mới",
       "id": 11
     },
     {
-      "title": "FB-killa Job — Вакансии ⛑ Частенько попадаются интересные вакансии по типу фармера, байера, дизайнера, обработчика ...",
+      "title": "Выплата &#036;30, лид по &#036;18 — а профита нет. БЫЛО? СОГЛАСНЫ? 🤬 При апруве 60% каждый сырой лид приносит ровно...",
       "source": "Telegram @fb_killa (FB-Killa Arbitrage)",
-      "date": "2026-11-30",
-      "url": "https://t.me/fb_killa/10448",
-      "original_text": "FB-killa Job — Вакансии ⛑ Частенько попадаются интересные вакансии по типу фармера, байера, дизайнера, обработчика и т.д. Подписывайся, обязательно пригодится 👇 @fbkilla_job @fbkilla_job @fbkilla_job",
-      "vi_translation": "FB-killa Job — Việc làm ⛑ Thường gặp những việc làm thú vị như farmer, buyer, designer, xử lý viên, v.v. Đăng ký đi, chắc chắn sẽ hữu ích 👇 @fbkilla_job @fbkilla_job @fbkilla_job",
+      "date": "2026-12-01",
+      "url": "https://t.me/fb_killa/10452",
+      "original_text": "Выплата &#036;30, лид по &#036;18 — а профита нет. БЫЛО? СОГЛАСНЫ? 🤬 При апруве 60% каждый сырой лид приносит ровно &#036;18. Столько же потратил на привлечение — на прибыль ничего не осталось. Автор разбирает, как найти аудитории, которые съедают профит, и какую настройку в кабинете подкрутить, когда связка льёт около нуля. Что проверить перед очередным перезапуском и как дожать уже рабочие крео — в статье. ЧИТАТЬ РАЗБОР",
+      "vi_translation": "Thanh toán $30, lead $18 — mà không có lợi nhuận. ĐÃ TỪNG VẬY? ĐỒNG Ý CHỨ? 🤬 Với tỷ lệ duyệt 60%, mỗi lead thô mang lại đúng $18. Bạn cũng đã chi bấy nhiêu cho việc thu hút — không còn gì cho lợi nhuận. Tác giả phân tích cách tìm các đối tượng ăn hết lợi nhuận, và cài đặt nào trong tài khoản cần điều chỉnh khi combo đang chạy gần như bằng không. Cần kiểm tra gì trước lần khởi chạy lại tiếp theo",
       "id": 12
-    },
-    {
-      "title": "Хорошие традиции стоит продолжать. Особенно новогодние&#33; 🎄 Уже четвертый год подряд PARI Affiliates и Click2Mone...",
-      "source": "Telegram @fb_killa (FB-Killa Arbitrage)",
-      "date": "2026-11-30",
-      "url": "https://t.me/fb_killa/10449",
-      "original_text": "Хорошие традиции стоит продолжать. Особенно новогодние&#33; 🎄 Уже четвертый год подряд PARI Affiliates и Click2Money вместе с арбитражным комьюнити проводят благотворительную акцию «Чудо в дар» &#33; С 23 ноября по 6 декабря собираем подарки для детей из приемных и кризисных семей, а также ребят с особенностями здоровья из Белгорода, Москвы, Смоленска и Ярославля . В этом году все детские пожелания объединили в одном мини-приложении, чтобы стать Дедом Морозом или Снегурочкой было еще проще&#33; Всего три шага: 📌 переходи в приложение акции 📌 вы",
-      "vi_translation": "Những truyền thống tốt đẹp nên được tiếp tục. Đặc biệt là truyền thống năm mới! 🎄 Đã là năm thứ t",
-      "id": 13
     },
     {
       "title": "Google Says Promotion Mode Now Supports Shopping Campaigns via @sejournal, @MattGSouthern",
@@ -129,7 +120,7 @@
       "url": "https://www.searchenginejournal.com/google-adds-shopping-campaigns-to-promotion-mode-eligibility/599279/",
       "original_text": "Google Says Promotion Mode Now Supports Shopping Campaigns via @sejournal, @MattGSouthern. Standard Shopping campaigns can use Promotion Mode to lower Target ROAS for short sales, with an optional extra daily budget, an updated help page says. The post Google Says Promotion Mode Now Supports Shopping Campaigns appeared first on Search Engine Journal .",
       "vi_translation": "",
-      "id": 14
+      "id": 13
     },
     {
       "title": "Paid Search Has An AI Blind Spot – IAB Blueprint Says A Claim Is Not Credit via @sejournal, @gregjarboe",
@@ -138,7 +129,7 @@
       "url": "https://www.searchenginejournal.com/paid-search-has-an-ai-blind-spot-iab-blueprint-says-a-claim-is-not-credit/597307/",
       "original_text": "Paid Search Has An AI Blind Spot – IAB Blueprint Says A Claim Is Not Credit via @sejournal, @gregjarboe. Paid search may be booking sales that AI assistants created. The IAB’s new blueprint sets evidence, with four steps to test it in Google Ads. The post Paid Search Has An AI Blind Spot – IAB Blueprint Says A Claim Is Not Credit appeared first on Search Engine Journal .",
       "vi_translation": "",
-      "id": 15
+      "id": 14
     },
     {
       "title": "OpenAI Has No Plans For Prompt-Level ChatGPT Ads Reports via @sejournal, @MattGSouthern",
@@ -147,7 +138,7 @@
       "url": "https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/",
       "original_text": "OpenAI Has No Plans For Prompt-Level ChatGPT Ads Reports via @sejournal, @MattGSouthern. OpenAI says ChatGPT advertisers can see aggregate results but won’t get reports showing the prompts or intent behind their ads. The post OpenAI Has No Plans For Prompt-Level ChatGPT Ads Reports appeared first on Search Engine Journal .",
       "vi_translation": "",
-      "id": 16
+      "id": 15
     },
     {
       "title": "Google Ads rules out targeting by interest in its four banned categories - PPC Land",
@@ -156,16 +147,16 @@
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaTRXcEppaE5aaEFhWVJFSDZ5S0tWVWJVb0JpamdSazNobGNaV2h2OE5YdGZWM1hqcGNtZTJDb3hZRFBhVTZqZG03UlN5NnYxWmx4RS05T0Z4WHkyLXFrRE1NSnE1REFzMk9SN0NmQmRyQndjZFZZcm1zeG5FUTlLZ1h3WEJyWldVM3piS2lRbHRBbzZP?oc=5",
       "original_text": "Google Ads rules out targeting by interest in its four banned categories - PPC Land. Google Ads rules out targeting by interest in its four banned categories PPC Land",
       "vi_translation": "",
-      "id": 17
+      "id": 16
     },
     {
       "title": "Google Ads New Commercial Exemptions To US Election Advertising Policy - Search Engine Roundtable",
       "source": "Google News Global — Google Ads Billing & Verification",
-      "date": "Wed, 18 Nov 2026 12:41",
+      "date": "Wed, 18 Nov 2026 08:00",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQkNsanotX09DYW9NQTBJaXhxNHFvZUptWUNjdGVjaXJ2bU1RQVd5cXRlNlF4emF3Zzc0S25DcG9fNExxSmR4MWQzWmZTWjA0cFBiOUI0Y0xTb2s0TU5KNl9FdUE2amkzTVhnX2tYYkZqLV9ZR3BGSEtpdF9ITUdLVHFyUGJyYkhrb2ZkN1Bn?oc=5",
       "original_text": "Google Ads New Commercial Exemptions To US Election Advertising Policy - Search Engine Roundtable. Google Ads New Commercial Exemptions To US Election Advertising Policy Search Engine Roundtable",
       "vi_translation": "",
-      "id": 18
+      "id": 17
     },
     {
       "title": "Google Ads’ three-strikes system: Managing warnings, strikes, and suspension - Search Engine Land",
@@ -174,32 +165,41 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11dXM1MmhLMlZNQVcySVRjWjgwXzEzQ2FuUnhEclpEdW9neG01Z2NYVU5NQ2hITDM2eklGeXZ2d1Q1ZnJfajZxWm9tTkJCS1lPOU4wWDIyY2dWQzk4VGxOQkdUamJReXdtUFhwQ2pVY3ExZWFULWc?oc=5",
       "original_text": "Google Ads’ three-strikes system: Managing warnings, strikes, and suspension - Search Engine Land. Google Ads’ three-strikes system: Managing warnings, strikes, and suspension Search Engine Land",
       "vi_translation": "",
+      "id": 18
+    },
+    {
+      "title": "Google Ads Expands Financial Advertiser Verification Across 24 European Markets - Search Engine Roundtable",
+      "source": "Google News Global — Google Ads Paused / Promo / Threshold",
+      "date": "Tue, 23 Jun 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5",
+      "original_text": "Google Ads Expands Financial Advertiser Verification Across 24 European Markets - Search Engine Roundtable. Google Ads Expands Financial Advertiser Verification Across 24 European Markets Search Engine Roundtable",
+      "vi_translation": "",
       "id": 19
     },
     {
-      "title": "No name, no ad: citizen petition asks FTC to check every advertiser - PPC Land",
+      "title": "Windows and macOS Malware Spreads via Fake “Claude Code” Google Ads - Bitdefender",
       "source": "Google News Global — Google Ads Paused / Promo / Threshold",
-      "date": "Sat, 28 Nov 2026 21:00",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQS3hlNG9hcUZMSmU3NG1tSVR1SjZmUmlsd2c1Z0JUQVZMSWxGZ2pScWdyU0lnYk4yaElRVDFEclZESnhuak9YTElVX1RDWlhfX3VpeDR6eGlRN3g1VzZyaExMV1h2V3otRERudGNxcV95RVY3bDJuX0hJbGJwdjluWUF2RzFzVWoyS19B?oc=5",
-      "original_text": "No name, no ad: citizen petition asks FTC to check every advertiser - PPC Land. No name, no ad: citizen petition asks FTC to check every advertiser PPC Land",
+      "date": "Wed, 11 Mar 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbWxRbFFxYURlcW9CbDM3SU5Ud0JhR2owRjl2RWFmSUU5aGRjV1Y4OVl2cjMyWVRYNF9qNU9HZEt2OTB0c3Z0TWtNa3FtU1pkd3R0UlByWlZfdU94aHdmaHJNR2dOcFN4aEg0YTl1SVJmWkdGaHVmV2VqWlNkcnZkNm5DR2p5UQ?oc=5",
+      "original_text": "Windows and macOS Malware Spreads via Fake “Claude Code” Google Ads - Bitdefender. Windows and macOS Malware Spreads via Fake “Claude Code” Google Ads Bitdefender",
       "vi_translation": "",
       "id": 20
     },
     {
-      "title": "Google Ads Expands Financial Advertiser Verification In Europe - Search Engine Roundtable",
+      "title": "Google expands financial services ad verification across 24 European markets - Search Engine Land",
       "source": "Google News Global — Google Ads Paused / Promo / Threshold",
       "date": "Tue, 23 Jun 2026 07:00",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5",
-      "original_text": "Google Ads Expands Financial Advertiser Verification In Europe - Search Engine Roundtable. Google Ads Expands Financial Advertiser Verification In Europe Search Engine Roundtable",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZXppOTdGNWc5TEViS2M5bzFwTTlxbVVUSlpmaUZaOVBpdnN4WHN6cDR3WTNNZVpCdDd1alBEOGhNOTVwb1BGSThhVFJNa1U2cW9YZUxrVDRzM0N3dVBBMjlGblR4dEZ3UG1hcFE1MG9SQVpWN0c0THY1UjJrRktWMUNXLVptM0NxRDZkdW1pS2hwRl9PZ0hIS0IxemRKVWxBeXUwVjFBcGFscHhrSkpENHlR?oc=5",
+      "original_text": "Google expands financial services ad verification across 24 European markets - Search Engine Land. Google expands financial services ad verification across 24 European markets Search Engine Land",
       "vi_translation": "",
       "id": 21
     },
     {
-      "title": "Google Ads Circumventing Systems: How to diagnose and fix a vague suspension - Search Engine Land",
-      "source": "Google News Global — Google Ads Paused / Promo / Threshold",
-      "date": "Wed, 30 Sep 2026 07:00",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbklONmRhcHVuR1h4SmpKOWNTbjdNMUJfWDRNQWwxU3pBSEx6cDVpaU9Fb1JmQ21nYnVuekJEb242Q3lLV242QkFNeElDdnNqR3NTSm1MY2hNczBBaVRPTjVnei1ZU2RqUkNTOHRnRW5FbXU4NDdTMGwxMjBSRGs3RG5sX2s0QQ?oc=5",
-      "original_text": "Google Ads Circumventing Systems: How to diagnose and fix a vague suspension - Search Engine Land. Google Ads Circumventing Systems: How to diagnose and fix a vague suspension Search Engine Land",
+      "title": "AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 - VnExpress",
+      "source": "Google News Việt Nam — Quảng Cáo Google Ads",
+      "date": "Wed, 18 Nov 2026 08:00",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa1kzWnNyQW8zX196YjJXTHBJenliSXYtd1QyYW9CdFlPVnBxR1pJZ25vaWJRTXF6akNIbW1Ed1FXZjZ2aHVLSUtxMmZ1bFdhaXhyd0xVN1Nod1h5WjYwZHpNUUF4R1YzNTRURnpjdlNtRmtwOXhBYlg4eVBubzRJQzVYaTNQbzFFLUZVN2NNR2hpTGlLQXk2Qg?oc=5",
+      "original_text": "AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 - VnExpress. AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 VnExpress",
       "vi_translation": "",
       "id": 22
     },
@@ -222,22 +222,13 @@
       "id": 24
     },
     {
-      "title": "AdsPlus - Agency Việt tiêu biểu tại chung kết Google Ads Impact Awards 2026 - CafeBiz",
-      "source": "Google News Việt Nam — Quảng Cáo Google Ads",
-      "date": "Mon, 16 Nov 2026 08:00",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeU55Tm92N2FGQ2VIRDdDd1JkcXd5OVI0MVJfbURBUzQ1Yk9kemZobHJPQWtuZUhIOVd1LXY0c0p2TVpCWFluWjFGVC01a2RmT1RqWU1nRTVaMjFjTHBkcWFpWjFRb0wxOEphU3NzeFR0aDlOeGV4UE0yY3A1ZDJ3YUdHcy1STFk4cmR0STNObDB3RFFINm9nZTY4Sm8wVmNuWmNMLWZ2RmdCUGxWWWtSamplTGpfdw?oc=5",
-      "original_text": "AdsPlus - Agency Việt tiêu biểu tại chung kết Google Ads Impact Awards 2026 - CafeBiz. AdsPlus - Agency Việt tiêu biểu tại chung kết Google Ads Impact Awards 2026 CafeBiz",
-      "vi_translation": "",
-      "id": 25
-    },
-    {
       "title": "Show HN: I built a Google Ads MCP and got my first customer here",
       "source": "HackerNews Tech Community",
       "date": "2026-11-24",
       "url": "https://adchestra.com/",
       "original_text": "Show HN: I built a Google Ads MCP and got my first customer here",
       "vi_translation": "",
-      "id": 26
+      "id": 25
     },
     {
       "title": "Use a passkey to complete sensitive actions",
@@ -246,7 +237,7 @@
       "url": "https://support.google.com/google-ads/answer/16917887?hl=en",
       "original_text": "Use a passkey to complete sensitive actions",
       "vi_translation": "",
-      "id": 27
+      "id": 26
     },
     {
       "title": "Show HN: Statnest",
@@ -255,7 +246,7 @@
       "url": "https://statsnest.app/",
       "original_text": "Show HN: Statnest",
       "vi_translation": "",
-      "id": 28
+      "id": 27
     }
   ]
 }
