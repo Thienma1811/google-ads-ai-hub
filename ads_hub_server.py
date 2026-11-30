@@ -2405,15 +2405,21 @@ class FallbackIPv4Server(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
 
 
-if __name__ == "__main__":
-    threading.Thread(target=background_auto_scheduler, daemon=True).start()
+def _serve_on_port(bind_port):
     while True:
         try:
-            with DualStackServer(("::", PORT), AdsHubHandler) as httpd:
+            with DualStackServer(("::", bind_port), AdsHubHandler) as httpd:
                 httpd.serve_forever()
         except Exception:
             try:
-                with FallbackIPv4Server(("0.0.0.0", PORT), AdsHubHandler) as httpd:
+                with FallbackIPv4Server(("0.0.0.0", bind_port), AdsHubHandler) as httpd:
                     httpd.serve_forever()
             except Exception:
                 time.sleep(2)
+
+
+if __name__ == "__main__":
+    threading.Thread(target=background_auto_scheduler, daemon=True).start()
+    # Phục vụ đồng thời trên cả cổng 8585 và 8686 để mọi tab/bookmark cũ (localhost:8585) và mới (localhost:8686) đều hoạt động 100%
+    threading.Thread(target=_serve_on_port, args=(8585,), daemon=True).start()
+    _serve_on_port(PORT)
