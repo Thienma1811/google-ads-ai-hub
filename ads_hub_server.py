@@ -1309,7 +1309,8 @@ def send_daily_study_reminder_to_telegram(custom_audit=None):
         f"🟢 <b>1. NHỮNG GÌ ANH ĐÃ HỌC ĐƯỢC HÔM NAY ({len(today_learned)} mục):</b>\n{learned_str}\n\n"
         f"🔴 <b>2. TOP 5 CHUYÊN ĐỀ QUAN TRỌNG CHƯA HỌC (CẦN HỌC NGAY ĐỂ KHÔNG BỎ SÓT):</b>\n{unlearned_str}\n\n"
         f"🕵️ <b>3. CẬP NHẬT MỚI TỪ QUÉT HỘI NHÓM KÍN (FB / X / TELEGRAM / REDDIT / BHW):</b>\n{comm_str}\n\n"
-        f"👉 Mở ngay Sổ tay để đọc &amp; tích hoàn thành: <code>http://localhost:8686/</code>"
+        f"👉 Mở trên Điện thoại 24/7: https://thienma1811.github.io/google-ads-ai-hub/?v=20\n"
+        f"💻 Mở trên Máy tính: <code>http://localhost:8686/</code>"
     )
     res = send_telegram_message(msg_html)
     res["audit"] = audit
@@ -1330,36 +1331,39 @@ def send_scheduled_slot_to_telegram(slot_idx=0):
 
     slot_themes = [
         (
-            "🌅 CA SÁNG (08:30) — BẢN CHẤT THUẬT TOÁN &amp; GIẢI PHẪU 24 CHỈ SỐ GOOGLE ADS",
+            "🌅 CA SÁNG (08:30) — BẢN CHẤT THUẬT TOÁN, 24 CHỈ SỐ &amp; 9 LOẠI CAMP GOOGLE ADS",
             "• <b>Bài học trọng tâm ca sáng:</b> Hiểu rõ 4 nhóm chỉ số (1. Hiển thị &amp; Đấu giá: <code>Impr.</code>, <code>CTR</code>, <code>Avg. CPC</code>, <code>Quality Score</code>; 2. Thị phần Top 1: <code>Search IS</code>, <code>Abs. Top IS</code>, <code>Lost IS Rank/Budget</code>; 3. Chuyển đổi &amp; Lãi thực: <code>Conversions</code>, <code>CVR</code>, <code>CPA</code>, <code>ROAS</code>, <code>POAS</code>).\n"
-            "• <b>Thực hành 5 phút đầu ngày:</b> Mở <code>http://localhost:8686/</code> &rarr; Vào <b>Tab 18 (Từ Điển 24 Chỉ Số &amp; Cài Chuyển Đổi Trực Quan)</b> đọc và đánh dấu hoàn thành 2 thẻ kiến thức mới!"
+            "• <b>Thực hành 5 phút đầu ngày:</b> Mở <b>Tab 18 (Từ Điển 24 Chỉ Số &amp; Cài Chuyển Đổi)</b> và <b>Tab 19 (9 Loại Camp &amp; 30 Tut Mới)</b> đọc và đánh dấu hoàn thành 2 thẻ kiến thức mới!"
         ),
         (
-            "☀️ CA TRƯA (12:30) — CHECKLIST 76 ĐIỂM GMC &amp; CHIẾN THUẬT SHOPPING TOP 1 CAROUSEL",
-            "• <b>Bài học trọng tâm ca trưa:</b> Rà soát 76 điểm kháng &amp; nuôi GMC từ Google Sheet chuyên gia (4 công cụ pre-check: <code>email-checker.net</code>, <code>deadlinkchecker.com</code>, <code>pagespeed.web.dev</code>, <code>virustotal.com</code>; cấm ghi <i>'No Tax'</i>; chèn link <code>/pages/contact</code> vào cuối cả 5 trang Policy; dùng cổng kháng thủ công đính kèm file: <code>support.google.com/merchants/contact/suspended</code>).\n"
-            "• <b>Thực hành:</b> Vào <b>Tab 16 (Phần 19 — Checklist 76 Điểm GMC)</b> kiểm tra store và tích hoàn thành!"
+            "☀️ CA TRƯA (12:30) — QUY TRÌNH TẠO MCC PARTNER 8K ĐÔ, HỒ SƠ D-U-N-S INVOICE &amp; 4 ĐƯỜNG CHẠY TRƯỚC TRẢ SAU",
+            "• <b>Bài học trọng tâm ca trưa (Tab 20):</b>\n"
+            "  1. Đóng dấu <code>D&amp;B_VERIFIED</code> miễn phí cho <code>Payments Profile 12 số</code> qua <code>play.google.com/console/signup</code> bằng mã D-U-N-S 9 số thật từ Tab 12.\n"
+            "  2. Đẻ Sub-MCC Nhánh Saint Lucia (<code>LC</code>) / Saint Vincent (<code>VC</code>) qua <code>/aw/account/newsubmanager</code> (0% VAT • 100% mặc định Automatic Postpay) + kích hoạt <code>/aw/partners/promotions</code> gom $8,000–$9,000 mã tín.\n"
+            "  3. Bơm Camp Mồi <code>PAUSED</code> ($2.50/ngày) ở số dư 0.00đ bằng Google Ads Script, đợi 2–4h báo <code>Eligible</code> rồi mới kế thừa <code>Use existing payments profile</code> (hoặc gắn <code>Bank Account ACH / SEPA / Consolidated Invoice</code>) và mở trần <code>Maximize Clicks CPC = 6.50–8.00 SGD</code>!"
         ),
         (
-            "🌤️ CA CHIỀU (16:30) — RADAR TIN MỚI &amp; TUT/TRICK TỪ HỘI NHÓM KÍN (FB / X / TELEGRAM / REDDIT / BHW)",
-            "• <b>3 Tin &amp; Tut mới nhất vừa quét tự động từ cộng đồng kín:</b>\n" +
+            "🌤️ CA CHIỀU (16:30) — RADAR TIN MỚI &amp; TUT/TRICK TỪ 44+ HỘI NHÓM KÍN (FB / X / TELEGRAM / REDDIT / BHW)",
+            "• <b>3 Tin &amp; Tut mới nhất vừa quét tự động từ cộng đồng kín (Tab 15 &amp; Tab 16):</b>\n" +
             "\n".join(f"  🔥 <b>[{c.get('platform')}]</b> {c.get('title')[:115]}" for c in comm_items)
         ),
         (
-            "🌙 CA TỐI (21:00) — TỔNG KẾT HÔM NAY ĐÃ HỌC ĐƯỢC GÌ &amp; NHẮC CÁC MỤC CHƯA HỌC",
+            "🌙 CA TỐI (21:00) — TỔNG KẾT HÔM NAY ĐÃ HỌC ĐƯỢC GÌ &amp; NHẮC CÁC MỤC CHƯA HỌC (20 TAB TỪ 1 -> 20)",
             f"• <b>Hôm nay Anh đã học được ({len(today_learned)} mục):</b>\n" +
             ("\n".join(f"  ✅ {t}" for t in today_learned[-6:]) if today_learned else "  ⚠️ Hôm nay Anh chưa bấm tích mục mới nào!") +
-            "\n\n• <b>Top 4 chuyên đề quan trọng CHƯA HỌC (Ôn ngay tối nay 10 phút trước khi nghỉ):</b>\n" +
+            "\n\n• <b>Top 4 chuyên đề quan trọng CHƯA HỌC (Ôn ngay tối nay 10 phút trên điện thoại):</b>\n" +
             ("\n".join(f"  📌 [{it.get('tab')}] {it.get('title')}" for it in next_5[:4]) if next_5 else "  🎉 Đã hoàn thành 100%!")
         ),
     ]
     idx = int(slot_idx) % len(slot_themes)
     header_title, body_content = slot_themes[idx]
     msg_html = (
-        f"⏰ <b>[LỊCH HỌC TỰ ĐỘNG 4 CA/NGÀY — GOOGLE &amp; GMC MASTER]</b>\n"
+        f"⏰ <b>[LỊCH HỌC TỰ ĐỘNG 4 CA/NGÀY — GOOGLE ADS, MCC INVOICE &amp; GMC MASTER]</b>\n"
         f"<b>{header_title}</b>\n"
         f"🕒 <code>{now_str}</code> | 📊 Tiến độ tổng: <b>{read_cnt}/{total_cnt} chuyên đề ({pct}%)</b> | Còn chưa học: <b>{unlearned_cnt} mục</b>\n\n"
         f"{body_content}\n\n"
-        f"🔗 Mở Sổ Tay &amp; Phòng Gia Sư: <code>http://localhost:8686/</code>"
+        f"📱 Mở trên Điện thoại 24/7: https://thienma1811.github.io/google-ads-ai-hub/?v=20\n"
+        f"💻 Mở trên Máy tính: <code>http://localhost:8686/</code>"
     )
     res = send_telegram_message(msg_html)
     res["slot_idx"] = idx
@@ -1669,8 +1673,8 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
                     f"📌 <b>Chủ đề trọng tâm: {lesson_title}</b>\n"
                     f"{lesson_body}\n\n"
                     f"✅ <b>Bài tập Thực hành 5 phút hôm nay:</b>\n"
-                    f"1. Mở <code>http://localhost:8686/</code> &rarr; Vào Tab 16 hoặc Tab 17 (Học Viện Chuyên Gia Google 10 Nền Tảng).\n"
-                    f"2. Đánh dấu hoàn thành thêm 3 thẻ kiến thức và làm 1 bài Test Sát Hạch Bản Chất (đạt 100%)."
+                    f"1. Mở trên Điện thoại 24/7: https://thienma1811.github.io/google-ads-ai-hub/?v=20 (hoặc trên PC: <code>http://localhost:8686/</code>).\n"
+                    f"2. Đánh dấu hoàn thành thêm 3 thẻ kiến thức theo đúng thứ tự từ Mục 1 đến Mục 20."
                 )
             res = send_telegram_message(msg_html)
             self._send_json(res)
