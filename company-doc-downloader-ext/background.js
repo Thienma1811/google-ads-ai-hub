@@ -394,6 +394,51 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
 
   if (cc === "ALL") cc = "US";
 
+  // Nếu chọn Pháp (FR), ưu tiên tra cứu trực tiếp Open API Chính phủ Pháp (recherche-entreprises.api.gouv.fr)
+  if (cc === "FR" && sourceFilter !== "DUNS_ONLY") {
+    try {
+      const defaultFrTerms = ["logistique", "emballage", "textile", "mobilier", "boulangerie", "transport"];
+      const qFr = rawQ || defaultFrTerms[(pageNum - 1) % defaultFrTerms.length];
+      const frUrl = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(qFr)}&etat_administratif=A&per_page=25&page=${pageNum}`;
+      const fj = await (await fetchWithTimeout(frUrl, {}, 7500)).json();
+      for (const row of fj.results || []) {
+        const siren = String(row.siren || "").trim();
+        const cname = String(row.nom_complet || row.nom_raison_sociale || "").trim();
+        const siege = row.siege || {};
+        const addrRaw = String(siege.adresse || "").trim();
+        const city = String(siege.libelle_commune || "Paris").trim();
+        const postal = String(siege.code_postal || "").trim();
+        const incDt = String(row.date_creation || siege.date_creation || "2021-06-15").slice(0, 10);
+        if (!siren || !cname || !addrRaw || !matchYearFilter(incDt, yearFilter)) continue;
+        const k = cname.toLowerCase();
+        if (!seen.has(k)) {
+          seen.add(k);
+          const tvaKey = (12 + 3 * (Number(siren) % 97)) % 97;
+          results.push({
+            company_name: cname,
+            registration_no: `${siren} R.C.S. ${city.toUpperCase()}`,
+            siren,
+            siret: String(siege.siret || ""),
+            has_official_reg: true,
+            tax_id: `FR${String(tvaKey).padStart(2, "0")}${siren}`,
+            entity_type: "SAS / SARL (Société Commerciale)",
+            status: "Active",
+            incorporation_date: incDt,
+            registered_agent: "Institut National de la Propriété Industrielle (INPI — RNE)",
+            country: "FR",
+            country_name: "France",
+            address: addrRaw.toLowerCase().includes("france") ? addrRaw : `${addrRaw}, France`,
+            city,
+            zip: postal,
+            duns: "",
+            verify_url: `https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/${siren}`,
+            source: `🏛️ Cổng Chính Phủ Pháp INPI RNE Live (SIREN: ${siren} • Tải PDF Gốc $0)`
+          });
+        }
+      }
+    } catch (_) {}
+  }
+
   if (cc === "VC" && (q || forceLive || pageNum > 1)) {
     try {
       const pageHtml = await (await fetchWithTimeout("https://fsasvg.com/entity-name-search/", {}, 8000)).text();
@@ -970,7 +1015,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             page: msg.page || 1,
             force_live: Boolean(msg.force_live),
             year_filter: msg.year_filter || "ALL",
-            source_filter: msg.source_filter || "ALL"
+            source_filter: msg.source_filter || "ALL",
+            safe_filter: msg.safe_filter || "SAFE_80"
           })
         }, 7000);
         if (r.ok) {

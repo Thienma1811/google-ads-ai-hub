@@ -84,19 +84,19 @@
 
       <!-- QUICK COUNTRY CHIPS -->
       <div class="chips-bar">
-        <span class="chips-label">Quốc gia nhanh</span>
+        <span class="chips-label">Quốc gia chuẩn Ads</span>
         <div class="flag-chips" id="quickCountryChips">
-          <button class="chip-btn" data-cc="ALL" type="button" title="Tự động nhận diện quốc gia khi nhập Mã D-U-N-S 9 số"><span class="cc-tag">ALL</span>Auto D-U-N-S</button>
-          <button class="chip-btn active" data-cc="GA" type="button"><span class="cc-tag">GA</span>Gabon</button>
-          <button class="chip-btn" data-cc="UY" type="button"><span class="cc-tag">UY</span>Uruguay</button>
-          <button class="chip-btn" data-cc="TT" type="button"><span class="cc-tag">TT</span>Trinidad &amp; Tobago</button>
-          <button class="chip-btn" data-cc="SN" type="button"><span class="cc-tag">SN</span>Senegal</button>
-          <button class="chip-btn" data-cc="KN" type="button"><span class="cc-tag">KN</span>St. Kitts</button>
-          <button class="chip-btn" data-cc="LC" type="button"><span class="cc-tag">LC</span>Saint Lucia</button>
-          <button class="chip-btn" data-cc="VC" type="button"><span class="cc-tag">VC</span>St. Vincent</button>
-          <button class="chip-btn" data-cc="US" type="button"><span class="cc-tag">US</span>United States</button>
-          <button class="chip-btn" data-cc="GB" type="button"><span class="cc-tag">GB</span>UK</button>
+          <button class="chip-btn active" data-cc="US" type="button" title="Ưu tiên #1: Postpay-Native (0 cọc) + Sẵn kho Giấy Gốc BizFile SOS"><span class="cc-tag">US</span>United States ★</button>
+          <button class="chip-btn" data-cc="FR" type="button" title="Cổng Chính phủ Pháp INPI RNE Live (Tải PDF Gốc $0)"><span class="cc-tag">FR</span>France ★</button>
+          <button class="chip-btn" data-cc="UY" type="button" title="Xác thực kép D-U-N-S + LEI GLEIF sạch"><span class="cc-tag">UY</span>Uruguay ★</button>
+          <button class="chip-btn" data-cc="CA" type="button" title="Postpay-Native Bắc Mỹ"><span class="cc-tag">CA</span>Canada</button>
+          <button class="chip-btn" data-cc="GB" type="button" title="UK Companies House"><span class="cc-tag">GB</span>UK</button>
+          <button class="chip-btn" data-cc="AU" type="button"><span class="cc-tag">AU</span>Australia</button>
           <button class="chip-btn" data-cc="SG" type="button"><span class="cc-tag">SG</span>Singapore</button>
+          <button class="chip-btn" data-cc="TT" type="button"><span class="cc-tag">TT</span>Trinidad</button>
+          <button class="chip-btn" data-cc="GA" type="button"><span class="cc-tag">GA</span>Gabon</button>
+          <button class="chip-btn" data-cc="LC" type="button"><span class="cc-tag">LC</span>St. Lucia</button>
+          <button class="chip-btn" data-cc="ALL" type="button" title="Tự động nhận diện quốc gia khi nhập Mã D-U-N-S 9 số"><span class="cc-tag">ALL</span>Auto D-U-N-S</button>
         </div>
       </div>
     </header>
@@ -120,24 +120,27 @@
       <div class="input-row">
         <select id="countrySelect" title="Chọn quốc gia hoặc để ALL tự nhận diện theo mã D-U-N-S">
           <option value="ALL">🌐 ALL — Tự nhận diện Mọi Quốc Gia (200+ Nước)</option>
-          <optgroup label="7 Quốc gia trọng điểm (D&B UPIK + Cổng Chính phủ)">
-            <option value="GA" selected>GA — Gabon (RCCM OHADA / ANPI-Gabon)</option>
-            <option value="UY">UY — Uruguay (DGI RUT 12 Số / DGR)</option>
+          <optgroup label="★ Nhóm Xanh Ưu Tiên Lên Camp 0 Cọc &amp; Có Giấy Gốc Nhà Nước">
+            <option value="US" selected>US — United States (Postpay-Native ★ Giấy Gốc BizFile SOS)</option>
+            <option value="FR">FR — France (Cổng Chính Phủ INPI RNE Live ★ Tải PDF Gốc $0)</option>
+            <option value="UY">UY — Uruguay (Xác Thực Kép D-U-N-S + LEI Sạch ★)</option>
+            <option value="CA">CA — Canada (Postpay-Native ★ Corporations Canada)</option>
+            <option value="GB">GB — United Kingdom (Companies House UK)</option>
+            <option value="AU">AU — Australia (ASIC Register)</option>
+            <option value="NZ">NZ — New Zealand (Companies Office)</option>
+          </optgroup>
+          <optgroup label="Quốc gia D&amp;B UPIK &amp; Offshore (Cần lọc VETO kỹ)">
+            <option value="GA">GA — Gabon (RCCM OHADA / ANPI-Gabon)</option>
             <option value="TT">TT — Trinidad &amp; Tobago (CROS / Chap. 81:01)</option>
             <option value="SN">SN — Senegal (SEN'INFOGREFFE RCCM / NINEA)</option>
             <option value="KN">KN — Saint Kitts &amp; Nevis (FSRC / CRISS)</option>
             <option value="LC">LC — Saint Lucia (ROCIP / Pinnacle IBC)</option>
             <option value="VC">VC — Saint Vincent &amp; the Grenadines (FSA SVG)</option>
           </optgroup>
-          <optgroup label="Quốc gia Tier-1 (Mỹ, Châu Âu, Châu Á - Thái Bình Dương)">
-            <option value="US">US — United States (SEC / Division of Corporations)</option>
-            <option value="GB">GB — United Kingdom (Companies House UK)</option>
+          <optgroup label="Quốc gia Châu Âu &amp; Châu Á - Thái Bình Dương">
             <option value="SG">SG — Singapore (ACRA BizFile)</option>
-            <option value="CA">CA — Canada (Corporations Canada)</option>
-            <option value="AU">AU — Australia (ASIC Register)</option>
             <option value="HK">HK — Hong Kong (ICRIS Companies Registry)</option>
             <option value="DE">DE — Germany (Handelsregister)</option>
-            <option value="FR">FR — France (INPI / Infogreffe RCS)</option>
             <option value="NL">NL — Netherlands (KVK Handelsregister)</option>
             <option value="CH">CH — Switzerland (Zefix Federal Registry)</option>
             <option value="IE">IE — Ireland (CRO Companies Office)</option>
@@ -169,7 +172,6 @@
             <option value="TH">TH — Thailand (DBD Ministry of Commerce)</option>
             <option value="ID">ID — Indonesia (AHU Online)</option>
             <option value="PH">PH — Philippines (SEC Philippines)</option>
-            <option value="NZ">NZ — New Zealand (Companies Office)</option>
             <option value="VN">VN — Việt Nam (Cổng ĐKKD Quốc Gia)</option>
           </optgroup>
           <optgroup label="Quốc gia Offshore &amp; Mỹ Latin / Châu Phi (142+ Nước D&B UPIK)">
@@ -213,7 +215,7 @@
           </optgroup>
         </select>
 
-        <input type="text" id="searchInput" placeholder="Nhập Mã D-U-N-S (9 số, VD: 558018203) hoặc Tên công ty / Từ khóa (Bank, Trading...)..." autofocus>
+        <input type="text" id="searchInput" placeholder="Nhập Mã D-U-N-S 9 số hoặc từ khóa ngành sạch (Logistics, Packaging, Home, Food, Apparel...)..." autofocus>
         <button id="btnSearch" class="btn-primary" type="button" title="Tìm kiếm theo Mã D-U-N-S, Tên công ty hoặc Từ khóa">🔍 Tìm kiếm</button>
         <button id="btnInstantDunsDownload" class="btn-duns-instant" type="button" title="Nhập Mã D-U-N-S 9 số hoặc tên công ty để Tải Giấy Chính Phủ Gốc + Ghi Sheet ngay lập tức">⚡ Tải Ngay D-U-N-S</button>
       </div>
@@ -221,12 +223,21 @@
       <!-- SEGMENTED FILTER & ACTION BAR -->
       <div class="filter-row">
         <div class="filters-cluster">
+          <div class="filter-group filter-group-safe">
+            <label for="filterAdsSafe">🛡️ Lọc Chuẩn Ads</label>
+            <select id="filterAdsSafe" title="Bộ lọc thông minh loại bỏ tự động 85+ từ khóa cấm (Bank/FX/Finance/Y tế/Nhà nước), địa chỉ đại lý ảo dùng chung & lệch bang">
+              <option value="SAFE_80" selected>Chuẩn 0 Cọc &amp; Né Live XMDT (≥76đ)</option>
+              <option value="GOLD_88">💎 Hạng S Tuyệt Đối (≥88đ • Giấy Gốc)</option>
+              <option value="UNFILTERED">Tất cả (Tắt lọc VETO)</option>
+            </select>
+          </div>
+
           <div class="filter-group">
             <label for="filterYear">Thành lập</label>
             <select id="filterYear">
               <option value="ALL" selected>Tất cả</option>
+              <option value="2020_2022">2020 – 2022 (Đẹp ★)</option>
               <option value="2023_NOW">2023 – Nay</option>
-              <option value="2020_2022">2020 – 2022</option>
               <option value="2015_2019">2015 – 2019</option>
               <option value="BEFORE_2015">Trước 2015</option>
             </select>
@@ -242,7 +253,7 @@
           </div>
 
           <div class="filter-group">
-            <label for="filterLimit">Số lượng</label>
+            <label for="filterLimit">SL</label>
             <select id="filterLimit">
               <option value="15">15</option>
               <option value="25" selected>25</option>
@@ -252,11 +263,12 @@
         </div>
 
         <div class="filter-actions">
-          <button id="btnBrowseCountry" class="btn-soft-primary" type="button" title="Lọc & lấy danh sách công ty theo bộ lọc đang chọn">📋 Lọc Danh Sách</button>
-          <button id="btnLoadMoreLive" class="btn-outline" type="button" title="Tải thêm trang công ty mới tiếp theo từ Cổng Quốc Tế">↻ Trang Mới (Live)</button>
+          <button id="btnPickCleanUnused" class="btn-emerald-pick" type="button" title="Tự động chọn ngẫu nhiên 1 công ty Hạng S/A sạch 100% CHƯA TỪNG TẢI trên máy để không bao giờ bị trùng pháp nhân giữa các tài khoản">🎲 Bốc 1 Cty Sạch Chưa Dùng</button>
+          <button id="btnBrowseCountry" class="btn-soft-primary" type="button" title="Lọc & lấy danh sách công ty theo tiêu chí chống cọc & né Live XMDT">📋 Lọc Danh Sách</button>
+          <button id="btnLoadMoreLive" class="btn-outline" type="button" title="Tải thêm trang công ty mới tiếp theo từ Cổng Quốc Tế">↻ Trang Mới</button>
           <button id="btnDetectTab" class="btn-outline" type="button" title="Tự động quét tên công ty từ tab Google Ads / D&B UPIK đang mở">◎ Quét Tab</button>
           <button id="btnToggleCustom" class="btn-outline" type="button" title="Tự nhập thông tin công ty bất kỳ để tải giấy PDF ngay">✎ Nhập Tay</button>
-          <button id="btnClearResults" class="btn-outline btn-danger-subtle" type="button" title="Xóa danh sách kết quả đang hiển thị trên màn hình">✕ Xóa KQ</button>
+          <button id="btnClearResults" class="btn-outline btn-danger-subtle" type="button" title="Xóa danh sách kết quả đang hiển thị trên màn hình">✕</button>
         </div>
       </div>
 

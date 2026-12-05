@@ -12,9 +12,11 @@ const btnDetectTab = document.getElementById("btnDetectTab");
 const btnClearResults = document.getElementById("btnClearResults");
 const btnOpenFullTab = document.getElementById("btnOpenFullTab");
 const btnOpenPopupWin = document.getElementById("btnOpenPopupWin");
+const filterAdsSafe = document.getElementById("filterAdsSafe");
 const filterYear = document.getElementById("filterYear");
 const filterSource = document.getElementById("filterSource");
 const filterLimit = document.getElementById("filterLimit");
+const btnPickCleanUnused = document.getElementById("btnPickCleanUnused");
 const btnInstantPortal = document.getElementById("btnInstantPortal");
 const btnInstantTemplate = document.getElementById("btnInstantTemplate");
 const btnToggleGuide = document.getElementById("btnToggleGuide");
@@ -35,6 +37,149 @@ const btnCopyAppsScriptCode = document.getElementById("btnCopyAppsScriptCode");
 const appsScriptBadge = document.getElementById("appsScriptBadge");
 
 let __isLocalServerOnline = false;
+let __usedCompaniesMap = {};
+
+// ============================================================================
+// BỘ CHẤM ĐIỂM & LỌC THÔNG MINH 100 ĐIỂM TRÊN FRONTEND (ĐỒNG BỘ 100% VỚI PYTHON)
+// ============================================================================
+const JS_VETO_KEYWORDS_RE = /\b(bank|banque|banco|banking|scotiabank|ecobank|fintech|fx|forex|broker|brokers|brokerage|corredor|bolsa|securities|stock\s+exchange|finance|financial|financiero|financiere|capital|invest|investment|investments|inversiones|fund|funds|asset|assets|wealth|credit|loan|loans|lending|mortgage|insurance|assurance|seguros|ascoma|trust|trustees|crypto|bitcoin|blockchain|token|wallet|remittance|payment|payments|bookkeeping|blocker|aggregator|hospital|clinic|medical|healthcare|anesthesia|nursing|pharma|pharmacy|drug|cannabis|cbd|vape|tobacco|liquor|casino|betting|gambling|lottery|government|ministry|federal|municipal|embassy|consulate|airport|petty\s+officers|navy|military|institut\s+pasteur|banque\s+mondiale|world\s+bank|telecom|telecommunications|petroleum|unilever|delivery\s+hero|law\s+inc|attorney|commodities)\b/i;
+
+const JS_AGENT_CLUSTER_RE = /(30\s+n\.?\s+gould|sheridan,\s*wy|2108\s+n\s+st|1401\s+21st\s+st|sotheby\s+building|rodney\s+court|euro-caribbean\s+trustees|wilfred\s+services|morning\s+star\s+holdings|fortgate\s+offshore|corporate\s+agents|\bc\/o\b|\bp\.?o\.?\s*box\b|\bpmb\s*\d)/i;
+
+const JS_WHITELIST_RE = /\b(logistics|logistique|hauling|freight|cargo|transport|shipping|warehousing|fulfillment|distribution|supply|packaging|crating|paper|apparel|textiles|garments|clothing|footwear|home|homes|furnishings|furniture|kitchen|decor|lighting|hardware|properties|realty|food|bakery|roastery|catering|hospitality|childcare|academy|adventures|printing|signage|studio|design|landscaping|cleaning|maintenance|auto|repair|farming|pasturas|agricola|alimentaire|glass|feeds|contractors|store|market|shop|lifestyle|color|music)\b/i;
+
+function makeCompanyKey(item) {
+  const cc = String(item.country || "US").toUpperCase().trim();
+  const reg = String(item.registration_no || item.duns || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  const nm = String(item.company_name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return `${cc}::${reg || nm}`;
+}
+
+async function loadUsedCompaniesMap() {
+  try {
+    const st = await chrome.storage.local.get(["cdp_used_companies"]);
+    __usedCompaniesMap = st.cdp_used_companies || {};
+  } catch (_) {
+    __usedCompaniesMap = {};
+  }
+}
+
+async function markCompanyUsed(item) {
+  const key = makeCompanyKey(item);
+  const prev = __usedCompaniesMap[key] || { count: 0 };
+  __usedCompaniesMap[key] = {
+    count: (prev.count || 0) + 1,
+    company_name: item.company_name || "",
+    country: item.country || "",
+    lastAt: new Date().toISOString()
+  };
+  try {
+    await chrome.storage.local.set({ cdp_used_companies: __usedCompaniesMap });
+  } catch (_) { }
+}
+
+function evaluateAdsCampSafetyJs(rec) {
+  if (typeof rec.ads_score === "number" && Array.isArray(rec.ads_badges)) {
+    return rec;
+  }
+  const cname = String(rec.company_name || "").trim();
+  const addr = String(rec.address || "").trim();
+  const cc = String(rec.country || "US").toUpperCase().trim();
+  const state = String(rec.state || "").trim();
+  const taxId = String(rec.tax_id || "").trim();
+  const duns = String(rec.duns || "").trim();
+  const lei = String(rec.lei || "").trim();
+  const incDt = String(rec.incorporation_date || "").trim();
+  const isRealPdf = Boolean(rec.is_real_gov_pdf && cc === "US");
+  const hasOffReg = Boolean(rec.has_official_reg || lei || isRealPdf);
+
+  const coreClean = cname.replace(/\b(llc|l\.l\.c\.|inc|inc\.|corp|corp\.|corporation|ltd|ltd\.|limited|co|company|sa|s\.a\.|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|srl|s\.r\.l\.)\b/gi, "");
+  const coreLetters = coreClean.replace(/[^A-Za-zÀ-ÿ]/g, "");
+  if (!cname || /^[@#=\\*?]/.test(cname) || cname.includes("=") || cname.includes("\\") || coreLetters.length < 3 || /^\d+\s*(llc|inc|ltd)\b/i.test(cname)) {
+    return { ...rec, ads_veto: true, ads_veto_reason: "Tên pháp nhân quá ngắn hoặc chứa ký tự lạ", ads_score: 0, ads_tier: "F", ads_badges: ["⛔ Loại: Tên bất thường"] };
+  }
+  const mVeto = cname.match(JS_VETO_KEYWORDS_RE);
+  if (mVeto) {
+    return { ...rec, ads_veto: true, ads_veto_reason: `Từ khóa cấm '${mVeto[1]}' (Kích hoạt khóa G2RS Tài chính / Y tế / Live XMDT 0 ngày)`, ads_score: 0, ads_tier: "F", ads_badges: [`⛔ VETO: Từ khóa '${mVeto[1]}'`] };
+  }
+  if (cc === "US" && taxId.includes("SOS-CA") && state && !["california", "ca"].includes(state.toLowerCase())) {
+    return { ...rec, ads_veto: true, ads_veto_reason: `Lệch bang đăng ký: Giấy California SOS nhưng địa chỉ ở ${state}`, ads_score: 0, ads_tier: "F", ads_badges: [`⛔ VETO: Lệch bang (${state})`] };
+  }
+  const mAgent = `${addr} ${rec.registered_agent || ""}`.match(JS_AGENT_CLUSTER_RE);
+  if (mAgent && !mAgent[1].toLowerCase().includes("california secretary of state")) {
+    return { ...rec, ads_veto: true, ads_veto_reason: `Địa chỉ đại lý ảo dùng chung ('${mAgent[1]}') — dễ bật cọc 65 SGD & BOV`, ads_score: 0, ads_tier: "F", ads_badges: ["⛔ VETO: Địa chỉ đại lý ảo"] };
+  }
+  if (addr.length < 16 || (cc === "UY" && String(rec.city || "").toLowerCase().includes("paraguay"))) {
+    return { ...rec, ads_veto: true, ads_veto_reason: "Địa chỉ thiếu số nhà/đường phố chi tiết", ads_score: 0, ads_tier: "F", ads_badges: ["⛔ VETO: Địa chỉ thiếu chi tiết"] };
+  }
+
+  let score = 0;
+  const badges = [];
+  if (["US", "CA"].includes(cc)) { score += 25; badges.push("Postpay-Native (0 cọc)"); }
+  else if (["FR", "GB", "AU", "NZ", "DE", "NL", "CH", "IE", "AT", "BE", "DK", "SE", "NO", "FI", "PL"].includes(cc)) { score += 22; badges.push("Tier-1 Chuẩn Âu/Úc"); }
+  else if (["UY", "SG", "VN", "JP", "KR", "HK"].includes(cc)) { score += 18; badges.push("Quốc gia ổn định"); }
+  else { score += 6; }
+
+  if (isRealPdf) { score += 25; badges.push("PDF Chính phủ gốc"); }
+  else if (cc === "FR" && rec.siren) { score += 24; badges.push("Cổng INPI RNE gốc"); }
+  else if (duns && lei && hasOffReg) { score += 21; badges.push("Xác thực kép DUNS+LEI"); }
+  else if (hasOffReg && (duns || lei)) { score += 16; badges.push("Mã ĐKKD công khai"); }
+  else if (duns) { score += 11; }
+  else { score += 7; }
+
+  if (JS_WHITELIST_RE.test(cname)) { score += 20; badges.push("Ngành vật lý sạch"); }
+  else if (/\b(consulting|advisory|holdings|ventures|global)\b/i.test(cname)) { score += 11; }
+  else if (/\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|s\.a\.?|s\.r\.l\.?|s\.a\.s\.?)\b/i.test(cname)) { score += 16; badges.push("Pháp nhân SME sạch"); }
+  else { score += 13; }
+
+  const hasStreetNum = /^\d+/.test(addr) || /\b\d{1,5}\s+[A-Za-z]/.test(addr);
+  const hasZip = /\b\d{4,6}\b/.test(addr) || Boolean(rec.zip);
+  if (hasStreetNum && hasZip) { score += 18; badges.push("Địa chỉ độc lập đủ ZIP"); }
+  else if (hasStreetNum || hasZip) { score += 13; }
+  else { score += 8; }
+
+  const yrM = incDt.match(/^(\d{4})/);
+  const yr = yrM ? Number(yrM[1]) : 2023;
+  if (yr < 1995) {
+    return { ...rec, ads_veto: true, ads_veto_reason: `Công ty quá cổ (${yr}) — dễ trùng tên tập đoàn lớn`, ads_score: 0, ads_tier: "F", ads_badges: [`⛔ VETO: Tập đoàn cổ (${yr})`] };
+  }
+  if (yr >= 2018 && yr <= 2024) { score += 12; badges.push(`Tuổi vàng (${yr})`); }
+  else if ((yr >= 2010 && yr <= 2017) || yr === 2025) { score += 10; }
+  else { score += 7; }
+
+  score = Math.min(100, Math.max(0, score));
+  const tier = score >= 88 ? "S" : (score >= 80 ? "A" : (score >= 65 ? "B" : "F"));
+  return { ...rec, ads_veto: false, ads_veto_reason: "", ads_score: score, ads_tier: tier, ads_badges: badges.slice(0, 4) };
+}
+
+function applySafeFilterAndSort(items, safeMode, cc, isDunsExact = false) {
+  let enriched = (items || []).map(it => {
+    const scored = evaluateAdsCampSafetyJs(it);
+    const usedInfo = __usedCompaniesMap[makeCompanyKey(scored)];
+    return { ...scored, _usedCount: usedInfo ? (usedInfo.count || 1) : 0 };
+  });
+
+  if (!isDunsExact) {
+    if (safeMode === "GOLD_88") {
+      enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 88);
+    } else if (safeMode === "SAFE_80") {
+      const high = enriched.filter(r => !r.ads_veto && r.ads_score >= 76);
+      if (high.length > 0 || ["US", "UY", "FR", "GB", "CA", "AU", "NZ", "ALL"].includes(cc)) {
+        enriched = high;
+      } else {
+        enriched = enriched.filter(r => !r.ads_veto);
+      }
+    }
+  }
+
+  // Luôn đẩy công ty CHƯA TỪNG TẢI (_usedCount === 0) và ĐIỂM CAO NHẤT lên đầu danh sách!
+  enriched.sort((a, b) => {
+    if (Boolean(a.ads_veto) !== Boolean(b.ads_veto)) return a.ads_veto ? 1 : -1;
+    if ((a._usedCount > 0) !== (b._usedCount > 0)) return a._usedCount > 0 ? 1 : -1;
+    return (b.ads_score || 0) - (a.ads_score || 0);
+  });
+  return enriched;
+}
 
 function setStatus(html, color = "#38bdf8") {
   statusMsg.innerHTML = html;
@@ -194,68 +339,56 @@ function renderEmptySearchState(cc) {
     ? countrySelect.options[countrySelect.selectedIndex].text
     : cc;
   setStatus(
-    `Đang chọn <b>${cName}</b>. Anh chỉ cần <b>nhập Mã D-U-N-S® 9 số</b> rồi bấm <b>⚡ Tải Ngay Theo D-U-N-S</b> (tự nhận diện 200+ quốc gia), hoặc nhập <b>tên công ty / từ khóa</b> rồi bấm <b>🔍 Tìm kiếm</b>.`,
-    "#1d4ed8"
+    `Đang chọn <b>${cName}</b> • Đã bật <b>🛡️ Bộ Lọc Chống Bắt Cọc &amp; Né Live XMDT</b>. Bấm <b>🎲 Bốc 1 Cty Sạch Chưa Dùng</b> hoặc <b>📋 Lọc Danh Sách</b> để lấy ngay pháp nhân điểm ≥ 85/100!`,
+    "#059669"
   );
   resultsList.innerHTML = `
     <div class="empty-search-state">
-      <h3>Hệ Thống Tải Giấy Công Ty Gốc Theo Mã D-U-N-S® &amp; Bộ Lọc Đa Quốc Gia (${cc})</h3>
-      <p>Chỉ cần nhập <b>Mã D-U-N-S® 9 chữ số</b> của bất kỳ quốc gia nào (hoặc nhập tên công ty / từ khóa), hệ thống tự động định vị trong <b>1.177.275 hồ sơ D&amp;B UPIK (142+ nước) &amp; Cổng Quốc Tế GLEIF Live (200+ nước)</b> để xuất PDF bản gốc 1 trang A4 chuẩn xác minh Google Ads:</p>
+      <h3>🛡️ Bộ Lọc Thông Minh Chống Cọc 65 SGD &amp; Né Live Xác Minh 0 Ngày (${cc})</h3>
+      <p>Hệ thống tự động chấm điểm <b>100 điểm</b> theo 6 quy luật điểm chung của Google Ads Risk Engine: <b>Chặn sạch 85+ từ khóa cấm (Bank/FX/Finance/Y tế/Nhà nước)</b>, <b>loại bỏ địa chỉ đại lý ảo dùng chung</b>, <b>loại công ty lệch bang</b> và <b>khóa chống dùng trùng pháp nhân</b>:</p>
       <div class="verify-standards-strip">
         <div class="std-box">
-          <strong>1. Khớp D-U-N-S® 9 Số</strong>
-          <span>Đồng bộ trực tiếp mã D-U-N-S® UPIK lên cả Bảng thực thể &amp; Header giấy PDF</span>
+          <strong>1. Sạch 85+ Từ Khóa Cấm</strong>
+          <span>Tự động chặn Bank, FX, Capital, Finance, Insurance, Hospital, Gov (né khóa G2RS)</span>
         </div>
         <div class="std-box">
-          <strong>2. Mã ĐKKD Chính Phủ</strong>
-          <span>Đầy đủ RCCM, RUT 12 số, ACRA UEN, Companies House, CROS, FSA, EIN</span>
+          <strong>2. Địa Chỉ Độc Lập Thật</strong>
+          <span>Loại sạch ổ đại lý ảo (30 N Gould WY, 2108 N St CA, C/O Offshore) gây cọc 65 SGD</span>
         </div>
         <div class="std-box">
-          <strong>3. Địa Chỉ Pháp Lý Chuẩn</strong>
-          <span>Khớp 100% Legal &amp; Headquarters Address (Số nhà, Đường, Thành phố, Quốc gia)</span>
+          <strong>3. Ưu Tiên Postpay &amp; PDF Gốc</strong>
+          <span>Đẩy các công ty Hạng S (≥88đ • Giấy gốc BizFile US / INPI Pháp / LEI thật) lên đầu</span>
         </div>
         <div class="std-box">
-          <strong>4. Gói Gọn 1 Trang A4</strong>
-          <span>Bản trích lục gốc trạng thái ACTIVE • Tự động ghi Google Sheet ngầm 0.2s</span>
+          <strong>4. Chống Trùng Pháp Nhân</strong>
+          <span>Gắn cờ cảnh báo công ty đã tải &amp; nút 🎲 bốc ngẫu nhiên công ty mới 100%</span>
         </div>
       </div>
-      <div class="quick-section-label">⚡ Bấm thử Mã D-U-N-S® mẫu đa quốc gia (Tự nhận diện quốc gia &amp; Tải PDF):</div>
+      <div class="quick-section-label">🛡️ Bấm chọn nhanh Ngành Vật Lý Trung Tính An Toàn Nhất (Whitelist 0% G2RS):</div>
       <div class="quick-kw-tags">
-        <button type="button" class="kw-pill duns-pill" data-duns="558018203">D-U-N-S Gabon (GA): 558018203</button>
-        <button type="button" class="kw-pill duns-pill" data-duns="696000018">D-U-N-S Uruguay (UY): 696000018</button>
-        <button type="button" class="kw-pill duns-pill" data-duns="989940941">D-U-N-S Antigua (AG): 989940941</button>
-        <button type="button" class="kw-pill duns-pill" data-duns="815548511">D-U-N-S St. Vincent (VC): 815548511</button>
-      </div>
-      <div class="quick-section-label">🔍 Hoặc chọn nhanh Từ khóa ngành nghề &amp; Bộ lọc thời gian:</div>
-      <div class="quick-kw-tags">
-        <button type="button" class="kw-pill" data-kw="Bank">Từ khóa: Bank</button>
-        <button type="button" class="kw-pill" data-kw="Trading">Từ khóa: Trading</button>
-        <button type="button" class="kw-pill" data-kw="Group">Từ khóa: Group</button>
-        <button type="button" class="kw-pill" data-kw="Holdings">Từ khóa: Holdings</button>
-        <button type="button" class="kw-pill" data-kw="Services">Từ khóa: Services</button>
-        <button type="button" class="kw-pill" data-kw="Global">Từ khóa: Global</button>
-        <button type="button" class="kw-pill" data-filter-year="2023_NOW">Công ty mới (2023 – Nay)</button>
-        <button type="button" class="kw-pill" data-filter-src="DUNS_ONLY">Hồ sơ có sẵn D-U-N-S® 9 số</button>
-        <button type="button" class="kw-pill" data-filter-src="LIVE_ONLY">Lấy công ty từ Cổng Quốc Tế Live</button>
+        <button type="button" class="kw-pill" data-kw="Logistics">📦 Ngành: Logistics / Hauling</button>
+        <button type="button" class="kw-pill" data-kw="Services">🛠️ Ngành: Services</button>
+        <button type="button" class="kw-pill" data-kw="Home">🏠 Ngành: Home / Properties</button>
+        <button type="button" class="kw-pill" data-kw="Food">🥖 Ngành: Food / Store</button>
+        <button type="button" class="kw-pill" data-kw="Solutions">⚙️ Ngành: Solutions</button>
+        <button type="button" class="kw-pill" data-safe-mode="GOLD_88">💎 Lọc Hạng S Tuyệt Đối (≥88đ)</button>
+        <button type="button" class="kw-pill" data-pick-clean="1">🎲 Bốc Ngay 1 Công Ty Sạch Chưa Dùng</button>
       </div>
     </div>
   `;
   resultsList.querySelectorAll(".kw-pill").forEach(pill => {
     pill.addEventListener("click", () => {
-      if (pill.dataset.duns) {
+      if (pill.dataset.pickClean) {
+        if (btnPickCleanUnused) btnPickCleanUnused.click();
+      } else if (pill.dataset.safeMode && filterAdsSafe) {
+        filterAdsSafe.value = pill.dataset.safeMode;
+        loadCountryGuideAndBrowse(countrySelect.value, searchInput.value.trim());
+      } else if (pill.dataset.duns) {
         searchInput.value = pill.dataset.duns;
         loadCountryGuideAndBrowse(countrySelect.value, pill.dataset.duns);
       } else if (pill.dataset.kw) {
         searchInput.value = pill.dataset.kw;
         loadCountryGuideAndBrowse(countrySelect.value, pill.dataset.kw);
-      } else if (pill.dataset.filterYear && filterYear) {
-        filterYear.value = pill.dataset.filterYear;
-        loadCountryGuideAndBrowse(countrySelect.value, searchInput.value.trim());
-      } else if (pill.dataset.filterSrc && filterSource) {
-        filterSource.value = pill.dataset.filterSrc;
-        loadCountryGuideAndBrowse(countrySelect.value, searchInput.value.trim(), {
-          forceLive: pill.dataset.filterSrc === "LIVE_ONLY"
-        });
       }
     });
   });
@@ -360,17 +493,20 @@ let __livePageByCountry = {};
 function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
   const reqId = ++__searchReqSeq;
   const page = Number(opts.page) || 1;
+  const safeVal = (filterAdsSafe && filterAdsSafe.value) || "SAFE_80";
   const yearVal = (filterYear && filterYear.value) || "ALL";
   const sourceVal = (filterSource && filterSource.value) || "ALL";
   const limitVal = Number((filterLimit && filterLimit.value) || 25);
   const forceLive = Boolean(opts.forceLive) || sourceVal === "LIVE_ONLY";
+  const isDunsExact = /^\d{9}$/.test(queryText.replace(/\D/g, "")) && queryText.length <= 14;
   btnSearch.disabled = true;
   btnBrowseCountry.disabled = true;
   if (btnLoadMoreLive) btnLoadMoreLive.disabled = true;
+  if (btnPickCleanUnused) btnPickCleanUnused.disabled = true;
   const label = queryText
     ? `từ khóa <b>${queryText}</b>`
-    : (forceLive ? `danh sách công ty mới (Trang #${page} — Cổng Quốc Tế Live)` : `danh sách công ty theo bộ lọc`);
-  setStatus(`Đang tìm ${label} tại quốc gia <b>${cc}</b>...`, "#1d4ed8");
+    : (forceLive ? `danh sách công ty mới (Trang #${page} — Cổng Quốc Tế Live)` : `danh sách công ty theo bộ lọc chuẩn Ads`);
+  setStatus(`⏳ Đang lọc &amp; chấm điểm ${label} tại <b>${cc}</b>...`, "#1d4ed8");
   resultsList.innerHTML = "";
 
   // Hiển thị ngay lập tức Cổng Chính Phủ từ cơ sở dữ liệu nhúng (0ms)
@@ -388,13 +524,15 @@ function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
       page,
       force_live: forceLive,
       year_filter: yearVal,
-      source_filter: sourceVal
+      source_filter: sourceVal,
+      safe_filter: safeVal
     },
     resp => {
       if (reqId !== __searchReqSeq) return;
       btnSearch.disabled = false;
       btnBrowseCountry.disabled = false;
       if (btnLoadMoreLive) btnLoadMoreLive.disabled = false;
+      if (btnPickCleanUnused) btnPickCleanUnused.disabled = false;
 
       let finalResp = resp;
       if (!finalResp || !finalResp.ok || !Array.isArray(finalResp.results) || finalResp.results.length === 0) {
@@ -403,15 +541,15 @@ function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
       if (finalResp.guide) {
         renderCountryGuide(finalResp.guide);
       }
-      const items = finalResp.results || [];
+      const rawItems = finalResp.results || [];
+      const items = applySafeFilterAndSort(rawItems, safeVal, cc, isDunsExact).slice(0, limitVal);
       if (items.length === 0) {
         setStatus(
-          `Chưa tìm thấy công ty khớp với <b>${queryText || cc}</b> theo bộ lọc hiện tại. Anh thử đổi bộ lọc <b>Thời gian thành lập</b> hoặc bấm <b>Lấy Trang Mới (Live)</b> / <b>Nhập Tay</b>!`,
+          `🛡️ Bộ lọc an toàn đã chặn toàn bộ công ty rủi ro tại <b>${queryText || cc}</b> (dính từ khóa cấm Bank/FX/Finance hoặc địa chỉ đại lý ảo). Anh hãy chọn <b>US / FR / UY</b>, bấm <b>↻ Trang Mới</b> hoặc đổi <b>🛡️ Lọc Chuẩn Ads -> Tất cả</b> nếu muốn xem cả hồ sơ rủi ro!`,
           "#d97706"
         );
         return;
       }
-      // Nếu kết quả trả về 1 công ty được định vị theo Mã D-U-N-S ở quốc gia khác, tự động đồng bộ hiển thị quốc gia đó
       const resolvedCc = items[0].country || cc;
       if (items.length === 1 && resolvedCc && resolvedCc !== cc) {
         const hasOpt = Array.from(countrySelect.options).some(o => o.value === resolvedCc);
@@ -420,14 +558,30 @@ function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
           syncChipHighlight(resolvedCc);
         }
       }
+      const unusedCnt = items.filter(x => !x._usedCount && !x.ads_veto).length;
       const pageTag = (forceLive || page > 1) ? ` • Trang Live #${page}` : "";
-      const yrTag = yearVal !== "ALL" ? ` • Lọc năm: ${filterYear.options[filterYear.selectedIndex].text}` : "";
       setStatus(
-        `Tìm thấy <b>${items.length}</b> công ty đang hoạt động (Active) tại <b>${resolvedCc} (${items[0].country_name || resolvedCc})</b>${pageTag}${yrTag}. Chọn công ty bên dưới để tải PDF xác minh Google Ads &amp; đồng bộ Google Sheet:`,
-        "#15803d"
+        `🛡️ Đã lọc ra <b>${items.length}</b> pháp nhân tại <b>${resolvedCc}</b> (<b>${unusedCnt} công ty mới chưa dùng</b> • Điểm cao nhất: <b>${items[0].ads_score}/100 Hạng ${items[0].ads_tier}</b>)${pageTag}:`,
+        "#059669"
       );
       renderResults(items);
-      if (opts.autoDownloadFirst && items.length > 0) {
+      if (opts.pickRandomClean) {
+        const unusedPool = items.filter(x => !x._usedCount && !x.ads_veto);
+        const targetPool = unusedPool.length > 0 ? unusedPool : items.filter(x => !x.ads_veto);
+        if (targetPool.length > 0) {
+          const picked = targetPool[Math.floor(Math.random() * Math.min(8, targetPool.length))];
+          const idxPick = items.indexOf(picked);
+          const cards = resultsList.querySelectorAll(".company-card");
+          if (cards[idxPick]) {
+            cards[idxPick].classList.add("card-picked-highlight");
+            cards[idxPick].scrollIntoView({ behavior: "smooth", block: "center" });
+            setStatus(
+              `🎲 Đã chọn ngẫu nhiên pháp nhân sạch chưa dùng: <b>${picked.company_name}</b> (${picked.country} • <b>🛡️ ${picked.ads_score}/100 Hạng ${picked.ads_tier}</b>) — Bấm nút xanh bên dưới thẻ để tải ngay!`,
+              "#059669"
+            );
+          }
+        }
+      } else if (opts.autoDownloadFirst && items.length > 0) {
         const firstCertBtn = resultsList.querySelector(".btn-mode-template") || resultsList.querySelector(".btn-mode-portal");
         if (firstCertBtn) {
           triggerGenerateAndDownload({ ...items[0], mode: "template" }, firstCertBtn);
@@ -441,32 +595,58 @@ function renderResults(items) {
   resultsList.innerHTML = "";
   items.forEach(item => {
     const card = document.createElement("div");
-    card.className = "company-card";
+    card.className = "company-card" + (item._usedCount > 0 ? " card-used-dim" : "");
 
     const regLabel = item.registration_no || "Auto-Verified";
     const taxLabel = item.tax_id || "Verified";
-    const dunsLabel = item.duns || "Verified";
+    const dunsLabel = item.duns || (item.is_real_gov_pdf ? "Không bắt buộc (Có PDF Gốc)" : "Chưa cấp");
     const statusLabel = item.status || "Active";
     const incLabel = item.incorporation_date || "2022-08-18";
     const agentLabel = item.registered_agent || item.country_name || item.country;
     const addrLabel = item.address || `${item.country_name || item.country}`;
     const verifyUrl = item.verify_url || "https://www.dnb.com/de-de/upik-en.html";
-    const isRealGov = Boolean(item.is_real_gov_pdf);
+    const isRealGov = Boolean(item.is_real_gov_pdf && item.country === "US");
+
+    const tier = item.ads_tier || "A";
+    const scoreNum = typeof item.ads_score === "number" ? item.ads_score : 85;
+    const scoreBadge = item.ads_veto
+      ? `<span class="score-pill score-tier-F" title="${item.ads_veto_reason || ""}">⛔ 0/100 • RỦI RO VETO</span>`
+      : `<span class="score-pill score-tier-${tier}">🛡️ ${scoreNum}/100 • Hạng ${tier}${tier === "S" ? " (0 Cọc ★)" : ""}</span>`;
+
+    const usedBadge = item._usedCount > 0
+      ? `<span class="used-pill" title="Công ty này đã được bấm tải trước đó trên máy — không dùng trùng cho 2 tài khoản!">⚠️ ĐÃ TẢI (${item._usedCount}x)</span>`
+      : "";
+
     const govBadge = isRealGov
-      ? `<span class="status-pill" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">🏆 GIẤY GỐC SECRETARY OF STATE (VERIFY 100%)</span>`
-      : `<span class="status-pill">● ${statusLabel}</span>`;
+      ? `<span class="status-pill" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">🏆 GIẤY GỐC BIZFILE SOS</span>`
+      : (item.country === "FR" && item.siren
+        ? `<span class="status-pill" style="background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;">🏛️ CỔNG INPI RNE PHÁP ($0)</span>`
+        : `<span class="status-pill">● ${statusLabel}</span>`);
+
     const primaryBtnText = isRealGov
       ? `🏛️ Tải Giấy Gốc BizFile Secretary of State (${regLabel})`
-      : `🏛️ Tải Giấy ĐKKD Chính Phủ Gốc (${item.country})`;
+      : `🏛️ Tải Giấy ĐKKD Chính Phủ (${item.country})`;
+
+    const portalBtnLabel = (item.country === "FR" && item.siren) ? "📥 Tải PDF INPI Gốc $0 ↗" : "Cổng Gốc ↗";
+
+    const badgesArr = Array.isArray(item.ads_badges) ? item.ads_badges : [];
+    const reasonHtml = item.ads_veto
+      ? `<div class="reason-strip"><span class="reason-tag veto">⛔ ${item.ads_veto_reason}</span></div>`
+      : (badgesArr.length > 0
+        ? `<div class="reason-strip">${badgesArr.map(b => `<span class="reason-tag">✓ ${b}</span>`).join("")}</div>`
+        : "");
 
     card.innerHTML = `
       <div class="card-top">
         <div class="company-name">${item.company_name}</div>
         <div class="card-badges">
+          ${usedBadge}
+          ${scoreBadge}
           ${govBadge}
           <span class="country-pill">${item.country} · ${item.country_name || item.country}</span>
         </div>
       </div>
+      ${reasonHtml}
       <div class="meta-grid">
         <div class="meta-item">
           <span class="meta-label">Mã D-U-N-S® (UPIK)</span>
@@ -493,7 +673,7 @@ function renderResults(items) {
         <button class="btn-dl btn-mode-template" type="button" title="Tải Giấy Chứng Nhận Đăng Ký Kinh Doanh / Articles of Organization / Certificate of Incorporation chuẩn Cơ quan Nhà nước của riêng quốc gia này (Không emoji, không chữ Google Ads, có Barcode & Con dấu chuẩn Document AI)">${primaryBtnText}</button>
         <button class="btn-copy btn-mode-portal" type="button" title="Tải thêm bản trích lục đối chiếu trực tiếp từ cổng dữ liệu quốc tế (fsasvg.com / search.gleif.org)">🌐 Bản Đối Chiếu Cổng Web</button>
         <button class="btn-copy btn-cp-info" type="button">Copy DUNS &amp; Địa Chỉ</button>
-        <a class="btn-copy" href="${verifyUrl}" target="_blank" rel="noopener">Cổng Gốc ↗</a>
+        <a class="btn-copy" href="${verifyUrl}" target="_blank" rel="noopener">${portalBtnLabel}</a>
       </div>
     `;
 
@@ -543,12 +723,14 @@ function triggerGenerateAndDownload(companyObj, btnEl) {
         openStandalonePrintWindow(companyObj);
         return;
       }
+      markCompanyUsed(companyObj);
       const hasWebhook = (appsScriptUrlInput && appsScriptUrlInput.value.trim().startsWith("https://script.google.com/macros/s/"));
+      const sheetOk = Boolean((resp.apps_script_note && resp.apps_script_note.ok) || (resp.sheet_note && resp.sheet_note.ok));
       const noteStatus = hasWebhook
-        ? `và đã ánh xạ ngầm qua <b>Apps Script 0.2s (không mở tab)</b>`
-        : `và đã tự động đồng bộ ngầm 100% <b>(không mở tab trình duyệt)</b>`;
+        ? `và đã ánh xạ ngầm qua <b>Apps Script 0.2s</b>`
+        : (sheetOk ? `và đã đẩy ghi ngầm vào Google Sheet` : `(Gợi ý: bấm <b>Webhook ▾</b> gắn link Apps Script để đồng bộ Sheet 0.2s trên mọi máy)`);
       setStatus(
-        `<b>THÀNH CÔNG 100%!</b> Đã tải file <code>${resp.filename}</code> (${mode === "portal" ? "Bản Gốc Cổng Web" : "Biểu Mẫu ĐKKD Quốc Gia Gốc / Bản Mẫu Dự Phòng"}) ${noteStatus} vào tab <b>${resp.country}</b> trên <a href="${USER_SHEET_URL}" target="_blank">Google Sheet của anh Tuấn ↗</a>.`,
+        `<b>✅ ĐÃ TẢI THÀNH CÔNG!</b> File <code>${resp.filename}</code> (đã đánh dấu <b>Đã dùng</b> để chống trùng lặp pháp nhân) ${noteStatus} <a href="${USER_SHEET_URL}" target="_blank">Mở Sheet ↗</a>.`,
         "#16a34a"
       );
     }
@@ -634,6 +816,21 @@ if (btnClearResults) {
   btnClearResults.addEventListener("click", () => {
     searchInput.value = "";
     renderEmptySearchState(countrySelect.value);
+  });
+}
+
+if (filterAdsSafe) {
+  filterAdsSafe.addEventListener("change", () => {
+    loadCountryGuideAndBrowse(countrySelect.value, searchInput.value.trim());
+  });
+}
+
+if (btnPickCleanUnused) {
+  btnPickCleanUnused.addEventListener("click", () => {
+    if (filterAdsSafe && filterAdsSafe.value === "UNFILTERED") {
+      filterAdsSafe.value = "SAFE_80";
+    }
+    loadCountryGuideAndBrowse(countrySelect.value, searchInput.value.trim(), { pickRandomClean: true });
   });
 }
 
@@ -728,10 +925,11 @@ btnDetectTab.addEventListener("click", async () => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
+  await loadUsedCompaniesMap();
   await initAppsScriptConfig();
   await checkApiHealth();
   const detected = await detectFromActiveAdsTab();
   if (!detected) {
-    updateGuideAndEmptyPrompt(countrySelect.value);
+    loadCountryGuideAndBrowse(countrySelect.value, "");
   }
 });

@@ -52,16 +52,66 @@ def update_embedded_verified_data():
     if not m:
         return
     db = json.loads(m.group(1))
+    db.setdefault("data", {})
+
+    # 1. Nạp danh sách US California BizFile SẠCH (đã loại bỏ cty lệch bang AZ/WY/MA/NY)
     us_catalog = eng.load_verified_bizfile_catalog()
     if us_catalog:
-        db.setdefault("data", {})
-        existing_us = db["data"].get("US") or []
-        seen = {c.get("registration_no") for c in us_catalog}
-        merged_us = list(us_catalog) + [c for c in existing_us if c.get("registration_no") not in seen]
-        db["data"]["US"] = merged_us[:60]
+        db["data"]["US"] = list(us_catalog)[:60]
+
+    # 2. Nạp thêm danh sách Pháp (FR — INPI RNE PDF gốc $0) để hoạt động cả khi offline
+    try:
+        fr_live = eng.query_france_gov_live("", limit=20)
+        if fr_live:
+            db["data"]["FR"] = fr_live
+    except Exception as e:
+        print(f"[!] Bỏ qua pre-cache FR live: {e}")
+
+    # 3. Làm sạch rác D&B (=C.=, dấu ;), gỡ liên kết PDF nhầm quốc gia, chấm điểm Ads-Safe 100pt cho toàn bộ quốc gia
+    total_clean = 0
+    total_veto = 0
+    for cc, items in list(db["data"].items()):
+        if not isinstance(items, list):
+            continue
+        cleaned_list = []
+        for rec in items:
+            if not isinstance(rec, dict):
+                continue
+            rec["country"] = cc.upper()
+            for field in ("company_name", "address", "agent", "city"):
+                if rec.get(field):
+                    val = re.sub(r"=C\.?=?", "", str(rec[field]))
+                    val = re.sub(r"^[\s;,.\-]+|[\s;,\-]+$", "", val)
+                    rec[field] = re.sub(r"\s{2,}", " ", val).strip()
+            # Chặn gán nhầm PDF US California sang cty nước khác (VC, LC, GB...)
+            lpath = str(rec.get("local_pdf_path") or "")
+            if cc.upper() != "US" and ("XacMinh-Download" in lpath or "THANH_CONG" in lpath):
+                rec.pop("local_pdf_path", None)
+                rec["is_real_gov_pdf"] = False
+            eng.evaluate_ads_camp_safety(rec)
+            if rec.get("ads_veto"):
+                total_veto += 1
+            else:
+                total_clean += 1
+            cleaned_list.append(rec)
+
+        cleaned_list.sort(
+            key=lambda c: (
+                0 if c.get("ads_veto") else 1,
+                1 if c.get("is_real_gov_pdf") else 0,
+                int(c.get("ads_score") or 0),
+                1 if c.get("duns") else 0,
+            ),
+            reverse=True,
+        )
+        db["data"][cc] = cleaned_list
+
     with open(vdata_path, "w", encoding="utf-8") as f:
         f.write("window.VERIFIED_COMPANY_DB = " + json.dumps(db, ensure_ascii=False) + ";\n")
-    print(f"[1/6] Đã cập nhật {len(us_catalog)} hồ sơ BizFile US gốc vào verified_data.js")
+    print(
+        f"[1/6] Đã cập nhật verified_data.js: {len(us_catalog)} US BizFile chuẩn CA, "
+        f"chấm điểm Ads-Safe ({total_clean} Sạch / {total_veto} VETO bị khóa tự động)"
+    )
 
 
 def ensure_two_distinct_zips():

@@ -1529,8 +1529,9 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
             cc = (qs.get("country", [""])[0] or qs.get("country_code", ["ALL"])[0] or "ALL").strip().upper()
             page = int((qs.get("page", ["1"])[0] or "1"))
             force_live = (qs.get("force_live", ["0"])[0] in ("1", "true", "True"))
-            results = search_local_duns_and_sheets(q, cc, limit=35, page=page, force_live=force_live)
-            resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "GA")
+            safe_filter = (qs.get("safe_filter", ["SAFE_80"])[0] or "SAFE_80").strip().upper()
+            results = search_local_duns_and_sheets(q, cc, limit=35, page=page, force_live=force_live, safe_filter=safe_filter)
+            resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "US")
             self._send_json({
                 "ok": True,
                 "query": q,
@@ -2304,11 +2305,12 @@ Hãy thiết kế bộ chiến dịch Search Ads chuẩn Điểm Chất Lượng
             force_live = bool(data.get("force_live"))
             year_filter = (data.get("year_filter") or "ALL").strip().upper()
             source_filter = (data.get("source_filter") or "ALL").strip().upper()
+            safe_filter = (data.get("safe_filter") or "SAFE_80").strip().upper()
             results = search_local_duns_and_sheets(
                 q, cc, limit=limit, page=page, force_live=force_live,
-                year_filter=year_filter, source_filter=source_filter
+                year_filter=year_filter, source_filter=source_filter, safe_filter=safe_filter
             )
-            resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "GA")
+            resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "US")
             self._send_json({
                 "ok": True,
                 "query": q,
@@ -2316,6 +2318,7 @@ Hãy thiết kế bộ chiến dịch Search Ads chuẩn Điểm Chất Lượng
                 "page": page,
                 "year_filter": year_filter,
                 "source_filter": source_filter,
+                "safe_filter": safe_filter,
                 "guide": get_country_guide(resolved_cc),
                 "count": len(results),
                 "results": results,

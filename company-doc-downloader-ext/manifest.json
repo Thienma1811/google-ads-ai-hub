@@ -20,6 +20,8 @@
     "https://fsasvg.com/*",
     "https://search.gleif.org/*",
     "https://api.gleif.org/*",
+    "https://recherche-entreprises.api.gouv.fr/*",
+    "https://annuaire-entreprises.data.gouv.fr/*",
     "https://www.dnb.com/*",
     "https://docs.google.com/*",
     "https://script.google.com/*",
