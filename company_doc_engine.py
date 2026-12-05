@@ -1446,10 +1446,11 @@ def resolve_duns_globally(raw_q, preferred_country="ALL"):
 # ==============================================================================
 ADS_VETO_KEYWORDS_RE = re.compile(
     r"\b("
-    r"bank|banque|banco|banking|scotiabank|ecobank|fintech|fx|forex|broker|brokers|brokerage|"
-    r"corredor|bolsa|securities|stock\s+exchange|finance|financial|financiero|financiere|"
-    r"capital|invest|investment|investments|inversiones|fund|funds|asset|assets|wealth|"
-    r"credit|loan|loans|lending|mortgage|insurance|assurance|seguros|ascoma|trust|trustees|"
+    r"bank|banque|banques|banco|banking|scotiabank|ecobank|fintech|fx|forex|broker|brokers|brokerage|"
+    r"corredor|bolsa|securities|stock\s+exchange|finance|finances|financial|financiero|financiere|financieres|"
+    r"capital|invest|investment|investments|investissement|investissements|inversiones|fund|funds|asset|assets|wealth|"
+    r"credit|loan|loans|lending|mortgage|insurance|assurance|assurances|mutuelle|courtage|courtier|patrimoine|fiduciaire|"
+    r"seguros|ascoma|trust|trustees|holding|holdings|"
     r"crypto|bitcoin|blockchain|token|wallet|remittance|payment|payments|bookkeeping|"
     r"blocker|aggregator|hospital|clinic|medical|healthcare|anesthesia|nursing|pharma|pharmacy|"
     r"drug|cannabis|cbd|vape|tobacco|liquor|casino|betting|gambling|lottery|"
@@ -1502,6 +1503,10 @@ def evaluate_ads_camp_safety(rec):
     is_real_pdf = bool(rec.get("is_real_gov_pdf") or rec.get("has_existing_pdf"))
     has_off_reg = bool(rec.get("has_official_reg") or lei or is_real_pdf)
 
+    def _finish(payload):
+        rec.update(payload)
+        return payload
+
     # 1. VETO #1: Tên rác / ký tự lỗi / quá ngắn
     core_clean = re.sub(
         r"\b(llc|l\.l\.c\.|inc|inc\.|corp|corp\.|corporation|ltd|ltd\.|limited|co|company|sa|s\.a\.|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|srl|s\.r\.l\.)\b",
@@ -1518,57 +1523,57 @@ def evaluate_ads_camp_safety(rec):
         or len(core_letters) < 3
         or re.match(r"^\d+\s*(llc|inc|ltd)\b", cname, flags=re.I)
     ):
-        return {
+        return _finish({
             "ads_veto": True,
             "ads_veto_reason": "Tên pháp nhân quá ngắn hoặc chứa ký tự lạ dễ bị gắn cờ Shell Entity",
             "ads_score": 0,
             "ads_tier": "F",
             "ads_badges": ["⛔ Loại: Tên bất thường"],
-        }
+        })
 
     # 2. VETO #2: Dính từ khóa ngành hạn chế (G2RS Tài chính, FX, Y tế, Nhà nước, Quân đội...)
     m_veto = ADS_VETO_KEYWORDS_RE.search(cname)
     if m_veto:
         kw = m_veto.group(1)
-        return {
+        return _finish({
             "ads_veto": True,
             "ads_veto_reason": f"Dính từ khóa nhạy cảm '{kw}' (Kích hoạt khóa G2RS Tài chính / Y tế / Live XMDT 0 ngày)",
             "ads_score": 0,
             "ads_tier": "F",
             "ads_badges": [f"⛔ VETO: Từ khóa '{kw}'"],
-        }
+        })
 
     # 3. VETO #3: Lệch bang trên giấy Mỹ (Giấy California SOS nhưng trụ sở khác bang)
     if cc == "US" and "SOS-CA" in tax_id and state and state.lower() not in ("california", "ca"):
-        return {
+        return _finish({
             "ads_veto": True,
             "ads_veto_reason": f"Lệch bang đăng ký: Giấy California SOS nhưng địa chỉ ở {state}",
             "ads_score": 0,
             "ads_tier": "F",
             "ads_badges": [f"⛔ VETO: Lệch bang ({state})"],
-        }
+        })
 
     # 4. VETO #4: Ổ địa chỉ Đại lý ảo dùng chung hàng nghìn LLC (Address Clustering)
     m_agent = ADS_AGENT_CLUSTER_RE.search(f"{addr} {rec.get('registered_agent', '')}")
     if m_agent and not ("california secretary of state" in m_agent.group(1).lower()):
         ag_hit = m_agent.group(1).strip()
-        return {
+        return _finish({
             "ads_veto": True,
             "ads_veto_reason": f"Địa chỉ đại lý ảo dùng chung ('{ag_hit}') — dễ bật cọc 65 SGD & BOV",
             "ads_score": 0,
             "ads_tier": "F",
             "ads_badges": ["⛔ VETO: Địa chỉ đại lý ảo"],
-        }
+        })
 
     # 5. VETO #5: Địa chỉ quá cụt hoặc lỗi quốc gia chéo trong thành phố
     if len(addr) < 16 or (cc == "UY" and "paraguay" in clean_str(rec.get("city") or "").lower()):
-        return {
+        return _finish({
             "ads_veto": True,
             "ads_veto_reason": "Địa chỉ thiếu số nhà/đường phố chi tiết để khớp Billing Profile",
             "ads_score": 0,
             "ads_tier": "F",
             "ads_badges": ["⛔ VETO: Thiếu địa chỉ đường phố"],
-        }
+        })
 
     score = 0
     badges = []
@@ -1632,13 +1637,13 @@ def evaluate_ads_camp_safety(rec):
     yr_m = re.match(r"^(\d{4})", inc_dt)
     yr_num = int(yr_m.group(1)) if yr_m else 2023
     if yr_num < 1995:
-        return {
+        return _finish({
             "ads_veto": True,
             "ads_veto_reason": f"Công ty thành lập quá lâu ({yr_num}) — rủi ro trùng tên tập đoàn lớn",
             "ads_score": 0,
             "ads_tier": "F",
             "ads_badges": [f"⛔ VETO: Tập đoàn cổ ({yr_num})"],
-        }
+        })
     if 2018 <= yr_num <= 2024:
         score += 12
         badges.append(f"Tuổi vàng ({yr_num})")
@@ -1649,13 +1654,13 @@ def evaluate_ads_camp_safety(rec):
 
     score = min(100, max(0, score))
     tier = "S" if score >= 88 else ("A" if score >= 80 else ("B" if score >= 65 else "F"))
-    return {
+    return _finish({
         "ads_veto": False,
         "ads_veto_reason": "",
         "ads_score": score,
         "ads_tier": tier,
         "ads_badges": badges[:4],
-    }
+    })
 
 
 def query_france_gov_live(query_text="", limit=25, page=1):
@@ -1786,16 +1791,23 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                     results.append(gh)
         if results or sf == "LIVE_ONLY":
             for r in results:
-                r.update(evaluate_ads_camp_safety(r))
+                evaluate_ads_camp_safety(r)
             if safe_mode == "GOLD_88":
                 results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 88]
             elif safe_mode == "SAFE_80":
-                results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 75]
+                if cf in ("US", "UY", "FR", "GB", "CA", "AU", "NZ", "DE", "NL", "CH", "IE", "SG", "VN", "ALL"):
+                    results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 80]
+                else:
+                    results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 58]
             results.sort(key=lambda x: (0 if x.get("ads_veto") else 1, x.get("ads_score", 0)), reverse=True)
             return results[:limit]
 
     if cf != "ALL":
         ensure_country_sheet_cached(cf)
+
+    # Nếu người dùng gõ từ khóa nhạy cảm VETO (VD: 'Bank', 'FX') khi đang bật SAFE_80/GOLD_88 -> chặn ngay không khớp nhầm tên thành phố như 'Burbank'
+    if not browse_all and safe_mode in ("SAFE_80", "GOLD_88") and ADS_VETO_KEYWORDS_RE.search(raw_q):
+        return []
 
     # 0B. Nếu chọn US hoặc ALL, đưa các công ty có sẵn Giấy Gốc BizFile Secretary of State (THANH_CONG / XacMinh-Download) lên đầu
     if cf in ("US", "ALL") and sf != "LIVE_ONLY":
@@ -2031,17 +2043,16 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
         results = [r for r in results if r.get("duns")]
 
     for r in results:
-        r.update(evaluate_ads_camp_safety(r))
+        evaluate_ads_camp_safety(r)
 
     if safe_mode == "GOLD_88":
         results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 88]
     elif safe_mode == "SAFE_80":
-        filtered_safe = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 76]
-        if filtered_safe or cf in ("US", "UY", "FR", "GB", "CA", "AU", "NZ", "ALL"):
-            results = filtered_safe
+        if cf in ("US", "UY", "FR", "GB", "CA", "AU", "NZ", "DE", "NL", "CH", "IE", "SG", "VN", "ALL"):
+            results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 80]
         else:
-            # Với các nước Offshore điểm nền thấp hơn 76, vẫn lọc sạch 100% các công ty dính VETO (Bank/FX/Đại lý ảo)
-            results = [r for r in results if not r.get("ads_veto")]
+            # Với các nước Offshore (điểm nền quốc gia = 6 nên tối đa ~72đ), lọc sạch 100% VETO (Bank/FX/Holding/Đại lý ảo) và giữ nhóm sạch nhất >=58đ
+            results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 58]
 
     results.sort(
         key=lambda x: (
