@@ -1764,7 +1764,7 @@ def resolve_duns_globally(raw_q, preferred_country="ALL"):
 # ==============================================================================
 ADS_VETO_KEYWORDS_RE = re.compile(
     r"\b("
-    r"bank|banque|banques|banco|banking|scotiabank|ecobank|fintech|fx|forex|broker|brokers|brokerage|"
+    r"bank|banque|banques|banco|banking|scotiabank|ecobank|fintech|mfin|fx|forex|broker|brokers|brokerage|"
     r"corredor|bolsa|securities|stock\s+exchange|finance|finances|financial|financiero|financiere|financieres|"
     r"capital|invest|investment|investments|investissement|investissements|inversiones|fund|funds|asset|assets|wealth|"
     r"credit|loan|loans|lending|mortgage|insurance|assurance|assurances|mutuelle|courtage|courtier|patrimoine|fiduciaire|"
@@ -1939,7 +1939,7 @@ def evaluate_ads_camp_safety(rec):
     # Tiêu chí C (20đ): Ngành nghề trung tính vật lý (Whitelist) & Hậu tố pháp lý chuẩn toàn cầu
     has_suffix = bool(
         re.search(
-            r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b",
+            r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b",
             cname,
             flags=re.I,
         )
@@ -3613,6 +3613,9 @@ def build_country_specific_extract_html(company_data):
       Numer KRS: <span style="font-size:14.5px;">{reg_no}</span><br>
       <span style="font-size:10px;">Stan na dzień: {now_date}</span>
     </div>
+  </div>
+  <div style="border:1.5px solid #991b1b;background:#f8fafc;padding:8px 12px;text-align:center;font-weight:900;font-size:13.5px;margin-bottom:12px;">
+    ODPIS AKTUALNY Z REJESTRU PRZEDSIĘBIORCÓW (KRS)
   </div>
   <table class="pl-tbl">
     <thead><tr><th colspan="2">DZIAŁ 1 — DANE PODMIOTU (REJESTR PRZEDSIĘBIORCÓW)</th></tr></thead>
