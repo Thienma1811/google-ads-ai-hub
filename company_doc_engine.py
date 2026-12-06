@@ -1578,6 +1578,7 @@ def load_verified_bizfile_catalog():
     catalog = []
     seen_fno = {"B20260095280", "202461317220"}  # Loại trừ hồ sơ Out-of-State (ABVIVA LLC) và tên chứa dấu '\' (AB\Consultancy LLC)
     tc_dir = os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", "THANH_CONG")
+    vault_us_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gov_pdf_vault", "US")
     if os.path.isdir(tc_dir):
         for fname in sorted(os.listdir(tc_dir)):
             if not fname.lower().endswith(".pdf"):
@@ -1613,6 +1614,7 @@ def load_verified_bizfile_catalog():
             else:
                 inc_dt_real = "2024-11-12"
             seen_fno.add(fno)
+            clean_fno = re.sub(r"[^A-Z0-9]", "", fno.upper())
             catalog.append({
                 "company_name": cname,
                 "registration_no": fno,
@@ -1627,6 +1629,7 @@ def load_verified_bizfile_catalog():
                 "registered_agent": "California Secretary of State — Business Programs Division (1500 11th Street, Sacramento, CA 95814)",
                 "country": "US",
                 "country_name": "United States",
+                "us_state": "CA",
                 "address": addr,
                 "street": meta.get("street", ""),
                 "city": city,
@@ -1635,13 +1638,14 @@ def load_verified_bizfile_catalog():
                 "duns": "",
                 "is_double_verified": True,
                 "is_real_gov_pdf": True,
+                "cloud_pdf_url": f"https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/{clean_fno}.pdf",
                 "local_pdf_path": full_p,
                 "has_existing_pdf": True,
-                "source": f"🏆 Giấy Gốc BizFile Secretary of State Đã Xác Minh Thành Công (File No: {fno})",
+                "source": f"🏆 Giấy Gốc BizFile Bang California (Cloud Mọi Máy • File No: {fno})",
                 "pdf_file": fname,
             })
 
-    for folder in (os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download"), r"E:\XacMinh-Data\pdf"):
+    for folder in (vault_us_dir, os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download"), r"E:\XacMinh-Data\pdf"):
         if not os.path.isdir(folder):
             continue
         for fname in sorted(os.listdir(folder)):
@@ -1669,6 +1673,7 @@ def load_verified_bizfile_catalog():
             else:
                 inc_dt2 = f"{datetime.now().year - 1}-05-12"
             seen_fno.add(fno)
+            clean_fno = re.sub(r"[^A-Z0-9]", "", fno.upper())
             catalog.append({
                 "company_name": cname,
                 "registration_no": fno,
@@ -1683,6 +1688,7 @@ def load_verified_bizfile_catalog():
                 "registered_agent": "California Secretary of State — Business Programs Division (1500 11th Street, Sacramento, CA 95814)",
                 "country": "US",
                 "country_name": "United States",
+                "us_state": "CA",
                 "address": meta.get("address") or "California, United States",
                 "street": meta.get("street", ""),
                 "city": meta.get("city") or "Sacramento",
@@ -1691,9 +1697,10 @@ def load_verified_bizfile_catalog():
                 "duns": "",
                 "is_double_verified": True,
                 "is_real_gov_pdf": True,
+                "cloud_pdf_url": f"https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/{clean_fno}.pdf",
                 "local_pdf_path": full_p,
                 "has_existing_pdf": True,
-                "source": f"🏛️ Giấy Gốc BizFile California Secretary of State (File No: {fno})",
+                "source": f"🏛️ Giấy Gốc BizFile Bang California (Cloud Mọi Máy • File No: {fno})",
                 "pdf_file": fname,
             })
     return catalog
@@ -1714,6 +1721,13 @@ def find_existing_local_pdf(company_name="", registration_no="", pdf_hint="", co
         candidates.append(f"{clean_reg}.pdf")
     slug = slugify_name(company_name) if company_name else ""
     norm_target = norm_company_key(company_name) if company_name else ""
+
+    # 0. Kiểm tra trong kho gov_pdf_vault/US đi kèm dự án (chạy trên mọi máy đã clone repo)
+    vault_us = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gov_pdf_vault", "US")
+    if clean_reg and os.path.isdir(vault_us):
+        vp = os.path.join(vault_us, f"{clean_reg}.pdf")
+        if os.path.isfile(vp):
+            return vp
 
     # 1. Ưu tiên tuyệt đối thư mục THANH_CONG (giấy gốc BizFile Secretary of State đã verify thành công)
     tc_dir = os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", "THANH_CONG")
@@ -1867,7 +1881,7 @@ def build_company_record_from_basic(cname, duns, addr, cc, lei="", reg_override=
     return rec
 
 
-def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year_filter="ALL"):
+def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year_filter="ALL", us_state="ALL"):
     db_path = get_global_duns_db_path()
     if not db_path:
         return []
@@ -1875,12 +1889,33 @@ def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year
     if q == "*":
         q = ""
     cf = (country_filter or "ALL").upper().strip()
+    ust = (us_state or "ALL").upper().strip()
     results = []
     try:
         conn = sqlite3.connect(db_path)
         cur = conn.cursor()
         if q and len(q) == 9 and q.isdigit():
             cur.execute("SELECT duns, company_name, address, country FROM companies WHERE duns = ? LIMIT 1", (q,))
+        elif cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA", "OTHER_CLEAN"):
+            state_sql_map = {
+                "FL": "(address LIKE '%, FL %' OR address LIKE '%Florida%')",
+                "CO": "(address LIKE '%, CO %' OR address LIKE '%Colorado%')",
+                "TX": "(address LIKE '%, TX %' OR address LIKE '%Texas%')",
+                "NC_GA_WA": "(address LIKE '%, NC %' OR address LIKE '%, GA %' OR address LIKE '%, WA %' OR address LIKE '%, IL %' OR address LIKE '%, OH %')",
+                "OTHER_CLEAN": "(address LIKE '%, FL %' OR address LIKE '%, CO %' OR address LIKE '%, TX %' OR address LIKE '%, NC %' OR address LIKE '%, WA %')",
+            }
+            st_clause = state_sql_map[ust]
+            if q:
+                like_q = f"%{q}%"
+                cur.execute(
+                    f"SELECT duns, company_name, address, country FROM companies WHERE country = 'US' AND {st_clause} AND (company_name LIKE ? OR address LIKE ?) AND company_name NOT LIKE '%=%' LIMIT ?",
+                    (like_q, like_q, limit * 5),
+                )
+            else:
+                cur.execute(
+                    f"SELECT duns, company_name, address, country FROM companies WHERE country = 'US' AND {st_clause} AND length(address) >= 20 AND length(company_name) >= 7 AND substr(company_name, 1, 1) GLOB '[A-Za-z]' AND company_name NOT LIKE '%=%' LIMIT ?",
+                    (limit * 6,),
+                )
         elif cf != "ALL" and q:
             like_q = f"%{q}%"
             cur.execute(
@@ -2157,15 +2192,43 @@ def evaluate_ads_camp_safety(rec):
             "ads_badges": [f"⛔ VETO: Từ khóa '{kw}'"],
         })
 
-    # 3. VETO #3: Lệch bang trên giấy Mỹ (Giấy California SOS nhưng trụ sở khác bang)
-    if cc == "US" and "SOS-CA" in tax_id and state and state.lower() not in ("california", "ca"):
-        return _finish({
-            "ads_veto": True,
-            "ads_veto_reason": f"Lệch bang đăng ký: Giấy California SOS nhưng địa chỉ ở {state}",
-            "ads_score": 0,
-            "ads_tier": "F",
-            "ads_badges": [f"⛔ VETO: Lệch bang ({state})"],
-        })
+    # 3. VETO #3: Lệch bang trên giấy Mỹ + CHẶN CỨNG 4 BANG ĐẠI LÝ ẢO / ẨN DANH (WY, DE, NV, NM)
+    if cc == "US":
+        if "SOS-CA" in tax_id and state and state.lower() not in ("california", "ca"):
+            return _finish({
+                "ads_veto": True,
+                "ads_veto_reason": f"Lệch bang đăng ký: Giấy California SOS nhưng địa chỉ ở {state}",
+                "ads_score": 0,
+                "ads_tier": "F",
+                "ads_badges": [f"⛔ VETO: Lệch bang ({state})"],
+            })
+        us_hay = f"{state} {addr} {rec.get('registered_agent', '')}"
+        m_shell_st = re.search(
+            r"(?:\b(?:wyoming|delaware|nevada|new\s+mexico|wilmington|sheridan|las\s+vegas|carson\s+city|albuquerque|santa\s+fe)\b|,\s*(WY|DE|NV|NM)\b|\b(?:RA000602|RA000627|RA000643|RA000626)\b)",
+            us_hay,
+            flags=re.I,
+        )
+        if m_shell_st:
+            bad_st = m_shell_st.group(0).strip(", ")
+            return _finish({
+                "ads_veto": True,
+                "ads_veto_reason": f"Bang ẩn danh/đại lý ảo Mỹ ('{bad_st}') — dễ kích hoạt xác minh doanh nghiệp (BOV)!",
+                "ads_score": 0,
+                "ads_tier": "F",
+                "ads_badges": [f"⛔ VETO: Bang rủi ro ({bad_st})"],
+            })
+        if not rec.get("us_state"):
+            m_st2 = re.search(r",\s*(CA|FL|TX|CO|NC|GA|WA|IL|OH|PA|VA|NY|MI|AZ|MA|MN|WI|IN|TN|MO|MD|OR|UT|SC|AL|KY|IA|KS|OK|NJ)\b", addr)
+            if m_st2:
+                rec["us_state"] = m_st2.group(1).upper()
+            elif "california" in us_hay.lower() or "SOS-CA" in tax_id:
+                rec["us_state"] = "CA"
+            elif "florida" in us_hay.lower():
+                rec["us_state"] = "FL"
+            elif "colorado" in us_hay.lower():
+                rec["us_state"] = "CO"
+            elif "texas" in us_hay.lower():
+                rec["us_state"] = "TX"
 
     # 4. VETO #4: Ổ địa chỉ Đại lý ảo dùng chung hàng nghìn LLC (Address Clustering)
     m_agent = ADS_AGENT_CLUSTER_RE.search(f"{addr} {rec.get('registered_agent', '')}")
@@ -2372,10 +2435,10 @@ def query_france_gov_live(query_text="", limit=25, page=1):
     return out
 
 
-def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, page=1, force_live=False, year_filter="ALL", source_filter="ALL", safe_filter="SAFE_80"):
+def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, page=1, force_live=False, year_filter="ALL", source_filter="ALL", safe_filter="SAFE_80", us_state="ALL"):
     """
-    Tìm kiếm công ty theo Từ khóa / Tên công ty / Mã D-U-N-S / Mã ĐKKD kết hợp Bộ lọc Thời gian thành lập (year_filter)
-    và Bộ lọc Nguồn dữ liệu (source_filter: ALL | DUNS_ONLY | LIVE_ONLY) cho 200+ quốc gia.
+    Tìm kiếm công ty theo Từ khóa / Tên công ty / Mã D-U-N-S / Mã ĐKKD kết hợp Bộ lọc Thời gian thành lập (year_filter),
+    Bộ lọc Bang Mỹ sạch (us_state) và Bộ lọc Nguồn dữ liệu (source_filter: ALL | DUNS_ONLY | LIVE_ONLY) cho 200+ quốc gia.
     """
     raw_q = clean_str(query_text)
     browse_all = (not raw_q or raw_q == "*")
@@ -2384,6 +2447,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
     results = []
     seen_keys = set()
     cf = (country_filter or "ALL").upper().strip()
+    ust = (us_state or "ALL").upper().strip()
     page_num = max(1, int(page or 1))
     yf = (year_filter or "ALL").upper().strip()
     sf = (source_filter or "ALL").upper().strip()
@@ -2473,9 +2537,11 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
     if not browse_all and safe_mode in ("SAFE_80", "GOLD_88") and ADS_VETO_KEYWORDS_RE.search(raw_q):
         return []
 
-    # 0B. Nếu chọn US hoặc ALL, đưa các công ty có sẵn Giấy Gốc BizFile Secretary of State (THANH_CONG / XacMinh-Download) lên đầu
-    if cf in ("US", "ALL") and sf != "LIVE_ONLY":
+    # 0B. Nếu chọn US hoặc ALL, đưa các công ty có sẵn Giấy Gốc BizFile Bang California (Cloud Mọi Máy) lên đầu (trừ khi người dùng lọc riêng bang FL/CO/TX/NC_GA_WA)
+    if cf in ("US", "ALL") and sf != "LIVE_ONLY" and ust not in ("FL", "CO", "TX", "NC_GA_WA"):
         bizfile_pool = load_verified_bizfile_catalog()
+        ca_cap = 15 if ust == "CLEAN_STATES_ALL" else internal_cap
+        ca_added = 0
         for bf in bizfile_pool:
             if not match_year_filter(bf.get("incorporation_date"), yf):
                 continue
@@ -2485,7 +2551,8 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 if k not in seen_keys:
                     seen_keys.add(k)
                     results.append(bf)
-                    if len(results) >= internal_cap and cf == "US" and browse_all:
+                    ca_added += 1
+                    if ca_added >= ca_cap and cf == "US" and browse_all:
                         break
 
     # 1. Nếu là VC và người dùng gõ tên công ty (VD: CRAWFORD RE LLC) -> Gọi trực tiếp FSA SVG Live Registry trước
@@ -2655,8 +2722,9 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 pass
 
     # 3B. Tra cứu bổ sung từ Global SQLite Index (1.177.275 công ty D&B UPIK thật thuộc 142 quốc gia)
-    if len(results) < internal_cap:
-        sqlite_hits = query_global_duns_sqlite(raw_q, cf, limit=internal_cap - len(results), year_filter=yf)
+    if len(results) < internal_cap or (cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA", "CLEAN_STATES_ALL")):
+        sqlite_ust = "OTHER_CLEAN" if ust == "CLEAN_STATES_ALL" else ust
+        sqlite_hits = query_global_duns_sqlite(raw_q, cf, limit=max(30, internal_cap - len(results)), year_filter=yf, us_state=sqlite_ust)
         for sh in sqlite_hits:
             k = (norm_company_key(sh["company_name"]), sh["country"])
             if k not in seen_keys:
@@ -2710,6 +2778,20 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
 
     for r in results:
         evaluate_ads_camp_safety(r)
+        if r.get("country") == "US":
+            st_c = r.get("us_state") or ""
+            if st_c == "FL" and "dnb.com" in str(r.get("verify_url", "")):
+                r["verify_url"] = "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName"
+            elif st_c == "CO" and "dnb.com" in str(r.get("verify_url", "")):
+                r["verify_url"] = "https://www.coloradosos.gov/biz/BusinessEntityCriteriaExt.do"
+            elif st_c == "TX" and "dnb.com" in str(r.get("verify_url", "")):
+                r["verify_url"] = "https://mycpa.cpa.state.tx.us/coa/"
+            elif st_c == "NC" and "dnb.com" in str(r.get("verify_url", "")):
+                r["verify_url"] = "https://www.sosnc.gov/online_services/search/by_title/_Business_Registration"
+
+    if cf == "US" and ust in ("CA_CLOUD", "CA", "FL", "CO", "TX", "NC_GA_WA"):
+        allowed_sts = {"CA_CLOUD": ("CA",), "CA": ("CA",), "FL": ("FL",), "CO": ("CO",), "TX": ("TX",), "NC_GA_WA": ("NC", "GA", "WA", "IL", "OH")}[ust]
+        results = [r for r in results if (r.get("us_state") in allowed_sts) or (ust == "CA_CLOUD" and r.get("is_real_gov_pdf"))]
     filtered_now = _filter_by_safe_mode(results)
 
     # 4. Nếu sau khi lọc SAFE_80 số công ty sạch còn ít (< 10) hoặc quốc gia chưa có dữ liệu -> Gọi bổ sung Live GLEIF API (có sẵn Mã ĐKKD gốc nhà nước has_official_reg=True!)
@@ -4656,7 +4738,24 @@ def fetch_live_gov_binary_pdf(cc, reg_no, target_pdf_path):
         "Accept": "application/pdf,text/html,*/*",
     }
     try:
-        if cc == "CZ":
+        if cc == "US":
+            clean_us = re.sub(r"[^A-Z0-9]", "", rno.upper())
+            if clean_us:
+                for cloud_base in (
+                    "https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US",
+                    "https://thienma1811.github.io/google-ads-ai-hub/gov_pdf_vault/US",
+                ):
+                    try:
+                        pdf_bytes = urllib.request.urlopen(
+                            urllib.request.Request(f"{cloud_base}/{clean_us}.pdf", headers=headers), timeout=12
+                        ).read()
+                        if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                            with open(target_pdf_path, "wb") as f:
+                                f.write(pdf_bytes)
+                            return target_pdf_path
+                    except Exception:
+                        continue
+        elif cc == "CZ":
             ico = re.sub(r"\D", "", rno)
             if 7 <= len(ico) <= 8:
                 ico = ico.zfill(8)
@@ -4820,7 +4919,7 @@ def generate_company_pdf(company_data):
     existing_real_pdf = ""
     if mode != "portal" and not company_data.get("force_regenerate"):
         existing_real_pdf = find_existing_local_pdf(cname, reg_no, clean_str(company_data.get("pdf_file") or ""), country=cc)
-        if not existing_real_pdf and cc in ("CZ", "GB"):
+        if not existing_real_pdf and cc in ("US", "CZ", "GB"):
             existing_real_pdf = fetch_live_gov_binary_pdf(cc, reg_no, out_xm)
     if existing_real_pdf and os.path.isfile(existing_real_pdf):
         try:

@@ -66,10 +66,17 @@ def update_embedded_verified_data():
     for gcc in priority_guide_ccs:
         db["guides"][gcc] = eng.get_country_guide(gcc)
 
-    # 1. Nạp danh sách US California BizFile SẠCH (đã loại bỏ cty lệch bang AZ/WY/MA/NY)
+    # 1. Nạp TOÀN BỘ 230 hồ sơ US California BizFile SẠCH (có Cloud PDF URL tải trên MỌI MÁY) + ~60 cty Mỹ thuộc các Bang Sạch (FL, CO, TX, NC, WA)
     us_catalog = eng.load_verified_bizfile_catalog()
-    if us_catalog:
-        db["data"]["US"] = list(us_catalog)[:60]
+    us_combined = list(us_catalog)
+    for st_code in ("FL", "CO", "TX", "NC_GA_WA"):
+        try:
+            st_hits = eng.search_local_duns_and_sheets("", "US", limit=15, safe_filter="SAFE_80", us_state=st_code)
+            us_combined.extend(st_hits)
+        except Exception as e:
+            print(f"[!] Bỏ qua pre-cache US-{st_code}: {e}")
+    if us_combined:
+        db["data"]["US"] = us_combined
 
     # 2. Nạp sẵn dữ liệu sạch cho 25+ Quốc gia Triple-Zero / Postpay-Only chủ lực để chạy 0ms cả khi offline
     try:
@@ -103,11 +110,11 @@ def update_embedded_verified_data():
                     val = re.sub(r"=C\.?=?", "", str(rec[field]))
                     val = re.sub(r"^[\s;,.\-]+|[\s;,\-]+$", "", val)
                     rec[field] = re.sub(r"\s{2,}", " ", val).strip()
-            # Chặn gán nhầm PDF US California sang cty nước khác (VC, LC, GB...)
+            # Chặn gán nhầm PDF US California sang cty nước khác & bỏ đường dẫn ổ cứng cá nhân C:\Users\Tung để chạy sạch 100% trên mọi máy
             lpath = str(rec.get("local_pdf_path") or "")
             if cc.upper() != "US" and ("XacMinh-Download" in lpath or "THANH_CONG" in lpath):
-                rec.pop("local_pdf_path", None)
                 rec["is_real_gov_pdf"] = False
+            rec.pop("local_pdf_path", None)
             eng.evaluate_ads_camp_safety(rec)
             if rec.get("ads_veto"):
                 total_veto += 1

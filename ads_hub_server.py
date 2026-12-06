@@ -2306,9 +2306,10 @@ Hãy thiết kế bộ chiến dịch Search Ads chuẩn Điểm Chất Lượng
             year_filter = (data.get("year_filter") or "ALL").strip().upper()
             source_filter = (data.get("source_filter") or "ALL").strip().upper()
             safe_filter = (data.get("safe_filter") or "SAFE_80").strip().upper()
+            us_state = (data.get("us_state") or "ALL").strip().upper()
             results = search_local_duns_and_sheets(
                 q, cc, limit=limit, page=page, force_live=force_live,
-                year_filter=year_filter, source_filter=source_filter, safe_filter=safe_filter
+                year_filter=year_filter, source_filter=source_filter, safe_filter=safe_filter, us_state=us_state
             )
             resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "US")
             self._send_json({

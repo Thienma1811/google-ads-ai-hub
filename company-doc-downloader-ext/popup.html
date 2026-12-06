@@ -2,18 +2,18 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Company Doc Pro v4.6 — Ưu Tiên Quốc Gia 0 Cọc &amp; Giấy ĐKKD Chính Phủ Gốc Thật 100%</title>
+  <title>Company Doc Pro v4.6 — Phân Nhóm Quốc Gia Chuẩn 0 Cọc &amp; Tải PDF Gốc Mọi Máy</title>
   <link rel="icon" type="image/png" href="icon48.png">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <div class="app-shell">
-    <!-- HEADER GỌN GÀNG: TOOLBAR + THANH XẾP HẠNG ƯU TIÊN #1 -> #8 -->
+    <!-- HEADER GỌN SẠCH: TOOLBAR + 4 Ô GOM NHÓM QUỐC GIA NGẮN GỌN -->
     <header class="app-header">
       <div class="brand-row">
         <div class="brand-left">
           <div class="brand-logo" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="2" width="60" height="60" rx="15" fill="#1E3A8A"/>
               <path d="M18 13C18 11.3431 19.3431 10 21 10H37L46 19V48C46 49.6569 44.6569 51 43 51H21C19.3431 51 18 49.6569 18 48V13Z" fill="#FFFFFF"/>
               <rect x="23" y="17" width="11" height="4" rx="2" fill="#F59E0B"/>
@@ -26,66 +26,55 @@
           </div>
           <div class="brand-title-line">
             <h1>Company Doc Pro</h1>
-            <span class="ver-pill">v4.6 Clean</span>
-            <span id="apiStatus" class="status-badge online">● Sẵn sàng</span>
+            <span class="ver-pill">v4.6 Cloud</span>
+            <span id="apiStatus" class="status-badge online">● Sẵn sàng mọi máy</span>
           </div>
         </div>
 
         <div class="brand-right">
-          <button id="btnPickCleanUnused" class="btn-emerald-pick" type="button" title="Tự động chọn ngẫu nhiên 1 công ty Hạng S sạch 100% CHƯA TỪNG DÙNG để lên camp không trùng pháp nhân">🎲 Bốc 1 Cty Mới Chưa Dùng</button>
+          <button id="btnPickCleanUnused" class="btn-emerald-pick" type="button" title="Tự động bốc 1 công ty Hạng S sạch 100% CHƯA TỪNG DÙNG">🎲 Bốc 1 Cty Mới Chưa Dùng</button>
           <div class="toolbar-divider" aria-hidden="true"></div>
-          <button id="btnOpenFullTab" class="btn-view-mode" type="button" title="Mở rộng toàn màn hình trên Tab mới">⛶ Toàn màn hình</button>
-          <button id="btnOpenPopupWin" class="top-link-btn" type="button" title="Tách cửa sổ độc lập">❐ Cửa sổ</button>
+          <button id="btnOpenFullTab" class="btn-view-mode" type="button">⛶ Toàn màn hình</button>
+          <button id="btnOpenPopupWin" class="top-link-btn" type="button">❐ Cửa sổ</button>
           <a href="https://docs.google.com/spreadsheets/d/1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc/edit" target="_blank" rel="noopener" class="top-link">Sheet ↗</a>
-          <button id="btnToggleGuide" class="top-link-btn" type="button" title="Xem chi tiết loại giấy &amp; đầu thẻ theo quốc gia">Chi tiết giấy ▾</button>
-          <button id="btnToggleAppsScript" class="top-link-btn" type="button" title="Cấu hình Apps Script ghi Sheet ngầm 0.2s">Webhook ▾</button>
+          <button id="btnToggleGuide" class="top-link-btn" type="button">Chuẩn giấy ▾</button>
+          <button id="btnToggleAppsScript" class="top-link-btn" type="button">Webhook ▾</button>
         </div>
       </div>
 
-      <!-- BẢNG XẾP HẠNG THỨ TỰ ƯU TIÊN DÙNG TRƯỚC (#1 -> #8) RÕ RÀNG KHÔNG RỐI -->
-      <div class="priority-bar">
-        <div class="priority-legend">
-          <span class="legend-title">ƯU TIÊN DÙNG TRƯỚC:</span>
-          <span class="legend-dot dot-gov"></span><span class="legend-txt">Xanh lá = Có PDF Gốc Nhà Nước Thật 100%</span>
-          <span class="legend-dot dot-duns"></span><span class="legend-txt">Xanh dương = 0 Cọc · Verify Mã D-U-N-S</span>
-        </div>
-        <div class="flag-chips" id="quickCountryChips">
-          <button class="chip-btn prio-gov active" data-cc="US" type="button" title="Ưu tiên #1: Hoa Kỳ — 100% Postpay (0 cọc) + 0 G2RS 2026 + Có sẵn 230 file PDF Gốc Bang California Thật 100%">
-            <span class="rank-badge">#1</span>
-            <span class="chip-body"><b>Mỹ (US)</b><small>0 Cọc · PDF Gốc Thật</small></span>
-          </button>
-          <button class="chip-btn prio-gov" data-cc="CZ" type="button" title="Ưu tiên #2: Cộng hòa Séc — 100% Postpay (0 cọc) + Tool tự động tải PDF nhị phân gốc Bộ Tư pháp Séc ($0)">
-            <span class="rank-badge">#2</span>
-            <span class="chip-body"><b>Séc (CZ)</b><small>0 Cọc · Tự Tải PDF Gốc</small></span>
-          </button>
-          <button class="chip-btn prio-gov" data-cc="FR" type="button" title="Ưu tiên #3: Pháp — 100% Postpay (0 cọc) + Bấm 1 chạm tải PDF Gốc Viện Quốc gia INPI Pháp ($0)">
-            <span class="rank-badge">#3</span>
-            <span class="chip-body"><b>Pháp (FR)</b><small>0 Cọc · PDF INPI $0</small></span>
-          </button>
-          <button class="chip-btn prio-gov" data-cc="GB" type="button" title="Ưu tiên #4: Anh Quốc — Tiếng Anh 100% + Tool tự động tải Certificate of Incorporation gốc từ UK Companies House ($0)">
-            <span class="rank-badge">#4</span>
-            <span class="chip-body"><b>Anh (GB)</b><small>Tự Tải PDF UK Gốc</small></span>
-          </button>
-          <button class="chip-btn prio-duns" data-cc="EC" type="button" title="Ưu tiên #5: Ecuador — 100% Postpay (0 cọc) + 0 G2RS + Dùng thẳng đồng USD của Mỹ • Xác minh bằng Mã D-U-N-S">
-            <span class="rank-badge">#5</span>
-            <span class="chip-body"><b>Ecuador</b><small>0 Cọc · USD · DUNS</small></span>
-          </button>
-          <button class="chip-btn prio-duns" data-cc="ZA" type="button" title="Ưu tiên #6: Nam Phi — Số 1 Châu Phi (100% Postpay 0 cọc + Tiếng Anh 100%) • Xác minh bằng Mã D-U-N-S">
-            <span class="rank-badge">#6</span>
-            <span class="chip-body"><b>Nam Phi</b><small>0 Cọc · Tiếng Anh</small></span>
-          </button>
-          <button class="chip-btn prio-duns" data-cc="CL" type="button" title="Ưu tiên #7: Chile — Triple-Zero (0 cọc + 0 G2RS + 0 DSA) • Xác minh bằng Mã D-U-N-S">
-            <span class="rank-badge">#7</span>
-            <span class="chip-body"><b>Chile</b><small>0 Cọc · 13k DUNS</small></span>
-          </button>
-          <button class="chip-btn prio-duns" data-cc="CA" type="button" title="Ưu tiên #8: Canada — 100% Postpay (0 cọc) + 0 G2RS 2026 • Xác minh bằng Mã D-U-N-S">
-            <span class="rank-badge">#8</span>
-            <span class="chip-body"><b>Canada</b><small>0 Cọc · 18k DUNS</small></span>
-          </button>
-          <button class="chip-btn prio-all" data-cc="ALL" type="button" title="Tra cứu xuyên suốt 200+ quốc gia theo Mã D-U-N-S 9 số">
-            <span class="chip-body"><b>200+ Nước</b><small>Tra Mã D-U-N-S</small></span>
-          </button>
-        </div>
+      <!-- 4 Ô GOM NHÓM QUỐC GIA NGẮN GỌN (THAY VÌ TÁCH LẺ TỪNG NƯỚC GÂY RỐI MẮT) -->
+      <div class="group-tabs-bar" id="quickCountryChips">
+        <button class="group-tab gtab-1 active" data-group="G1" type="button" title="Nhóm 1 Đỉnh Nhất: 100% Không bắt thanh toán trước (0 Cọc) + Tải thẳng File PDF Nhị Phân Gốc Nhà Nước ($0) trên MỌI MÁY TÍNH">
+          <span class="gtab-badge">NHÓM 1 ★</span>
+          <span class="gtab-text">
+            <b>0 Cọc + Tải PDF Gốc Nhà Nước ($0)</b>
+            <small>Mỹ (US Cloud/Bang sạch) · Séc (CZ) · Pháp (FR)</small>
+          </span>
+        </button>
+
+        <button class="group-tab gtab-2" data-group="G2" type="button" title="Nhóm 2: 100% Không bắt thanh toán trước (0 Cọc) + Xác minh tự động bằng Mã D-U-N-S 9 số ở Bước 1">
+          <span class="gtab-badge">NHÓM 2</span>
+          <span class="gtab-text">
+            <b>0 Cọc + Verify Tự Động Mã D-U-N-S</b>
+            <small>24 Nước Postpay-Only: Ecuador USD · Canada · Chile · Nam Phi · Ireland...</small>
+          </span>
+        </button>
+
+        <button class="group-tab gtab-3" data-group="G3" type="button" title="Nhóm 3: Có sẵn PDF Gốc Nhà Nước Tiếng Anh / EU ($0) chuẩn XMDT 98%, cần gắn thẻ Corporate Credit ngoại để không hỏi cọc">
+          <span class="gtab-badge">NHÓM 3</span>
+          <span class="gtab-text">
+            <b>PDF Gốc Tiếng Anh / EU (Cần Thẻ Credit)</b>
+            <small>Anh (GB Tự tải PDF gốc) · Estonia · New Zealand · Ba Lan · Úc</small>
+          </span>
+        </button>
+
+        <button class="group-tab gtab-4" data-group="G4" type="button" title="Nhóm 4: Mở toàn bộ 200+ quốc gia khi cần tra cứu theo Mã D-U-N-S có sẵn (kèm cảnh báo nước rủi ro)">
+          <span class="gtab-badge">NHÓM 4</span>
+          <span class="gtab-text">
+            <b>Tra Cứu Mở Rộng (200+ Nước)</b>
+            <small>Tìm mọi Mã D-U-N-S quốc tế &amp; lọc cảnh báo</small>
+          </span>
+        </button>
       </div>
     </header>
 
@@ -103,150 +92,47 @@
       </div>
     </section>
 
-    <!-- THANH TÌM KIẾM & BỘ LỌC 1 DÒNG DUY NHẤT (SIÊU GỌN) -->
+    <!-- THANH CHỌN NƯỚC TRONG NHÓM + CHỌN BANG MỸ SẠCH + TÌM KIẾM 1 DÒNG -->
     <section class="search-panel">
       <div class="input-row">
-        <select id="countrySelect" title="Danh sách Quốc gia đã sắp xếp theo đúng Thứ Tự Ưu Tiên Dùng Trước">
-          <option value="ALL">🌐 ALL — Tra cứu mọi quốc gia theo Mã D-U-N-S (200+ Nước)</option>
-          <optgroup label="🥇 ƯU TIÊN SỐ 1 (DÙNG TRƯỚC): CÓ PDF GỐC NHÀ NƯỚC THẬT 100% ($0)">
-            <option value="US" selected>#1 Mỹ (US) — 0 Cọc + 0 G2RS + Sẵn 230 PDF Gốc Bang California Thật 100%</option>
-            <option value="CZ">#2 Cộng Hòa Séc (CZ) — 0 Cọc + Tự Động Tải PDF Gốc Bộ Tư Pháp Séc ($0)</option>
-            <option value="FR">#3 Pháp (FR) — 0 Cọc + Tải Trực Tiếp PDF Gốc INPI RNE Pháp ($0)</option>
-            <option value="GB">#4 Anh Quốc (GB) — Tiếng Anh + Tự Động Tải PDF Gốc UK Companies House ($0)</option>
-          </optgroup>
-          <optgroup label="🥈 ƯU TIÊN SỐ 2 (0 CỌC TRẢ TRƯỚC): XÁC MINH TỰ ĐỘNG QUA MÃ D-U-N-S 9 SỐ">
-            <option value="EC">#5 Ecuador (EC) — 0 Cọc + Dùng Thẳng Đồng USD + 8.524 D-U-N-S</option>
-            <option value="ZA">#6 Nam Phi (ZA) — 0 Cọc + Tiếng Anh 100% + 6.869 D-U-N-S</option>
-            <option value="CL">#7 Chile (CL) — 0 Cọc + 0 G2RS + 13.349 D-U-N-S</option>
-            <option value="CA">#8 Canada (CA) — 0 Cọc + 0 G2RS + 18.952 D-U-N-S</option>
-            <option value="IE">Ireland (IE) — 0 Cọc + Tiếng Anh 100% + 7.182 D-U-N-S</option>
-            <option value="CH">Thụy Sĩ (CH) — Non-EEA 0 DSA + Zefix $0 + 28.057 D-U-N-S</option>
-            <option value="CR">Costa Rica (CR) — 0 Cọc + 0 G2RS + 14.710 D-U-N-S</option>
-            <option value="UY">Uruguay (UY) — 0 Cọc + 0 G2RS + 14.812 D-U-N-S</option>
-            <option value="GE">Georgia / Gruzia (GE) — 0 Cọc + Non-EEA 0 DSA + NAPR Tiếng Anh</option>
-            <option value="JM">Jamaica (JM) — 0 Cọc + Tiếng Anh 100% + 3.523 D-U-N-S</option>
-            <option value="MU">Mauritius (MU) — Châu Phi 0 Cọc + 12.592 D-U-N-S</option>
-            <option value="RW">Rwanda (RW) — Châu Phi 0 Cọc + Tiếng Anh + RDB QR</option>
-            <option value="BW">Botswana (BW) — Châu Phi 0 Cọc + Tiếng Anh + 2.444 D-U-N-S</option>
-            <option value="TN">Tunisia (TN) — Bắc Phi 0 Cọc + 11.520 D-U-N-S</option>
-            <option value="NA">Namibia (NA) — Châu Phi 0 Cọc + Tiếng Anh + 1.347 D-U-N-S</option>
-            <option value="GT">Guatemala (GT) — 0 Cọc + 8.903 D-U-N-S</option>
-            <option value="PY">Paraguay (PY) — 0 Cọc + 8.295 D-U-N-S</option>
-            <option value="AL">Albania (AL) — 0 Cọc + Non-EEA + QKB PDF $0</option>
-            <option value="GY">Guyana (GY) — 0 Cọc + Tiếng Anh 100%</option>
-          </optgroup>
-          <optgroup label="🥉 ƯU TIÊN SỐ 3: CHÂU ÂU / CHÂU PHI / Á - ÚC SẠCH MỞ RỘNG">
-            <option value="DE">Đức (DE) — 0 Cọc + Handelsregister HRB PDF $0</option>
-            <option value="DK">Đan Mạch (DK) — 0 Cọc + 21.205 D-U-N-S</option>
-            <option value="BE">Bỉ (BE) — 0 Cọc + KBO PDF $0 + 15.443 D-U-N-S</option>
-            <option value="FI">Phần Lan (FI) — 0 Cọc + 13.806 D-U-N-S</option>
-            <option value="EE">Estonia (EE) — Trích lục RIK Tiếng Anh $0</option>
-            <option value="AT">Áo (AT) — 0 Cọc + 8.504 D-U-N-S</option>
-            <option value="HU">Hungary (HU) — 0 Cọc + 10.970 D-U-N-S</option>
-            <option value="GR">Hy Lạp (GR) — 0 Cọc + 6.641 D-U-N-S</option>
-            <option value="LT">Lithuania (LT) — 0 Cọc + 5.009 D-U-N-S</option>
-            <option value="IT">Ý (IT) — 0 Cọc Postpay</option>
-            <option value="IS">Iceland (IS) — 0 Cọc + 3.903 D-U-N-S</option>
-            <option value="PL">Ba Lan (PL) — eKRS PDF Bộ Tư Pháp $0</option>
-            <option value="NZ">New Zealand (NZ) — 26.393 D-U-N-S</option>
-            <option value="AU">Australia (AU) — 27.533 D-U-N-S</option>
-            <option value="NL">Hà Lan (NL) — KVK</option>
-            <option value="SE">Thụy Điển (SE) — Bolagsverket</option>
-            <option value="NO">Na Uy (NO) — Brønnøysund PDF $0</option>
-            <option value="RO">Romania (RO) — 20.099 D-U-N-S</option>
-            <option value="BG">Bulgaria (BG) — 21.058 D-U-N-S</option>
-            <option value="SK">Slovakia (SK) — 20.001 D-U-N-S</option>
-            <option value="ES">Tây Ban Nha (ES)</option>
-            <option value="PT">Bồ Đào Nha (PT)</option>
-            <option value="JP">Nhật Bản (JP) — 40.298 D-U-N-S</option>
-            <option value="PE">Peru (PE) — 38.263 D-U-N-S</option>
-            <option value="AR">Argentina (AR) — 29.279 D-U-N-S</option>
-            <option value="CO">Colombia (CO)</option>
-            <option value="UG">Uganda (UG) — 0 Cọc + Tiếng Anh</option>
-            <option value="ZM">Zambia (ZM) — 0 Cọc + Tiếng Anh</option>
-            <option value="MA">Morocco (MA) — 18.546 D-U-N-S</option>
-            <option value="KE">Kenya (KE) — 11.871 D-U-N-S</option>
-            <option value="NG">Nigeria (NG) — CAC RC</option>
-            <option value="GH">Ghana (GH) — ORC</option>
-            <option value="CI">Côte d'Ivoire (CI) — 5.478 D-U-N-S</option>
-            <option value="EG">Ai Cập (EG) — 7.961 D-U-N-S</option>
-            <option value="DZ">Algeria (DZ) — 27.690 D-U-N-S</option>
-          </optgroup>
-          <optgroup label="⚠️ HẠN CHẾ: DỄ ĐÒI CỌC 26/65 SGD (DUAL-MODE) HOẶC RỚT GIẤY HTML">
-            <option value="SG">Singapore (SG) ⚠️ — Dễ đòi cọc 26/65 SGD nếu gắn thẻ VN</option>
-            <option value="VN">Việt Nam (VN) ⚠️ — Chỉ dùng khi có Cty VN thật + Thẻ Credit</option>
-            <option value="HK">Hong Kong (HK)</option>
-            <option value="KR">Hàn Quốc (KR)</option>
-            <option value="TW">Đài Loan (TW)</option>
-            <option value="TH">Thái Lan (TH)</option>
-            <option value="MY">Malaysia (MY)</option>
-            <option value="ID">Indonesia (ID)</option>
-            <option value="PH">Philippines (PH)</option>
-            <option value="IN">Ấn Độ (IN)</option>
-            <option value="AE">UAE (AE)</option>
-            <option value="SA">Saudi Arabia (SA)</option>
-            <option value="QA">Qatar (QA)</option>
-            <option value="IL">Israel (IL)</option>
-            <option value="TR">Thổ Nhĩ Kỳ (TR)</option>
-            <option value="BR">Brazil (BR)</option>
-            <option value="MX">Mexico (MX)</option>
-            <option value="DO">Dominican Republic (DO)</option>
-            <option value="BO">Bolivia (BO)</option>
-            <option value="VE">Venezuela (VE)</option>
-            <option value="TT">Trinidad &amp; Tobago (TT)</option>
-            <option value="SN">Senegal (SN) ⛔ — Google từ chối PDF in HTML</option>
-            <option value="GA">Gabon (GA) ⛔ — Không có PDF nhị phân công khai</option>
-            <option value="CM">Cameroon (CM) ⛔</option>
-            <option value="AO">Angola (AO)</option>
-            <option value="ET">Ethiopia (ET)</option>
-            <option value="LC">Saint Lucia (LC) ⛔ — Offshore</option>
-            <option value="VC">Saint Vincent (VC) ⛔ — Offshore</option>
-            <option value="KN">Saint Kitts &amp; Nevis (KN) ⛔ — Offshore</option>
-            <option value="AG">Antigua &amp; Barbuda (AG) ⛔</option>
-            <option value="AI">Anguilla (AI) ⛔</option>
-            <option value="PA">Panama (PA) ⛔</option>
-            <option value="KY">Cayman Islands (KY) ⛔</option>
-            <option value="BZ">Belize (BZ) ⛔</option>
-            <option value="VG">British Virgin Islands (VG) ⛔</option>
-            <option value="SC">Seychelles (SC) ⛔</option>
-            <option value="BM">Bermuda (BM) ⛔</option>
-            <option value="BS">Bahamas (BS) ⛔</option>
-            <option value="CY">Cyprus (CY)</option>
-            <option value="MT">Malta (MT)</option>
-            <option value="LU">Luxembourg (LU)</option>
-            <option value="LI">Liechtenstein (LI)</option>
-            <option value="MC">Monaco (MC)</option>
-            <option value="GI">Gibraltar (GI)</option>
-            <option value="CN">China (CN)</option>
-          </optgroup>
+        <select id="countrySelect" title="Danh sách quốc gia thuộc Nhóm đang chọn"></select>
+
+        <!-- BỘ CHỌN BANG MỸ SẠCH (TỰ HIỆN KHI CHỌN MỸ US — CHẶN SẠCH WY/DE/NV/NM) -->
+        <select id="usStateSelect" class="compact-select us-state-select" title="Chọn Bang tại Mỹ: Tự động chặn 4 bang đại lý ảo (Wyoming, Delaware, Nevada, New Mexico) để lên camp không dính XMDT!">
+          <option value="CA_CLOUD" selected>⭐ Bang CA (230 PDF Gốc Mọi Máy)</option>
+          <option value="CLEAN_STATES_ALL">🇺🇸 Mọi Bang Sạch (Chặn WY/DE/NV/NM)</option>
+          <option value="FL">🌴 Bang Florida (Sunbiz PDF $0)</option>
+          <option value="CO">🏔️ Bang Colorado (SOS PDF $0)</option>
+          <option value="TX">🤠 Bang Texas (Main-Street DUNS)</option>
+          <option value="NC_GA_WA">🌲 Bang NC / GA / WA / IL / OH</option>
         </select>
 
         <input type="text" id="searchInput" placeholder="Tìm tên cty, ngành sạch (Logistics, Home, Food...) hoặc D-U-N-S 9 số..." autofocus>
 
-        <select id="filterAdsSafe" class="compact-select safe-select" title="Bộ lọc chặn tự động 85+ từ khóa cấm (Bank/FX/Finance/Y tế) &amp; địa chỉ đại lý ảo">
+        <select id="filterAdsSafe" class="compact-select safe-select" title="Chặn tự động 85+ từ khóa cấm (Bank/FX/Finance/Y tế), 4 bang ảo Mỹ (WY/DE/NV/NM) &amp; địa chỉ đại lý dùng chung">
           <option value="SAFE_80" selected>🛡️ Chuẩn 0 Cọc (≥78đ)</option>
           <option value="GOLD_88">💎 Hạng S + Giấy Gốc</option>
           <option value="UNFILTERED">Tất cả (Tắt lọc)</option>
         </select>
 
-        <select id="filterYear" class="compact-select" title="Năm thành lập — tự động cập nhật theo năm hiện tại">
+        <select id="filterYear" class="compact-select" title="Năm thành lập — luôn tự cập nhật năm mới nhất">
           <option value="ALL" selected>Mọi năm sạch</option>
         </select>
 
-        <button id="btnSearch" class="btn-primary" type="button" title="Lọc danh sách theo tiêu chí đã chọn">🔍 Lọc</button>
-        <button id="btnLoadMoreLive" class="btn-outline" type="button" title="Lấy trang công ty mới tiếp theo từ Cổng Quốc Tế">↻ Đổi trang</button>
-        <button id="btnToggleExtraTools" class="btn-outline" type="button" title="Mở thêm công cụ nâng cao (Tải nhanh D-U-N-S, Quét Tab, Nhập tay, Nguồn...)">⚙ Nâng cao ▾</button>
+        <button id="btnSearch" class="btn-primary" type="button">🔍 Lọc</button>
+        <button id="btnLoadMoreLive" class="btn-outline" type="button" title="Lấy thêm trang công ty mới từ Cổng Quốc Tế">↻ Đổi trang</button>
+        <button id="btnToggleExtraTools" class="btn-outline" type="button">⚙ Nâng cao ▾</button>
       </div>
 
-      <!-- NGĂN CÔNG CỤ NÂNG CAO (ẨN MẶC ĐỊNH ĐỂ GIAO DIỆN THOÁNG SẠCH) -->
+      <!-- NGĂN CÔNG CỤ NÂNG CAO (ẨN MẶC ĐỊNH) -->
       <div id="extraToolsRow" class="filter-row hidden">
         <div class="filters-cluster">
           <div class="filter-group">
             <label for="filterSource">Nguồn</label>
             <select id="filterSource">
-              <option value="ALL" selected>D&amp;B + Cổng Quốc Tế</option>
-              <option value="DUNS_ONLY">Có sẵn D-U-N-S®</option>
-              <option value="LIVE_ONLY">Live API Cổng Gốc</option>
+              <option value="ALL" selected>Cloud + D&amp;B + Cổng Gốc</option>
+              <option value="DUNS_ONLY">Chỉ cty có sẵn D-U-N-S®</option>
+              <option value="LIVE_ONLY">Live API Cổng Quốc Tế</option>
             </select>
           </div>
           <div class="filter-group">
@@ -260,15 +146,15 @@
         </div>
 
         <div class="filter-actions">
-          <button id="btnInstantDunsDownload" class="btn-duns-instant" type="button" title="Nhập D-U-N-S 9 số vào ô tìm kiếm để tải giấy ngay">⚡ Tải Ngay D-U-N-S</button>
+          <button id="btnInstantDunsDownload" class="btn-duns-instant" type="button">⚡ Tải Ngay D-U-N-S</button>
           <button id="btnBrowseCountry" class="btn-soft-primary" type="button">📋 Nạp Lại DS</button>
-          <button id="btnDetectTab" class="btn-outline" type="button" title="Tự động bắt tên công ty từ tab Google Ads đang mở">◎ Quét Tab Ads</button>
+          <button id="btnDetectTab" class="btn-outline" type="button">◎ Quét Tab Ads</button>
           <button id="btnToggleCustom" class="btn-outline" type="button">✎ Nhập Tay</button>
-          <button id="btnClearResults" class="btn-outline btn-danger-subtle" type="button" title="Xóa kết quả">✕ Xóa</button>
+          <button id="btnClearResults" class="btn-outline btn-danger-subtle" type="button">✕ Xóa</button>
         </div>
       </div>
 
-      <!-- FORM NHẬP TAY TÙY CHỌN (ẨN MẶC ĐỊNH) -->
+      <!-- FORM NHẬP TAY (ẨN MẶC ĐỊNH) -->
       <div id="customForm" class="custom-form hidden">
         <div class="custom-form-head">Nhập thông tin công ty tùy chỉnh để xuất bản trích lục ngay</div>
         <div class="form-grid">
@@ -302,13 +188,13 @@
       </div>
     </section>
 
-    <!-- THANH TÓM TẮT QUỐC GIA 1 DÒNG (BẤM MỚI MỞ CHI TIẾT, KHÔNG CHIẾM MÀN HÌNH) -->
+    <!-- THANH TÓM TẮT 1 DÒNG -->
     <div id="countryGuideBox" class="guide-box"></div>
 
-    <!-- THANH TRẠNG THÁI GỌN 1 DÒNG -->
-    <div id="statusMsg" class="status-msg">Đang nạp danh sách pháp nhân sạch...</div>
+    <!-- THANH TRẠNG THÁI 1 DÒNG -->
+    <div id="statusMsg" class="status-msg">Đang tải danh sách công ty sạch...</div>
 
-    <!-- DANH SÁCH CÔNG TY (HIỂN THỊ NGAY 3-4 CÔNG TY TRÊN MÀN HÌNH ĐẦU TIÊN) -->
+    <!-- DANH SÁCH CÔNG TY -->
     <div id="resultsList" class="results-list"></div>
   </div>
 
