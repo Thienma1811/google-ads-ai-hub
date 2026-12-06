@@ -53,19 +53,36 @@ def update_embedded_verified_data():
         return
     db = json.loads(m.group(1))
     db.setdefault("data", {})
+    db.setdefault("guides", {})
+
+    # 0. Cập nhật đầy đủ Cẩm nang Thẩm định Quốc gia Google Ads 2026 (bao gồm Châu Phi ZA, MU, RW, MA, TN, KE, NG, GH...)
+    priority_guide_ccs = (
+        "US", "FR", "CA", "CH", "ZA", "MU", "RW", "MA", "TN", "KE", "NG", "GH", "CI", "EG",
+        "GB", "NZ", "DE", "PL", "BE", "AT", "DK", "UY", "SG", "VN", "SN", "GA", "TT", "LC", "VC", "KN"
+    )
+    for gcc in priority_guide_ccs:
+        db["guides"][gcc] = eng.get_country_guide(gcc)
 
     # 1. Nạp danh sách US California BizFile SẠCH (đã loại bỏ cty lệch bang AZ/WY/MA/NY)
     us_catalog = eng.load_verified_bizfile_catalog()
     if us_catalog:
         db["data"]["US"] = list(us_catalog)[:60]
 
-    # 2. Nạp thêm danh sách Pháp (FR — INPI RNE PDF gốc $0) để hoạt động cả khi offline
+    # 2. Nạp thêm danh sách Pháp (FR) + Châu Phi / Tier-S Sạch (ZA, MU, RW, MA, CA, CH, NZ) để hoạt động 0ms cả khi offline
     try:
         fr_live = eng.query_france_gov_live("", limit=20)
         if fr_live:
             db["data"]["FR"] = fr_live
     except Exception as e:
         print(f"[!] Bỏ qua pre-cache FR live: {e}")
+
+    for pre_cc in ("CA", "CH", "ZA", "MU", "RW", "MA", "NZ"):
+        try:
+            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=18, safe_filter="SAFE_80")
+            if pre_hits:
+                db["data"][pre_cc] = pre_hits
+        except Exception as e:
+            print(f"[!] Bỏ qua pre-cache {pre_cc}: {e}")
 
     # 3. Làm sạch rác D&B (=C.=, dấu ;), gỡ liên kết PDF nhầm quốc gia, chấm điểm Ads-Safe 100pt cho toàn bộ quốc gia
     total_clean = 0

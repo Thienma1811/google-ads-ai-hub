@@ -116,8 +116,11 @@ function evaluateAdsCampSafetyJs(rec) {
   let score = 0;
   const badges = [];
   if (["US", "CA"].includes(cc)) { score += 25; badges.push("Postpay-Native (0 cọc)"); }
-  else if (["FR", "GB", "AU", "NZ", "DE", "NL", "CH", "IE", "AT", "BE", "DK", "SE", "NO", "FI", "PL"].includes(cc)) { score += 22; badges.push("Tier-1 Chuẩn Âu/Úc"); }
-  else if (["UY", "SG", "VN", "JP", "KR", "HK"].includes(cc)) { score += 18; badges.push("Quốc gia ổn định"); }
+  else if (["FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "NO", "SE", "PL"].includes(cc)) { score += 22; badges.push("Chuẩn Âu Postpay/PDF $0"); }
+  else if (["GB", "NZ", "AU"].includes(cc)) { score += 21; badges.push("Tier-1 Tiếng Anh"); }
+  else if (["ZA", "MU", "RW", "MA", "TN", "KE", "UY"].includes(cc)) { score += 20; badges.push("Postpay 0 cọc (Châu Phi/Mỹ)"); }
+  else if (["NG", "GH", "CI", "JP", "KR"].includes(cc)) { score += 17; badges.push("Quốc gia D-U-N-S sạch"); }
+  else if (["SG", "VN", "HK", "TH", "MY"].includes(cc)) { score += 15; badges.push("Dual-Mode (Cần thẻ Credit)"); }
   else { score += 6; }
 
   if (isRealPdf) { score += 25; badges.push("PDF Chính phủ gốc"); }
@@ -163,8 +166,8 @@ function applySafeFilterAndSort(items, safeMode, cc, isDunsExact = false) {
     if (safeMode === "GOLD_88") {
       enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 88);
     } else if (safeMode === "SAFE_80") {
-      if (["US", "UY", "FR", "GB", "CA", "AU", "NZ", "DE", "NL", "CH", "IE", "SG", "VN", "ALL"].includes(cc)) {
-        enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 80);
+      if (["US", "CA", "FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "PL", "GB", "NZ", "AU", "UY", "ZA", "MU", "RW", "MA", "TN", "KE", "ALL"].includes(cc)) {
+        enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 78);
       } else {
         enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 58);
       }
@@ -398,24 +401,14 @@ quickChips.forEach(btn => {
     const cc = btn.dataset.cc;
     countrySelect.value = cc;
     syncChipHighlight(cc);
-    const q = searchInput.value.trim();
-    if (q) {
-      loadCountryGuideAndBrowse(cc, q);
-    } else {
-      updateGuideAndEmptyPrompt(cc);
-    }
+    loadCountryGuideAndBrowse(cc, searchInput.value.trim());
   });
 });
 
 countrySelect.addEventListener("change", () => {
   const cc = countrySelect.value;
   syncChipHighlight(cc);
-  const q = searchInput.value.trim();
-  if (q) {
-    loadCountryGuideAndBrowse(cc, q);
-  } else {
-    updateGuideAndEmptyPrompt(cc);
-  }
+  loadCountryGuideAndBrowse(cc, searchInput.value.trim());
 });
 
 if (btnToggleCustom) {
@@ -448,9 +441,46 @@ function renderCountryGuide(guide) {
     })
     .join("");
 
+  const tier = guide.ads_tier || "A";
+  const tierTextMap = {
+    S: "🏆 HẠNG S — Lên Camp 0 Cọc & PDF Gốc $0",
+    A: "✅ HẠNG A — Tỷ Lệ Mượt Cao (Đã Lọc VETO)",
+    B: "⚠️ HẠNG B — Dual-Mode (Cần Thẻ Credit Chuẩn)",
+    F: "⛔ HẠNG F — Cảnh Báo Rớt Giấy HTML / Offshore"
+  };
+  const billingLbl = guide.billing_label || "✅ Đã kiểm tra cấu hình Billing";
+  const acceptedDocs = guide.accepted_docs || guide.doc_title || "Certificate of Incorporation + Tax ID";
+  const pdfMode = guide.pdf_mode || "🔎 Tra cứu Cổng Chính phủ & D-U-N-S";
+  const cardTip = guide.card_tip || "Dùng thẻ Corporate Credit khớp quốc gia Billing (1 Thẻ = 1 TK)";
+  const warnClass = tier === "F" || pdfMode.includes("CẢNH BÁO") || billingLbl.includes("THỦ PHẠM") ? "guide-cell-warn" : "";
+
+  countryGuideBox.classList.remove("hidden");
   countryGuideBox.innerHTML = `
-    <div class="guide-title">Cổng tra cứu <b>${guide.name} (${guide.code})</b>:</div>
-    <div class="portal-links">${portalsHtml}</div>
+    <div class="guide-matrix-wrap">
+      <div class="guide-head-row">
+        <div class="guide-title">🛡️ Thẩm định Google Ads 2026: <b>${guide.name} (${guide.code})</b></div>
+        <span class="guide-tier-badge tier-${tier}">${tierTextMap[tier] || tierTextMap.A}</span>
+      </div>
+      <div class="guide-compliance-grid">
+        <div class="guide-cell ${billingLbl.includes("⛔") ? "guide-cell-warn" : ""}">
+          <span class="guide-cell-label">1. Chế độ Thanh toán Google</span>
+          <b>${billingLbl}</b>
+        </div>
+        <div class="guide-cell ${warnClass}">
+          <span class="guide-cell-label">2. Nguồn Giấy &amp; Kênh Xác Minh</span>
+          <b>${pdfMode}</b>
+        </div>
+        <div class="guide-cell">
+          <span class="guide-cell-label">3. Loại Giấy Chính Thức Google Chấp Nhận (answer/9872280)</span>
+          <span>${acceptedDocs}</span>
+        </div>
+        <div class="guide-cell">
+          <span class="guide-cell-label">4. Đầu Thẻ Khuyên Dùng Để Không Khóa</span>
+          <span>💳 ${cardTip}</span>
+        </div>
+      </div>
+      <div class="portal-links">${portalsHtml}</div>
+    </div>
   `;
 }
 

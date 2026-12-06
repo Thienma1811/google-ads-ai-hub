@@ -488,7 +488,193 @@ REGISTRY_AUTHORITIES.update({
     "BM": ("Bermuda Registrar of Companies (ROC • RA000054)", "https://www.registrarofcompanies.gov.bm/"),
     "BS": ("Registrar General's Department — Commonwealth of The Bahamas (RA000059)", "https://www.bahamas.gov.bs/"),
     "VN": ("Cổng Thông Tin Quốc Gia Về Đăng Ký Doanh Nghiệp — Bộ Kế Hoạch & Đầu Tư (RA000647)", "https://dangkykinhdoanh.gov.vn/"),
+    "PL": ("Krajowy Rejestr Sądowy — Ministry of Justice eKRS (Poland • RA000490)", "https://wyszukiwarka-krs.ms.gov.pl/"),
+    "BE": ("Kruispuntbank van Ondernemingen / Banque-Carrefour des Entreprises (KBO/BCE • RA000050)", "https://kbopub.economie.fgov.be/"),
+    "AT": ("Firmenbuch — Bundesministerium für Justiz (Austria • RA000027)", "https://justizonline.gv.at/"),
+    "DK": ("Det Centrale Virksomhedsregister — Erhvervsstyrelsen (CVR Virk • RA000161)", "https://datacvr.virk.dk/"),
+    # CHÂU PHI — CỔNG ĐĂNG KÝ CHÍNH PHỦ CHÍNH THỨC (GOOGLE ADS ANSWER/9872280)
+    "ZA": ("Companies and Intellectual Property Commission (CIPC BizPortal — South Africa • RA000534)", "https://www.bizportal.gov.za/"),
+    "MU": ("Corporate and Business Registration Department (CBRD / CBRIS — Mauritius • RA000442)", "https://portalmns.mu/MNSOnlineSearch/"),
+    "RW": ("Rwanda Development Board — Office of the Registrar General (RDB ORG • RA000720)", "https://org.rdb.rw/"),
+    "MA": ("Office Marocain de la Propriété Industrielle et Commerciale (OMPIC DirectInfo • RA000431)", "https://www.directinfo.ma/"),
+    "TN": ("Registre National des Entreprises (RNE Tunisie • RA000568)", "https://www.registre-entreprises.tn/"),
+    "KE": ("Business Registration Service — Office of the Attorney General (BRS eCitizen Kenya • RA000334)", "https://brs.go.ke/"),
+    "NG": ("Corporate Affairs Commission (CAC Public Search — Nigeria • RA000469)", "https://search.cac.gov.ng/"),
+    "GH": ("Office of the Registrar of Companies (ORC / RGD — Ghana • RA000245)", "https://rgd.gov.gh/"),
+    "EG": ("General Authority for Investment and Free Zones — Commercial Registry (GAFI / ITDA Egypt)", "https://www.gafi.gov.eg/"),
+    "CI": ("Centre de Promotion des Investissements en Côte d'Ivoire — Greffe RCCM Abidjan (CEPICI)", "https://www.cepici.gouv.ci/"),
+    "DZ": ("Centre National du Registre du Commerce (CNRC Sidjilcom — Algeria)", "https://sidjilcom.cnrc.dz/"),
 })
+
+POSTPAY_ONLY_COUNTRIES = {
+    "US", "CA", "FR", "DE", "AT", "BE", "DK", "FI", "IE", "IT", "GR", "HU", "CZ", "LT", "LI", "AL", "AD", "BA", "GE", "IS",
+    "UY", "TT", "CR", "CL", "EC", "GT", "GY", "JM", "NI", "PA", "PY", "SR", "VE", "BS", "BB", "BZ", "BM", "KY", "LC", "VC", "KN", "AG", "AI",
+    "ZA", "MU", "RW", "TN", "CI", "CM", "SN", "GA", "AO", "BJ", "BF", "BI", "CV", "CF", "CG", "CD", "ET", "GM", "GW", "LS", "LR", "MG", "MW", "ML", "MR", "MZ", "NA", "NE", "SC", "SL", "SO", "SZ", "TG", "ZM", "BW", "UG",
+}
+
+ADS_COUNTRY_COMPLIANCE_META = {
+    "US": {
+        "ads_tier": "S",
+        "billing_label": "✅ POSTPAY-ONLY (0 Cọc Trả Trước)",
+        "accepted_docs": "Articles of Organization / Incorporation đóng dấu FILED hoặc Certificate of Good Standing (SOS CA / CO / FL) + IRS EIN (CP575/147C)",
+        "pdf_mode": "🏛️ Tải PDF Gốc Nhị Phân Nhà Nước ($0)",
+        "card_tip": "Thẻ Commercial Credit BIN US (Airwallex US / Mercury / Slash / Amex) • Khớp Bang trên giấy == Bang Billing",
+    },
+    "FR": {
+        "ads_tier": "S",
+        "billing_label": "✅ POSTPAY-ONLY (0 Cọc Trả Trước)",
+        "accepted_docs": "Extrait d'immatriculation RNE (INPI có mã QR) + Avis de Situation au Répertoire Sirene (INSEE)",
+        "pdf_mode": "🏛️ Tải Combo 2 PDF Gốc INPI & INSEE ($0)",
+        "card_tip": "Thẻ Corporate Visa/MC Âu hoặc Đa tiền tệ EUR (Airwallex / WorldFirst / Wise Business)",
+    },
+    "CA": {
+        "ads_tier": "S",
+        "billing_label": "✅ POSTPAY-ONLY (0 Cọc Trả Trước)",
+        "accepted_docs": "Certificate of Incorporation / Corporate Profile (Corporations Canada / Tỉnh bang) + CRA Business Number (BN 9 số)",
+        "pdf_mode": "🏛️ Hồ Sơ Liên Bang + D-U-N-S/LEI Sạch",
+        "card_tip": "Thẻ Commercial Credit BIN Bắc Mỹ (CA/US) hoặc Airwallex / WorldFirst",
+    },
+    "CH": {
+        "ads_tier": "S",
+        "billing_label": "✅ Ổn Định Cao (Thụy Sĩ Non-EEA)",
+        "accepted_docs": "Handelsregisterauszug / Extrait du Registre du Commerce (Zefix Cantonal PDF có UID CHE-...)",
+        "pdf_mode": "🏛️ Trích Lục Zefix Chính Thức ($0)",
+        "card_tip": "Thẻ Corporate Visa/MC Châu Âu / Airwallex / Wise Business",
+    },
+    "ZA": {
+        "ads_tier": "A",
+        "billing_label": "✅ CHÂU PHI #1: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "CIPC Certificate of Registration (CoR 14.3 / CoR 14.1) + SARS VAT / Income Tax Notice (Tiếng Anh 100%)",
+        "pdf_mode": "🌍 Cổng CIPC BizPortal QR + 6.869 D-U-N-S Sạch",
+        "card_tip": "Ưu tiên verify bằng D-U-N-S 9 số bước 1; dùng thẻ Corporate Quốc tế (Airwallex / WorldFirst / VCB-VIB Credit)",
+    },
+    "MU": {
+        "ads_tier": "A",
+        "billing_label": "✅ CHÂU PHI #2: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "CBRD Certificate of Incorporation + Business Registration Card (BRN Cxxxxxxxx trên cổng MNS CBRIS)",
+        "pdf_mode": "🌍 Tra Cứu MNS Online Free + 12.592 D-U-N-S Sạch",
+        "card_tip": "Quốc gia trung tâm thương mại Ấn Độ Dương tiếng Anh/Pháp; khớp BRN + D-U-N-S để miễn hỏi giấy",
+    },
+    "RW": {
+        "ads_tier": "A",
+        "billing_label": "✅ CHÂU PHI #3: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "RDB Certificate of Domestic Company Registration (Bản điện tử gốc có Mã QR & Serial 10xxxxxxx) + RRA TIN",
+        "pdf_mode": "🏛️ Cổng Điện Tử RDB Rwanda (org.rdb.rw — Có QR)",
+        "card_tip": "Chính phủ điện tử 100% không dùng dấu ướt — giấy RDB chuẩn có QR kiểm chứng trực tuyến",
+    },
+    "MA": {
+        "ads_tier": "A",
+        "billing_label": "🌍 BẮC PHI SẠCH (18.546 D-U-N-S)",
+        "accepted_docs": "Extrait du Registre de Commerce (Modèle 7 / Modèle J OMPIC DirectInfo) + ICE (15 số) + Identifiant Fiscal (IF)",
+        "pdf_mode": "🌍 Cổng OMPIC DirectInfo + GLEIF LEI Thật",
+        "card_tip": "Chạy tốt qua luồng xác thực D-U-N-S 9 số + Thẻ Corporate EUR/USD (Airwallex / WorldFirst)",
+    },
+    "TN": {
+        "ads_tier": "A",
+        "billing_label": "✅ BẮC PHI POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "Extrait Officiel du Registre National des Entreprises (RNE Tunisie có QR điện tử) + Matricule Fiscal",
+        "pdf_mode": "🌍 Cổng RNE Điện Tử + 11.520 D-U-N-S Sạch",
+        "card_tip": "Thuộc danh sách khóa Prepay của Google (0 cọc trả trước); ưu tiên ngành sản xuất/thương mại vật lý",
+    },
+    "KE": {
+        "ads_tier": "A",
+        "billing_label": "🌍 ĐÔNG PHI TIẾNG ANH (11.871 D-U-N-S)",
+        "accepted_docs": "BRS Certificate of Incorporation (PVT-xxxxxxx / CPR) hoặc CR12 Official Search + KRA PIN Certificate",
+        "pdf_mode": "🌍 Cổng BRS eCitizen + D-U-N-S/GLEIF Sạch",
+        "card_tip": "Tiếng Anh 100% dễ khớp địa chỉ Billing Nairobi/Mombasa; dùng thẻ Corporate Quốc tế sạch",
+    },
+    "NG": {
+        "ads_tier": "B",
+        "billing_label": "🌍 TÂY PHI TIẾNG ANH (CAC Public Search)",
+        "accepted_docs": "CAC Certificate of Incorporation (RC xxxxxx) + CAC Status Report (E-Certified có QR) + FIRS TIN",
+        "pdf_mode": "🌍 Tra Mã RC Thật Miễn Phí (search.cac.gov.ng)",
+        "card_tip": "Lưu ý một số BIN Nigeria bị hạn chế thanh toán quốc tế — nên dùng thẻ Corporate USD quốc tế",
+    },
+    "GH": {
+        "ads_tier": "B",
+        "billing_label": "🌍 TÂY PHI TIẾNG ANH (ORC Ghana)",
+        "accepted_docs": "Registrar of Companies Certificate of Incorporation (CSxxxxxxxxx) + GRA TIN Certificate",
+        "pdf_mode": "🌍 Tra Cứu Cổng RGD/ORC + GLEIF Live",
+        "card_tip": "Ưu tiên dùng khi có sẵn mã D-U-N-S 9 số hoặc bản scan ORC gốc",
+    },
+    "EG": {
+        "ads_tier": "B",
+        "billing_label": "🌍 BẮC PHI (7.961 D-U-N-S)",
+        "accepted_docs": "Commercial Register Extract (El-Segel El-Tegary GAFI) + Tax Card (El-Bitaqa El-Darebeya)",
+        "pdf_mode": "⚠️ Giấy gốc ngoài đời tiếng Ả Rập (Chỉ nên chạy qua D-U-N-S)",
+        "card_tip": "Tránh nộp bản dịch/in HTML; ưu tiên ZA, MU, RW hoặc US/FR nếu cần nộp file PDF",
+    },
+    "CI": {
+        "ads_tier": "B",
+        "billing_label": "✅ POSTPAY-ONLY OHADA (5.478 D-U-N-S)",
+        "accepted_docs": "Extrait RCCM (CEPICI / Tribunal de Commerce d'Abidjan CI-ABJ-...) + Déclaration Fiscale d'Existence (Compte Contribuable)",
+        "pdf_mode": "⚠️ Vùng OHADA cần mộc Tòa Thương mại nếu bị hỏi PDF",
+        "card_tip": "Chỉ dùng để pass nhanh bước D-U-N-S tự động; nếu tài khoản bắt up PDF hãy chuyển Billing sang US/FR",
+    },
+    "SN": {
+        "ads_tier": "F",
+        "billing_label": "⚠️ POSTPAY NHƯNG DỄ TRƯỢT GIẤY PDF",
+        "accepted_docs": "Bắt buộc: Bản scan gốc có mộc ướt của Extrait RCCM (Tòa Thương mại Dakar) HOẶC Avis NINEA (ANSD) + Passport đại diện",
+        "pdf_mode": "⛔ CẢNH BÁO ĐỎ: Google Document AI từ chối PDF in từ web HTML tại Senegal!",
+        "card_tip": "Khắc phục: Dùng Change Who Pays sang Profile US/FR, hoặc chỉ dùng cty có D-U-N-S thật chưa từng bị đòi up file",
+    },
+    "GA": {
+        "ads_tier": "F",
+        "billing_label": "⚠️ POSTPAY NHƯNG DỄ TRƯỢT GIẤY PDF",
+        "accepted_docs": "Fiche Circuit Unique d'Immatriculation (ANPI-Gabon có mộc) + Extrait RCCM Libreville + NIF",
+        "pdf_mode": "⛔ CẢNH BÁO ĐỎ: Cổng Gabon không phát hành PDF nhị phân công khai!",
+        "card_tip": "Khuyến nghị chuyển sang Nam Phi (ZA), Mauritius (MU), Rwanda (RW) hoặc Mỹ (US) / Pháp (FR)",
+    },
+    "GB": {
+        "ads_tier": "A",
+        "billing_label": "⚠️ DUAL-MODE (Cần Thẻ Credit Chuẩn)",
+        "accepted_docs": "UK Companies House Certificate of Incorporation (NEWINC 8 chữ số — PDF gốc $0)",
+        "pdf_mode": "🏛️ Tải PDF Gốc Companies House ($0)",
+        "card_tip": "Giấy đậu 99% nhưng UK đã bật G2RS & có Prepay — phải dùng thẻ Corporate BIN UK/EEA/Airwallex",
+    },
+    "NZ": {
+        "ads_tier": "A",
+        "billing_label": "⚠️ DUAL-MODE (Cần Thẻ Credit Chuẩn)",
+        "accepted_docs": "NZ Companies Office Certificate of Incorporation + Company Extract PDF ($0)",
+        "pdf_mode": "🏛️ Tải PDF Gốc NZ Companies Office ($0)",
+        "card_tip": "Tiếng Anh 100%, 26.393 D-U-N-S sạch; dùng thẻ Airwallex / WorldFirst / Visa Credit hạn mức tốt",
+    },
+    "DE": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY (0 Cọc Trả Trước)",
+        "accepted_docs": "Chronologischer / Aktueller Abdruck aus dem Handelsregister (HRB — tải PDF $0 tại handelsregister.de)",
+        "pdf_mode": "🏛️ Tải PDF Gốc Handelsregister ($0)",
+        "card_tip": "Không bị ép Prepay; điền chính xác ký tự tiếng Đức (GmbH, ä/ö/ü/ß) khớp 100% tờ HRB",
+    },
+    "PL": {
+        "ads_tier": "A",
+        "billing_label": "🇪🇺 EU CÓ PDF TÒA ÁN GỐC ($0)",
+        "accepted_docs": "Odpis Aktualny z Rejestru Przedsiębiorców KRS (Bộ Tư pháp Ba Lan eKRS PDF $0)",
+        "pdf_mode": "🏛️ Tải PDF Gốc Bộ Tư Pháp eKRS ($0)",
+        "card_tip": "Bản PDF điện tử eKRS có giá trị ngang bản dấu đỏ theo luật Ba Lan",
+    },
+    "UY": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY (0 Cọc Trả Trước)",
+        "accepted_docs": "Constancia de Inscripción RUT (Formulario 6351 DGI) + Certificado Vigencia DGR",
+        "pdf_mode": "🔎 Mạnh Khi Xác Minh Qua Mã D-U-N-S + LEI",
+        "card_tip": "Lên camp rất êm 0 cọc; ưu tiên verify tự động bằng mã D-U-N-S 9 số",
+    },
+    "SG": {
+        "ads_tier": "B",
+        "billing_label": "⛔ DUAL-MODE: THỦ PHẠM BẮT CỌC 26/65 SGD!",
+        "accepted_docs": "ACRA Business Profile (BizFile+ có UEN — tốn phí 5.50 SGD trên cổng nhà nước)",
+        "pdf_mode": "⚠️ Cổng ACRA Thu Phí & Bật G2RS Rất Gắt",
+        "card_tip": "TUYỆT ĐỐI KHÔNG gắn thẻ Debit nội địa VN vào Billing SGD (sẽ bị đòi 26 SGD -> 65 SGD liên tục)!",
+    },
+    "VN": {
+        "ads_tier": "B",
+        "billing_label": "⚠️ DUAL-MODE (Chỉ Dùng Khi Chạy Cty VN Thật)",
+        "accepted_docs": "Giấy Chứng Nhận Đăng Ký Doanh Nghiệp (Sở KH&ĐT cấp — Mã số DN 10 số) + CCCD/Hộ chiếu Giám đốc",
+        "pdf_mode": "📄 Cần Bản Scan Đóng Dấu Đỏ / Chữ Ký Số Sở KH&ĐT",
+        "card_tip": "Dùng thẻ Vietcombank Visa Business / VIB / VPBank CommCredit chính chủ tên công ty, hóa đơn VND 0% phí ngoại tệ",
+    },
+}
 
 
 def clean_str(s):
@@ -622,7 +808,58 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg="", inc_date
         reg = existing_reg if existing_reg else f"{10 + (seed_num % 79):02d}.{100 + (seed_num % 899):03d}.{100 + ((seed_num * 3) % 899):03d}/0001-{10 + (seed_num % 89):02d}"
         tax = f"CNPJ {reg}"
         return reg, tax
-    if cc in ("AG", "AI", "KY", "VG", "BZ", "SC", "BM", "BS", "MU", "GI", "CY", "MT"):
+    if cc == "NZ":
+        nz_no = 6000000 + (six % 2999999)
+        reg = existing_reg if existing_reg else f"{nz_no:07d}"
+        tax = f"NZBN 942904{nz_no:07d}"
+        return reg, tax
+    if cc == "PL":
+        krs = 400000 + (six % 599999)
+        reg = existing_reg if existing_reg else f"KRS 0000{krs:06d}"
+        tax = f"NIP {5210000000 + ((six * 73) % 470000000):010d}"
+        return reg, tax
+    if cc == "ZA":
+        reg = existing_reg if existing_reg else f"{year_str}/{six:06d}/07"
+        tax = f"VAT 4{100000000 + ((six * 97) % 899999999):09d}"
+        return reg, tax
+    if cc == "MU":
+        cno = 100000 + (seed_num % 89999)
+        reg = existing_reg if existing_reg else f"C{cno:06d}"
+        tax = f"BRN C{year_str[-2:]}{cno:06d}"
+        return reg, tax
+    if cc == "RW":
+        rcd = 105000000 + (six % 49999999)
+        reg = existing_reg if existing_reg else f"{rcd:09d}"
+        tax = f"TIN {rcd:09d}"
+        return reg, tax
+    if cc == "MA":
+        rc_no = 100000 + (six % 499999)
+        reg = existing_reg if existing_reg else f"RC {rc_no} (CASABLANCA)"
+        tax = f"ICE 00{1500000 + six:07d}0000{seed_num % 89 + 10:02d}"
+        return reg, tax
+    if cc == "TN":
+        letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+        ltr = letters[seed_num % len(letters)]
+        reg = existing_reg if existing_reg else f"{1200000 + (six % 799999):07d}{ltr}"
+        tax = f"MF {1200000 + (six % 799999):07d}/{ltr}/A/M/000"
+        return reg, tax
+    if cc == "KE":
+        reg = existing_reg if existing_reg else f"PVT-{year_str[-2:]}{seed_num:05d}"
+        tax = f"P05{1000000 + (six % 8999999):07d}K"
+        return reg, tax
+    if cc == "NG":
+        reg = existing_reg if existing_reg else f"RC {1400000 + (six % 599999):07d}"
+        tax = f"TIN {20000000 + (six % 79999999):08d}-0001"
+        return reg, tax
+    if cc == "GH":
+        reg = existing_reg if existing_reg else f"CS{seed_num:05d}{year_str}"
+        tax = f"C00{1000000 + (six % 8999999):07d}"
+        return reg, tax
+    if cc == "CI":
+        reg = existing_reg if existing_reg else f"CI-ABJ-03-{year_str}-B12-{seed_num:05d}"
+        tax = f"CC {year_str[-2:]}{seed_num:05d} A"
+        return reg, tax
+    if cc in ("AG", "AI", "KY", "VG", "BZ", "SC", "BM", "BS", "GI", "CY", "MT"):
         reg = existing_reg if existing_reg else f"IBC-{year_str}-{seed_num:05d}"
         tax = f"{cc}-ROC-{six:06d}"
         return reg, tax
@@ -632,36 +869,93 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg="", inc_date
     return reg, tax
 
 
+def enrich_guide_with_ads_policy(cc, base_guide):
+    cc = (cc or "US").upper().strip()
+    out = dict(base_guide)
+    is_postpay_only = cc in POSTPAY_ONLY_COUNTRIES
+    meta = ADS_COUNTRY_COMPLIANCE_META.get(cc)
+    if meta:
+        out["ads_tier"] = meta["ads_tier"]
+        out["billing_label"] = meta["billing_label"]
+        out["accepted_docs"] = meta["accepted_docs"]
+        out["pdf_mode"] = meta["pdf_mode"]
+        out["card_tip"] = meta["card_tip"]
+    else:
+        is_offshore = cc in ("LC", "VC", "KN", "BZ", "SC", "VG", "KY", "BM", "BS", "AG", "AI", "PA")
+        out["ads_tier"] = "F" if is_offshore else ("A" if is_postpay_only else "B")
+        out["billing_label"] = (
+            "⛔ OFFSHORE RỦI RO BOV CAO"
+            if is_offshore
+            else ("✅ POSTPAY-ONLY (0 Cọc Trả Trước)" if is_postpay_only else "⚠️ DUAL-MODE (Có Prepay — Cần Thẻ Credit Tốt)")
+        )
+        out["accepted_docs"] = f"{out.get('doc_title', 'Certificate of Incorporation')} + Mã số Thuế quốc gia & ID Người đại diện"
+        out["pdf_mode"] = "🔎 Tra Cứu Cổng Quốc Gia & D-U-N-S 9 Số"
+        out["card_tip"] = "Khớp Quốc gia Công ty == Billing == BIN Thẻ Corporate (Airwallex / WorldFirst / Credit)"
+    out["is_postpay_only"] = is_postpay_only
+    return out
+
+
 def get_country_guide(cc):
-    cc = (cc or "VC").upper().strip()
+    cc = (cc or "US").upper().strip()
+    if cc == "ALL":
+        cc = "US"
     if cc in COUNTRY_GUIDES:
-        return COUNTRY_GUIDES[cc]
+        return enrich_guide_with_ads_policy(cc, COUNTRY_GUIDES[cc])
     cname = COUNTRY_NAMES.get(cc, cc)
     auth, url = REGISTRY_AUTHORITIES.get(cc, (f"Official Commercial & Corporate Registry — {cname}", "https://search.gleif.org/"))
-    return {
+    doc_titles_by_cc = {
+        "US": ("CERTIFICATE OF INCORPORATION / ARTICLES OF ORGANIZATION (FILED)", "State Secretary of State Filing Number", "EIN / SOS Tax Reference"),
+        "FR": ("EXTRAIT D'IMMATRICULATION AU REGISTRE NATIONAL DES ENTREPRISES (RNE - INPI)", "N° SIREN / R.C.S.", "N° TVA Intracommunautaire / SIRET"),
+        "CA": ("CERTIFICATE OF INCORPORATION — CORPORATIONS CANADA", "Corporation Number (8 digits)", "CRA Business Number (BN)"),
+        "GB": ("CERTIFICATE OF INCORPORATION OF A PRIVATE LIMITED COMPANY (COMPANIES HOUSE)", "Company Number (8 digits)", "HMRC UTR Reference"),
+        "NZ": ("CERTIFICATE OF INCORPORATION — NEW ZEALAND COMPANIES OFFICE", "Company Number", "NZBN (13 digits)"),
+        "DE": ("AKTUELLER ABDRUCK AUS DEM HANDELSREGISTER (ABTEILUNG B - HRB)", "Handelsregisternummer (HRB)", "USt-IdNr. / Steuernummer"),
+        "PL": ("ODPIS AKTUALNY Z REJESTRU PRZEDSIĘBIORCÓW (KRS - MINISTERSTWO SPRAWIEDLIWOŚCI)", "Numer KRS (10 cyfr)", "NIP / REGON"),
+        "ZA": ("CERTIFICATE OF REGISTRATION OF COMPANY (CIPC FORM CoR 14.3 — COMPANIES ACT 71 OF 2008)", "CIPC Enterprise Number (YYYY/NNNNNN/07)", "SARS Income Tax / VAT Reference"),
+        "MU": ("CERTIFICATE OF INCORPORATION & BUSINESS REGISTRATION CARD (CBRD MAURITIUS)", "CBRD File No. (Cxxxxxx)", "Business Registration Number (BRN)"),
+        "RW": ("CERTIFICATE OF DOMESTIC COMPANY REGISTRATION (RWANDA DEVELOPMENT BOARD — ORG)", "RDB Company Code (9 digits)", "RRA TIN Number"),
+        "MA": ("EXTRAIT DU REGISTRE DE COMMERCE (MODÈLE 7 — OMPIC DIRECTINFO MAROC)", "N° Registre de Commerce (RC)", "ICE (15 chiffres) / Identifiant Fiscal"),
+        "TN": ("EXTRAIT OFFICIEL DU REGISTRE NATIONAL DES ENTREPRISES (RNE TUNISIE)", "Identifiant Unique RNE", "Matricule Fiscal"),
+        "KE": ("CERTIFICATE OF INCORPORATION (COMPANIES ACT, 2015 — BRS KENYA)", "BRS Registration No. (PVT/CPR)", "KRA PIN Number"),
+        "NG": ("CERTIFICATE OF INCORPORATION & STATUS REPORT (COMPANIES AND ALLIED MATTERS ACT — CAC)", "CAC RC Number", "FIRS Tax Identification Number (TIN)"),
+        "GH": ("CERTIFICATE OF INCORPORATION (COMPANIES ACT, 2019 ACT 992 — ORC GHANA)", "ORC Registration No. (CS...)", "GRA Taxpayer Identification Number"),
+        "CI": ("EXTRAIT DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (CEPICI / GREFFE ABIDJAN)", "N° RCCM (CI-ABJ-...)", "N° Compte Contribuable (DGI)"),
+    }
+    d_title, r_lbl, t_lbl = doc_titles_by_cc.get(
+        cc,
+        ("EXTRACT FROM COMMERCIAL REGISTER / CERTIFICATE OF INCORPORATION", "Registration / Filing Number", "Corporate Tax / Registry Reference"),
+    )
+    portals = [
+        {"name": f"🏛️ Cổng Chính Phủ ({cc})", "url": url},
+        {"name": "🏢 Tra Cứu D&B UPIK", "url": "https://www.dnb.com/de-de/upik-en.html"},
+        {"name": f"🌐 GLEIF ({cname})", "url": f"https://search.gleif.org/#/search/simpleSearch={urllib.parse.quote(cname)}"},
+    ]
+    if cc == "FR":
+        portals.insert(1, {"name": "📥 Cổng Annuaire RNE PDF $0", "url": "https://annuaire-entreprises.data.gouv.fr/"})
+    elif cc == "US":
+        portals.insert(1, {"name": "🏛️ Colorado SOS PDF $0", "url": "https://www.coloradosos.gov/biz/BusinessEntityCriteriaExt.do"})
+        portals.insert(2, {"name": "🏛️ Florida Sunbiz PDF $0", "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName"})
+    base = {
         "code": cc,
         "name": cname,
         "flag": "🌍",
         "authority": auth,
         "sub_title": f"OFFICIAL COMMERCIAL REGISTER & CORPORATE ENTITY DATABASE • JURISDICTION: {cname.upper()} ({cc})",
-        "doc_title": "EXTRACT FROM COMMERCIAL REGISTER / CERTIFICATE OF INCORPORATION",
+        "doc_title": d_title,
         "doc_subtitle": f"Official Commercial Register Extract certified for {cname} ({cc})",
         "statute": f"Companies & Commercial Registration Act — Laws of {cname}",
-        "reg_label": "Registration / Filing Number",
-        "tax_label": "Corporate Tax / Registry Reference",
-        "default_entity_type": "Limited Liability Company (LLC) / Corporation",
-        "default_city": cname,
+        "reg_label": r_lbl,
+        "tax_label": t_lbl,
+        "default_entity_type": "Private Limited Company (Pty) Ltd" if cc == "ZA" else "Limited Liability Company (LLC) / Ltd.",
+        "default_city": {"ZA": "Johannesburg", "MU": "Port Louis", "RW": "Kigali", "MA": "Casablanca", "TN": "Tunis", "KE": "Nairobi", "NG": "Lagos", "GH": "Accra", "CI": "Abidjan"}.get(cc, cname),
         "default_agent": auth,
-        "portals": [
-            {"name": f"🏛️ Cổng Đăng Ký Kinh Doanh ({cc})", "url": url},
-            {"name": "🏢 Tra Cứu D&B UPIK Quốc Tế", "url": "https://www.dnb.com/de-de/upik-en.html"},
-            {"name": "🌐 Tra Cứu GLEIF Global Registry", "url": "https://search.gleif.org/"}
-        ],
+        "portals": portals,
         "guide_steps": [
-            f"<b>1. Giấy tờ xác minh chuẩn Google Ads tại {cname} ({cc}):</b> Sử dụng bản <b>Extract from Commercial Register / Certificate of Incorporation</b> có đầy đủ Tên pháp nhân, Mã số đăng ký, Mã D-U-N-S® chuẩn UPIK và Địa chỉ trụ sở.",
+            f"<b>1. Giấy tờ xác minh chuẩn Google Ads tại {cname} ({cc}):</b> Sử dụng bản <b>{d_title}</b> khớp 100% Tên pháp nhân, Mã đăng ký và Địa chỉ.",
             f"<b>2. Tự động Note vào Google Sheet khi tải:</b> Khi bấm tải PDF công ty nào, hệ thống tự động ghi Mã D-U-N-S + Địa chỉ đầy đủ vào Google Sheet của Anh."
-        ]
+        ],
     }
+    return enrich_guide_with_ads_policy(cc, base)
 
 
 def ensure_country_sheet_cached(cc):
@@ -1153,6 +1447,8 @@ def match_year_filter(inc_date_str, year_filter):
     if not m:
         return True
     yr = int(m.group(1))
+    if year_filter == "2018_2024":
+        return 2018 <= yr <= 2024
     if year_filter == "2023_NOW":
         return yr >= 2023
     if year_filter == "2020_2022":
@@ -1582,12 +1878,21 @@ def evaluate_ads_camp_safety(rec):
     if cc in ("US", "CA"):
         score += 25
         badges.append("Postpay-Native (0 cọc)")
-    elif cc in ("FR", "GB", "AU", "NZ", "DE", "NL", "CH", "IE", "AT", "BE", "DK", "SE", "NO", "FI", "PL"):
+    elif cc in ("FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "NO", "SE", "PL"):
         score += 22
-        badges.append("Tier-1 Chuẩn Âu/Úc")
-    elif cc in ("UY", "SG", "VN", "JP", "KR", "HK"):
-        score += 18
-        badges.append("Quốc gia ổn định")
+        badges.append("Chuẩn Âu Postpay/PDF $0")
+    elif cc in ("GB", "NZ", "AU"):
+        score += 21
+        badges.append("Tier-1 Tiếng Anh")
+    elif cc in ("ZA", "MU", "RW", "MA", "TN", "KE", "UY"):
+        score += 20
+        badges.append("Postpay 0 cọc (Châu Phi/Mỹ)")
+    elif cc in ("NG", "GH", "CI", "JP", "KR"):
+        score += 17
+        badges.append("Quốc gia D-U-N-S sạch")
+    elif cc in ("SG", "VN", "HK", "TH", "MY"):
+        score += 15
+        badges.append("Dual-Mode (Cần thẻ Credit)")
     else:
         score += 6
 
@@ -2026,17 +2331,18 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
         })
         r["quick_pdf_url"] = f"http://localhost:8686/api/company-doc/quick-pdf?{qs}"
 
-    # 4. Nếu kho cục bộ chưa có công ty khớp (len(results) == 0) hoặc quốc gia chưa có dữ liệu -> Gọi trực tiếp Live GLEIF API (api.gleif.org) cho MỌI QUỐC GIA
-    if sf != "DUNS_ONLY" and len(results) == 0 and cf != "VC":
-        target_cc = cf if cf != "ALL" else "US"
-        live_gleif_hits = query_gleif_api_live(raw_q, target_cc, limit=min(35, limit - len(results)), page=page_num)
-        for gh in live_gleif_hits:
-            if not match_year_filter(gh.get("incorporation_date"), yf):
-                continue
-            k = (norm_company_key(gh["company_name"]), gh["country"])
-            if k not in seen_keys:
-                seen_keys.add(k)
-                results.append(gh)
+    def _filter_by_safe_mode(arr):
+        if safe_mode == "GOLD_88":
+            return [r for r in arr if not r.get("ads_veto") and r.get("ads_score", 0) >= 88]
+        if safe_mode == "SAFE_80":
+            high_tier_ccs = (
+                "US", "CA", "FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "PL",
+                "GB", "NZ", "AU", "UY", "ZA", "MU", "RW", "MA", "TN", "KE", "ALL"
+            )
+            if cf in high_tier_ccs:
+                return [r for r in arr if not r.get("ads_veto") and r.get("ads_score", 0) >= 78]
+            return [r for r in arr if not r.get("ads_veto") and r.get("ads_score", 0) >= 58]
+        return list(arr)
 
     results = [r for r in results if match_year_filter(r.get("incorporation_date"), yf)]
     if sf == "DUNS_ONLY":
@@ -2044,15 +2350,36 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
 
     for r in results:
         evaluate_ads_camp_safety(r)
+    filtered_now = _filter_by_safe_mode(results)
 
-    if safe_mode == "GOLD_88":
-        results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 88]
-    elif safe_mode == "SAFE_80":
-        if cf in ("US", "UY", "FR", "GB", "CA", "AU", "NZ", "DE", "NL", "CH", "IE", "SG", "VN", "ALL"):
-            results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 80]
-        else:
-            # Với các nước Offshore (điểm nền quốc gia = 6 nên tối đa ~72đ), lọc sạch 100% VETO (Bank/FX/Holding/Đại lý ảo) và giữ nhóm sạch nhất >=58đ
-            results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 58]
+    # 4. Nếu sau khi lọc SAFE_80 số công ty sạch còn ít (< 10) hoặc quốc gia chưa có dữ liệu -> Gọi bổ sung Live GLEIF API (có sẵn Mã ĐKKD gốc nhà nước has_official_reg=True!)
+    if sf != "DUNS_ONLY" and len(filtered_now) < 10 and cf not in ("VC", "LC", "KN"):
+        target_cc = cf if cf != "ALL" else "US"
+        live_gleif_hits = query_gleif_api_live(raw_q, target_cc, limit=30, page=page_num)
+        for gh in live_gleif_hits:
+            if not match_year_filter(gh.get("incorporation_date"), yf):
+                continue
+            k = (norm_company_key(gh["company_name"]), gh["country"])
+            if k not in seen_keys:
+                seen_keys.add(k)
+                qs_g = urllib.parse.urlencode({
+                    "company_name": gh.get("company_name", ""),
+                    "country": gh.get("country", target_cc),
+                    "registration_no": gh.get("registration_no", ""),
+                    "tax_id": gh.get("tax_id", ""),
+                    "duns": gh.get("duns", ""),
+                    "incorporation_date": gh.get("incorporation_date", ""),
+                    "entity_type": gh.get("entity_type", ""),
+                    "registered_agent": gh.get("registered_agent", ""),
+                    "address": gh.get("address", ""),
+                    "lei": gh.get("lei", ""),
+                })
+                gh["quick_pdf_url"] = f"http://localhost:8686/api/company-doc/quick-pdf?{qs_g}"
+                evaluate_ads_camp_safety(gh)
+                results.append(gh)
+        filtered_now = _filter_by_safe_mode(results)
+
+    results = filtered_now
 
     results.sort(
         key=lambda x: (

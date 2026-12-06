@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-05",
-  "updated_at": "00:17:03 05/12/2026",
-  "source_count": 29,
+  "date": "2026-12-06",
+  "updated_at": "00:13:24 06/12/2026",
+  "source_count": 28,
   "has_key": true,
-  "analysis": "# BÁO CÁO PHÂN TÍCH & DỊCH THUẬT GOOGLE ADS — NGÀY 05/12/2026\n\n> ⚠️ **Lưu ý về phạm vi dữ liệu:** Báo cáo này được lập **chỉ dựa trên 24 bài đăng gốc** được cung cấp. Một số bài có ngày đăng cũ hơn (tháng 3, 6, 10, 11/2026) — tôi giữ nguyên ngày gốc và ghi rõ để tránh gây hiểu nhầm là tin mới trong ngày. Không có thông tin nào ngoài danh sách được đưa vào.\n\n---\n\n## 1. 🚨 CÁC TIN TỨC, CHÍNH SÁCH & CẢNH BÁO GOOGLE ADS / TRAFFIC MỚI NHẤT\n\n**a) Cảnh báo bảo mật: 19 app \"Meta Ads Manager\" giả trên App Store, đánh cắp session Facebook (2FA không cứu được)**\nBài đăng cảnh báo rằng khi gõ \"ads manager\" trên App Store và bấm dòng đầu tiên có icon xanh, đó có thể là app giả đã mua quảng cáo để đứng trên app thật của Meta. Chi tiết: 19 app giả xuất hiện từ 18–30/11, từ nhiều nhà phát triển khác nhau; khi Apple duyệt thì là tiện ích vô hại, sau khi được duyệt mới đổi thành \"Meta Ads Manager\" với màn hình đăng nhập facebook.com thật; app lấy cookie session nên **2FA không bảo vệ được** vì người dùng tự nhập mật khẩu và mã.\n`[Nguồn #12 - GdeTraffic](https://t.me/gdetraffic/4255)`\n\n**b) Google giải thích cách nhận diện quảng cáo lừa đảo trước khi click**\nTiêu đề bài: \"Google Explains How to Spot Scam Ads Before You Click\".\n`[Nguồn #19 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMigwFBVV95cUxOY2FSbm53U1ZTb3I0ZlJDb040M21nb0dMWW1sODR1c0JIMVdqZm1UQUVTSkVGRGQwQjhleUtXazNjVkxZaHZ0b3JpVkFLLWQ0VlZMUXNOejBjZTRKemw0V1Q2LUZ4V1lMU204S2tSSmFwWm5oT3FDdFdmUVVROVFrZ3hKMA?oc=5)`\n\n**c) Hệ thống \"3 gậy\" (three-strikes) của Google Ads: quản lý cảnh báo, strike và đình chỉ**\nTiêu đề bài: \"Google Ads' three-strikes system: Managing warnings, strikes, and suspension\".\n`[Nguồn #20 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMidkFVX3lxTE11dXM1MmhLMlZNQVcySVRjWjgwXzEzQ2FuUnhEclpEdW9neG01Z2NYVU5NQ2hITDM2eklGeXZ2d1Q1ZnJfajZxWm9tTkJCS1lPOU4wWDIyY2dWQzk4VGxOQkdUamJReXdtUFhwQ2pVY3ExZWFULWc?oc=5)`\n\n**d) Google Ads mở rộng xác minh nhà quảng cáo tài chính tại 24 thị trường châu Âu**\nTiêu đề bài: \"Google Ads Expands Financial Advertiser Verification Across 24 European Markets\".\n`[Nguồn #21 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5)`\n\n**e) Quy định về mạo danh chính phủ và doanh nghiệp (Rule on Impersonation of Government and Businesses)**\n`[Nguồn #23 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMihwFBVV95cUxPRUV5dzBaZXU2TVFxNUVoSXJjdWNjN25nSC1HRGJSazI1Qkt1WnJpZG5NcUp2ejVja0VRNU1YMGpRbGxJTmJ1VjFscEhLcmltdXgteHFwTUNIVmg4MEMtdFI4amY5d0JtRlgtb2FkQV85TUVsZnc2MWU3cWVuWU42ZVVEcGFEaEU?oc=5)`\n\n**f) Google Ads có miễn trừ thương mại mới cho chính sách quảng cáo bầu cử Mỹ**\nTiêu đề bài: \"Google Ads New Commercial Exemptions To US Election Advertising Policy\".\n`[Nguồn #18 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMijgFBVV95cUxNQkNsanotX09DYW9NQTBJaXhxNHFvZUptWUNjdGVjaXJ2bU1RQVd5cXRlNlF4emF3Zzc0S25DcG9fNExxSmR4MWQzWmZTWjA0cFBiOUI0Y0xTb2s0TU5KNl9FdUE2amkzTVhnX2tYYkZqLV9ZR3BGSEtpdF9ITUdLVHFyUGJyYkhrb2ZkN1Bn?oc=5)`\n\n**g) Cảnh báo malware: mã độc Windows & macOS phát tán qua quảng cáo Google Ads giả mạo \"Claude Code\"**\nTiêu đề bài: \"Windows and macOS Malware Spreads via Fake 'Claude Code' Google Ads\".\n`[Nguồn #22 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMihgFBVV95cUxNbWxRbFFxYURlcW9CbDM3SU5Ud0JhR2owRjl2RWFmSUU5aGRjV1Y4OVl2cjMyWVRYNF9qNU9HZEt2OTB0c3Z0TWtNa3FtU1pkd3R0UlByWlZfdU94aHdmaHJNR2dOcFN4aEg0YTl1SVJmWkdGaHVmV2VqWlNkcnZkNm5DR2p5UQ?oc=5)`\n\n**h) Instagram siết nội dung AI: bài không gắn nhãn bị loại khỏi gợi ý, tái phạm nhiều lần \"chôn\" hẳn profile**\nTheo bài đăng: mọi ảnh/video/audio có thể bị nhầm là thật đều phải gắn nhãn AI; hoạt hình, art và chỉnh sửa nhỏ không thuộc quy định; không gắn nhãn thì bài vẫn hiển thị với follower nhưng không được hiển thị cho người lạ.\n`[Nguồn #6 - thepartnerkin](https://t.me/thepartnerkin/9151)`\n\n**i) Telegram ra mắt feed \"News\": bài của kênh giờ hiển thị cả với người không đăng ký**\nTheo bài đăng: mở Telegram thấy tab \"News\" thay vị trí \"Contacts\" với bài của các kênh chưa đăng ký; ngày 02.12 Durov giới thiệu tại Dubai và bật cho Premium cùng ngày; mục \"For you\" mở đầu và chủ yếu hiển thị kênh lạ; đăng ký từ feed gồm 2 bước (\"Add to news\" trước, kênh vào chat riêng sau); theo quan sát của tginfo, người chỉ thêm kênh vào feed mà chưa từng mở cũng được tính là subscriber.\n`[Nguồn #11 - GdeTraffic](https://t.me/gdetraffic/4254)`\n\n**j) Nga: Ngân hàng Trung ương cho phép nhà đầu tư cá nhân (không đủ điều kiện) mua crypto**\nTheo bài đăng: chỉ định của Ngân hàng Nga cho phép nhà đầu tư không đủ điều kiện mua đúng 3 đồng BTC, ETH, USDT; mua qua broker, công ty quản lý hoặc sàn crypto trong danh sách đăng ký của NHTW (khoảng 3 chục đơn vị, từ Sber đến VTB); trước khi mua phải làm bài test hiểu rủi ro (nội dung test chưa được công bố).\n`[Nguồn #10 - ProTraffic](https://t.me/protraffic_com/6478)`\n\n**k) Xu hướng PPC mùa lễ hội (Search Engine Journal):**\n- Người mua để AI \"mua sắm\" nhưng muốn tự quyết bước cuối — PPC thắng ở bước review (khảo sát Samsung Ads trên 1.000 người mua sắm dịp lễ).\n  `[Nguồn #15 - Search Engine Journal](https://www.searchenginejournal.com/shoppers-let-ai-shop-but-want-the-final-say-data-shows/599943/)`\n- Nên chi bao nhiêu để bảo vệ brand trên Google Ads: đặt ngân sách brand dựa trên doanh số quảng cáo thực sự tạo thêm, dùng lift test, áp lực cạnh tranh và biên lợi nhuận để định hướng chi tiêu.\n  `[Nguồn #16 - Search Engine Journal](https://www.searcheng",
+  "analysis": "# BÁO CÁO PHÂN TÍCH & DỊCH THUẬT GOOGLE ADS — NGÀY 06/12/2026\n\n> ⚠️ **Lưu ý về phạm vi dữ liệu:** Báo cáo này được lập **chỉ dựa trên 24 bài đăng gốc** được cung cấp. Một số bài có ngày đăng không phải 06/12/2026 (ví dụ #3, #4, #10, #11, #12, #14–#24) — tôi vẫn trích dẫn đúng ngày gốc ghi trong dữ liệu, không tự sửa. Không có thông tin nào ngoài danh sách được đưa vào.\n\n---\n\n## 1. 🚨 CÁC TIN TỨC, CHÍNH SÁCH & CẢNH BÁO GOOGLE ADS / TRAFFIC MỚI NHẤT\n\n**1.1. Google sẵn sàng gỡ casino không có giấy phép khỏi quảng cáo tìm kiếm tại châu Âu theo danh sách trắng của cơ quan quản lý**\nTheo bài đăng, Google \"sẵn sàng gỡ các casino không có giấy phép khỏi quảng cáo tìm kiếm ở châu Âu theo danh sách trắng của cơ quan quản lý\". Cơ chế này đã được thảo luận tại London với cơ quan quản lý của Hà Lan, Đan Mạch, Ireland và Anh — đại diện cho diễn đàn GREF (41 cơ quan quản lý châu Âu). Bài đăng cũng nêu: \"Kết quả tìm kiếm tự nhiên cũng được thảo luận tại cuộc họp, có vẻ đây là bước tiếp theo.\"\n`[Nguồn #2 - Telegram @cparip (CPA.RIP)](https://t.me/cparip/4150)`\n\n**1.2. Quảng cáo bị từ chối kiểm duyệt Google Ads: 4 nhóm quy tắc và trình tự xử lý**\nBài đăng nêu: trạng thái \"Bị từ chối\" (Отклонено) sớm muộn ai chạy Google Ads cũng gặp. \"Người thì tạo lại y nguyên quảng cáo đó dưới dạng bản sao. Người thì bấm 'Kháng nghị' (Обжаловать) năm lần liên tiếp. Cả hai cách đều làm tình hình tệ hơn.\" Nội dung hứa giải thích \"cơ chế thuần túy: họ kiểm tra gì, chờ bao lâu, tìm nguyên nhân ở đâu, kháng nghị được cấu trúc thế nào và khi nào việc từ chối trở thành vấn đề cho tài khoản.\" Nguồn được ghi là \"trang trợ giúp chính thức của Google Ads, bản cập nhật cuối tháng 11/2026.\"\n`[Nguồn #6 - Telegram @thepartnerkin](https://t.me/thepartnerkin/9155)`\n\n**1.3. Cảnh báo: 19 ứng dụng Meta Ads Manager giả trên App Store, 2 ứng dụng chạy quảng cáo đè lên app thật và đánh cắp session Facebook**\nBài đăng cảnh báo: gõ \"ads manager\" trên App Store và bấm dòng đầu tiên có icon xanh — đó là app giả đã mua quảng cáo để hiển thị trên app thật của Meta. Chi tiết: \"19 app giả xuất hiện từ 18 đến 30/11, tất cả từ các nhà phát triển khác nhau\"; \"khi Apple kiểm duyệt là tiện ích vô hại, sau khi được duyệt thì thành 'Meta Ads Manager' với đăng nhập facebook.com thật\"; \"app lấy cookie session, nên 2FA không cứu được: mật khẩu và mã do chính bạn nhập.\"\n`[Nguồn #11 - Telegram @gdetraffic (GdeTraffic)](https://t.me/gdetraffic/4255)`\n\n**1.4. Google Ads mở rộng xác minh nhà quảng cáo tài chính tại 24 thị trường châu Âu**\nTiêu đề bài đăng: \"Google Ads Expands Financial Advertiser Verification Across 24 European Markets.\"\n`[Nguồn #22 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5)`\n\n**1.5. Google Ads yêu cầu xác minh cơ quan (agency) & đối tác bên thứ ba**\nTiêu đề bài đăng: \"Google Ads Documents Agency & Third-Party Partner Verification Requirement.\"\n`[Nguồn #18 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSnVxVzFKX2lTbTZqcHVvUWZtTXZEc0RhMUlyRURNajNmVkRZWVprS253Z05oQ0ZTbnAxYXNmcnk5Q2JHUTR1M3IyYjhzbUNGZHloUjlpYmk4cENFbTRpbkxxSW1jcFBlMndPRDVVYlU0aV91dzNrTEZoUGl1ZEI4MWNoSDlMdDVKQXZlZmY4cnVtOGJHZ19jM0pKVDBhVC1CZTNZWDNjYldmZw?oc=5)`\n\n**1.6. Google làm rõ yêu cầu xác minh cơ quan đối với Google Partners**\nTiêu đề bài đăng: \"Google clarifies agency verification requirements for Google Partners.\"\n`[Nguồn #19 - Google News Global — Google Ads Billing & Verification](https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdnVhQk5Ta1BBd2dOb19ldkgxY1ppUFRTQVE5YU1YdnhTYms2OGNUREJZS1VUQ0Vfckg1V0NlTS16cnJmWEdvWm1TS2RKUHJsYTVTUTdmOGhZTjlBNXRVYUNvRFhQSHZPbmpqSEs2SWJEOXJCVWFKRGdkVUhFMExHMkZSZ1EzRDVFOWZpSUgwSjZDUmVFeUlYSFRkcEdTa3MxTnFYdXJzaVY?oc=5)`\n\n**1.7. Quy định về mạo danh chính phủ và doanh nghiệp**\nTiêu đề bài đăng: \"Rule on Impersonation of Government and Businesses.\"\n`[Nguồn #20 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMihwFBVV95cUxPRUV5dzBaZXU2TVFxNUVoSXJjdWNjN25nSC1HRGJSazI1Qkt1WnJpZG5NcUp2ejVja0VRNU1YMGpRbGxJTmJ1VjFscEhLcmltdXgteHFwTUNIVmg4MEMtdFI4amY5d0JtRlgtb2FkQV85TUVsZnc2MWU3cWVuWU42ZVVEcGFEaEU?oc=5)`\n\n**1.8. Amazon buộc nhà quảng cáo crypto tại Anh và Đức phải chứng minh giấy phép**\nTiêu đề bài đăng: \"Amazon forces UK and German crypto advertisers to prove their licences.\"\n`[Nguồn #21 - Google News Global — Google Ads Paused / Promo / Threshold](https://news.google.com/rss/articles/CBMikgFBVV95cUxNSlg3VlhNMDFFM1F3c092WTgyVEEweGhUc2YtU0wwM05XSUdlUk1MUVVjMTdrRTliVU5Hd2ZIajZFbDBvd1luOWdKSUstaWcxcjBHOExjVnlUVmtidmZxcHc4RjJ0NHFtUWtES2k2aXhTY0tZbndEalh1TGoyazR1dlFUcGR2WFhwQUJqSkNIRndidw?oc=5)`\n\n**1.9. Emergent ra mắt AI agent cho Google Ads**\nTiêu đề bài đăng: \"Emergent ra mắt AI agent cho Google Ads.\"\n`[Nguồn #23 - Google News Việt Nam — Quảng Cáo Google Ads](https://news.google.com/rss/articles/CBMizAFBVV95cUxQdVR6Vi1LOE1rYWFSUTh5YklUejFfcVlIQ2hHNklFbWQtbF9pWVd4QnJBemV3NF94YTZUa0hib3RpTkVBYzBORVdjQzZQenNBNjNoa3JEaWtjTGxiTFVJbFFlb09zZWhxeGJyUk42Vk9nWUNhZE1wN2g0SVROWVlLTVRyb0RMV19WNllDSDhzcEJScHhkbDRGSXdiRmQzSmd0dThrazhzNFhPbWw3TmdpSTFfZHZPa1lSV3VnTFByaUpsbzFoSy1JTEI4eFI?oc=5)`\n\n**1.10. AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026**\nTiêu đề bài đăng: \"AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026.\"\n`[Nguồn #24 - Google News Việt Nam — Quảng Cáo Google Ads](https://news.google.com/rss/articles/CBMimAFBVV95cUxPa1kzWnNyQW8zX196YjJXTHBJenliSXYtd1QyYW9CdFlPVnBxR1pJZ25vaWJRTXF6akNIbW1Ed1FXZjZ2aHVL",
   "items": [
-    {
-      "title": "Anthropic за неделю уже +45%, видимо, после спасения мирового интернета будет ещё +200%) Удачно они сразу после IPO...",
-      "source": "Telegram @cparip (CPA.RIP)",
-      "date": "2026-12-05",
-      "url": "https://t.me/cparip/4148",
-      "original_text": "Anthropic за неделю уже +45%, видимо, после спасения мирового интернета будет ещё +200%) Удачно они сразу после IPO начали «теоретически» ломать шифрование, на котором держится весь интернет. @cparip Самый простой способ поучаствовать в этом Walt (бывший кошелек). 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
-      "vi_translation": "Anthropic đã tăng +45% trong một tuần, có vẻ như sau khi cứu được internet toàn cầu sẽ còn +200% nữa) Họ thật khéo léo khi ngay sau IPO bắt đầu \"về mặt lý thuyết\" phá vỡ mã hóa mà toàn bộ internet dựa vào. @cparip Cách đơn giản nhất để tham gia vào Walt này (ví cũ). 🤩 Adset.Pro — AI-tracker, PWA và landing game trong một nơi. −50% với mã khuyến mãi CPARIP",
-      "id": 1
-    },
     {
       "title": "Протестировали три headless-браузера с антидетект-функциями для ИИ-агентов: Obscura, CloakBrowser и Camoufox. Подкл...",
       "source": "Telegram @cparip (CPA.RIP)",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "url": "https://t.me/cparip/4149",
       "original_text": "Протестировали три headless-браузера с антидетект-функциями для ИИ-агентов: Obscura, CloakBrowser и Camoufox. Подключили к Codex и сравнили скорость запуска, расход оперативной памяти, работу с сайтами и цифровые отпечатки. @cparip https://cpa.rip/services/headless-antidetect-browsers-for-ai-agents/ Работают и если вы их ещё не используете, самое время начинать) 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
-      "vi_translation": "Đã thử nghiệm ba trình duyệt headless có chức năng anti-detect cho AI-agent: Obscura, CloakBrowser và Camoufox. Đã kết nối với Codex và so sánh tốc độ khởi động, mức tiêu thụ RAM, khả năng làm việc với các trang web và dấu vân tay số. @cparip https://cpa.rip/services/headless-antidetect-browsers-for-ai-agents/ Chúng hoạt động và nếu bạn chưa dùng thì đã đến lúc bắt đầu) 🤩 Adset.Pro — AI-tracker, PWA và landing game trong một nơi. −50% với mã khuyến mãi CPARIP",
+      "vi_translation": "Đã thử nghiệm ba trình duyệt headless có chức năng anti-detect cho các AI agent: Obscura, CloakBrowser và Camoufox. Đã kết nối với Codex và so sánh tốc độ khởi động, mức tiêu thụ RAM, khả năng làm việc với các trang web và dấu vết số (digital fingerprint). @cparip https://cpa.rip/services/headless-antidetect-browsers-for-ai-agents/ Chúng hoạt động và nếu bạn chưa dùng thì đã đến lúc nên bắt đầu) 🤩 Adset.Pro — AI-tracker, PWA và landing game tất cả trong một. −50% với mã khuyến mãi CPARIP",
+      "id": 1
+    },
+    {
+      "title": "Google готов убирать нелицензионные казино из поисковой рекламы в Европе по белым спискам регуляторов. Схему обсуди...",
+      "source": "Telegram @cparip (CPA.RIP)",
+      "date": "2026-12-06",
+      "url": "https://t.me/cparip/4150",
+      "original_text": "Google готов убирать нелицензионные казино из поисковой рекламы в Европе по белым спискам регуляторов. Схему обсудили в Лондоне с регуляторами Нидерландов, Дании, Ирландии и Великобритании, которые представляли форум GREF (41 регулятор Европы). Поисковую выдачу на встрече тоже обсуждали, видимо это следующий шаг. @cparip 🤩 Adset.Pro — AI-трекер, PWA и игровые ленды в одном месте. −50% по промокоду CPARIP",
+      "vi_translation": "Google sẵn sàng loại bỏ các casino không có giấy phép khỏi quảng cáo tìm kiếm ở châu Âu theo danh sách trắng của các cơ quan quản lý. Phương án đã được thảo luận tại London với các cơ quan quản lý của Hà Lan, Đan Mạch, Ireland và Vương quốc Anh, những đơn vị đại diện cho diễn đàn GREF (41 cơ quan quản lý châu Âu). Kết quả tìm kiếm cũng được thảo luận tại cuộc họp, có vẻ đây là bước tiếp theo. @cparip 🤩 Adset.Pro — AI-tracker, PWA và landing game tất cả trong một. −50% với mã khuyến mãi CPARIP",
       "id": 2
     },
     {
@@ -29,7 +29,7 @@
       "date": "2026-10-08 08:34",
       "url": "https://t.me/partnerkin_en/941",
       "original_text": "Major industry conferences are great for discovery: in a single day, you can meet dozens of companies, reconnect with existing partners and make plenty of new introductions. But there is one obvious limitation - time. Between meetings, panels and exhibition stands, a potentially important conversation can easily turn into a quick exchange of contacts and a promise to “catch up after the conference.” ANS Rome 2026 is designed for exactly those conversations to continue. On November 4, professionals from the affiliate and iGaming industries will ",
-      "vi_translation": "Các hội nghị lớn trong ngành rất tuyệt để khám phá: trong một ngày, bạn có thể gặp hàng chục công ty, kết nối lại với các đối tác hiện có và tạo nhiều mối quan hệ mới. Nhưng có một hạn chế rõ ràng - thời gian. Giữa các cuộc họp, phiên thảo luận và gian hàng triển lãm, một cuộc trò chuyện có thể quan trọng dễ dàng biến thành việc trao đổi liên hệ nhanh chóng và lời hứa \"gặp lại sau hội nghị.\" ANS Rome 2026 được thiết kế chính xác để những cuộc trò chuyện đó tiếp tục. Vào ngày 4 tháng 11, các chuyên gia từ ngành affiliate và iGaming sẽ",
+      "vi_translation": "Các hội nghị lớn trong ngành rất tuyệt để khám phá: chỉ trong một ngày, bạn có thể gặp hàng chục công ty, kết nối lại với các đối tác hiện có và tạo nhiều mối quan hệ mới. Nhưng có một hạn chế rõ ràng - thời gian. Giữa các cuộc họp, phiên thảo luận và gian hàng triển lãm, một cuộc trò chuyện có thể quan trọng dễ dàng biến thành việc trao đổi nhanh danh bạ và lời hứa \"liên lạc lại sau hội nghị.\" ANS Rome 2026 được thiết kế chính xác để những cuộc trò chuyện đó được tiếp tục. Vào ngày 4 tháng 11, các chuyên gia từ ngành affiliate và iGaming sẽ",
       "id": 3
     },
     {
@@ -38,62 +38,53 @@
       "date": "2026-10-23 11:00",
       "url": "https://t.me/partnerkin_en/942",
       "original_text": "Get ready for 11.11 with +15% and up to &#036;150 from Galaksion Now is the perfect time to test offers, GEOs, and formats ahead of big events like 11.11. This Halloween, Galaksion gives new advertisers a head start with a double treat : 🎃 +15% welcome bonus 🎃 a giveaway for &#036;150, &#036;100, and &#036;50 in traffic credits How to join by October 31: 1️⃣ Sign up with the promo code PARTNERKIN15 2️⃣ Make your first deposit of &#036;100+ in a single payment. 3️⃣ Launch your first campaign. 4️⃣ Leave your account email in the form . If you com",
-      "vi_translation": "Chuẩn bị cho 11.11 với +15% và lên đến $150 từ Galaksion. Bây giờ là thời điểm hoàn hảo để test offer, GEO và định dạng trước các sự kiện lớn như 11.11. Halloween này, Galaksion tặng các nhà quảng cáo mới một khởi đầu thuận lợi với ưu đãi kép: 🎃 +15% bonus chào mừng 🎃 giveaway $150, $100 và $50 tín dụng traffic. Cách tham gia trước ngày 31 tháng 10: 1️⃣ Đăng ký với mã khuyến mãi PARTNERKIN15 2️⃣ Thực hiện khoản nạp đầu tiên từ $100+ trong một lần thanh toán. 3️⃣ Khởi chạy chiến dịch đầu tiên của bạn. 4️⃣ Để lại email tài khoản của bạn trong biểu mẫu. Nếu bạn hoàn thành",
+      "vi_translation": "Chuẩn bị cho 11.11 với +15% và lên đến $150 từ Galaksion. Bây giờ là thời điểm hoàn hảo để test offer, GEO và định dạng trước các sự kiện lớn như 11.11. Nhân dịp Halloween này, Galaksion tặng các nhà quảng cáo mới một khởi đầu thuận lợi với ưu đãi kép: 🎃 +15% bonus chào mừng 🎃 quà tặng $150, $100 và $50 tín dụng traffic. Cách tham gia trước ngày 31 tháng 10: 1️⃣ Đăng ký với mã khuyến mãi PARTNERKIN15 2️⃣ Thực hiện khoản nạp đầu tiên từ $100+ trong một lần thanh toán. 3️⃣ Khởi chạy chiến dịch đầu tiên của bạn. 4️⃣ Để lại email tài khoản của bạn trong biểu mẫu. Nếu bạn hoàn thành",
       "id": 4
     },
     {
-      "title": "🔝 Подборка лучших вакансий недели&#33; Переходи по ссылке и откликайся&#33; 🟣 Media Buyer Gambling FB/TT в Clover G...",
+      "title": "🤓 Забросил блог? — за тебя продолжат сеошники с казиком Блогер Александр больше 10 лет писал в личном блоге про жиз...",
       "source": "Telegram @thepartnerkin",
-      "date": "2026-12-05",
-      "url": "https://t.me/thepartnerkin/9150",
-      "original_text": "🔝 Подборка лучших вакансий недели&#33; Переходи по ссылке и откликайся&#33; 🟣 Media Buyer Gambling FB/TT в Clover Group — 30% фикс с градацией до 50%, 1200+ активных офферов, спенд/ЦПА Worldwide geo, анлим бюджеты, свой крео и тех отдел 🟣 Business Development Manager (BDM) в Play Maison — оклад в &#036; + безлимитная прогрессивная бонусная система, прямой доступ к экспертизе овнеров с 10+ годами опыта в трафике 🟣 Farmer / Account Setup Manager (FB) в EtoLegko — фикс + KPI, выплаты без задержек в USDT 2 раза в месяц, премии лучшим сотрудникам от",
-      "vi_translation": "🔝 Tuyển chọn các vị trí tuyển dụng tốt nhất trong tuần! Nhấp vào liên kết và ứng tuyển! 🟣 Media Buyer Gambling FB/TT tại Clover Group — 30% fix với thang lên đến 50%, 1200+ offer đang hoạt động, spend/CPA geo Worldwide, ngân sách không giới hạn, có team creative và tech riêng 🟣 Business Development Manager (BDM) tại Play Maison — lương cứng bằng $ + hệ thống bonus lũy tiến không giới hạn, tiếp cận trực tiếp chuyên môn của các owner với 10+ năm kinh nghiệm trong traffic 🟣 Farmer / Account Setup Manager (FB) tại EtoLegko — fix + KPI, thanh toán không chậm trễ bằng USDT 2 lần/tháng, thưởng cho nhân viên xuất sắc nhất từ",
+      "date": "2026-12-06",
+      "url": "https://t.me/thepartnerkin/9154",
+      "original_text": "🤓 Забросил блог? — за тебя продолжат сеошники с казиком Блогер Александр больше 10 лет писал в личном блоге про жизнь, путешествия, технику, рецепты и т.д. Появились другие дела, посты стали реже, но потом он узнал, что вместо рецепта бабулиного пирога с вишней на его сайте висит бурмалда. 4 ноября ему прилетело письмо от Google о появлении нового подтвержденного владельца в Search Console. Как оказалось, пока он жил свою жизнь, его сайт взломали и начали продвигать казино MGS88. Все работало через клоакинг, сразу взлом не распознали, а из неве",
+      "vi_translation": "🤓 Bỏ bê blog? — các SEOer với casino sẽ tiếp tục thay bạn. Blogger Alexander đã viết hơn 10 năm trong blog cá nhân về cuộc sống, du lịch, công nghệ, công thức nấu ăn, v.v. Có những việc khác xuất hiện, bài đăng trở nên thưa thớt hơn, nhưng sau đó anh phát hiện ra rằng thay vì công thức bánh anh đào của bà, trên trang web của anh lại treo một cái \"burmalda\" (trang lừa đảo). Ngày 4 tháng 11, anh nhận được email từ Google về việc xuất hiện chủ sở hữu xác minh mới trong Search Console. Hóa ra, trong khi anh sống cuộc sống của mình, trang web của anh đã bị hack và bắt đầu quảng bá casino MGS88. Mọi thứ hoạt động qua cloaking, vụ hack không được phát hiện ngay, và từ những thứ không rõ ràng",
       "id": 5
     },
     {
-      "title": "Instagram начал душить ИИ-контент: фото и видео без маркировки вылетают из рекомендаций, а повторные нарушения полн...",
+      "title": "Объявление не прошло модерацию Google Ads: 4 группы правил и порядок действий Статус «Отклонено» рано или поздно ви...",
       "source": "Telegram @thepartnerkin",
-      "date": "2026-12-05",
-      "url": "https://t.me/thepartnerkin/9151",
-      "original_text": "Instagram начал душить ИИ-контент: фото и видео без маркировки вылетают из рекомендаций, а повторные нарушения полностью хоронят профиль ИИ-контент давно стал фоном ленты, и если еще недавно Instagram не мешал его распространять, то теперь соцсеть поменяла свое отношение, и начинает закручивать гайки. Любое фото, видео или аудио, которое можно принять за настоящее, нужно подписывать как ИИ. Мультяшки, арты и мелкие правки под правило не попадают. Без метки пост остается на странице и виден подписчикам, но чужим людям его больше не покажут. Если",
-      "vi_translation": "Instagram bắt đầu siết nội dung AI: ảnh và video không gắn nhãn bị loại khỏi đề xuất, và vi phạm lặp lại sẽ chôn vùi hoàn toàn profile. Nội dung AI từ lâu đã trở thành nền của feed, và nếu trước đây Instagram không cản trở việc phát tán nó, thì giờ mạng xã hội đã thay đổi thái độ và bắt đầu siết chặt. Bất kỳ ảnh, video hay âm thanh nào có thể bị nhầm là thật đều phải được gắn nhãn là AI. Hoạt hình, art và chỉnh sửa nhỏ không thuộc quy định này. Không có nhãn, bài đăng vẫn ở trên trang và hiển thị với người theo dõi, nhưng người lạ sẽ không còn được xem nó. Nếu",
+      "date": "2026-12-06",
+      "url": "https://t.me/thepartnerkin/9155",
+      "original_text": "Объявление не прошло модерацию Google Ads: 4 группы правил и порядок действий Статус «Отклонено» рано или поздно видит каждый, кто льет через Google Ads . Одни в ответ пересоздают то же объявление копией. Другие жмут «Обжаловать» пять раз подряд. Оба варианта портят ситуацию. Здесь только механика: что проверяют, сколько ждать, где искать причину, как устроены апелляции и где отказ превращается в проблему для аккаунта. Источник один: официальная справка Google Ads , редакция на конец ноября 2026 года. Подробнее обо всем сегодня расскажут экспер",
+      "vi_translation": "Quảng cáo không vượt qua kiểm duyệt Google Ads: 4 nhóm quy tắc và trình tự hành động. Trạng thái \"Bị từ chối\" sớm muộn ai cũng thấy, những người chạy qua Google Ads. Một số tạo lại cùng quảng cáo đó bằng bản sao. Những người khác nhấn \"Kháng nghị\" năm lần liên tiếp. Cả hai cách đều làm tình hình tệ hơn. Ở đây chỉ có cơ chế: họ kiểm tra gì, chờ bao lâu, tìm nguyên nhân ở đâu, kháng nghị được cấu trúc thế nào và khi nào việc từ chối biến thành vấn đề cho tài khoản. Nguồn duy nhất: trợ giúp chính thức của Google Ads, phiên bản cuối tháng 11 năm 2026. Chi tiết về tất cả sẽ được các chuyên gia trình bày hôm nay",
       "id": 6
     },
     {
       "title": "🤩 AffDigest: подборка материалов из «Базы знаний» Собрали последнии статьи из «Базы знаний» . В этом разделе мы пуб...",
       "source": "Telegram @afftimes (Affiliate Times)",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "url": "https://t.me/afftimes/2742",
       "original_text": "🤩 AffDigest: подборка материалов из «Базы знаний» Собрали последнии статьи из «Базы знаний» . В этом разделе мы публикуем гайды, подборки и полезную информацию для арбитражников и диджитал-специалистов. Спонсор «Базы знаний» – Vision , антидетект браузер для быстрой работы. ➡️ 99.997% аптайм. Реальные отпечатки. Браузер с честной поддержкой UDP+QUIC. Гибкая командная работа. Скидка 20% на первую оплату любого тарифа по промокоду «BAZA» ☺️ Как делать креативы с высоким CTR под iGaming : советы от топовых сервисов ☺️ Как лить УБТ на гемблинг в 20",
-      "vi_translation": "🤩 AffDigest: tuyển chọn tài liệu từ «Cơ sở kiến thức». Đã tổng hợp các bài viết mới nhất từ «Cơ sở kiến thức». Trong mục này chúng tôi xuất bản hướng dẫn, tuyển chọn và thông tin hữu ích cho các arbitrator và chuyên gia digital. Nhà tài trợ «Cơ sở kiến thức» – Vision, trình duyệt anti-detect để làm việc nhanh. ➡️ Uptime 99.997%. Dấu vân tay thật. Trình duyệt với hỗ trợ UDP+QUIC trung thực. Làm việc nhóm linh hoạt. Giảm 20% cho lần thanh toán đầu tiên của bất kỳ gói nào với mã khuyến mãi «BAZA» ☺️ Cách tạo creative có CTR cao cho iGaming: lời khuyên từ các dịch vụ hàng đầu ☺️ Cách chạy UBT cho gambling trong 20",
+      "vi_translation": "🤩 AffDigest: tuyển tập tài liệu từ \"Cơ sở kiến thức\". Đã tổng hợp các bài viết mới nhất từ \"Cơ sở kiến thức\". Trong mục này chúng tôi xuất bản hướng dẫn, tuyển tập và thông tin hữu ích cho các arbitrator và chuyên gia digital. Nhà tài trợ của \"Cơ sở kiến thức\" – Vision, trình duyệt anti-detect để làm việc nhanh. ➡️ Uptime 99.997%. Dấu vết thật. Trình duyệt với hỗ trợ UDP+QUIC trung thực. Làm việc nhóm linh hoạt. Giảm 20% cho lần thanh toán đầu tiên của bất kỳ gói nào với mã khuyến mãi \"BAZA\" ☺️ Cách tạo creative với CTR cao cho iGaming: lời khuyên từ các dịch vụ hàng đầu ☺️ Cách chạy UBT cho gambling trong 20",
       "id": 7
     },
     {
       "title": "🔥 Нужны эффективные ссылки для SEO? Best SEO Links – сервис, который помогает быстро усилить ссылочный профиль, зак...",
       "source": "Telegram @afftimes (Affiliate Times)",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "url": "https://t.me/afftimes/2743",
       "original_text": "🔥 Нужны эффективные ссылки для SEO? Best SEO Links – сервис, который помогает быстро усилить ссылочный профиль, закрыть задачи по продвижению без лишней рутины. 🩵 У нас можно заказать: 🔗 Массовые статейные прогоны от &#036;0.04 ✅ Тексты TXT/HTML по &#036;0.01 Мы используем собственный уникальный софт для генерации текстов и автоматизации прогонов, поэтому можем быстро обрабатывать большие объёмы и удерживать доступные цены. Подходит для SEO-команд, вебмастеров, агентств и проектов, которым нужно регулярно получать ссылки без долгого ручного пои",
-      "vi_translation": "🔥 Cần liên kết hiệu quả cho SEO? Best SEO Links – dịch vụ giúp nhanh chóng tăng cường hồ sơ liên kết, giải quyết các nhiệm vụ quảng bá mà không cần thủ tục rườm rà. 🩵 Tại đây bạn có thể đặt: 🔗 Chạy bài viết hàng loạt từ $0.04 ✅ Văn bản TXT/HTML với giá $0.01. Chúng tôi sử dụng phần mềm độc quyền riêng để tạo văn bản và tự động hóa các lần chạy, vì vậy có thể xử lý nhanh khối lượng lớn và giữ giá phải chăng. Phù hợp cho các team SEO, webmaster, agency và các dự án cần nhận liên kết thường xuyên mà không mất thời gian tìm kiếm thủ công",
+      "vi_translation": "🔥 Cần link hiệu quả cho SEO? Best SEO Links – dịch vụ giúp nhanh chóng tăng cường hồ sơ backlink, giải quyết các nhiệm vụ quảng bá mà không cần thủ tục rườm rà. 🩵 Tại đây bạn có thể đặt: 🔗 Chạy bài viết hàng loạt từ $0.04 ✅ Văn bản TXT/HTML với giá $0.01. Chúng tôi sử dụng phần mềm độc quyền riêng để tạo văn bản và tự động hóa các lần chạy, vì vậy có thể xử lý nhanh khối lượng lớn và giữ giá cả phải chăng. Phù hợp cho các nhóm SEO, webmaster, agency và các dự án cần nhận link thường xuyên mà không mất thời gian tìm kiếm thủ công",
       "id": 8
-    },
-    {
-      "title": "₽25 000 под Новый год 💫 CEO GIV Media Денис Чёрный решил немного порадовать арбитражное комьюнити перед праздниками...",
-      "source": "Telegram @protraffic_com (ProTraffic)",
-      "date": "2026-12-05",
-      "url": "https://t.me/protraffic_com/6477",
-      "original_text": "₽25 000 под Новый год 💫 CEO GIV Media Денис Чёрный решил немного порадовать арбитражное комьюнити перед праздниками и запустил розыгрыш на ₽25 000. Пять победителей получат по ₽5 000 на любые новогодние хотелки. Что нужно для участия? 1️⃣ Подписаться на канал Дениса . 2️⃣ Поделиться постом с товарищем по арбитражу. 3️⃣ Нажать кнопку «Участвовать» под постом с розыгрышем . Итоги будут 25 декабря. Так что еще есть шанс обзавестись премией к новогоднему столу 😏",
-      "vi_translation": "₽25 000 cho Năm Mới 💫 CEO GIV Media Denis Chyorny quyết định làm vui cộng đồng arbitrage một chút trước kỳ nghỉ và đã khởi động chương trình quay số với giải thưởng ₽25 000. Năm người thắng sẽ nhận mỗi người ₽5 000 cho bất kỳ mong muốn Năm Mới nào. Cần gì để tham gia? 1️⃣ Đăng ký kênh của Denis. 2️⃣ Chia sẻ bài đăng với đồng nghiệp arbitrage. 3️⃣ Nhấn nút «Tham gia» dưới bài đăng có chương trình quay số. Kết quả sẽ có vào ngày 25 tháng 12. Vậy là vẫn còn cơ hội có được phần thưởng cho bàn tiệc Năm Mới 😏",
-      "id": 9
     },
     {
       "title": "ЦБ пустил физлиц в крипту. Радоваться или нет? Неквалифицированным инвесторам официально разрешили покупать биткоин...",
       "source": "Telegram @protraffic_com (ProTraffic)",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "url": "https://t.me/protraffic_com/6478",
       "original_text": "ЦБ пустил физлиц в крипту. Радоваться или нет? Неквалифицированным инвесторам официально разрешили покупать биткоин, эфир и USDT. Мы сначала хотели открывать шампанское и бежать всех поздравлять, а потом вчитались внимательнее… Что именно разрешили ✅ Указание Банка России пускает неквалов только в три монеты, BTC, ETH и USDT. Покупать их можно у брокера, управляющего или криптообменника из реестра ЦБ, которых набралось три десятка , от Сбера до ВТБ. 🧠 Перед покупкой придется пройти тест на понимание рисков. Что в нем будет, ЦБ пока держит в сек",
-      "vi_translation": "Ngân hàng Trung ương đã cho phép cá nhân vào crypto. Vui hay không? Các nhà đầu tư không đủ tiêu chuẩn đã chính thức được phép mua bitcoin, ether và USDT. Ban đầu chúng tôi định mở sâm panh và chạy đi chúc mừng mọi người, nhưng rồi đọc kỹ hơn… Cụ thể đã cho phép gì ✅ Chỉ thị của Ngân hàng Nga chỉ cho phép nhà đầu tư không đủ tiêu chuẩn vào ba đồng coin, BTC, ETH và USDT. Có thể mua chúng từ broker, người quản lý hoặc sàn crypto trong danh sách của Ngân hàng Trung ương, tổng cộng có ba chục đơn vị, từ Sber đến VTB. 🧠 Trước khi mua sẽ phải làm bài test về hiểu rủi ro. Nội dung bài test gồm gì, Ngân hàng Trung ương hiện vẫn giữ bí mật",
-      "id": 10
+      "vi_translation": "Ngân hàng Trung ương cho phép cá nhân vào crypto. Vui mừng hay không? Các nhà đầu tư không đủ điều kiện (unqualified) chính thức được phép mua bitcoin, ether và USDT. Ban đầu chúng tôi định mở sâm panh và chạy đi chúc mừng mọi người, nhưng sau đó đọc kỹ hơn… Cụ thể những gì được phép ✅ Chỉ thị của Ngân hàng Nga chỉ cho phép các nhà đầu tư không đủ điều kiện (non-qual) vào ba đồng coin, BTC, ETH và USDT. Có thể mua chúng từ broker, công ty quản lý hoặc sàn crypto trong danh sách của Ngân hàng Trung ương, tổng cộng có ba chục đơn vị, từ Sber đến VTB. 🧠 Trước khi mua sẽ phải vượt qua bài kiểm tra hiểu biết rủi ro. Nội dung bài kiểm tra là gì, Ngân hàng Trung ương hiện vẫn giữ bí mật",
+      "id": 9
     },
     {
       "title": "📰 Telegram запустил ленту \"Новости\": посты каналов теперь видят те, кто на них не подписан Открываешь Telegram, а н...",
@@ -101,8 +92,8 @@
       "date": "2026-12-03 11:25",
       "url": "https://t.me/gdetraffic/4254",
       "original_text": "📰 Telegram запустил ленту \"Новости\": посты каналов теперь видят те, кто на них не подписан Открываешь Telegram, а на месте \"Контактов\" — вкладка \"Новости\" с постами каналов, на которые ты не подписывался. 02.12 Дуров показал ее в Дубае и в тот же день включил для Premium. ▪️ подборка \"Для вас\" открывается первой и показывает в основном чужие каналы ▪️ подписка из ленты — в 2 шага: сначала \"Добавить в новости\", в чаты канал попадает отдельно ▪️ по наблюдениям tginfo, подписчиком считается и тот, кто добавил канал в ленту и ни разу его не открыл ",
-      "vi_translation": "📰 Telegram đã ra mắt feed \"Tin tức\": bài đăng của các kênh giờ được thấy bởi cả những người không đăng ký chúng. Bạn mở Telegram, và ở chỗ \"Danh bạ\" là tab \"Tin tức\" với các bài đăng của những kênh bạn không đăng ký. 02.12 Durov đã giới thiệu nó ở Dubai và cùng ngày bật cho Premium. ▪️ tuyển chọn \"Dành cho bạn\" mở đầu tiên và chủ yếu hiển thị các kênh lạ ▪️ đăng ký từ feed — trong 2 bước: đầu tiên \"Thêm vào tin tức\", kênh vào chat riêng ▪️ theo quan sát của tginfo, người đã thêm kênh vào feed và chưa từng mở nó cũng được tính là người đăng ký",
-      "id": 11
+      "vi_translation": "📰 Telegram ra mắt feed \"Tin tức\": bài đăng của các kênh giờ đây được thấy bởi cả những người không đăng ký chúng. Bạn mở Telegram, và ở vị trí \"Danh bạ\" — là tab \"Tin tức\" với các bài đăng của các kênh mà bạn không đăng ký. Ngày 02.12 Durov đã giới thiệu nó ở Dubai và cùng ngày bật cho Premium. ▪️ tuyển tập \"Dành cho bạn\" mở đầu tiên và chủ yếu hiển thị các kênh của người khác ▪️ đăng ký từ feed — trong 2 bước: đầu tiên \"Thêm vào tin tức\", kênh vào chat riêng biệt ▪️ theo quan sát của tginfo, người đã thêm kênh vào feed và chưa từng mở nó cũng được tính là người đăng ký",
+      "id": 10
     },
     {
       "title": "⚠️ Осторожно&#33; 19 фейковых Meta Ads Manager в App Store: 2 стояли в рекламе выше настоящего и забирали сессию Fa...",
@@ -110,17 +101,8 @@
       "date": "2026-12-03 12:05",
       "url": "https://t.me/gdetraffic/4255",
       "original_text": "⚠️ Осторожно&#33; 19 фейковых Meta Ads Manager в App Store: 2 стояли в рекламе выше настоящего и забирали сессию Facebook Вбиваешь в App Store \"ads manager\", жмешь первую строчку с синей иконкой — а это фейк, который купил рекламу выше настоящего приложения Meta. ▪️ 19 фейков вышли с 18 по 30.11, все от разных разработчиков ▪️ на проверке Apple — безобидная утилита, после одобрения — \"Meta Ads Manager\" с настоящим входом facebook.com ▪️ приложение забирало куки сессии, поэтому 2FA не спасает: пароль и код вводишь ты сам ▪️ в тесте исследователя",
-      "vi_translation": "⚠️ Cẩn thận! 19 Meta Ads Manager giả trên App Store: 2 cái đứng trong quảng cáo cao hơn bản thật và lấy session Facebook. Bạn gõ vào App Store \"ads manager\", nhấn dòng đầu tiên với biểu tượng xanh — mà đó là fake đã mua quảng cáo cao hơn ứng dụng thật của Meta. ▪️ 19 fake xuất hiện từ 18 đến 30.11, tất cả từ các nhà phát triển khác nhau ▪️ khi Apple kiểm duyệt — là tiện ích vô hại",
-      "id": 12
-    },
-    {
-      "title": "Как превратить трафик в золотую жилу из VIP’ов? 🤩 🤩 Мы проанализировали своих игроков и создали слот Joker Mask , к...",
-      "source": "Telegram @fb_killa (FB-Killa Arbitrage)",
-      "date": "2026-12-05",
-      "url": "https://t.me/fb_killa/10468",
-      "original_text": "Как превратить трафик в золотую жилу из VIP’ов? 🤩 🤩 Мы проанализировали своих игроков и создали слот Joker Mask , который просто притягивает внимание випов со всего LATAM . В чем секрет? 🤩 Рабочая в LATAM механика Hold’n’win 🤩 Классический сеттинг с взрывными монетами, фруктами и джокерами 🤩 Олдскульный визуал с понятным интерфейсом Хочешь собрать сливки с самой платежеспособной аудитории? 🤩 🤩 🤩 🤩 Забирай тайтл на ЛЮБОМ ПРОДУКТЕ и 🤩 ЗАЛИВАЙ ПРЯМО СЕЙЧАС 🤩",
-      "vi_translation": "",
-      "id": 13
+      "vi_translation": "⚠️ Cẩn thận! 19 Meta Ads Manager giả trên App Store: 2 cái đứng trong quảng cáo cao hơn cái thật và lấy session Facebook. Bạn gõ vào App Store \"ads manager\", nhấn dòng đầu tiên với biểu tượng xanh — và đó là đồ giả đã mua quảng cáo cao hơn ứng dụng Meta thật. ▪️ 19 đồ giả xuất hiện từ 18 đến 30.11, tất cả từ các nhà phát triển khác nhau ▪️ khi Apple kiểm duyệt — là tiện ích vô hại, sau khi được duyệt — là \"Meta Ads Manager\" với đăng nhập facebook.com thật ▪️ ứng dụng lấy cookie session, nên 2FA không cứu được: bạn tự nhập mật khẩu và mã ▪️ trong thử nghiệm của nhà nghiên cứu",
+      "id": 11
     },
     {
       "title": "Почему лиды по &#036;2 могут минусить, а по &#036;3 — профит ? HapFish разбирает условный пример с одинаковым спенд...",
@@ -129,16 +111,25 @@
       "url": "https://t.me/fb_killa/10470",
       "original_text": "Почему лиды по &#036;2 могут минусить, а по &#036;3 — профит ? HapFish разбирает условный пример с одинаковым спендом &#036;600 на адсет и выплатой &#036;8 за апрув. Дешёвые лиды подтверждаются в 20% случаев, дорогие — в 50%. В результате один адсет сливает деньги, второй оставляет &#036;200 до прочих расходов. Как понять, какой адсет масштабировать, и почему сверка «за сегодня» может заставить выключить прибыльную связку — в статье. ЧИТАТЬ НА ФОРУМЕ",
       "vi_translation": "",
-      "id": 14
+      "id": 12
     },
     {
-      "title": "Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step via @sejournal, @gregjarboe",
+      "title": "Нашел рабочий крео у конкурента, а дальше что? 🤔 Скачал, закинул в фотошоп, полчаса уникализируешь, потом еще бегае...",
+      "source": "Telegram @fb_killa (FB-Killa Arbitrage)",
+      "date": "2026-12-06",
+      "url": "https://t.me/fb_killa/10471",
+      "original_text": "Нашел рабочий крео у конкурента, а дальше что? 🤔 Скачал, закинул в фотошоп, полчаса уникализируешь, потом еще бегаешь по нейронкам, чтобы переделать под себя. УЗНАЛИ? БЫЛО? В 🟡 TYVER теперь все это делается в одном окне. Наводишь на любое объявление в выдаче, жмешь \" Открыть в ИИ-редакторе \" и правишь крео прямо там. Без скачиваний и десяти вкладок: нашел, переделал, залил. Потестить реально выгодно можно по нашему промокоду FBKILLA 👉 скидка 26% на любой тариф. Только до конца недели. ЗАБРАТЬ СКИДКУ",
+      "vi_translation": "",
+      "id": 13
+    },
+    {
+      "title": "Only 13% Would Let AI Buy Unchecked – Where PPC Wins The Review Step via @sejournal, @gregjarboe",
       "source": "Search Engine Journal (PPC/Google Ads)",
       "date": "Fri, 04 Dec 2026 15:00",
       "url": "https://www.searchenginejournal.com/shoppers-let-ai-shop-but-want-the-final-say-data-shows/599943/",
-      "original_text": "Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step via @sejournal, @gregjarboe. PPC teams can win sales at the review step, where a Samsung Ads survey of 1,000 holiday shoppers suggests most want the final say. The post Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step appeared first on Search Engine Journal .",
+      "original_text": "Only 13% Would Let AI Buy Unchecked – Where PPC Wins The Review Step via @sejournal, @gregjarboe. PPC teams can win sales at the review step, where a Samsung Ads survey of 1,000 holiday shoppers suggests most want the final say. The post Only 13% Would Let AI Buy Unchecked – Where PPC Wins The Review Step appeared first on Search Engine Journal .",
       "vi_translation": "",
-      "id": 15
+      "id": 14
     },
     {
       "title": "How Much Should You Spend Defending Your Brand In Google Ads? via @sejournal, @LisaRocksSEM",
@@ -147,7 +138,7 @@
       "url": "https://www.searchenginejournal.com/how-much-should-you-spend-defending-your-brand-in-google-ads/595868/",
       "original_text": "How Much Should You Spend Defending Your Brand In Google Ads? via @sejournal, @LisaRocksSEM. Set your Google Ads brand budget around sales your ads actually add, using lift tests, competitive pressure, and margins to guide spending. The post How Much Should You Spend Defending Your Brand In Google Ads? appeared first on Search Engine Journal .",
       "vi_translation": "",
-      "id": 16
+      "id": 15
     },
     {
       "title": "Cut PPC Budgets After Cyber Monday – 2 More Peaks Come Before Christmas via @sejournal, @gregjarboe",
@@ -156,52 +147,34 @@
       "url": "https://www.searchenginejournal.com/ease-off-ppc-budgets-after-cyber-monday-then-hit-the-gas-twice-before-christmas/599419/",
       "original_text": "Cut PPC Budgets After Cyber Monday – 2 More Peaks Come Before Christmas via @sejournal, @gregjarboe. Retailers can trim PPC budgets as Cyber Week discounts fade and save that spend for the shipping cutoff rush and the final in-store push. The post Cut PPC Budgets After Cyber Monday – 2 More Peaks Come Before Christmas appeared first on Search Engine Journal .",
       "vi_translation": "",
+      "id": 16
+    },
+    {
+      "title": "How to connect your Google Ads account in the Hostinger dashboard - Hostinger",
+      "source": "Google News Global — Google Ads Billing & Verification",
+      "date": "Sat, 05 Dec 2026 11:46",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdjM4QTdEVzJVOEF0dS14LW85NGNfZFdGRDNkbnNYRjI4ckxKUGtKN2N0MElqbzRFay0tWnYxcVg1WnFFV2U3VHZrYnBfS0RMMjU2MG5HeTA1WTNLLW5xN1U0clY3T2hqcVhIT2dkbE4zR2pMZlAtTW11eGxzeTR4QjdVMUZrSGFKMUxRLTRaUWlJS1Y1UVJjMlpJRU5ZWUpxWnc?oc=5",
+      "original_text": "How to connect your Google Ads account in the Hostinger dashboard - Hostinger. How to connect your Google Ads account in the Hostinger dashboard Hostinger",
+      "vi_translation": "",
       "id": 17
     },
     {
-      "title": "Google Ads New Commercial Exemptions To US Election Advertising Policy - Search Engine Roundtable",
+      "title": "Google Ads Documents Agency & Third-Party Partner Verification Requirement - Search Engine Roundtable",
       "source": "Google News Global — Google Ads Billing & Verification",
-      "date": "Wed, 18 Nov 2026 08:00",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQkNsanotX09DYW9NQTBJaXhxNHFvZUptWUNjdGVjaXJ2bU1RQVd5cXRlNlF4emF3Zzc0S25DcG9fNExxSmR4MWQzWmZTWjA0cFBiOUI0Y0xTb2s0TU5KNl9FdUE2amkzTVhnX2tYYkZqLV9ZR3BGSEtpdF9ITUdLVHFyUGJyYkhrb2ZkN1Bn?oc=5",
-      "original_text": "Google Ads New Commercial Exemptions To US Election Advertising Policy - Search Engine Roundtable. Google Ads New Commercial Exemptions To US Election Advertising Policy Search Engine Roundtable",
+      "date": "Tue, 01 Dec 2026 12:21",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSnVxVzFKX2lTbTZqcHVvUWZtTXZEc0RhMUlyRURNajNmVkRZWVprS253Z05oQ0ZTbnAxYXNmcnk5Q2JHUTR1M3IyYjhzbUNGZHloUjlpYmk4cENFbTRpbkxxSW1jcFBlMndPRDVVYlU0aV91dzNrTEZoUGl1ZEI4MWNoSDlMdDVKQXZlZmY4cnVtOGJHZ19jM0pKVDBhVC1CZTNZWDNjYldmZw?oc=5",
+      "original_text": "Google Ads Documents Agency & Third-Party Partner Verification Requirement - Search Engine Roundtable. Google Ads Documents Agency & Third-Party Partner Verification Requirement Search Engine Roundtable",
       "vi_translation": "",
       "id": 18
     },
     {
-      "title": "Google Explains How to Spot Scam Ads Before You Click - WeRSM",
+      "title": "Google clarifies agency verification requirements for Google Partners - Search Engine Land",
       "source": "Google News Global — Google Ads Billing & Verification",
-      "date": "Thu, 03 Dec 2026 01:45",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOY2FSbm53U1ZTb3I0ZlJDb040M21nb0dMWW1sODR1c0JIMVdqZm1UQUVTSkVGRGQwQjhleUtXazNjVkxZaHZ0b3JpVkFLLWQ0VlZMUXNOejBjZTRKemw0V1Q2LUZ4V1lMU204S2tSSmFwWm5oT3FDdFdmUVVROVFrZ3hKMA?oc=5",
-      "original_text": "Google Explains How to Spot Scam Ads Before You Click - WeRSM. Google Explains How to Spot Scam Ads Before You Click WeRSM",
+      "date": "Tue, 01 Dec 2026 16:37",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdnVhQk5Ta1BBd2dOb19ldkgxY1ppUFRTQVE5YU1YdnhTYms2OGNUREJZS1VUQ0Vfckg1V0NlTS16cnJmWEdvWm1TS2RKUHJsYTVTUTdmOGhZTjlBNXRVYUNvRFhQSHZPbmpqSEs2SWJEOXJCVWFKRGdkVUhFMExHMkZSZ1EzRDVFOWZpSUgwSjZDUmVFeUlYSFRkcEdTa3MxTnFYdXJzaVY?oc=5",
+      "original_text": "Google clarifies agency verification requirements for Google Partners - Search Engine Land. Google clarifies agency verification requirements for Google Partners Search Engine Land",
       "vi_translation": "",
       "id": 19
-    },
-    {
-      "title": "Google Ads’ three-strikes system: Managing warnings, strikes, and suspension - Search Engine Land",
-      "source": "Google News Global — Google Ads Billing & Verification",
-      "date": "Tue, 03 Mar 2026 08:00",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11dXM1MmhLMlZNQVcySVRjWjgwXzEzQ2FuUnhEclpEdW9neG01Z2NYVU5NQ2hITDM2eklGeXZ2d1Q1ZnJfajZxWm9tTkJCS1lPOU4wWDIyY2dWQzk4VGxOQkdUamJReXdtUFhwQ2pVY3ExZWFULWc?oc=5",
-      "original_text": "Google Ads’ three-strikes system: Managing warnings, strikes, and suspension - Search Engine Land. Google Ads’ three-strikes system: Managing warnings, strikes, and suspension Search Engine Land",
-      "vi_translation": "",
-      "id": 20
-    },
-    {
-      "title": "Google Ads Expands Financial Advertiser Verification Across 24 European Markets - Search Engine Roundtable",
-      "source": "Google News Global — Google Ads Paused / Promo / Threshold",
-      "date": "Tue, 23 Jun 2026 07:00",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5",
-      "original_text": "Google Ads Expands Financial Advertiser Verification Across 24 European Markets - Search Engine Roundtable. Google Ads Expands Financial Advertiser Verification Across 24 European Markets Search Engine Roundtable",
-      "vi_translation": "",
-      "id": 21
-    },
-    {
-      "title": "Windows and macOS Malware Spreads via Fake “Claude Code” Google Ads - Bitdefender",
-      "source": "Google News Global — Google Ads Paused / Promo / Threshold",
-      "date": "Wed, 11 Mar 2026 07:00",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbWxRbFFxYURlcW9CbDM3SU5Ud0JhR2owRjl2RWFmSUU5aGRjV1Y4OVl2cjMyWVRYNF9qNU9HZEt2OTB0c3Z0TWtNa3FtU1pkd3R0UlByWlZfdU94aHdmaHJNR2dOcFN4aEg0YTl1SVJmWkdGaHVmV2VqWlNkcnZkNm5DR2p5UQ?oc=5",
-      "original_text": "Windows and macOS Malware Spreads via Fake “Claude Code” Google Ads - Bitdefender. Windows and macOS Malware Spreads via Fake “Claude Code” Google Ads Bitdefender",
-      "vi_translation": "",
-      "id": 22
     },
     {
       "title": "Rule on Impersonation of Government and Businesses - Foundation for Defense of Democracies",
@@ -210,7 +183,43 @@
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPRUV5dzBaZXU2TVFxNUVoSXJjdWNjN25nSC1HRGJSazI1Qkt1WnJpZG5NcUp2ejVja0VRNU1YMGpRbGxJTmJ1VjFscEhLcmltdXgteHFwTUNIVmg4MEMtdFI4amY5d0JtRlgtb2FkQV85TUVsZnc2MWU3cWVuWU42ZVVEcGFEaEU?oc=5",
       "original_text": "Rule on Impersonation of Government and Businesses - Foundation for Defense of Democracies. Rule on Impersonation of Government and Businesses Foundation for Defense of Democracies",
       "vi_translation": "",
+      "id": 20
+    },
+    {
+      "title": "Amazon forces UK and German crypto advertisers to prove their licences - PPC Land",
+      "source": "Google News Global — Google Ads Paused / Promo / Threshold",
+      "date": "Wed, 02 Dec 2026 21:15",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSlg3VlhNMDFFM1F3c092WTgyVEEweGhUc2YtU0wwM05XSUdlUk1MUVVjMTdrRTliVU5Hd2ZIajZFbDBvd1luOWdKSUstaWcxcjBHOExjVnlUVmtidmZxcHc4RjJ0NHFtUWtES2k2aXhTY0tZbndEalh1TGoyazR1dlFUcGR2WFhwQUJqSkNIRndidw?oc=5",
+      "original_text": "Amazon forces UK and German crypto advertisers to prove their licences - PPC Land. Amazon forces UK and German crypto advertisers to prove their licences PPC Land",
+      "vi_translation": "",
+      "id": 21
+    },
+    {
+      "title": "Google Ads Expands Financial Advertiser Verification Across 24 European Markets - Search Engine Roundtable",
+      "source": "Google News Global — Google Ads Paused / Promo / Threshold",
+      "date": "Tue, 23 Jun 2026 07:00",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhCT29FOVRJRC1PcGlxWEY2Umk1cHZVT3o5c1NucmVJVEZvb3F5ejgxM2c0X0dzaThSVFREUlpiYjA2YjloNm1yR0I3ZWVicDZqa3ZPTWh5SDJXMjFJOVpydlhQT1pwR3drUzh5X19tT1ZkNHdGdExKZXlYMXRoNHJmbjFpYW5zU2pCVzUwdE14Z1ktLXc?oc=5",
+      "original_text": "Google Ads Expands Financial Advertiser Verification Across 24 European Markets - Search Engine Roundtable. Google Ads Expands Financial Advertiser Verification Across 24 European Markets Search Engine Roundtable",
+      "vi_translation": "",
+      "id": 22
+    },
+    {
+      "title": "Emergent ra mắt AI agent cho Google Ads - 디지털투데이",
+      "source": "Google News Việt Nam — Quảng Cáo Google Ads",
+      "date": "Fri, 04 Dec 2026 22:58",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQdVR6Vi1LOE1rYWFSUTh5YklUejFfcVlIQ2hHNklFbWQtbF9pWVd4QnJBemV3NF94YTZUa0hib3RpTkVBYzBORVdjQzZQenNBNjNoa3JEaWtjTGxiTFVJbFFlb09zZWhxeGJyUk42Vk9nWUNhZE1wN2g0SVROWVlLTVRyb0RMV19WNllDSDhzcEJScHhkbDRGSXdiRmQzSmd0dThrazhzNFhPbWw3TmdpSTFfZHZPa1lSV3VnTFByaUpsbzFoSy1JTEI4eFI?oc=5",
+      "original_text": "Emergent ra mắt AI agent cho Google Ads - 디지털투데이. Emergent ra mắt AI agent cho Google Ads 디지털투데이",
+      "vi_translation": "",
       "id": 23
+    },
+    {
+      "title": "AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 - VnExpress",
+      "source": "Google News Việt Nam — Quảng Cáo Google Ads",
+      "date": "Wed, 18 Nov 2026 08:00",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa1kzWnNyQW8zX196YjJXTHBJenliSXYtd1QyYW9CdFlPVnBxR1pJZ25vaWJRTXF6akNIbW1Ed1FXZjZ2aHVLSUtxMmZ1bFdhaXhyd0xVN1Nod1h5WjYwZHpNUUF4R1YzNTRURnpjdlNtRmtwOXhBYlg4eVBubzRJQzVYaTNQbzFFLUZVN2NNR2hpTGlLQXk2Qg?oc=5",
+      "original_text": "AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 - VnExpress. AdsPlus nhận giải thưởng tại Google Ads Impact Awards 2026 VnExpress",
+      "vi_translation": "",
+      "id": 24
     },
     {
       "title": "Emergent ra mắt tác nhân AI tự động hóa chiến dịch Google Ads - Unite.AI",
@@ -219,25 +228,7 @@
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYmVUbjA4Vk96eGNfcXZzdHRVUkJmQm9lM015dDRNMnlQN25UUVkwc2taQm5RdkhqRDhrbXVqQVlCSWVVMVI4TnplR2xsNjRzRjd2S0w1Y0NJeE5YNjZKYlprcHljNnBqaU9rZDVFVXV1X1I2ZnBzR0pYMjhCN0hfS2FrRmtDNllQLWtxQw?oc=5",
       "original_text": "Emergent ra mắt tác nhân AI tự động hóa chiến dịch Google Ads - Unite.AI. Emergent ra mắt tác nhân AI tự động hóa chiến dịch Google Ads Unite.AI",
       "vi_translation": "",
-      "id": 24
-    },
-    {
-      "title": "Tải ngay Google Ads Megasales Playbook 2026 - Google Business Profile",
-      "source": "Google News Việt Nam — Quảng Cáo Google Ads",
-      "date": "Sun, 18 Oct 2026 13:27",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbEJtbDg1UFQ1ekZjbEk5andyU2tJQ0ZrZTNseEU3OEFERVNYLUw2Um10Y3dyTTdoS1BfWXluT1k4OHh1eEszNThpa0czS3VnRGdqUFZ3RTVOel9sWHp2MmVfd2w0dHJyWVJDYXhsTVVvWkQ4aVpYQ3pCVnMwQld5aVpKZzZRVE5TV3pCT0VEY3NEemtrSlE?oc=5",
-      "original_text": "Tải ngay Google Ads Megasales Playbook 2026 - Google Business Profile. Tải ngay Google Ads Megasales Playbook 2026 Google Business Profile",
-      "vi_translation": "",
       "id": 25
-    },
-    {
-      "title": "AdsPlus – Đại diện Agency Việt nổi bật trong Chung kết Google Ads Impact Awards 2026 tại Singapore - Brands Vietnam",
-      "source": "Google News Việt Nam — Quảng Cáo Google Ads",
-      "date": "Fri, 13 Nov 2026 16:44",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQThHUW1Heks4amdmWm5rd1pGbDdVNi1PclFCX3BpeVNITWpiRmppVDRabzFaS2NBb2RkZ0FkTmszQnRGQjMzcWViOTNPZTN4cUdrT2tWV1BNdDlLMXRtTHBDMWtITmJ2bUtydjVQOUFUMkZydDAyQWJFVDFyd0doakF0UlRRcXUtMFN4TV94SzMtcmdxR2R6OURTSGZhbVZMdUJfTDczQ09WblBPeEZXa2tVeU8wTndZQml2VkttYXpxd2ZXSm5xLUJlMnpjX2htYUk1NzJOdFE?oc=5",
-      "original_text": "AdsPlus – Đại diện Agency Việt nổi bật trong Chung kết Google Ads Impact Awards 2026 tại Singapore - Brands Vietnam. AdsPlus – Đại diện Agency Việt nổi bật trong Chung kết Google Ads Impact Awards 2026 tại Singapore Brands Vietnam",
-      "vi_translation": "",
-      "id": 26
     },
     {
       "title": "Show HN: Open-source pytrends alternative with Google Ads anchor calibration",
@@ -246,7 +237,7 @@
       "url": "https://github.com/meka-im/google-trends-for-agent",
       "original_text": "Show HN: Open-source pytrends alternative with Google Ads anchor calibration",
       "vi_translation": "",
-      "id": 27
+      "id": 26
     },
     {
       "title": "Show HN: I built a Google Ads MCP and got my first customer here",
@@ -255,7 +246,7 @@
       "url": "https://adchestra.com/",
       "original_text": "Show HN: I built a Google Ads MCP and got my first customer here",
       "vi_translation": "",
-      "id": 28
+      "id": 27
     },
     {
       "title": "Use a passkey to complete sensitive actions",
@@ -264,7 +255,7 @@
       "url": "https://support.google.com/google-ads/answer/16917887?hl=en",
       "original_text": "Use a passkey to complete sensitive actions",
       "vi_translation": "",
-      "id": 29
+      "id": 28
     }
   ]
 }
