@@ -171,6 +171,55 @@ function genRegAndTax(cc, cname, duns, existingReg, incDate = "") {
   if (cc === "NG") return [existingReg || `RC ${1400000 + (sixNum % 599999)}`, `TIN ${20000000 + (sixNum % 79999999)}-0001`];
   if (cc === "GH") return [existingReg || `CS${seed}${yr}`, `C00${1000000 + (sixNum % 8999999)}`];
   if (cc === "CI") return [existingReg || `CI-ABJ-03-${yr}-B12-${seed}`, `CC ${String(yr).slice(-2)}${seed} A`];
+  if (cc === "BW") return [existingReg || `BW0000${1000000 + (sixNum % 8999999)}`, `TIN C0${100000 + (seedNum % 89999)}`];
+  if (cc === "NA") return [existingReg || `${yr}/${1000 + (seedNum % 8999)}`, `NAMRA-${1000000 + (sixNum % 8999999)}-01`];
+  if (cc === "UG") return [existingReg || `8002000${100000 + (sixNum % 899999)}`, `TIN 10${10000000 + (sixNum % 89999999)}`];
+  if (cc === "ZM") return [existingReg || `120${String(yr).slice(-2)}${1000000 + (sixNum % 8999999)}`, `TPIN 100${sixNum}`];
+  if (cc === "CL") {
+    const rb = String(76000000 + (sixNum % 3999999));
+    const rf = `${rb.slice(0, 2)}.${rb.slice(2, 5)}.${rb.slice(5)}-K`;
+    return [existingReg || rf, `RUT ${rf}`];
+  }
+  if (cc === "EC") return [existingReg || `EXP-${100000 + (seedNum % 89999)}`, `RUC 179${1000000 + (sixNum % 8999999)}001`];
+  if (cc === "CR") {
+    const cj = `3-101-${100000 + (sixNum % 899999)}`;
+    return [existingReg || cj, `NITE ${cj}`];
+  }
+  if (cc === "GT") return [existingReg || `RM-${yr}-${seed}`, `NIT ${1000000 + (sixNum % 8999999)}-${(seedNum % 9) + 1}`];
+  if (cc === "PY") {
+    const rucPy = `800${10000 + (seedNum % 89999)}-${(seedNum % 9) + 1}`;
+    return [existingReg || rucPy, `RUC ${rucPy}`];
+  }
+  if (cc === "JM") return [existingReg || `COJ-${80000 + (seedNum % 49999)}`, `TRN ${100000000 + ((sixNum * 31) % 899999999)}`];
+  if (cc === "GE") {
+    const geId = `4${10000000 + ((sixNum * 17) % 89999999)}`;
+    return [existingReg || geId, `TIN ${geId}`];
+  }
+  if (cc === "AL") {
+    const nipt = `L${String(yr).slice(-2)}${10000 + (seedNum % 89999)}A`;
+    return [existingReg || nipt, `NIPT ${nipt}`];
+  }
+  if (cc === "CZ") {
+    const ico = `${10000000 + ((sixNum * 13) % 89999999)}`;
+    return [existingReg || ico, `CZ${ico}`];
+  }
+  if (cc === "DK") {
+    const cvr = `${20000000 + ((sixNum * 19) % 25999999)}`;
+    return [existingReg || cvr, `DK${cvr}`];
+  }
+  if (cc === "BE") {
+    const kbo = `0${400 + (seedNum % 599)}.${100 + (sixNum % 899)}.${100 + ((sixNum * 3) % 899)}`;
+    return [existingReg || kbo, `BE ${kbo}`];
+  }
+  if (cc === "FI") {
+    const yt = `${2000000 + (sixNum % 1499999)}-${(seedNum % 9) + 1}`;
+    return [existingReg || yt, `FI${yt.replace("-", "")}`];
+  }
+  if (cc === "IE") return [existingReg || `${500000 + (sixNum % 249999)}`, `IE ${1000000 + (sixNum % 8999999)}TW`];
+  if (cc === "EE") return [existingReg || `1${2000000 + (sixNum % 4999999)}`, `EE10${1000000 + (sixNum % 8999999)}`];
+  if (cc === "HU") return [existingReg || `01-09-${200000 + (sixNum % 799999)}`, `HU${10000000 + ((sixNum * 23) % 89999999)}`];
+  if (cc === "GR") return [existingReg || `12${1000000000 + (sixNum % 8999999999)}`, `EL${100000000 + ((sixNum * 29) % 899999999)}`];
+  if (cc === "LT") return [existingReg || `30${2000000 + (sixNum % 4999999)}`, `LT1000${10000000 + (sixNum % 89999999)}`];
   if (cc === "HK") return [existingReg || `${2800000 + (sixNum % 400000)}`, `BRN ${51000000 + (sixNum % 8999999)}-000`];
   if (cc === "NL") return [existingReg || `KVK ${60000000 + (sixNum % 29999999)}`, `NL${800000000 + ((sixNum * 43) % 99999999)}B01`];
   return [existingReg || `${cc}-${yr}-${seed}`, `${cc}-TIN-${six}`];

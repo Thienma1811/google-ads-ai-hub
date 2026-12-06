@@ -116,10 +116,11 @@ function evaluateAdsCampSafetyJs(rec) {
   let score = 0;
   const badges = [];
   if (["US", "CA"].includes(cc)) { score += 25; badges.push("Postpay-Native (0 cọc)"); }
-  else if (["FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "NO", "SE", "PL"].includes(cc)) { score += 22; badges.push("Chuẩn Âu Postpay/PDF $0"); }
-  else if (["GB", "NZ", "AU"].includes(cc)) { score += 21; badges.push("Tier-1 Tiếng Anh"); }
-  else if (["ZA", "MU", "RW", "MA", "TN", "KE", "UY"].includes(cc)) { score += 20; badges.push("Postpay 0 cọc (Châu Phi/Mỹ)"); }
-  else if (["NG", "GH", "CI", "JP", "KR"].includes(cc)) { score += 17; badges.push("Quốc gia D-U-N-S sạch"); }
+  else if (["CL", "EC", "CR", "UY", "CH", "GE"].includes(cc)) { score += 24; badges.push("Triple-Zero (0 cọc • 0 DSA)"); }
+  else if (["FR", "IE", "CZ", "DE", "DK", "BE", "FI", "AT", "EE", "HU", "GR", "LT", "IT", "NL", "NO", "SE", "PL"].includes(cc)) { score += 22; badges.push("Chuẩn Âu Postpay/PDF $0"); }
+  else if (["GB", "NZ", "AU", "JM", "GY", "AL"].includes(cc)) { score += 21; badges.push("Tier-1 / Postpay Sạch"); }
+  else if (["ZA", "MU", "RW", "TN", "BW", "NA", "UG", "ZM", "MA", "KE", "GT", "PY"].includes(cc)) { score += 20; badges.push("Postpay 0 cọc (Phi/Mỹ)"); }
+  else if (["NG", "GH", "CI", "JP", "KR", "RO", "BG", "SK", "PE", "AR", "CO"].includes(cc)) { score += 18; badges.push("Kho D-U-N-S Sạch"); }
   else if (["SG", "VN", "HK", "TH", "MY"].includes(cc)) { score += 15; badges.push("Dual-Mode (Cần thẻ Credit)"); }
   else { score += 6; }
 
@@ -132,7 +133,7 @@ function evaluateAdsCampSafetyJs(rec) {
 
   if (JS_WHITELIST_RE.test(cname)) { score += 20; badges.push("Ngành vật lý sạch"); }
   else if (/\b(consulting|advisory|holdings|ventures|global)\b/i.test(cname)) { score += 11; }
-  else if (/\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.p\.a\.|b\.v\.|n\.v\.|aps|a\/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b/i.test(cname)) { score += 16; badges.push("Pháp nhân SME sạch"); }
+  else if (/\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.r\.o\.|a\.s\.|kft\.?|zrt\.?|uab|oü|ou|d\.o\.o\.|sh\.p\.k\.|sp\.?\s*a\.?|ltda\.?|cía\.?|cia\.?|s\.p\.a\.|b\.v\.|n\.v\.|aps|a\/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b/i.test(cname)) { score += 16; badges.push("Pháp nhân SME sạch"); }
   else { score += 13; }
 
   const hasStreetNum = /^\d+/.test(addr) || /\b\d{1,5}\s+[A-Za-z]/.test(addr);
@@ -207,7 +208,11 @@ function applySafeFilterAndSort(items, safeMode, cc, isDunsExact = false, yearVa
     if (safeMode === "GOLD_88") {
       enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 88);
     } else if (safeMode === "SAFE_80") {
-      if (["US", "CA", "FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "PL", "GB", "NZ", "AU", "UY", "ZA", "MU", "RW", "MA", "TN", "KE", "ALL"].includes(cc)) {
+      if ([
+        "US", "CA", "CL", "EC", "CR", "UY", "CH", "GE", "GT", "PY", "JM", "GY", "AL",
+        "FR", "IE", "CZ", "DE", "DK", "BE", "FI", "AT", "EE", "HU", "GR", "LT", "IT", "NL", "PL", "NO", "SE",
+        "GB", "NZ", "AU", "ZA", "MU", "RW", "TN", "BW", "NA", "UG", "ZM", "MA", "KE", "ALL"
+      ].includes(cc)) {
         enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 78);
       } else {
         enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 58);

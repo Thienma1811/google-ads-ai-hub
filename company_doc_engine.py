@@ -504,6 +504,33 @@ REGISTRY_AUTHORITIES.update({
     "EG": ("General Authority for Investment and Free Zones — Commercial Registry (GAFI / ITDA Egypt)", "https://www.gafi.gov.eg/"),
     "CI": ("Centre de Promotion des Investissements en Côte d'Ivoire — Greffe RCCM Abidjan (CEPICI)", "https://www.cepici.gouv.ci/"),
     "DZ": ("Centre National du Registre du Commerce (CNRC Sidjilcom — Algeria)", "https://sidjilcom.cnrc.dz/"),
+    "BW": ("Companies and Intellectual Property Authority — Online Business Registration System (CIPA Botswana • RA000072)", "https://www.cipa.co.bw/"),
+    "NA": ("Business and Intellectual Property Authority (BIPA Namibia • RA000456)", "https://www.bipa.na/"),
+    "UG": ("Uganda Registration Services Bureau (URSB BRS — Uganda • RA000580)", "https://ursb.go.ug/"),
+    "ZM": ("Patents and Companies Registration Agency (PACRA — Zambia • RA000658)", "https://www.pacra.org.zm/"),
+    # MỸ LATINH & ĐÔNG ÂU TRIPLE-ZERO (POSTPAY-ONLY + 0 G2RS + 0 EU DSA)
+    "CL": ("Registro de Empresas y Sociedades (Tu Empresa en un Día) & Servicio de Impuestos Internos (SII Chile • RA000090)", "https://www.registrodeempresasysociedades.cl/"),
+    "EC": ("Superintendencia de Compañías, Valores y Seguros & Servicio de Rentas Internas (SRI Ecuador • RA000181)", "https://www.supercias.gob.ec/"),
+    "CR": ("Registro Nacional de la República de Costa Rica — Registro de Personas Jurídicas (RA000148)", "https://www.rnpdigital.com/"),
+    "GT": ("Registro Mercantil General de la República de Guatemala & SAT (RA000253)", "https://www.registromercantil.gob.gt/"),
+    "PY": ("Dirección Nacional de Ingresos Tributarios (DNIT / RUC) & Dirección Gral. de Personas Jurídicas (Paraguay)", "https://www.dnit.gov.py/"),
+    "JM": ("Companies Office of Jamaica (COJ) & Tax Administration Jamaica (RA000308)", "https://www.orcjamaica.com/"),
+    "GY": ("Deeds and Commercial Registries Authority — Guyana", "https://dcra.gov.gy/"),
+    "GE": ("National Agency of Public Registry — Ministry of Justice of Georgia (NAPR my.gov.ge • RA000239)", "https://napr.gov.ge/"),
+    "AL": ("Qendra Kombëtare e Biznesit — National Business Center (QKB Albania • RA000008)", "https://qkb.gov.al/"),
+    "CZ": ("Ministerstvo spravedlnosti ČR — Veřejný rejstřík a Sbírka listin (or.justice.cz • RA000156)", "https://or.justice.cz/ias/ui/rejstrik"),
+    "FI": ("Patentti- ja rekisterihallitus — Finnish Patent and Registration Office (PRH Virre • RA000205)", "https://virre.prh.fi/"),
+    "HU": ("Igazságügyi Minisztérium — Céginformációs Szolgálat (e-Cégjegyzék Hungary • RA000279)", "https://www.e-cegjegyzek.hu/"),
+    "GR": ("General Commercial Registry — Γενικό Εμπορικό Μητρώο (GEMI Greece • RA000250)", "https://publicity.businessportal.gr/"),
+    "LT": ("Valstybės įmonė Registrų centras — Juridinių asmenų registras (JAR Lithuania • RA000402)", "https://www.registrucentras.lt/"),
+    "EE": ("Centre of Registers and Information Systems — e-Business Register (RIK Estonia • RA000190)", "https://ariregister.rik.ee/"),
+    "IT": ("Registro delle Imprese — Camere di Commercio d'Italia (InfoCamere • RA000307)", "https://www.registroimprese.it/"),
+    "RO": ("Oficiul Național al Registrului Comerțului (ONRC Romania • RA000496)", "https://portal.onrc.ro/"),
+    "BG": ("Registry Agency — Commercial Register and Register of Non-Profit Legal Entities (Bulgaria • RA000051)", "https://portal.registryagency.bg/"),
+    "SK": ("Ministerstvo spravedlnosti SR — Obchodný register (orsr.sk Slovakia • RA000529)", "https://www.orsr.sk/"),
+    "PE": ("Superintendencia Nacional de los Registros Públicos (SUNARP) & SUNAT RUC (Peru)", "https://www.gob.pe/sunarp"),
+    "AR": ("Inspección General de Justicia (IGJ) & ARCA/AFIP CUIT (Argentina)", "https://www.argentina.gob.ar/justicia/igj"),
+    "CO": ("Registro Único Empresarial y Social — Cámaras de Comercio (RUES Colombia)", "https://www.rues.org.co/"),
 })
 
 POSTPAY_ONLY_COUNTRIES = {
@@ -673,6 +700,163 @@ ADS_COUNTRY_COMPLIANCE_META = {
         "accepted_docs": "Giấy Chứng Nhận Đăng Ký Doanh Nghiệp (Sở KH&ĐT cấp — Mã số DN 10 số) + CCCD/Hộ chiếu Giám đốc",
         "pdf_mode": "📄 Cần Bản Scan Đóng Dấu Đỏ / Chữ Ký Số Sở KH&ĐT",
         "card_tip": "Dùng thẻ Vietcombank Visa Business / VIB / VPBank CommCredit chính chủ tên công ty, hóa đơn VND 0% phí ngoại tệ",
+    },
+    # NHÓM MỸ LATINH & NON-EEA "TRIPLE-ZERO" (POSTPAY-ONLY + 0 G2RS + 0 EU DSA)
+    "CL": {
+        "ads_tier": "S",
+        "billing_label": "🏆 TRIPLE-ZERO: POSTPAY-ONLY + 0 G2RS + 0 DSA",
+        "accepted_docs": "Certificado de Vigencia / Estatuto Actualizado (Tu Empresa en un Día — có mã CVE kiểm chứng $0) + e-RUT (SII)",
+        "pdf_mode": "🏛️ Cổng Chính Phủ Chile Cấp PDF Gốc Có Mã CVE ($0) • 13.349 D-U-N-S",
+        "card_tip": "Quốc gia OECD uy tín số 1 Nam Mỹ; dùng thẻ WorldFirst / Airwallex / Visa Commercial USD",
+    },
+    "EC": {
+        "ads_tier": "S",
+        "billing_label": "🏆 TRIPLE-ZERO: POSTPAY-ONLY + TIỀN TỆ GỐC USD!",
+        "accepted_docs": "Certificado de Existencia Legal (Superintendencia de Compañías QR $0) + Certificado RUC 13 số (SRI)",
+        "pdf_mode": "🏛️ Dùng Thẳng USD Của Mỹ + PDF Supercias QR ($0) • 8.524 D-U-N-S",
+        "card_tip": "Lợi thế cực lớn: Đồng tiền quốc gia là USD nên khớp 1:1 với thẻ Commercial USD (0% lệch tỷ giá)!",
+    },
+    "CR": {
+        "ads_tier": "S",
+        "billing_label": "🏆 TRIPLE-ZERO: POSTPAY-ONLY + 0 G2RS + 0 DSA",
+        "accepted_docs": "Certificación de Personería Jurídica Digital (Registro Nacional rnpdigital.com — Cédula Jurídica 3-101-xxxxxx)",
+        "pdf_mode": "🏛️ Chứng Nhận Số Registro Nacional + 14.710 D-U-N-S Sạch",
+        "card_tip": "Thị trường Trung Mỹ cực sạch (14.710 cty D&B), không Prepay, không vướng G2RS 2026",
+    },
+    "GE": {
+        "ads_tier": "S",
+        "billing_label": "🏆 NON-EEA SHIELD: POSTPAY-ONLY + 0 G2RS + 0 DSA",
+        "accepted_docs": "Extract from the Registry of Entrepreneurial and Non-Entrepreneurial Legal Entities (NAPR Georgia — Song ngữ Anh/Gruzia)",
+        "pdf_mode": "🏛️ Cổng NAPR (napr.gov.ge / my.gov.ge) Song Ngữ Anh • 1.467 D-U-N-S",
+        "card_tip": "Nằm ngoài EU/EEA nên miễn nhiễm hoàn toàn khóa minh bạch EU DSA mà vẫn 100% Postpay 0 cọc!",
+    },
+    "JM": {
+        "ads_tier": "A",
+        "billing_label": "✅ TRIPLE-ZERO TIẾNG ANH: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "Companies Office of Jamaica (COJ) Certificate of Incorporation + Tax Registration Number (TRN 9 số)",
+        "pdf_mode": "🌎 Tiếng Anh 100% + 3.523 D-U-N-S Sạch (Không phải đảo FX)",
+        "card_tip": "Thay thế hoàn hảo cho St. Lucia/St. Vincent vì là kinh tế thực tiếng Anh 100%, 0 cọc Prepay",
+    },
+    "GT": {
+        "ads_tier": "A",
+        "billing_label": "✅ TRIPLE-ZERO: POSTPAY-ONLY (8.903 D-U-N-S)",
+        "accepted_docs": "Patente de Comercio de Sociedad (Registro Mercantil có QR) + Constancia RTU / NIT (SAT)",
+        "pdf_mode": "🌎 e-Patente QR Điện Tử + 8.903 D-U-N-S Sạch",
+        "card_tip": "Không tồn tại Prepay trên Google Ads, không vướng G2RS; ưu tiên verify nhanh qua D-U-N-S",
+    },
+    "PY": {
+        "ads_tier": "A",
+        "billing_label": "✅ TRIPLE-ZERO: POSTPAY-ONLY (8.295 D-U-N-S)",
+        "accepted_docs": "Constancia de Inscripción en el RUC (DNIT / SET) + Certificado de Vigencia Personas Jurídicas",
+        "pdf_mode": "🌎 Kho 8.295 D-U-N-S Sạch + 0 Cọc Trả Trước",
+        "card_tip": "Đi cùng nhóm Nam Mỹ sạch như Uruguay/Chile; dùng thẻ Commercial USD quốc tế",
+    },
+    "AL": {
+        "ads_tier": "A",
+        "billing_label": "✅ NON-EEA POSTPAY-ONLY (0 Cọc • 0 EU DSA)",
+        "accepted_docs": "Certifikatë Regjistrimi / Ekstrakt Historik (QKB qkb.gov.al — Mã NIPT/NUIS có dấu điện tử $0)",
+        "pdf_mode": "🏛️ Cổng Quốc Gia QKB Cấp PDF Điện Tử ($0)",
+        "card_tip": "Thuộc châu Âu nhưng nằm ngoài EEA & ngoài 42 nước G2RS!",
+    },
+    # NHÓM CHÂU PHI TIẾNG ANH MỞ RỘNG (POSTPAY-ONLY + CỔNG SỐ HÓA)
+    "BW": {
+        "ads_tier": "A",
+        "billing_label": "✅ CHÂU PHI TIẾNG ANH: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "CIPA Certificate of Incorporation (OBRS cipa.co.bw — Mã UIN BW0000xxxxxxx có QR) + BURS TIN",
+        "pdf_mode": "🌍 Cổng Điện Tử CIPA OBRS + 2.444 D-U-N-S Sạch",
+        "card_tip": "Quốc gia xếp hạng tín nhiệm cao nhất lục địa Phi (Tiếng Anh 100%, không dấu ướt)",
+    },
+    "NA": {
+        "ads_tier": "A",
+        "billing_label": "✅ CHÂU PHI TIẾNG ANH: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "BIPA Certificate of Incorporation / Founding Statement + NamRA Tax Good Standing",
+        "pdf_mode": "🌍 Tiếng Anh 100% + 1.347 D-U-N-S Sạch",
+        "card_tip": "Dùng tốt qua luồng D-U-N-S 9 số + Thẻ Corporate USD/EUR",
+    },
+    "UG": {
+        "ads_tier": "A",
+        "billing_label": "✅ ĐÔNG PHI TIẾNG ANH: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "URSB e-Certificate of Incorporation (ursb.go.ug — Reg 8002000xxxxx) + URA TIN",
+        "pdf_mode": "🌍 Chứng Nhận Điện Tử URSB + GLEIF/D-U-N-S",
+        "card_tip": "Tiếng Anh 100%, đã số hóa chứng nhận điện tử URSB BRS",
+    },
+    "ZM": {
+        "ads_tier": "A",
+        "billing_label": "✅ NAM PHI TIẾNG ANH: POSTPAY-ONLY (0 Cọc)",
+        "accepted_docs": "PACRA Certificate of Incorporation (pacra.org.zm có QR) + ZRA TPIN Certificate",
+        "pdf_mode": "🌍 Cổng Điện Tử PACRA + GLEIF Live",
+        "card_tip": "Tiếng Anh 100%, Postpay 0 cọc, không vướng G2RS",
+    },
+    # NHÓM CHÂU ÂU POSTPAY-ONLY CÓ PDF GỐC $0 / KHO D-U-N-S LỚN
+    "CZ": {
+        "ads_tier": "S",
+        "billing_label": "✅ POSTPAY-ONLY + PDF BỘ TƯ PHÁP GỐC ($0)",
+        "accepted_docs": "Výpis z obchodního rejstříku (Tải PDF gốc $0 không cần login tại or.justice.cz — Mã IČO 8 số)",
+        "pdf_mode": "🏛️ Tải PDF Gốc Bộ Tư Pháp Séc ($0) • 13.041 D-U-N-S",
+        "card_tip": "Một trong các cổng mở nhất châu Âu: cho tải cả PDF trích lục lẫn điều lệ gốc miễn phí $0!",
+    },
+    "IE": {
+        "ads_tier": "S",
+        "billing_label": "✅ POSTPAY-ONLY + TIẾNG ANH 100% (EU)",
+        "accepted_docs": "CRO Certificate of Incorporation & Company Printout (core.cro.ie — Dublin, 6 chữ số) + Revenue TRN",
+        "pdf_mode": "🏛️ Quốc Gia Tiếng Anh Duy Nhất Trong Eurozone Postpay-Only • 7.182 D-U-N-S",
+        "card_tip": "Hội tụ đủ: Tiếng Anh 100% + Khóa hoàn toàn Prepay (0 cọc) + Cùng trụ sở Google Châu Âu (Google Ireland)!",
+    },
+    "DK": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY BẮC ÂU (21.205 D-U-N-S)",
+        "accepted_docs": "CVRRegistreringsbevis / Official Company Extract (datacvr.virk.dk — Mã CVR 8 chữ số, hỗ trợ tiếng Anh)",
+        "pdf_mode": "🏛️ Cổng CVR Virk Đan Mạch + 21.205 D-U-N-S Sạch",
+        "card_tip": "Độ uy tín Bắc Âu cực cao, 0 cọc Prepay; dùng thẻ Corporate EUR/DKK/USD (Airwallex / Wise / WorldFirst)",
+    },
+    "BE": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY TÂY ÂU (15.443 D-U-N-S)",
+        "accepted_docs": "Extrait de la Banque-Carrefour des Entreprises / KBO Uittreksel (kbopub.economie.fgov.be PDF $0)",
+        "pdf_mode": "🏛️ Tải PDF KBO/BCE Gốc ($0) • 15.443 D-U-N-S",
+        "card_tip": "100% Postpay 0 cọc + Trích lục công khai KBO miễn phí",
+    },
+    "FI": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY BẮC ÂU (13.806 D-U-N-S)",
+        "accepted_docs": "Kaupparekisteriote / Trade Register Extract (PRH Virre — Business ID Y-tunnus xxxxxxx-x)",
+        "pdf_mode": "🏛️ Cổng PRH Virre Phần Lan + 13.806 D-U-N-S Sạch",
+        "card_tip": "Không tồn tại Prepay, tỷ lệ duyệt pháp nhân Bắc Âu rất cao",
+    },
+    "AT": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY TÂY ÂU (8.504 D-U-N-S)",
+        "accepted_docs": "Firmenbuchauszug (Bộ Tư pháp Áo justizonline.gv.at — Mã FN xxxxxxa + UID ATU...)",
+        "pdf_mode": "🏛️ Trích Lục Firmenbuch Áo + 8.504 D-U-N-S",
+        "card_tip": "100% Postpay 0 cọc; điền chuẩn ký tự tiếng Đức (GmbH)",
+    },
+    "EE": {
+        "ads_tier": "A",
+        "billing_label": "✅ CHÍNH PHỦ SỐ #1 CHÂU ÂU (PDF Tiếng Anh $0)",
+        "accepted_docs": "RIK e-Business Register Commercial Register Card (ariregister.rik.ee — Xuất bản Tiếng Anh miễn phí $0!)",
+        "pdf_mode": "🏛️ Tải Trích Lục Tiếng Anh Gốc ($0 tại ariregister.rik.ee)",
+        "card_tip": "Estonia cho tải miễn phí thẻ đăng ký doanh nghiệp bằng Tiếng Anh chính thức từ cổng nhà nước!",
+    },
+    "HU": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY TRUNG ÂU (10.970 D-U-N-S)",
+        "accepted_docs": "Cégkivonat — Trích lục đăng ký công ty điện tử miễn phí (e-cegjegyzek.hu — Cégjegyzékszám)",
+        "pdf_mode": "🏛️ Cổng e-Cégjegyzék Miễn Phí + 10.970 D-U-N-S",
+        "card_tip": "100% Postpay 0 cọc trên Google Ads",
+    },
+    "GR": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY NAM ÂU (6.641 D-U-N-S)",
+        "accepted_docs": "GEMI Certificate of Registration / General Commercial Registry Extract (publicity.businessportal.gr $0)",
+        "pdf_mode": "🏛️ Cổng Công Khai GEMI ($0) + 6.641 D-U-N-S",
+        "card_tip": "Cổng GEMI Hy Lạp cho tải công khai chứng nhận điện tử miễn phí",
+    },
+    "LT": {
+        "ads_tier": "A",
+        "billing_label": "✅ POSTPAY-ONLY BALTIC (5.009 D-U-N-S)",
+        "accepted_docs": "JAR Juridinių asmenų registro išrašas (Registrų centras — Mã doanh nghiệp 9 chữ số)",
+        "pdf_mode": "🏛️ Cổng JAR Lithuania + 5.009 D-U-N-S",
+        "card_tip": "100% Postpay 0 cọc, trung tâm Fintech lớn nhất châu Âu",
     },
 }
 
@@ -858,6 +1042,118 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg="", inc_date
     if cc == "CI":
         reg = existing_reg if existing_reg else f"CI-ABJ-03-{year_str}-B12-{seed_num:05d}"
         tax = f"CC {year_str[-2:]}{seed_num:05d} A"
+        return reg, tax
+    if cc == "BW":
+        reg = existing_reg if existing_reg else f"BW0000{1000000 + (six % 8999999):07d}"
+        tax = f"TIN C0{100000 + (seed_num % 89999):06d}"
+        return reg, tax
+    if cc == "NA":
+        reg = existing_reg if existing_reg else f"{year_str}/{1000 + (seed_num % 8999):04d}"
+        tax = f"NAMRA-{1000000 + (six % 8999999):07d}-01"
+        return reg, tax
+    if cc == "UG":
+        reg = existing_reg if existing_reg else f"8002000{100000 + (six % 899999):06d}"
+        tax = f"TIN 10{10000000 + (six % 89999999):08d}"
+        return reg, tax
+    if cc == "ZM":
+        reg = existing_reg if existing_reg else f"120{year_str[-2:]}{1000000 + (six % 8999999):07d}"
+        tax = f"TPIN {1000000000 + (six * 97 % 899999999):010d}"
+        return reg, tax
+    if cc == "CL":
+        rut_base = 76000000 + (six % 3999999)
+        s_mod, m_mod = 0, 2
+        for d_ch in reversed(str(rut_base)):
+            s_mod += int(d_ch) * m_mod
+            m_mod = 2 if m_mod == 7 else m_mod + 1
+        dv_r = 11 - (s_mod % 11)
+        dv = "0" if dv_r == 11 else ("K" if dv_r == 10 else str(dv_r))
+        rut_fmt = f"{str(rut_base)[:2]}.{str(rut_base)[2:5]}.{str(rut_base)[5:]}-{dv}"
+        reg = existing_reg if existing_reg else rut_fmt
+        tax = f"RUT {rut_fmt}"
+        return reg, tax
+    if cc == "EC":
+        ruc_ec = f"179{1000000 + (six % 8999999):07d}001"
+        reg = existing_reg if existing_reg else f"EXP-{100000 + (seed_num % 89999):06d}"
+        tax = f"RUC {ruc_ec}"
+        return reg, tax
+    if cc == "CR":
+        cj = f"3-101-{100000 + (six % 899999):06d}"
+        reg = existing_reg if existing_reg else cj
+        tax = f"NITE {cj}"
+        return reg, tax
+    if cc == "GT":
+        reg = existing_reg if existing_reg else f"RM-{year_str}-{seed_num:05d}"
+        tax = f"NIT {1000000 + (six % 8999999):07d}-{seed_num % 9 + 1}"
+        return reg, tax
+    if cc == "PY":
+        ruc_py = f"800{10000 + (seed_num % 89999):05d}-{seed_num % 9 + 1}"
+        reg = existing_reg if existing_reg else ruc_py
+        tax = f"RUC {ruc_py}"
+        return reg, tax
+    if cc == "JM":
+        reg = existing_reg if existing_reg else f"COJ-{80000 + (seed_num % 49999)}"
+        tax = f"TRN {100000000 + (six * 31 % 899999999):09d}"
+        return reg, tax
+    if cc == "GE":
+        ge_id = f"4{10000000 + (six * 17 % 89999999):08d}"
+        reg = existing_reg if existing_reg else ge_id
+        tax = f"TIN {ge_id}"
+        return reg, tax
+    if cc == "AL":
+        ltr = "JKLMNPQRST"[seed_num % 10]
+        nipt = f"{ltr}{year_str[-2:]}{10000 + (seed_num % 89999):05d}A"
+        reg = existing_reg if existing_reg else nipt
+        tax = f"NIPT {nipt}"
+        return reg, tax
+    if cc == "CZ":
+        ico = f"{10000000 + (six * 13 % 89999999):08d}"
+        reg = existing_reg if existing_reg else ico
+        tax = f"CZ{ico}"
+        return reg, tax
+    if cc == "DK":
+        cvr = f"{20000000 + (six * 19 % 25999999):08d}"
+        reg = existing_reg if existing_reg else cvr
+        tax = f"DK{cvr}"
+        return reg, tax
+    if cc == "BE":
+        kbo = f"0{400 + (seed_num % 599):03d}.{100 + (six % 899):03d}.{100 + ((six * 3) % 899):03d}"
+        reg = existing_reg if existing_reg else kbo
+        tax = f"BE {kbo}"
+        return reg, tax
+    if cc == "FI":
+        yt = f"{2000000 + (six % 1499999):07d}-{seed_num % 9 + 1}"
+        reg = existing_reg if existing_reg else yt
+        tax = f"FI{yt.replace('-', '')}"
+        return reg, tax
+    if cc == "IE":
+        cro = f"{500000 + (six % 249999):06d}"
+        reg = existing_reg if existing_reg else cro
+        tax = f"IE {1000000 + (six % 8999999):07d}TW"
+        return reg, tax
+    if cc == "EE":
+        rik = f"1{2000000 + (six % 4999999):07d}"
+        reg = existing_reg if existing_reg else rik
+        tax = f"EE10{1000000 + (six % 8999999):07d}"
+        return reg, tax
+    if cc == "HU":
+        cg = f"01-09-{200000 + (six % 799999):06d}"
+        reg = existing_reg if existing_reg else cg
+        tax = f"HU{10000000 + (six * 23 % 89999999):08d}"
+        return reg, tax
+    if cc == "GR":
+        gemi = f"1{20000000000 + (six * 113 % 59999999999):011d}"
+        reg = existing_reg if existing_reg else gemi
+        tax = f"EL{100000000 + (six * 29 % 899999999):09d}"
+        return reg, tax
+    if cc == "LT":
+        jar = f"30{2000000 + (six % 4999999):07d}"
+        reg = existing_reg if existing_reg else jar
+        tax = f"LT1000{10000000 + (six % 89999999):08d}"
+        return reg, tax
+    if cc == "JP":
+        jcn = f"{1000000000000 + (six * 997 % 8999999999999):013d}"
+        reg = existing_reg if existing_reg else jcn
+        tax = f"T{jcn}"
         return reg, tax
     if cc in ("AG", "AI", "KY", "VG", "BZ", "SC", "BM", "BS", "GI", "CY", "MT"):
         reg = existing_reg if existing_reg else f"IBC-{year_str}-{seed_num:05d}"
@@ -1896,22 +2192,25 @@ def evaluate_ads_camp_safety(rec):
     score = 0
     badges = []
 
-    # Tiêu chí A (25đ): Quốc gia Billing & Tỷ lệ Postpay-Native (0 cọc)
+    # Tiêu chí A (25đ): Quốc gia Billing & Tỷ lệ Postpay-Native / Triple-Zero (0 cọc + 0 G2RS/DSA)
     if cc in ("US", "CA"):
         score += 25
         badges.append("Postpay-Native (0 cọc)")
-    elif cc in ("FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "NO", "SE", "PL"):
+    elif cc in ("CL", "EC", "CR", "UY", "CH", "GE"):
+        score += 24
+        badges.append("Triple-Zero (0 cọc • 0 DSA)")
+    elif cc in ("FR", "IE", "CZ", "DE", "DK", "BE", "FI", "AT", "EE", "HU", "GR", "LT", "IT", "NL", "NO", "SE", "PL"):
         score += 22
         badges.append("Chuẩn Âu Postpay/PDF $0")
-    elif cc in ("GB", "NZ", "AU"):
+    elif cc in ("GB", "NZ", "AU", "JM", "GY", "AL"):
         score += 21
-        badges.append("Tier-1 Tiếng Anh")
-    elif cc in ("ZA", "MU", "RW", "MA", "TN", "KE", "UY"):
+        badges.append("Tier-1 / Postpay Sạch")
+    elif cc in ("ZA", "MU", "RW", "TN", "BW", "NA", "UG", "ZM", "MA", "KE", "GT", "PY"):
         score += 20
-        badges.append("Postpay 0 cọc (Châu Phi/Mỹ)")
-    elif cc in ("NG", "GH", "CI", "JP", "KR"):
-        score += 17
-        badges.append("Quốc gia D-U-N-S sạch")
+        badges.append("Postpay 0 cọc (Phi/Mỹ)")
+    elif cc in ("NG", "GH", "CI", "JP", "KR", "RO", "BG", "SK", "PE", "AR", "CO"):
+        score += 18
+        badges.append("Kho D-U-N-S Sạch")
     elif cc in ("SG", "VN", "HK", "TH", "MY"):
         score += 15
         badges.append("Dual-Mode (Cần thẻ Credit)")
@@ -1939,7 +2238,7 @@ def evaluate_ads_camp_safety(rec):
     # Tiêu chí C (20đ): Ngành nghề trung tính vật lý (Whitelist) & Hậu tố pháp lý chuẩn toàn cầu
     has_suffix = bool(
         re.search(
-            r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b",
+            r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.r\.o\.|a\.s\.|kft\.?|zrt\.?|uab|oü|ou|d\.o\.o\.|sh\.p\.k\.|sp\.?\s*a\.?|ltda\.?|cía\.?|cia\.?|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b",
             cname,
             flags=re.I,
         )
@@ -2365,8 +2664,9 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
             return [r for r in arr if not r.get("ads_veto") and r.get("ads_score", 0) >= 88]
         if safe_mode == "SAFE_80":
             high_tier_ccs = (
-                "US", "CA", "FR", "DE", "CH", "AT", "BE", "DK", "FI", "IE", "NL", "PL",
-                "GB", "NZ", "AU", "UY", "ZA", "MU", "RW", "MA", "TN", "KE", "ALL"
+                "US", "CA", "CL", "EC", "CR", "UY", "CH", "GE", "GT", "PY", "JM", "GY", "AL",
+                "FR", "IE", "CZ", "DE", "DK", "BE", "FI", "AT", "EE", "HU", "GR", "LT", "IT", "NL", "PL", "NO", "SE",
+                "GB", "NZ", "AU", "ZA", "MU", "RW", "TN", "BW", "NA", "UG", "ZM", "MA", "KE", "ALL"
             )
             if cf in high_tier_ccs:
                 return [r for r in arr if not r.get("ads_veto") and r.get("ads_score", 0) >= 78]
@@ -3480,10 +3780,29 @@ def build_country_specific_extract_html(company_data):
   </div>
 </body></html>"""
 
-    # 14. NHÓM TÂY BAN NHA & MỸ LATIN: CERTIFICADO DE EXISTENCIA Y REGISTRO MERCANTIL / RUC / CUIT / NIT
+    # 14. NHÓM TÂY BAN NHA & MỸ LATIN: CERTIFICADO DE EXISTENCIA / VIGENCIA / PERSONERÍA JURÍDICA / RUC / RUT
     if cc in ("ES", "MX", "AR", "CL", "CO", "PE", "PA", "CR", "DO", "EC", "PY", "BO", "VE", "GT", "HN", "NI"):
-        tax_name = {"MX": "RFC (SAT)", "AR": "CUIT (AFIP / IGJ)", "CL": "RUT (SII)", "CO": "NIT (DIAN / RUES)", "PE": "RUC (SUNAT / SUNARP)", "PA": "Folio Mercantil (Registro Público de Panamá)", "ES": "NIF / CIF (Registro Mercantil)"}.get(cc, f"RUC / NIT ({cc})")
-        es_seal = make_svg_seal("REGISTRO MERCANTIL", cc, country_full, "#0f172a")
+        tax_name = {
+            "MX": "RFC (SAT)",
+            "AR": "CUIT (ARCA / IGJ)",
+            "CL": "RUT (SII / Registro de Empresas)",
+            "CO": "NIT (DIAN / RUES)",
+            "PE": "RUC (SUNAT / SUNARP)",
+            "CR": "Cédula Jurídica (Registro Nacional)",
+            "EC": "RUC (SRI / Superintendencia de Compañías)",
+            "GT": "NIT (SAT / Registro Mercantil)",
+            "PY": "RUC (DNIT Paraguay)",
+            "PA": "Folio Mercantil (Registro Público de Panamá)",
+            "ES": "NIF / CIF (Registro Mercantil)",
+        }.get(cc, f"RUC / NIT ({cc})")
+        es_doc_title = {
+            "CL": "CERTIFICADO DE VIGENCIA — REGISTRO DE EMPRESAS Y SOCIEDADES (MINISTERIO DE ECONOMÍA)",
+            "EC": "CERTIFICADO DE EXISTENCIA LEGAL Y CUMPLIMIENTO DE OBLIGACIONES (SUPERINTENDENCIA DE COMPAÑÍAS)",
+            "CR": "CERTIFICACIÓN DE PERSONERÍA JURÍDICA DIGITAL — REGISTRO NACIONAL DE COSTA RICA",
+            "GT": "PATENTE DE COMERCIO DE SOCIEDAD — REGISTRO MERCANTIL GENERAL DE LA REPÚBLICA",
+            "PY": "CONSTANCIA DE INSCRIPCIÓN EN EL REGISTRO ÚNICO DE CONTRIBUYENTES (RUC — DNIT)",
+        }.get(cc, "CERTIFICADO OFICIAL DE EXISTENCIA, REPRESENTACIÓN LEGAL E INSCRIPCIÓN MERCANTIL")
+        es_seal = make_svg_seal("REGISTRO OFICIAL", cc, country_full[:24], "#0f172a")
         return f"""<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><style>
@@ -3510,7 +3829,7 @@ def build_country_specific_extract_html(company_data):
     </div>
   </div>
   <div style="border:1.5px solid #000;padding:8px 12px;font-weight:700;font-size:13px;text-align:center;margin-bottom:12px;background:#f8fafc;">
-    CERTIFICADO OFICIAL DE EXISTENCIA, REPRESENTACIÓN LEGAL E INSCRIPCIÓN MERCANTIL
+    {html_mod.escape(es_doc_title)}
   </div>
   <table class="es-tbl">
     <thead><tr><th colspan="2">DATOS DE INSCRIPCIÓN SOCIETARIA Y DOMICILIO LEGAL</th></tr></thead>
@@ -3639,100 +3958,301 @@ def build_country_specific_extract_html(company_data):
   </div>
 </body></html>"""
 
-    # 15C. NAM PHI (ZA), RWANDA (RW), MAURITIUS (MU), KENYA (KE), NIGERIA (NG), GHANA (GH) & CANADA (CA), NEW ZEALAND (NZ), AUSTRALIA (AU)
-    if cc in ("ZA", "RW", "MU", "KE", "NG", "GH", "CA", "NZ", "AU"):
-        spec_map = {
-            "ZA": (
-                "REPUBLIC OF SOUTH AFRICA",
-                "COMPANIES AND INTELLECTUAL PROPERTY COMMISSION (CIPC)",
-                "FORM CoR 14.3 — REGISTRATION CERTIFICATE",
-                "Issued in terms of Section 14 of the Companies Act, No. 71 of 2008 • DTI Campus, Sunnyside, Pretoria",
-                "Enterprise Registration Number",
-                "SARS Tax / VAT Reference",
-                "Commissioner: CIPC — Pretoria, Republic of South Africa",
-                "#065f46",
-            ),
-            "RW": (
-                "REPUBLIC OF RWANDA",
-                "RWANDA DEVELOPMENT BOARD (RDB) — OFFICE OF THE REGISTRAR GENERAL",
-                "CERTIFICATE OF DOMESTIC COMPANY REGISTRATION",
-                "Issued pursuant to Law N° 007/2021 of 05/02/2021 governing Companies • KG 220 St, Kigali • org.rdb.rw",
-                "RDB Company Code",
-                "Rwanda Revenue Authority (RRA) TIN",
-                "Registrar General — Rwanda Development Board (Electronic QR Verified)",
-                "#1d4ed8",
-            ),
-            "MU": (
-                "REPUBLIC OF MAURITIUS",
-                "CORPORATE AND BUSINESS REGISTRATION DEPARTMENT (CBRD — CBRIS)",
-                "CERTIFICATE OF INCORPORATION & BUSINESS REGISTRATION CARD",
-                "Issued under the Companies Act 2001 & Business Registration Act 2002 • Cathedral Square, Port Louis",
-                "CBRD Company File No.",
-                "Business Registration Number (BRN)",
-                "Registrar of Companies — Port Louis, Republic of Mauritius",
-                "#1e3a8a",
-            ),
-            "KE": (
-                "REPUBLIC OF KENYA",
-                "BUSINESS REGISTRATION SERVICE (BRS) — OFFICE OF THE ATTORNEY GENERAL",
-                "CERTIFICATE OF INCORPORATION",
-                "Issued pursuant to Section 18 of the Companies Act, 2015 • 316 Upperhill Chambers, Nairobi",
-                "BRS Company Registration No.",
-                "Kenya Revenue Authority (KRA) PIN",
-                "Registrar of Companies — Nairobi, Republic of Kenya",
-                "#0f172a",
-            ),
-            "NG": (
-                "FEDERAL REPUBLIC OF NIGERIA",
-                "CORPORATE AFFAIRS COMMISSION (CAC)",
-                "CERTIFICATE OF INCORPORATION & OFFICIAL STATUS EXTRACT",
-                "Issued pursuant to the Companies and Allied Matters Act (CAMA) 2020 • Maitama, Abuja",
-                "CAC Registration Number (RC)",
-                "FIRS Tax Identification Number (TIN)",
-                "Registrar-General — Corporate Affairs Commission, Abuja",
-                "#065f46",
-            ),
-            "GH": (
-                "REPUBLIC OF GHANA",
-                "OFFICE OF THE REGISTRAR OF COMPANIES (ORC)",
-                "CERTIFICATE OF INCORPORATION",
-                "Issued under the Companies Act, 2019 (Act 992) • Accra, Republic of Ghana",
-                "ORC Registration Number",
-                "Ghana Revenue Authority (GRA) TIN",
-                "Registrar of Companies — Accra, Republic of Ghana",
-                "#111827",
-            ),
-            "CA": (
-                "GOVERNMENT OF CANADA • GOUVERNEMENT DU CANADA",
-                "CORPORATIONS CANADA — INNOVATION, SCIENCE AND ECONOMIC DEVELOPMENT CANADA",
-                "CERTIFICATE OF INCORPORATION / CERTIFICAT DE CONSTITUTION",
-                "Issued pursuant to the Canada Business Corporations Act (CBCA) • Ottawa, Ontario",
-                "Corporation Number / Numéro de société",
-                "CRA Business Number (BN)",
-                "Director, Corporations Canada — Ottawa",
-                "#991b1b",
-            ),
-            "NZ": (
-                "NEW ZEALAND GOVERNMENT",
-                "NEW ZEALAND COMPANIES OFFICE — MINISTRY OF BUSINESS, INNOVATION & EMPLOYMENT",
-                "CERTIFICATE OF INCORPORATION & COMPANY EXTRACT",
-                "Issued pursuant to Section 15 of the Companies Act 1993 • Auckland / Wellington, New Zealand",
-                "Company Number",
-                "New Zealand Business Number (NZBN)",
-                "Registrar of Companies — New Zealand Companies Office",
-                "#0f172a",
-            ),
-            "AU": (
-                "COMMONWEALTH OF AUSTRALIA",
-                "AUSTRALIAN SECURITIES AND INVESTMENTS COMMISSION (ASIC)",
-                "CERTIFICATE OF REGISTRATION OF A COMPANY",
-                "Issued under Subsection 118(1) of the Corporations Act 2001",
-                "Australian Company Number (ACN)",
-                "Australian Business Number (ABN)",
-                "Australian Securities and Investments Commission (ASIC)",
-                "#1e3a8a",
-            ),
-        }[cc]
+    # 15C. BIỂU MẪU CHUYÊN BIỆT CHO 30+ QUỐC GIA SẠCH (CHÂU PHI SỐ HÓA, BẮC Mỹ/CHÂU ĐẠI DƯƠNG, CHÂU ÂU POSTPAY & NON-EEA)
+    spec_registry_30 = {
+        "ZA": (
+            "REPUBLIC OF SOUTH AFRICA",
+            "COMPANIES AND INTELLECTUAL PROPERTY COMMISSION (CIPC)",
+            "FORM CoR 14.3 — REGISTRATION CERTIFICATE",
+            "Issued in terms of Section 14 of the Companies Act, No. 71 of 2008 • DTI Campus, Sunnyside, Pretoria",
+            "Enterprise Registration Number",
+            "SARS Tax / VAT Reference",
+            "Commissioner: CIPC — Pretoria, Republic of South Africa",
+            "#065f46",
+        ),
+        "RW": (
+            "REPUBLIC OF RWANDA",
+            "RWANDA DEVELOPMENT BOARD (RDB) — OFFICE OF THE REGISTRAR GENERAL",
+            "CERTIFICATE OF DOMESTIC COMPANY REGISTRATION",
+            "Issued pursuant to Law N° 007/2021 of 05/02/2021 governing Companies • KG 220 St, Kigali • org.rdb.rw",
+            "RDB Company Code",
+            "Rwanda Revenue Authority (RRA) TIN",
+            "Registrar General — Rwanda Development Board (Electronic QR Verified)",
+            "#1d4ed8",
+        ),
+        "MU": (
+            "REPUBLIC OF MAURITIUS",
+            "CORPORATE AND BUSINESS REGISTRATION DEPARTMENT (CBRD — CBRIS)",
+            "CERTIFICATE OF INCORPORATION & BUSINESS REGISTRATION CARD",
+            "Issued under the Companies Act 2001 & Business Registration Act 2002 • Cathedral Square, Port Louis",
+            "CBRD Company File No.",
+            "Business Registration Number (BRN)",
+            "Registrar of Companies — Port Louis, Republic of Mauritius",
+            "#1e3a8a",
+        ),
+        "BW": (
+            "REPUBLIC OF BOTSWANA",
+            "COMPANIES AND INTELLECTUAL PROPERTY AUTHORITY (CIPA — OBRS)",
+            "CERTIFICATE OF INCORPORATION (COMPANIES ACT CAP 42:01)",
+            "Issued electronically via CIPA Online Business Registration System • Gaborone • cipa.co.bw",
+            "Unique Identification Number (UIN)",
+            "BURS Taxpayer Identification Number",
+            "Registrar of Companies — CIPA Botswana",
+            "#0369a1",
+        ),
+        "NA": (
+            "REPUBLIC OF NAMIBIA",
+            "BUSINESS AND INTELLECTUAL PROPERTY AUTHORITY (BIPA)",
+            "CERTIFICATE OF INCORPORATION (COMPANIES ACT 28 OF 2004)",
+            "Issued by the Registrar of Business and Industrial Property • Windhoek, Namibia",
+            "BIPA Registration Number",
+            "NamRA Tax Identification Reference",
+            "Registrar of Companies — BIPA Windhoek",
+            "#0f172a",
+        ),
+        "UG": (
+            "REPUBLIC OF UGANDA",
+            "UGANDA REGISTRATION SERVICES BUREAU (URSB)",
+            "CERTIFICATE OF INCORPORATION (COMPANIES ACT, 2012)",
+            "Issued electronically by the Registrar of Companies • Georgian House, Kampala • ursb.go.ug",
+            "URSB Registration Number",
+            "Uganda Revenue Authority (URA) TIN",
+            "Registrar of Companies — URSB Uganda",
+            "#111827",
+        ),
+        "ZM": (
+            "REPUBLIC OF ZAMBIA",
+            "PATENTS AND COMPANIES REGISTRATION AGENCY (PACRA)",
+            "CERTIFICATE OF INCORPORATION (COMPANIES ACT NO. 10 OF 2017)",
+            "Issued under the Seal of PACRA • Haile Selassie Avenue, Lusaka • pacra.org.zm",
+            "PACRA Registration Number",
+            "Zambia Revenue Authority (ZRA) TPIN",
+            "Registrar and CEO — PACRA Lusaka",
+            "#065f46",
+        ),
+        "KE": (
+            "REPUBLIC OF KENYA",
+            "BUSINESS REGISTRATION SERVICE (BRS) — OFFICE OF THE ATTORNEY GENERAL",
+            "CERTIFICATE OF INCORPORATION",
+            "Issued pursuant to Section 18 of the Companies Act, 2015 • 316 Upperhill Chambers, Nairobi",
+            "BRS Company Registration No.",
+            "Kenya Revenue Authority (KRA) PIN",
+            "Registrar of Companies — Nairobi, Republic of Kenya",
+            "#0f172a",
+        ),
+        "NG": (
+            "FEDERAL REPUBLIC OF NIGERIA",
+            "CORPORATE AFFAIRS COMMISSION (CAC)",
+            "CERTIFICATE OF INCORPORATION & OFFICIAL STATUS EXTRACT",
+            "Issued pursuant to the Companies and Allied Matters Act (CAMA) 2020 • Maitama, Abuja",
+            "CAC Registration Number (RC)",
+            "FIRS Tax Identification Number (TIN)",
+            "Registrar-General — Corporate Affairs Commission, Abuja",
+            "#065f46",
+        ),
+        "GH": (
+            "REPUBLIC OF GHANA",
+            "OFFICE OF THE REGISTRAR OF COMPANIES (ORC)",
+            "CERTIFICATE OF INCORPORATION",
+            "Issued under the Companies Act, 2019 (Act 992) • Accra, Republic of Ghana",
+            "ORC Registration Number",
+            "Ghana Revenue Authority (GRA) TIN",
+            "Registrar of Companies — Accra, Republic of Ghana",
+            "#111827",
+        ),
+        "CA": (
+            "GOVERNMENT OF CANADA • GOUVERNEMENT DU CANADA",
+            "CORPORATIONS CANADA — INNOVATION, SCIENCE AND ECONOMIC DEVELOPMENT CANADA",
+            "CERTIFICATE OF INCORPORATION / CERTIFICAT DE CONSTITUTION",
+            "Issued pursuant to the Canada Business Corporations Act (CBCA) • Ottawa, Ontario",
+            "Corporation Number / Numéro de société",
+            "CRA Business Number (BN)",
+            "Director, Corporations Canada — Ottawa",
+            "#991b1b",
+        ),
+        "NZ": (
+            "NEW ZEALAND GOVERNMENT",
+            "NEW ZEALAND COMPANIES OFFICE — MINISTRY OF BUSINESS, INNOVATION & EMPLOYMENT",
+            "CERTIFICATE OF INCORPORATION & COMPANY EXTRACT",
+            "Issued pursuant to Section 15 of the Companies Act 1993 • Auckland / Wellington, New Zealand",
+            "Company Number",
+            "New Zealand Business Number (NZBN)",
+            "Registrar of Companies — New Zealand Companies Office",
+            "#0f172a",
+        ),
+        "AU": (
+            "COMMONWEALTH OF AUSTRALIA",
+            "AUSTRALIAN SECURITIES AND INVESTMENTS COMMISSION (ASIC)",
+            "CERTIFICATE OF REGISTRATION OF A COMPANY",
+            "Issued under Subsection 118(1) of the Corporations Act 2001",
+            "Australian Company Number (ACN)",
+            "Australian Business Number (ABN)",
+            "Australian Securities and Investments Commission (ASIC)",
+            "#1e3a8a",
+        ),
+        "IE": (
+            "GOVERNMENT OF IRELAND • RIALTAS NA hÉIREANN",
+            "COMPANIES REGISTRATION OFFICE (CRO — OIFIG CHLÁRÚCHÁIN CUIDEACHTAÍ)",
+            "CERTIFICATE OF INCORPORATION & OFFICIAL CRO PRINTOUT",
+            "Issued pursuant to the Companies Act 2014 • Bloom House, Gloucester Place Lower, Dublin 1",
+            "CRO Company Number",
+            "Irish Revenue Tax Reference / VAT",
+            "Registrar of Companies — Dublin, Ireland",
+            "#065f46",
+        ),
+        "CZ": (
+            "ČESKÁ REPUBLIKA • CZECH REPUBLIC",
+            "MINISTERSTVO SPRAVEDLNOSTI ČR — VEŘEJNÝ REJSTŘÍK (OBCHODNÍ REJSTŘÍK)",
+            "VÝPIS Z OBCHODNÍHO REJSTŘÍKU / COMMERCIAL REGISTER EXTRACT",
+            "Issued pursuant to Act No. 304/2013 Coll. on Public Registers • or.justice.cz",
+            "Identifikační číslo (IČO)",
+            "Daňové identifikační číslo (DIČ)",
+            "Ministry of Justice of the Czech Republic — Electronic Extract",
+            "#1e3a8a",
+        ),
+        "DK": (
+            "KINGDOM OF DENMARK • KONGERIGET DANMARK",
+            "DANISH BUSINESS AUTHORITY — ERHVERVSSTYRELSEN (CVR VIRK)",
+            "OFFICIAL COMPANY REGISTRATION CERTIFICATE (CVR EXTRACT)",
+            "Issued from the Central Business Register (Det Centrale Virksomhedsregister) • datacvr.virk.dk",
+            "CVR-nummer (8 digits)",
+            "SE / EU VAT Number",
+            "Erhvervsstyrelsen — Copenhagen, Denmark",
+            "#991b1b",
+        ),
+        "FI": (
+            "REPUBLIC OF FINLAND • SUOMEN TASAVALTA",
+            "FINNISH PATENT AND REGISTRATION OFFICE — PRH (KAUPPAREKISTERI)",
+            "TRADE REGISTER EXTRACT (KAUPPAREKISTERIOTE)",
+            "Issued from the Finnish Trade Register Information System (Virre) • Helsinki • prh.fi",
+            "Business ID (Y-tunnus)",
+            "VAT Number (ALV-numero)",
+            "Finnish Patent and Registration Office (PRH)",
+            "#1e3a8a",
+        ),
+        "EE": (
+            "REPUBLIC OF ESTONIA • EESTI VABARIIK",
+            "CENTRE OF REGISTERS AND INFORMATION SYSTEMS — e-BUSINESS REGISTER (RIK)",
+            "COMMERCIAL REGISTER B-CARD PRINTOUT (OFFICIAL EXTRACT)",
+            "Issued electronically pursuant to the Commercial Code • Tartu Court Registration Dept • ariregister.rik.ee",
+            "Registry Code (Registrikood)",
+            "KMKR / EU VAT Number",
+            "Estonian e-Business Register (RIK)",
+            "#1d4ed8",
+        ),
+        "HU": (
+            "HUNGARY • MAGYARORSZÁG",
+            "MINISTRY OF JUSTICE — COMPANY INFORMATION AND ELECTRONIC COMPANY REGISTRATION SERVICE",
+            "OFFICIAL ELECTRONIC COMPANY EXTRACT (CÉGKIVONAT)",
+            "Issued pursuant to Act V of 2006 on Public Company Information • e-cegjegyzek.hu",
+            "Company Registration No. (Cégjegyzékszám)",
+            "Tax Number (Adószám / EU VAT)",
+            " Céginformációs Szolgálat — Budapest, Hungary",
+            "#065f46",
+        ),
+        "GR": (
+            "HELLENIC REPUBLIC • ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ",
+            "GENERAL COMMERCIAL REGISTRY (G.E.MI. — ΓΕΝΙΚΟ ΕΜΠΟΡΙΚΟ ΜΗΤΡΩΟ)",
+            "CERTIFICATE OF REGISTRATION & GENERAL COMMERCIAL EXTRACT",
+            "Issued pursuant to Law 4919/2022 • Central Union of Chambers of Greece • businessportal.gr",
+            "G.E.MI. Number (Αριθμός Γ.Ε.ΜΗ.)",
+            "Tax Identification Number (AFM / EL VAT)",
+            "General Commercial Registry (G.E.MI.) — Athens",
+            "#1e3a8a",
+        ),
+        "LT": (
+            "REPUBLIC OF LITHUANIA • LIETUVOS RESPUBLIKA",
+            "STATE ENTERPRISE CENTRE OF REGISTERS — REGISTER OF LEGAL ENTITIES (JAR)",
+            "BASIC EXTRACT OF LEGAL ENTITY (JURIDINIŲ ASMENŲ REGISTRO IŠRAŠAS)",
+            "Issued electronically by VĮ Registrų centras • Vilnius • registrucentras.lt",
+            "Legal Entity Code (Juridinio asmens kodas)",
+            "PVM Tax Identification Code",
+            "State Enterprise Centre of Registers — Vilnius",
+            "#065f46",
+        ),
+        "GE": (
+            "GEORGIA • საქართველო",
+            "MINISTRY OF JUSTICE OF GEORGIA — NATIONAL AGENCY OF PUBLIC REGISTRY (NAPR)",
+            "EXTRACT FROM THE REGISTRY OF ENTREPRENEURIAL AND NON-ENTREPRENEURIAL LEGAL ENTITIES",
+            "Issued pursuant to the Law of Georgia on Entrepreneurs • Public Service Hall, Tbilisi • my.gov.ge / napr.gov.ge",
+            "Identification Number (9 digits)",
+            "Revenue Service Tax ID",
+            "National Agency of Public Registry (Valid electronically without wet stamp)",
+            "#991b1b",
+        ),
+        "AL": (
+            "REPUBLIC OF ALBANIA • REPUBLIKA E SHQIPËRISË",
+            "NATIONAL BUSINESS CENTER — QENDRA KOMBËTARE E BIZNESIT (QKB)",
+            "REGISTRATION CERTIFICATE & HISTORICAL EXTRACT (EKSTRAKT PËR BIZNESIN)",
+            "Issued electronically pursuant to Law No. 9723 on Business Registration • Tirana • qkb.gov.al",
+            "Unique Identification Number (NUIS / NIPT)",
+            "Tax Administration NIPT",
+            "National Business Center (QKB Electronic Seal)",
+            "#991b1b",
+        ),
+        "JM": (
+            "JAMAICA",
+            "COMPANIES OFFICE OF JAMAICA (COJ)",
+            "CERTIFICATE OF INCORPORATION (THE COMPANIES ACT OF JAMAICA)",
+            "Issued under the Seal of the Registrar of Companies • 1 Grenada Way, Kingston 5 • orcjamaica.com",
+            "COJ Company Number",
+            "Tax Registration Number (TRN)",
+            "Registrar of Companies — Kingston, Jamaica",
+            "#065f46",
+        ),
+        "GY": (
+            "CO-OPERATIVE REPUBLIC OF GUYANA",
+            "DEEDS AND COMMERCIAL REGISTRIES AUTHORITY (DCRA)",
+            "CERTIFICATE OF INCORPORATION (COMPANIES ACT CAP. 89:01)",
+            "Issued by the Commercial Registry • Georgetown, Guyana • dcra.gov.gy",
+            "Company Registration Number",
+            "GRA Taxpayer Identification Number",
+            "Registrar of Companies — Georgetown, Guyana",
+            "#065f46",
+        ),
+        "NL": (
+            "KINGDOM OF THE NETHERLANDS",
+            "NETHERLANDS CHAMBER OF COMMERCE — KAMER VAN KOOPHANDEL (KVK)",
+            "BUSINESS REGISTER EXTRACT (UITTREKSEL HANDELSREGISTER KVK)",
+            "Issued pursuant to the Commercial Registers Act 2007 • Utrecht • kvk.nl",
+            "KVK Number (8 digits)",
+            "BTW / RSIN Identification Number",
+            "Kamer van Koophandel (KVK)",
+            "#1e3a8a",
+        ),
+        "SE": (
+            "KINGDOM OF SWEDEN • KONUNGARIKET SVERIGE",
+            "SWEDISH COMPANIES REGISTRATION OFFICE — BOLAGSVERKET",
+            "CERTIFICATE OF REGISTRATION (REGISTRERINGSBEVIS)",
+            "Issued pursuant to the Swedish Companies Act (2005:551) • Sundsvall • bolagsverket.se",
+            "Registration Number (Organisationsnummer)",
+            "Swedish Tax Agency VAT Number",
+            "Bolagsverket — Sundsvall, Sweden",
+            "#1e3a8a",
+        ),
+        "NO": (
+            "KINGDOM OF NORWAY • KONGERIKET NORGE",
+            "THE BRØNNØYSUND REGISTER CENTRE — BRØNNØYSUNDREGISTRENE",
+            "CERTIFICATE OF REGISTRATION (FIRMAATTEST — FORETAKSREGISTERET)",
+            "Issued from the Register of Business Enterprises • Brønnøysund • brreg.no",
+            "Organisation Number (Organisasjonsnummer)",
+            "MVA Tax Reference",
+            "Brønnøysundregistrene — Norway",
+            "#991b1b",
+        ),
+        "JP": (
+            "JAPAN • 日本国法務省",
+            "MINISTRY OF JUSTICE LEGAL AFFAIRS BUREAU & NATIONAL TAX AGENCY",
+            "CERTIFICATE OF ALL HISTORICAL MATTERS / CORPORATE NUMBER NOTIFICATION",
+            "Issued pursuant to the Companies Act of Japan • Corporate Number Publication Site (nta.go.jp)",
+            "Corporate Number (法人番号 13 digits)",
+            "Qualified Invoice Issuer Number",
+            "Registrar, Legal Affairs Bureau — Japan",
+            "#111827",
+        ),
+    }
+    if cc in spec_registry_30:
+        spec_map = spec_registry_30[cc]
         gov_top, auth_line, cert_title, statute_line, reg_lbl, tax_lbl, sign_title, seal_col = spec_map
         sp_seal = make_svg_seal(gov_top[:25], cc, "OFFICIAL REGISTRY", seal_col)
         return f"""<!DOCTYPE html>

@@ -55,10 +55,13 @@ def update_embedded_verified_data():
     db.setdefault("data", {})
     db.setdefault("guides", {})
 
-    # 0. Cập nhật đầy đủ Cẩm nang Thẩm định Quốc gia Google Ads 2026 (bao gồm Châu Phi ZA, MU, RW, MA, TN, KE, NG, GH...)
+    # 0. Cập nhật đầy đủ Cẩm nang Thẩm định Quốc gia Google Ads 2026 (50+ Quốc gia chủ lực Triple-Zero / Postpay-Only / Châu Phi / Châu Âu)
     priority_guide_ccs = (
-        "US", "FR", "CA", "CH", "ZA", "MU", "RW", "MA", "TN", "KE", "NG", "GH", "CI", "EG",
-        "GB", "NZ", "DE", "PL", "BE", "AT", "DK", "UY", "SG", "VN", "SN", "GA", "TT", "LC", "VC", "KN"
+        "US", "CA", "CL", "EC", "CR", "UY", "CH", "GE", "JM", "GT", "PY", "AL", "GY",
+        "FR", "IE", "CZ", "DE", "DK", "BE", "FI", "EE", "AT", "HU", "GR", "LT", "IT", "IS", "PL",
+        "ZA", "MU", "RW", "BW", "TN", "NA", "UG", "ZM", "MA", "KE", "NG", "GH", "CI", "EG", "DZ",
+        "GB", "NZ", "AU", "NL", "SE", "NO", "RO", "BG", "SK", "JP", "PE", "AR", "CO",
+        "SG", "VN", "SN", "GA", "TT", "LC", "VC", "KN"
     )
     for gcc in priority_guide_ccs:
         db["guides"][gcc] = eng.get_country_guide(gcc)
@@ -68,7 +71,7 @@ def update_embedded_verified_data():
     if us_catalog:
         db["data"]["US"] = list(us_catalog)[:60]
 
-    # 2. Nạp thêm danh sách Pháp (FR) + Châu Phi / Tier-S Sạch (ZA, MU, RW, MA, CA, CH, NZ) để hoạt động 0ms cả khi offline
+    # 2. Nạp sẵn dữ liệu sạch cho 25+ Quốc gia Triple-Zero / Postpay-Only chủ lực để chạy 0ms cả khi offline
     try:
         fr_live = eng.query_france_gov_live("", limit=20)
         if fr_live:
@@ -76,9 +79,9 @@ def update_embedded_verified_data():
     except Exception as e:
         print(f"[!] Bỏ qua pre-cache FR live: {e}")
 
-    for pre_cc in ("CA", "CH", "ZA", "MU", "RW", "MA", "NZ"):
+    for pre_cc in ("CA", "CL", "EC", "CR", "CH", "GE", "JM", "IE", "CZ", "DK", "BE", "FI", "ZA", "MU", "RW", "BW", "TN", "MA", "NZ"):
         try:
-            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=18, safe_filter="SAFE_80")
+            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=12, safe_filter="SAFE_80")
             if pre_hits:
                 db["data"][pre_cc] = pre_hits
         except Exception as e:
