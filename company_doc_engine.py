@@ -2062,7 +2062,7 @@ ADS_VETO_KEYWORDS_RE = re.compile(
     r"\b("
     r"bank|banque|banques|banco|banking|scotiabank|ecobank|fintech|mfin|fx|forex|broker|brokers|brokerage|"
     r"corredor|bolsa|securities|stock\s+exchange|finance|finances|financial|financiero|financiere|financieres|"
-    r"capital|invest|investment|investments|investissement|investissements|inversiones|fund|funds|asset|assets|wealth|"
+    r"capital|invest|investing|investment|investments|investissement|investissements|inversiones|treasury|fund|funds|asset|assets|wealth|"
     r"credit|loan|loans|lending|mortgage|insurance|assurance|assurances|mutuelle|courtage|courtier|patrimoine|fiduciaire|"
     r"seguros|ascoma|trust|trustees|holding|holdings|"
     r"crypto|bitcoin|blockchain|token|wallet|remittance|payment|payments|bookkeeping|"
