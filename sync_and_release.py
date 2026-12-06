@@ -35,9 +35,7 @@ GPM_EXT_ROOT = os.path.join(os.path.expanduser("~"), "AppData", "Roaming", "GPML
 GPM_FIXED_EXT_ID = "cdpadfdoccabfghijklmnoabcfghijkl"
 GPM_EXT_DIR = os.path.join(GPM_EXT_ROOT, GPM_FIXED_EXT_ID)
 
-ZIP_V45_NAME = "Company-Doc-Downloader-Pro-v4.5-Latest.zip"
-ZIP_V46_NAME = "Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip"
-ZIP_V47_NAME = "Company-Doc-Downloader-Pro-v4.7-Cloud-4Groups-Latest.zip"
+ZIP_LATEST_NAME = "Company-Doc-Downloader-Pro-Latest.zip"
 
 
 def update_embedded_verified_data():
@@ -150,42 +148,29 @@ def update_embedded_verified_data():
 
 
 def ensure_two_distinct_zips():
-    zip_v45_repo = os.path.join(REPO_DIR, ZIP_V45_NAME)
-    zip_v46_repo = os.path.join(REPO_DIR, ZIP_V46_NAME)
+    # Xóa sạch toàn bộ các file ZIP bản cũ để chỉ giữ ĐÚNG 1 FILE ZIP MỚI NHẤT duy nhất
+    for folder in (REPO_DIR, DESKTOP_DIR):
+        if not os.path.isdir(folder):
+            continue
+        for fn in os.listdir(folder):
+            if fn.lower().endswith(".zip") and fn.startswith("Company-Doc-Downloader") and fn != ZIP_LATEST_NAME:
+                try:
+                    os.remove(os.path.join(folder, fn))
+                except Exception:
+                    pass
 
-    # Khôi phục bản v4.5 gốc từ commit 1de9e39 để giữ nguyên bản v4.5 cũ
-    try:
-        proc = subprocess.run(
-            ["git", "show", f"1de9e39:{ZIP_V45_NAME}"],
-            cwd=REPO_DIR,
-            capture_output=True,
-            check=True,
-        )
-        if proc.stdout and len(proc.stdout) > 10000:
-            with open(zip_v45_repo, "wb") as f:
-                f.write(proc.stdout)
-            print(f"[2/6] Đã giữ nguyên Bản 1 (v4.5 cũ): {ZIP_V45_NAME} ({len(proc.stdout):,} bytes)")
-    except Exception as e:
-        print(f"[!] Lưu ý khi khôi phục {ZIP_V45_NAME}: {e}")
-
-    # Đóng gói bản mới v4.6 vào file ZIP tên riêng biệt: Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip
-    with zipfile.ZipFile(zip_v46_repo, "w", zipfile.ZIP_DEFLATED) as zf:
+    zip_latest_repo = os.path.join(REPO_DIR, ZIP_LATEST_NAME)
+    with zipfile.ZipFile(zip_latest_repo, "w", zipfile.ZIP_DEFLATED) as zf:
         for fn in sorted(os.listdir(EXT_SRC_DIR)):
             fp = os.path.join(EXT_SRC_DIR, fn)
             if os.path.isfile(fp):
                 zf.write(fp, arcname=fn)
-    v46_size = os.path.getsize(zip_v46_repo)
-    zip_v47_repo = os.path.join(REPO_DIR, ZIP_V47_NAME)
-    shutil.copy2(zip_v46_repo, zip_v47_repo)
-    print(f"[2/6] Đã đóng gói Bản mới (v4.7 Cloud / v4.6 GovCert): {ZIP_V47_NAME} & {ZIP_V46_NAME} ({v46_size:,} bytes)")
+    latest_size = os.path.getsize(zip_latest_repo)
+    print(f"[2/6] Đã đóng gói DUY NHẤT 1 file ZIP mới nhất: {ZIP_LATEST_NAME} ({latest_size:,} bytes)")
 
-    # Copy đầy đủ các bản ZIP ra Desktop để Anh tiện lấy bất kỳ lúc nào
     if os.path.isdir(DESKTOP_DIR):
-        if os.path.isfile(zip_v45_repo):
-            shutil.copy2(zip_v45_repo, os.path.join(DESKTOP_DIR, ZIP_V45_NAME))
-        shutil.copy2(zip_v46_repo, os.path.join(DESKTOP_DIR, ZIP_V46_NAME))
-        shutil.copy2(zip_v47_repo, os.path.join(DESKTOP_DIR, ZIP_V47_NAME))
-        print(f"[2/6] Đã copy các bản ZIP (v4.5, v4.6 & v4.7 Cloud Latest) ra Desktop ({DESKTOP_DIR})")
+        shutil.copy2(zip_latest_repo, os.path.join(DESKTOP_DIR, ZIP_LATEST_NAME))
+        print(f"[2/6] Đã cập nhật DUY NHẤT 1 file ZIP ra Desktop: {os.path.join(DESKTOP_DIR, ZIP_LATEST_NAME)}")
 
 
 def sync_runtime_directories():
