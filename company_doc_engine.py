@@ -1898,11 +1898,11 @@ def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year
             cur.execute("SELECT duns, company_name, address, country FROM companies WHERE duns = ? LIMIT 1", (q,))
         elif cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA", "OTHER_CLEAN"):
             state_sql_map = {
-                "FL": "(address LIKE '%, FL %' OR address LIKE '%Florida%')",
-                "CO": "(address LIKE '%, CO %' OR address LIKE '%Colorado%')",
-                "TX": "(address LIKE '%, TX %' OR address LIKE '%Texas%')",
-                "NC_GA_WA": "(address LIKE '%, NC %' OR address LIKE '%, GA %' OR address LIKE '%, WA %' OR address LIKE '%, IL %' OR address LIKE '%, OH %')",
-                "OTHER_CLEAN": "(address LIKE '%, FL %' OR address LIKE '%, CO %' OR address LIKE '%, TX %' OR address LIKE '%, NC %' OR address LIKE '%, WA %')",
+                "FL": "(address LIKE '%, 32___ United%' OR address LIKE '%, 33___ United%' OR address LIKE '%, 34___ United%' OR address LIKE '%, FL %')",
+                "CO": "(address LIKE '%, 80___ United%' OR address LIKE '%, 81___ United%' OR address LIKE '%, CO %')",
+                "TX": "(address LIKE '%, 75___ United%' OR address LIKE '%, 76___ United%' OR address LIKE '%, 77___ United%' OR address LIKE '%, 78___ United%' OR address LIKE '%, TX %')",
+                "NC_GA_WA": "(address LIKE '%, 27___ United%' OR address LIKE '%, 28___ United%' OR address LIKE '%, 30___ United%' OR address LIKE '%, 98___ United%' OR address LIKE '%, NC %' OR address LIKE '%, GA %' OR address LIKE '%, WA %')",
+                "OTHER_CLEAN": "(address LIKE '%, 33___ United%' OR address LIKE '%, 80___ United%' OR address LIKE '%, 75___ United%' OR address LIKE '%, 28___ United%' OR address LIKE '%, 98___ United%')",
             }
             st_clause = state_sql_map[ust]
             if q:
@@ -2203,13 +2203,31 @@ def evaluate_ads_camp_safety(rec):
                 "ads_badges": [f"⛔ VETO: Lệch bang ({state})"],
             })
         us_hay = f"{state} {addr} {rec.get('registered_agent', '')}"
+        # Nhận diện Bang Mỹ từ cả mã chữ (CA, FL, WY...) lẫn 3 số đầu mã ZIP 5 số (D&B UPIK format: 'Miami, 33131 United States')
+        m_zip5 = re.search(r"\b(\d{5})\b", addr)
+        zip3 = int(m_zip5.group(1)[:3]) if m_zip5 else -1
+        zip_state = ""
+        if 900 <= zip3 <= 961: zip_state = "CA"
+        elif 320 <= zip3 <= 349: zip_state = "FL"
+        elif 800 <= zip3 <= 816: zip_state = "CO"
+        elif 750 <= zip3 <= 799: zip_state = "TX"
+        elif 270 <= zip3 <= 289: zip_state = "NC"
+        elif 300 <= zip3 <= 319: zip_state = "GA"
+        elif 980 <= zip3 <= 994: zip_state = "WA"
+        elif 600 <= zip3 <= 629: zip_state = "IL"
+        elif 430 <= zip3 <= 459: zip_state = "OH"
+        elif 820 <= zip3 <= 831: zip_state = "WY"
+        elif 197 <= zip3 <= 199: zip_state = "DE"
+        elif 889 <= zip3 <= 898: zip_state = "NV"
+        elif 870 <= zip3 <= 884: zip_state = "NM"
+
         m_shell_st = re.search(
-            r"(?:\b(?:wyoming|delaware|nevada|new\s+mexico|wilmington|sheridan|las\s+vegas|carson\s+city|albuquerque|santa\s+fe)\b|,\s*(WY|DE|NV|NM)\b|\b(?:RA000602|RA000627|RA000643|RA000626)\b)",
+            r"(?:\b(?:wyoming|delaware|nevada|new\s+mexico|sheridan|las\s+vegas|carson\s+city|albuquerque|santa\s+fe)\b|,\s*(WY|DE|NV|NM)\b|\b(?:RA000602|RA000627|RA000643|RA000626)\b)",
             us_hay,
             flags=re.I,
         )
-        if m_shell_st:
-            bad_st = m_shell_st.group(0).strip(", ")
+        if m_shell_st or zip_state in ("WY", "DE", "NV", "NM"):
+            bad_st = zip_state if zip_state in ("WY", "DE", "NV", "NM") else m_shell_st.group(0).strip(", ")
             return _finish({
                 "ads_veto": True,
                 "ads_veto_reason": f"Bang ẩn danh/đại lý ảo Mỹ ('{bad_st}') — dễ kích hoạt xác minh doanh nghiệp (BOV)!",
@@ -2221,14 +2239,10 @@ def evaluate_ads_camp_safety(rec):
             m_st2 = re.search(r",\s*(CA|FL|TX|CO|NC|GA|WA|IL|OH|PA|VA|NY|MI|AZ|MA|MN|WI|IN|TN|MO|MD|OR|UT|SC|AL|KY|IA|KS|OK|NJ)\b", addr)
             if m_st2:
                 rec["us_state"] = m_st2.group(1).upper()
+            elif zip_state:
+                rec["us_state"] = zip_state
             elif "california" in us_hay.lower() or "SOS-CA" in tax_id:
                 rec["us_state"] = "CA"
-            elif "florida" in us_hay.lower():
-                rec["us_state"] = "FL"
-            elif "colorado" in us_hay.lower():
-                rec["us_state"] = "CO"
-            elif "texas" in us_hay.lower():
-                rec["us_state"] = "TX"
 
     # 4. VETO #4: Ổ địa chỉ Đại lý ảo dùng chung hàng nghìn LLC (Address Clustering)
     m_agent = ADS_AGENT_CLUSTER_RE.search(f"{addr} {rec.get('registered_agent', '')}")

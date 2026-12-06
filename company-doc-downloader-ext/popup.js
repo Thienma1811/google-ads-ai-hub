@@ -204,7 +204,7 @@ const JS_VETO_KEYWORDS_RE = /\b(bank|banque|banques|banco|banking|scotiabank|eco
 
 const JS_AGENT_CLUSTER_RE = /(30\s+n\.?\s+gould|sheridan,\s*wy|2108\s+n\s+st|1401\s+21st\s+st|sotheby\s+building|rodney\s+court|euro-caribbean\s+trustees|wilfred\s+services|morning\s+star\s+holdings|fortgate\s+offshore|corporate\s+agents|\bc\/o\b|\bp\.?o\.?\s*box\b|\bpmb\s*\d)/i;
 
-const JS_US_SHELL_STATES_RE = /(?:\b(?:wyoming|delaware|nevada|new\s+mexico|wilmington|sheridan|las\s+vegas|carson\s+city|albuquerque|santa\s+fe)\b|,\s*(WY|DE|NV|NM)\b|\b(?:RA000602|RA000627|RA000643|RA000626)\b)/i;
+const JS_US_SHELL_STATES_RE = /(?:\b(?:wyoming|delaware|nevada|new\s+mexico|sheridan|las\s+vegas|carson\s+city|albuquerque|santa\s+fe)\b|,\s*(WY|DE|NV|NM)\b|\b(?:RA000602|RA000627|RA000643|RA000626)\b)/i;
 
 const JS_WHITELIST_RE = /\b(logistics|logistique|hauling|freight|cargo|transport|shipping|warehousing|fulfillment|distribution|supply|packaging|crating|paper|apparel|textiles|garments|clothing|footwear|home|homes|furnishings|furniture|kitchen|decor|lighting|hardware|properties|realty|food|bakery|roastery|catering|hospitality|childcare|academy|adventures|printing|signage|studio|design|landscaping|cleaning|maintenance|auto|repair|farming|pasturas|agricola|alimentaire|glass|feeds|contractors|store|market|shop|lifestyle|color|music)\b/i;
 
@@ -214,6 +214,23 @@ function detectUsStateJs(rec) {
   const hay = `${rec.state || ""} ${addr} ${rec.tax_id || ""}`;
   const m = addr.match(/,\s*(CA|FL|TX|CO|NC|GA|WA|IL|OH|PA|VA|NY|MI|AZ|MA|MN|WI|IN|TN|MO|MD|OR|UT|SC|AL|KY|IA|KS|OK|NJ|WY|DE|NV|NM)\b/);
   if (m) return m[1].toUpperCase();
+  const mz = addr.match(/\b(\d{5})\b/);
+  if (mz) {
+    const z3 = Number(mz[1].slice(0, 3));
+    if (z3 >= 900 && z3 <= 961) return "CA";
+    if (z3 >= 320 && z3 <= 349) return "FL";
+    if (z3 >= 800 && z3 <= 816) return "CO";
+    if (z3 >= 750 && z3 <= 799) return "TX";
+    if (z3 >= 270 && z3 <= 289) return "NC";
+    if (z3 >= 300 && z3 <= 319) return "GA";
+    if (z3 >= 980 && z3 <= 994) return "WA";
+    if (z3 >= 600 && z3 <= 629) return "IL";
+    if (z3 >= 430 && z3 <= 459) return "OH";
+    if (z3 >= 820 && z3 <= 831) return "WY";
+    if (z3 >= 197 && z3 <= 199) return "DE";
+    if (z3 >= 889 && z3 <= 898) return "NV";
+    if (z3 >= 870 && z3 <= 884) return "NM";
+  }
   if (/california|SOS-CA/i.test(hay)) return "CA";
   if (/florida/i.test(hay)) return "FL";
   if (/colorado/i.test(hay)) return "CO";
@@ -291,8 +308,8 @@ function evaluateAdsCampSafetyJs(rec) {
       return { ...rec, us_state: usSt, ads_veto: true, ads_veto_reason: `Lệch bang đăng ký (${state})`, ads_score: 0, ads_tier: "F", ads_badges: [] };
     }
     const mShell = `${state} ${addr} ${rec.registered_agent || ""}`.match(JS_US_SHELL_STATES_RE);
-    if (mShell) {
-      return { ...rec, us_state: usSt, ads_veto: true, ads_veto_reason: `Bang đại lý ảo Mỹ ('${mShell[0].trim()}') — dễ dính xác minh doanh nghiệp (BOV)!`, ads_score: 0, ads_tier: "F", ads_badges: [] };
+    if (mShell || ["WY", "DE", "NV", "NM"].includes(usSt)) {
+      return { ...rec, us_state: usSt, ads_veto: true, ads_veto_reason: `Bang đại lý ảo Mỹ ('${usSt || mShell[0].trim()}') — dễ dính xác minh doanh nghiệp (BOV)!`, ads_score: 0, ads_tier: "F", ads_badges: [] };
     }
   }
   const mAgent = `${addr} ${rec.registered_agent || ""}`.match(JS_AGENT_CLUSTER_RE);
