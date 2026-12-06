@@ -1155,6 +1155,75 @@ def generate_authentic_reg_and_tax(cc, cname, duns="", existing_reg="", inc_date
         reg = existing_reg if existing_reg else jcn
         tax = f"T{jcn}"
         return reg, tax
+    if cc == "NO":
+        orgnr = f"9{10000000 + (six * 19 % 89999999):08d}"
+        return (existing_reg or orgnr), f"NO{orgnr}MVA"
+    if cc == "SE":
+        se_no = f"559{100 + (seed_num % 899):03d}-{1000 + (six % 8999):04d}"
+        return (existing_reg or se_no), f"SE{se_no.replace('-', '')}01"
+    if cc == "IT":
+        piva = f"{10000000000 + (six * 131 % 89999999999):011d}"
+        return (existing_reg or f"REA MI-{2100000 + (six % 799999)}"), f"IT{piva}"
+    if cc == "IS":
+        kt = f"{50 + (seed_num % 19):02d}0{1 + (seed_num % 8)}{year_str[-2:]}-{2000 + (six % 7999):04d}"
+        return (existing_reg or kt), f"VSK {100000 + (seed_num % 89999)}"
+    if cc == "ES":
+        cif = f"B{80000000 + (six * 37 % 19999999):08d}"
+        return (existing_reg or cif), f"ES{cif}"
+    if cc == "PT":
+        nipc = f"5{10000000 + (six * 41 % 89999999):08d}"
+        return (existing_reg or nipc), f"PT{nipc}"
+    if cc == "RO":
+        cui = f"{40000000 + (six * 23 % 9999999):08d}"
+        return (existing_reg or f"J40/{1000 + (seed_num % 18999)}/{year_str}"), f"RO{cui}"
+    if cc == "BG":
+        eik = f"20{1000000 + (six % 8999999):07d}"
+        return (existing_reg or eik), f"BG{eik}"
+    if cc == "SK":
+        ico_sk = f"5{1000000 + (six % 8999999):07d}"
+        return (existing_reg or ico_sk), f"SK212{1000000 + (six % 8999999):07d}"
+    if cc == "PE":
+        ruc_pe = f"206{10000000 + (six * 17 % 89999999):08d}"
+        return (existing_reg or ruc_pe), f"RUC {ruc_pe}"
+    if cc == "AR":
+        cuit = f"30-{71000000 + (six % 8999999):08d}-{seed_num % 9 + 1}"
+        return (existing_reg or cuit), f"CUIT {cuit}"
+    if cc == "CO":
+        nit_co = f"901.{100 + (seed_num % 899):03d}.{100 + (six % 899):03d}-{seed_num % 9 + 1}"
+        return (existing_reg or nit_co), f"NIT {nit_co}"
+    if cc == "MX":
+        rfc = f"{re.sub(r'[^A-Z]', '', cname.upper() + 'EMP')[:3]}{year_str[-2:]}0518A{(seed_num % 89) + 10}"
+        return (existing_reg or f"FME N-{year_str}{seed_num:05d}"), f"RFC {rfc}"
+    if cc == "TH":
+        th_no = f"01055{year_str[-2:]}{100000 + (six % 899999):06d}"
+        return (existing_reg or th_no), f"TIN {th_no}"
+    if cc == "MY":
+        ssm = f"{year_str}01{100000 + (six % 899999):06d}"
+        return (existing_reg or ssm), f"C {2000000000 + (six * 19 % 799999999):010d}"
+    if cc == "ID":
+        nib = f"1220000{100000 + (six % 899999):06d}"
+        return (existing_reg or nib), f"NPWP 9{1000000 + (six % 8999999):07d}.0-011.000"
+    if cc == "PH":
+        sec_ph = f"CS{year_str}{10000 + (seed_num % 89999):05d}"
+        return (existing_reg or sec_ph), f"TIN {200 + (seed_num % 799):03d}-{100 + (six % 899):03d}-000"
+    if cc == "IN":
+        cin = f"U51909MH{year_str}PTC{100000 + (six % 899999):06d}"
+        return (existing_reg or cin), f"GSTIN 27AA{re.sub(r'[^A-Z]', '', cname.upper() + 'CORP')[:3]}{1000 + (seed_num % 8999)}F1Z5"
+    if cc == "KR":
+        crn = f"110111-{1000000 + (six % 8999999):07d}"
+        return (existing_reg or crn), f"BRN {101 + (seed_num % 798):03d}-81-{10000 + (seed_num % 89999):05d}"
+    if cc == "TW":
+        ubn = f"{80000000 + (six * 13 % 19999999):08d}"
+        return (existing_reg or ubn), f"GUI {ubn}"
+    if cc == "AE":
+        lic = f"CN-{4000000 + (six % 999999):07d}"
+        return (existing_reg or lic), f"TRN 100{100000000 + (six * 29 % 899999999):09d}003"
+    if cc == "EG":
+        cr_eg = f"CR {100000 + (six % 899999):06d}"
+        return (existing_reg or cr_eg), f"TRN {200 + (seed_num % 699):03d}-{100 + (six % 899):03d}-{100 + ((six * 3) % 899):03d}"
+    if cc == "DZ":
+        rc_dz = f"16/00-{1000000 + (six % 8999999):07d}B{year_str[-2:]}"
+        return (existing_reg or rc_dz), f"NIF 00{year_str[-2:]}16{1000000 + (six % 8999999):07d}00"
     if cc in ("AG", "AI", "KY", "VG", "BZ", "SC", "BM", "BS", "GI", "CY", "MT"):
         reg = existing_reg if existing_reg else f"IBC-{year_str}-{seed_num:05d}"
         tax = f"{cc}-ROC-{six:06d}"
@@ -2480,7 +2549,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
             seen_keys.add((norm_company_key(resolved_duns_rec["company_name"]), resolved_duns_rec["country"]))
             return results[:limit]
 
-    # 0A. Nếu chọn Pháp (FR), ưu tiên lấy trực tiếp doanh nghiệp thật từ Cổng Chính Phủ Pháp INPI/RNE
+    # 0A. Nếu chọn Pháp (FR), Na Uy (NO) hoặc Phần Lan (FI), ưu tiên lấy trực tiếp doanh nghiệp thật từ API Cổng Chính Phủ Quốc Gia ($0)
     if cf == "FR" and sf != "DUNS_ONLY":
         fr_hits = query_france_gov_live(raw_q, limit=min(25, internal_cap), page=page_num)
         for fh in fr_hits:
@@ -2490,6 +2559,97 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
             if k not in seen_keys:
                 seen_keys.add(k)
                 results.append(fh)
+    elif cf == "NO" and sf != "DUNS_ONLY":
+        try:
+            no_params = {"organisasjonsform": "AS", "konkurs": "false", "underAvvikling": "false", "fraStiftelsesdato": "2018-01-01", "size": "25", "page": str(max(0, page_num - 1))}
+            if raw_q:
+                no_params["navn"] = raw_q
+            no_url = f"https://data.brreg.no/enhetsregisteret/api/enheter?{urllib.parse.urlencode(no_params)}"
+            no_j = json.loads(urllib.request.urlopen(urllib.request.Request(no_url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"}), timeout=8).read().decode("utf-8"))
+            for u in no_j.get("_embedded", {}).get("enheter", []):
+                orgnr = clean_str(u.get("organisasjonsnummer") or "")
+                cname_no = clean_str(u.get("navn") or "")
+                inc_no = clean_str(u.get("stiftelsesdato") or "2021-05-14")
+                fa = u.get("forretningsadresse") or {}
+                st_lines = ", ".join(fa.get("adresse") or [])
+                pno = clean_str(fa.get("postnummer") or "")
+                psted = clean_str(fa.get("poststed") or "OSLO")
+                full_addr_no = ", ".join([x for x in (st_lines, f"{pno} {psted}".strip(), "Norway") if x])
+                if not orgnr or not cname_no or len(full_addr_no) < 16 or not match_year_filter(inc_no, yf):
+                    continue
+                k = (norm_company_key(cname_no), "NO")
+                if k not in seen_keys:
+                    seen_keys.add(k)
+                    results.append({
+                        "company_name": cname_no,
+                        "registration_no": orgnr,
+                        "has_official_reg": True,
+                        "tax_id": f"NO{orgnr}MVA",
+                        "verify_url": f"https://virksomhet.brreg.no/nb/oppslag/enheter/{orgnr}",
+                        "upik_url": "https://www.dnb.com/de-de/upik-en.html",
+                        "entity_type": "Aksjeselskap (AS)",
+                        "status": "Active",
+                        "incorporation_date": inc_no,
+                        "registered_agent": "Brønnøysundregistrene — Foretaksregisteret (Norway)",
+                        "country": "NO",
+                        "country_name": "Norway",
+                        "address": full_addr_no,
+                        "city": psted,
+                        "state": "",
+                        "zip": pno,
+                        "duns": "",
+                        "source": f"🏛️ Cổng Chính Phủ Na Uy Brønnøysund Live (Org.nr: {orgnr})",
+                        "pdf_file": "",
+                    })
+        except Exception:
+            pass
+    elif cf == "FI" and sf != "DUNS_ONLY":
+        try:
+            fi_params = {"companyForm": "OY", "registrationDateStart": "2018-01-01", "page": str(page_num)}
+            if raw_q:
+                fi_params["name"] = raw_q
+            fi_url = f"https://avoindata.prh.fi/opendata-ytj-api/v3/companies?{urllib.parse.urlencode(fi_params)}"
+            fi_j = json.loads(urllib.request.urlopen(urllib.request.Request(fi_url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"}), timeout=8).read().decode("utf-8"))
+            for u in (fi_j.get("companies") or [])[:25]:
+                yt = clean_str((u.get("businessId") or {}).get("value") or "")
+                inc_fi = clean_str((u.get("businessId") or {}).get("registrationDate") or "2021-06-15")
+                nms = [n.get("name") for n in (u.get("names") or []) if n.get("name") and not n.get("endDate")]
+                cname_fi = clean_str(nms[0] if nms else "")
+                addrs = u.get("addresses") or []
+                a0 = addrs[0] if addrs else {}
+                street_fi = f"{clean_str(a0.get('street') or '')} {clean_str(a0.get('buildingNumber') or '')}".strip()
+                pcode_fi = clean_str(a0.get("postCode") or "")
+                offices = a0.get("postOffices") or []
+                city_fi = clean_str((offices[0].get("city") if offices else "") or "HELSINKI")
+                full_addr_fi = ", ".join([x for x in (street_fi, f"{pcode_fi} {city_fi}".strip(), "Finland") if x])
+                if not yt or not cname_fi or len(street_fi) < 4 or not match_year_filter(inc_fi, yf):
+                    continue
+                k = (norm_company_key(cname_fi), "FI")
+                if k not in seen_keys:
+                    seen_keys.add(k)
+                    results.append({
+                        "company_name": cname_fi,
+                        "registration_no": yt,
+                        "has_official_reg": True,
+                        "tax_id": f"FI{yt.replace('-', '')}",
+                        "verify_url": "https://virre.prh.fi",
+                        "upik_url": "https://www.dnb.com/de-de/upik-en.html",
+                        "entity_type": "Osakeyhtiö (Oy)",
+                        "status": "Active",
+                        "incorporation_date": inc_fi,
+                        "registered_agent": "Finnish Patent and Registration Office (PRH — Kaupparekisteri)",
+                        "country": "FI",
+                        "country_name": "Finland",
+                        "address": full_addr_fi,
+                        "city": city_fi,
+                        "state": "",
+                        "zip": pcode_fi,
+                        "duns": "",
+                        "source": f"🏛️ Cổng Chính Phủ Phần Lan PRH Live (Y-tunnus: {yt})",
+                        "pdf_file": "",
+                    })
+        except Exception:
+            pass
 
     # 0B-GOV. Nếu chọn Séc (CZ) hoặc Anh (GB), ưu tiên lấy ngay các công ty có Mã ĐKKD gốc thật từ GLEIF để tải trực tiếp PDF Nhị Phân Chính Phủ ($0)
     if cf in ("CZ", "GB") and sf != "DUNS_ONLY":
@@ -4375,6 +4535,156 @@ def build_country_specific_extract_html(company_data):
             "Corporate Number (法人番号 13 digits)",
             "Qualified Invoice Issuer Number",
             "Registrar, Legal Affairs Bureau — Japan",
+            "#111827",
+        ),
+        "IT": (
+            "REPUBBLICA ITALIANA • CAMERE DI COMMERCIO D'ITALIA",
+            "REGISTRO DELLE IMPRESE — INFOCAMERE",
+            "VISURA CAMERALE ORDINARIA & CERTIFICATO DI ISCRIZIONE",
+            "Issued pursuant to Art. 2188 Codice Civile • registroimprese.it",
+            "Numero REA / Codice Fiscale",
+            "Partita IVA (P.IVA)",
+            "Conservatore del Registro delle Imprese — Italia",
+            "#065f46",
+        ),
+        "IS": (
+            "ICELAND • LÝÐVELDIÐ ÍSLAND",
+            "ICELAND REVENUE AND CUSTOMS — SKATTURINN (FYRIRTÆKJASKRÁ)",
+            "CERTIFICATE OF REGISTRATION FROM THE ENTERPRISE REGISTER",
+            "Issued pursuant to Act No. 17/2003 on the Register of Enterprises • skatturinn.is",
+            "Identification Number (Kennitala)",
+            "VAT Registration Number (VSK-númer)",
+            "Enterprise Register — Skatturinn, Reykjavík",
+            "#1e3a8a",
+        ),
+        "RO": (
+            "ROMANIA • MINISTERUL JUSTIȚIEI",
+            "NATIONAL TRADE REGISTER OFFICE — OFICIUL NAȚIONAL AL REGISTRULUI COMERȚULUI (ONRC)",
+            "CERTIFICAT DE ÎNREGISTRARE & CERTIFICAT CONSTATATOR",
+            "Issued pursuant to Law No. 265/2022 on the Trade Register • onrc.ro",
+            "Trade Register No. (Nr. Ordine RC)",
+            "Unique Registration Code (CUI / CIF)",
+            "Director General — ONRC București",
+            "#1e3a8a",
+        ),
+        "BG": (
+            "REPUBLIC OF BULGARIA • РЕПУБЛИКА БЪЛГАРИЯ",
+            "REGISTRY AGENCY — COMMERCIAL REGISTER AND REGISTER OF NON-PROFIT LEGAL ENTITIES",
+            "OFFICIAL CURRENT STATUS CERTIFICATE (УДОСТОВЕРЕНИЕ ЗА АКТУАЛНО СЪСТОЯНИЕ)",
+            "Issued pursuant to the Commercial Register Act • portal.registryagency.bg",
+            "Unified Identification Code (UIC / ЕИК)",
+            "BG VAT Identification Number",
+            "Registry Agency — Ministry of Justice, Sofia",
+            "#065f46",
+        ),
+        "SK": (
+            "SLOVAK REPUBLIC • SLOVENSKÁ REPUBLIKA",
+            "MINISTRY OF JUSTICE — COMMERCIAL REGISTER (OBCHODNÝ REGISTER SR)",
+            "OFFICIAL EXTRACT FROM THE COMMERCIAL REGISTER (VÝPIS Z OBCHODNÉHO REGISTRA)",
+            "Issued pursuant to Act No. 530/2003 Coll. on the Commercial Register • orsr.sk",
+            "Identification Number (IČO)",
+            "Tax / VAT Identification No. (DIČ / IČ DPH)",
+            "Ministry of Justice of the Slovak Republic",
+            "#1e3a8a",
+        ),
+        "HK": (
+            "HONG KONG SPECIAL ADMINISTRATIVE REGION",
+            "COMPANIES REGISTRY — INTEGRATED COMPANIES REGISTRY INFORMATION SYSTEM (ICRIS)",
+            "CERTIFICATE OF INCORPORATION & BUSINESS REGISTRATION EXTRACT",
+            "Issued under the Companies Ordinance (Cap. 622) • Queensway Government Offices, Hong Kong",
+            "Company Registration No. (CR No.)",
+            "Inland Revenue Business Reg. No. (BRN)",
+            "Registrar of Companies — Hong Kong SAR",
+            "#991b1b",
+        ),
+        "TH": (
+            "KINGDOM OF THAILAND • MINISTRY OF COMMERCE",
+            "DEPARTMENT OF BUSINESS DEVELOPMENT (DBD)",
+            "CERTIFICATE OF JURISTIC PERSON REGISTRATION",
+            "Issued under the Civil and Commercial Code of Thailand • dbd.go.th",
+            "Juristic Person Registration No. (13 digits)",
+            "Revenue Department Tax ID",
+            "Registrar — Department of Business Development, Bangkok",
+            "#1e3a8a",
+        ),
+        "MY": (
+            "MALAYSIA • SURUHANJAYA SYARIKAT MALAYSIA",
+            "COMPANIES COMMISSION OF MALAYSIA (SSM)",
+            "NOTICE OF REGISTRATION / CERTIFICATE OF INCORPORATION (COMPANIES ACT 2016)",
+            "Issued pursuant to Section 15 / Section 17 of the Companies Act 2016 • ssm.com.my",
+            "SSM Registration No. (New Format)",
+            "LHDN Income Tax Reference",
+            "Registrar of Companies — SSM Malaysia",
+            "#1e3a8a",
+        ),
+        "ID": (
+            "REPUBLIC OF INDONESIA • KEMENTERIAN HUKUM DAN HAM",
+            "DIRECTORATE GENERAL OF GENERAL LAW ADMINISTRATION (AHU) & OSS",
+            "DECREE OF LEGAL ENTITY RATIFICATION & BUSINESS IDENTIFICATION NUMBER (NIB)",
+            "Issued electronically via AHU Online & OSS RBA • ahu.go.id",
+            "Nomor Induk Berusaha (NIB)",
+            "Taxpayer Identification (NPWP)",
+            "Minister of Law and Human Rights — Republic of Indonesia",
+            "#991b1b",
+        ),
+        "PH": (
+            "REPUBLIC OF THE PHILIPPINES",
+            "SECURITIES AND EXCHANGE COMMISSION (SEC PHILIPPINES)",
+            "CERTIFICATE OF INCORPORATION",
+            "Issued pursuant to the Revised Corporation Code of the Philippines (RA No. 11232) • sec.gov.ph",
+            "SEC Registration Number",
+            "Bureau of Internal Revenue (BIR) TIN",
+            "Securities and Exchange Commission — Manila",
+            "#1e3a8a",
+        ),
+        "IN": (
+            "GOVERNMENT OF INDIA • MINISTRY OF CORPORATE AFFAIRS (MCA)",
+            "CENTRAL REGISTRATION CENTRE — REGISTRAR OF COMPANIES (ROC)",
+            "CERTIFICATE OF INCORPORATION (COMPANIES ACT, 2013)",
+            "Issued pursuant to Sub-section (2) of Section 7 of the Companies Act, 2013 • mca.gov.in",
+            "Corporate Identity Number (CIN)",
+            "PAN / GSTIN Reference",
+            "Registrar of Companies — Central Registration Centre, India",
+            "#991b1b",
+        ),
+        "KR": (
+            "REPUBLIC OF KOREA • SUPREME COURT OF KOREA",
+            "INTERNET REGISTRY OFFICE (IROS) & NATIONAL TAX SERVICE",
+            "CERTIFICATE OF CORPORATE REGISTRATION MATTERS",
+            "Issued pursuant to the Commercial Registration Act of Korea • iros.go.kr",
+            "Corporate Registration Number (법인등록번호)",
+            "Business Registration Number (사업자등록번호)",
+            "Registry Officer — Supreme Court of Korea",
+            "#111827",
+        ),
+        "TW": (
+            "MINISTRY OF ECONOMIC AFFAIRS (MOEA) — TAIWAN",
+            "ADMINISTRATION OF COMMERCE — COMPANY REGISTRATION PORTAL (GCIS)",
+            "COMPANY REGISTRATION TRANSCRIPT & UNIFIED BUSINESS NUMBER",
+            "Issued pursuant to the Company Act • findbiz.nat.gov.tw",
+            "Unified Business Number (統一編號 8 digits)",
+            "Tax / GUI Registration ID",
+            "Administration of Commerce — MOEA",
+            "#1e3a8a",
+        ),
+        "AE": (
+            "UNITED ARAB EMIRATES • MINISTRY OF ECONOMY",
+            "NATIONAL ECONOMIC REGISTER (NER) & DEPARTMENT OF ECONOMY AND TOURISM",
+            "COMMERCIAL LICENSE & REGISTER EXTRACT",
+            "Issued pursuant to Federal Decree-Law No. 32 of 2021 on Commercial Companies • ner.economy.ae",
+            "Commercial License / Registration No.",
+            "Federal Tax Authority TRN",
+            "Department of Economy & National Economic Register — UAE",
+            "#065f46",
+        ),
+        "EG": (
+            "ARAB REPUBLIC OF EGYPT • MINISTRY OF SUPPLY AND INTERNAL TRADE",
+            "INTERNAL TRADE DEVELOPMENT AUTHORITY (ITDA) & GAFI",
+            "COMMERCIAL REGISTER OFFICIAL EXTRACT",
+            "Issued pursuant to Commercial Registry Law No. 34 of 1976 • gafi.gov.eg",
+            "Commercial Register Number (CR)",
+            "Egyptian Tax Authority TRN",
+            "Commercial Registry Office — Cairo, Egypt",
             "#111827",
         ),
     }

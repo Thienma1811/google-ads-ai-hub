@@ -785,8 +785,8 @@ function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
       const unusedCnt = items.filter(x => !x._usedCount && !x.ads_veto).length;
       const realGovCnt = items.filter(x => ((x.is_real_gov_pdf || x.cloud_pdf_url) && x.country === "US") || x.has_live_gov_pdf || (x.country === "FR" && x.siren)).length;
       const govSummary = realGovCnt > 0
-        ? ` • <b style="color:#059669">${realGovCnt} cty tải thẳng PDF Gốc Nhà Nước Thật 100% (Mọi máy)</b>`
-        : ` • <b>Verify tự động qua Mã D-U-N-S 9 số + Cổng gốc</b>`;
+        ? ` • <b style="color:#059669">${realGovCnt} cty có PDF Nhị Phân Gốc Nhà Nước (Mọi máy)</b>`
+        : ` • <b style="color:#1d4ed8">Tải Giấy ĐKKD Chuẩn ${resolvedCc} + Verify Mã D-U-N-S (100% Tải được)</b>`;
       const stLabel = (resolvedCc === "US" && usStateVal && usStateVal !== "ALL") ? ` · ${usStateVal}` : "";
       const pageTag = (forceLive || page > 1) ? ` • Trang #${page}` : "";
 
@@ -868,9 +868,9 @@ function renderResults(items) {
     } else if (isFrInpiPdf) {
       docAuthBadge = `<span class="doc-auth-pill doc-auth-gov">🏛️ PDF GỐC INPI PHÁP ($0)</span>`;
     } else if (cc === "US" && usSt) {
-      docAuthBadge = `<span class="doc-auth-pill doc-auth-duns">🇺🇸 BANG SẠCH ${usSt} · MÃ D-U-N-S</span>`;
+      docAuthBadge = `<span class="doc-auth-pill doc-auth-duns">🇺🇸 ĐKKD BANG ${usSt} + MÃ D-U-N-S</span>`;
     } else {
-      docAuthBadge = `<span class="doc-auth-pill doc-auth-duns">🔎 XÁC MINH BẰNG MÃ D-U-N-S</span>`;
+      docAuthBadge = `<span class="doc-auth-pill doc-auth-duns">📄 ĐKKD CHUẨN ${cc} + MÃ D-U-N-S</span>`;
     }
 
     const tier = item.ads_tier || "A";
@@ -900,15 +900,16 @@ function renderResults(items) {
       const inpiPdfUrl = `https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/${item.siren}`;
       actionsHtml = `
         <a class="btn-dl-gov btn-fr-inpi-direct" href="${inpiPdfUrl}" target="_blank" rel="noopener">📥 Tải PDF Gốc INPI Pháp ($0) ↗</a>
+        <button class="btn-copy btn-mode-template" type="button">📥 Xuất PDF ĐKKD Pháp</button>
         <button class="btn-copy btn-cp-info" type="button">📋 Copy Điền Ads</button>
-        <button class="btn-copy btn-mode-template" type="button">📄 Trích lục phụ</button>
         <a class="btn-copy" href="${verifyUrl}" target="_blank" rel="noopener">Trang Gốc ↗</a>
       `;
     } else {
       actionsHtml = `
-        <button class="btn-dl-primary btn-cp-info" type="button">📋 Copy Chuẩn Điền Ads (D-U-N-S + Địa Chỉ)</button>
+        <button class="btn-dl-primary btn-mode-template" type="button">📥 Tải Giấy ĐKKD Chuẩn ${cc} (${regLabel})</button>
+        <button class="btn-copy btn-cp-info" type="button">📋 Copy Điền Ads (D-U-N-S)</button>
+        <button class="btn-copy btn-mode-portal" type="button">🌐 Bản Web GLEIF</button>
         <a class="btn-copy" href="${verifyUrl}" target="_blank" rel="noopener">${statePortalLabel}</a>
-        <button class="btn-copy btn-mode-template" type="button">📄 Trích lục đối chiếu</button>
       `;
     }
 

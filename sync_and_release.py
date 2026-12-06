@@ -86,9 +86,16 @@ def update_embedded_verified_data():
     except Exception as e:
         print(f"[!] Bỏ qua pre-cache FR live: {e}")
 
-    for pre_cc in ("CZ", "GB", "CA", "CL", "EC", "CR", "CH", "GE", "JM", "IE", "DK", "BE", "FI", "ZA", "MU", "RW", "BW", "TN", "MA", "NZ"):
+    all_priority_pre_ccs = (
+        # Nhóm 1 & Nhóm 3 (PDF Gốc)
+        "CZ", "GB", "EE", "NZ", "PL", "AU",
+        # Nhóm 2 (Đầy đủ 24 Quốc gia Postpay-Only 0 Cọc)
+        "EC", "CA", "CL", "ZA", "IE", "CH", "DE", "CR", "UY", "GE", "JM",
+        "DK", "BE", "FI", "AT", "NO", "MU", "RW", "BW", "TN", "NA", "AL", "GT", "PY",
+    )
+    for pre_cc in all_priority_pre_ccs:
         try:
-            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=15, safe_filter="SAFE_80")
+            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=12, safe_filter="SAFE_80")
             if pre_hits:
                 db["data"][pre_cc] = pre_hits
         except Exception as e:

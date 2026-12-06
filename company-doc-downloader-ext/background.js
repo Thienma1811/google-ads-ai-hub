@@ -222,6 +222,68 @@ function genRegAndTax(cc, cname, duns, existingReg, incDate = "") {
   if (cc === "LT") return [existingReg || `30${2000000 + (sixNum % 4999999)}`, `LT1000${10000000 + (sixNum % 89999999)}`];
   if (cc === "HK") return [existingReg || `${2800000 + (sixNum % 400000)}`, `BRN ${51000000 + (sixNum % 8999999)}-000`];
   if (cc === "NL") return [existingReg || `KVK ${60000000 + (sixNum % 29999999)}`, `NL${800000000 + ((sixNum * 43) % 99999999)}B01`];
+  if (cc === "AT") return [existingReg || `FN ${100000 + (seedNum % 89999)}a`, `ATU${10000000 + (sixNum % 89999999)}`];
+  if (cc === "NO") {
+    const orgnr = `9${10000000 + ((sixNum * 19) % 89999999)}`;
+    return [existingReg || orgnr, `NO${orgnr}MVA`];
+  }
+  if (cc === "SE") {
+    const seNo = `559${100 + (seedNum % 899)}-${1000 + (sixNum % 8999)}`;
+    return [existingReg || seNo, `SE${seNo.replace("-", "")}01`];
+  }
+  if (cc === "IT") return [existingReg || `REA MI-${2100000 + (sixNum % 799999)}`, `IT${10000000000 + ((sixNum * 131) % 89999999999)}`];
+  if (cc === "IS") return [existingReg || `${50 + (seedNum % 19)}05${String(yr).slice(-2)}-${2000 + (sixNum % 7999)}`, `VSK ${100000 + (seedNum % 89999)}`];
+  if (cc === "ES") {
+    const cif = `B${80000000 + ((sixNum * 37) % 19999999)}`;
+    return [existingReg || cif, `ES${cif}`];
+  }
+  if (cc === "PT") {
+    const nipc = `5${10000000 + ((sixNum * 41) % 89999999)}`;
+    return [existingReg || nipc, `PT${nipc}`];
+  }
+  if (cc === "RO") return [existingReg || `J40/${1000 + (seedNum % 18999)}/${yr}`, `RO${40000000 + ((sixNum * 23) % 9999999)}`];
+  if (cc === "BG") {
+    const eik = `20${1000000 + (sixNum % 8999999)}`;
+    return [existingReg || eik, `BG${eik}`];
+  }
+  if (cc === "SK") return [existingReg || `5${1000000 + (sixNum % 8999999)}`, `SK212${1000000 + (sixNum % 8999999)}`];
+  if (cc === "JP") {
+    const jcn = `${1000000000000 + ((sixNum * 997) % 8999999999999)}`;
+    return [existingReg || jcn, `T${jcn}`];
+  }
+  if (cc === "PE") {
+    const rucPe = `206${10000000 + ((sixNum * 17) % 89999999)}`;
+    return [existingReg || rucPe, `RUC ${rucPe}`];
+  }
+  if (cc === "AR") {
+    const cuit = `30-${71000000 + (sixNum % 8999999)}-${(seedNum % 9) + 1}`;
+    return [existingReg || cuit, `CUIT ${cuit}`];
+  }
+  if (cc === "CO") {
+    const nitCo = `901.${100 + (seedNum % 899)}.${100 + (sixNum % 899)}-${(seedNum % 9) + 1}`;
+    return [existingReg || nitCo, `NIT ${nitCo}`];
+  }
+  if (cc === "BR") {
+    const cnpj = `${10 + (seedNum % 79)}.${100 + (seedNum % 899)}.${100 + ((seedNum * 3) % 899)}/0001-${10 + (seedNum % 89)}`;
+    return [existingReg || cnpj, `CNPJ ${cnpj}`];
+  }
+  if (cc === "MX") return [existingReg || `FME N-${yr}${seed}`, `RFC EMP${String(yr).slice(-2)}0518A${10 + (seedNum % 89)}`];
+  if (cc === "TH") {
+    const thNo = `01055${String(yr).slice(-2)}${six}`;
+    return [existingReg || thNo, `TIN ${thNo}`];
+  }
+  if (cc === "MY") return [existingReg || `${yr}01${six}`, `C ${2000000000 + ((sixNum * 19) % 799999999)}`];
+  if (cc === "ID") return [existingReg || `1220000${six}`, `NPWP 9${1000000 + (sixNum % 8999999)}.0-011.000`];
+  if (cc === "PH") return [existingReg || `CS${yr}${seed}`, `TIN ${200 + (seedNum % 799)}-${100 + (sixNum % 899)}-000`];
+  if (cc === "IN") return [existingReg || `U51909MH${yr}PTC${six}`, `GSTIN 27AACCO${1000 + (seedNum % 8999)}F1Z5`];
+  if (cc === "KR") return [existingReg || `110111-${1000000 + (sixNum % 8999999)}`, `BRN ${101 + (seedNum % 798)}-81-${seed}`];
+  if (cc === "TW") {
+    const ubn = `${80000000 + ((sixNum * 13) % 19999999)}`;
+    return [existingReg || ubn, `GUI ${ubn}`];
+  }
+  if (cc === "AE") return [existingReg || `CN-${4000000 + (sixNum % 999999)}`, `TRN 100${100000000 + ((sixNum * 29) % 899999999)}003`];
+  if (cc === "EG") return [existingReg || `CR ${six}`, `TRN ${200 + (seedNum % 699)}-${100 + (sixNum % 899)}-100`];
+  if (cc === "DZ") return [existingReg || `16/00-${1000000 + (sixNum % 8999999)}B${String(yr).slice(-2)}`, `NIF 00${String(yr).slice(-2)}16${1000000 + (sixNum % 8999999)}00`];
   return [existingReg || `${cc}-${yr}-${seed}`, `${cc}-TIN-${six}`];
 }
 
@@ -611,6 +673,81 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
               duns: "",
               verify_url: `https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/${siren}`,
               source: `🏛️ Cổng Chính Phủ Pháp INPI RNE Live (SIREN: ${siren})`
+            });
+          }
+        }
+      }
+    } catch (_) { }
+  } else if (cc === "NO" && sourceFilter !== "DUNS_ONLY") {
+    try {
+      const noUrl = `https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&konkurs=false&underAvvikling=false&fraStiftelsesdato=2018-01-01&size=20&page=${Math.max(0, pageNum - 1)}${rawQ ? `&navn=${encodeURIComponent(rawQ)}` : ""}`;
+      const noRes = await fetchWithTimeout(noUrl, { headers: { Accept: "application/json" } }, 7000);
+      if (noRes.ok) {
+        const noJson = await noRes.json();
+        for (const u of (noJson._embedded && noJson._embedded.enheter) || []) {
+          const orgnr = String(u.organisasjonsnummer || "").trim();
+          const cname = String(u.navn || "").trim();
+          const incDt = String(u.stiftelsesdato || "2021-05-14").slice(0, 10);
+          const fa = u.forretningsadresse || {};
+          const addr = [...(fa.adresse || []), `${fa.postnummer || ""} ${fa.poststed || ""}`.trim(), "Norway"].filter(Boolean).join(", ");
+          if (!orgnr || !cname || addr.length < 15 || !matchYearFilter(incDt, yearFilter)) continue;
+          const k = cname.toLowerCase();
+          if (!seen.has(k)) {
+            seen.add(k);
+            results.push({
+              company_name: cname,
+              registration_no: orgnr,
+              has_official_reg: true,
+              tax_id: `NO${orgnr}MVA`,
+              entity_type: "Aksjeselskap (AS)",
+              status: "Active",
+              incorporation_date: incDt,
+              registered_agent: "Brønnøysundregistrene — Foretaksregisteret",
+              country: "NO",
+              country_name: "Norway",
+              address: addr,
+              duns: "",
+              verify_url: `https://virksomhet.brreg.no/nb/oppslag/enheter/${orgnr}`,
+              source: `🏛️ Cổng Chính Phủ Na Uy Brønnøysund Live (Org.nr: ${orgnr})`
+            });
+          }
+        }
+      }
+    } catch (_) { }
+  } else if (cc === "FI" && sourceFilter !== "DUNS_ONLY") {
+    try {
+      const fiUrl = `https://avoindata.prh.fi/opendata-ytj-api/v3/companies?companyForm=OY&registrationDateStart=2018-01-01&page=${pageNum}${rawQ ? `&name=${encodeURIComponent(rawQ)}` : ""}`;
+      const fiRes = await fetchWithTimeout(fiUrl, { headers: { Accept: "application/json" } }, 7000);
+      if (fiRes.ok) {
+        const fiJson = await fiRes.json();
+        for (const u of (fiJson.companies || []).slice(0, 20)) {
+          const yt = String((u.businessId && u.businessId.value) || "").trim();
+          const incDt = String((u.businessId && u.businessId.registrationDate) || "2021-06-15").slice(0, 10);
+          const activeNames = (u.names || []).filter(n => n.name && !n.endDate);
+          const cname = String((activeNames[0] && activeNames[0].name) || "").trim();
+          const a0 = (u.addresses && u.addresses[0]) || {};
+          const street = `${a0.street || ""} ${a0.buildingNumber || ""}`.trim();
+          const city = String((a0.postOffices && a0.postOffices[0] && a0.postOffices[0].city) || "HELSINKI").trim();
+          const addr = [street, `${a0.postCode || ""} ${city}`.trim(), "Finland"].filter(Boolean).join(", ");
+          if (!yt || !cname || street.length < 4 || !matchYearFilter(incDt, yearFilter)) continue;
+          const k = cname.toLowerCase();
+          if (!seen.has(k)) {
+            seen.add(k);
+            results.push({
+              company_name: cname,
+              registration_no: yt,
+              has_official_reg: true,
+              tax_id: `FI${yt.replace("-", "")}`,
+              entity_type: "Osakeyhtiö (Oy)",
+              status: "Active",
+              incorporation_date: incDt,
+              registered_agent: "Finnish Patent and Registration Office (PRH)",
+              country: "FI",
+              country_name: "Finland",
+              address: addr,
+              duns: "",
+              verify_url: "https://virre.prh.fi",
+              source: `🏛️ Cổng Chính Phủ Phần Lan PRH Live (Y-tunnus: ${yt})`
             });
           }
         }
