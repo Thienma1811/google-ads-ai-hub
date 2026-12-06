@@ -2174,7 +2174,8 @@ ADS_VETO_KEYWORDS_RE = re.compile(
     r"drug|cannabis|cbd|vape|tobacco|liquor|casino|betting|gambling|lottery|"
     r"government|ministry|federal|municipal|embassy|consulate|airport|petty\s+officers|navy|military|"
     r"institut\s+pasteur|banque\s+mondiale|world\s+bank|telecom|telecommunications|petroleum|"
-    r"unilever|delivery\s+hero|law\s+inc|attorney|commodities"
+    r"unilever|delivery\s+hero|law\s+inc|attorney|commodities|"
+    r"amazon|google|alphabet|microsoft|apple\s+inc|facebook|netflix|samsung|toyota|coca-cola|pepsi|nestle|siemens|bosch|pfizer|novartis|bayer|sanofi|chevron|exxon|totalenergies|fedex|maersk|deloitte|kpmg|accenture|oracle|ibm|intel|nvidia"
     r")\b",
     flags=re.I,
 )
