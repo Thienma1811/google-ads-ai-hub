@@ -307,7 +307,7 @@ function evaluateAdsCampSafetyJs(rec) {
     if (taxId.includes("SOS-CA") && state && !["california", "ca"].includes(state.toLowerCase())) {
       return { ...rec, us_state: usSt, ads_veto: true, ads_veto_reason: `Lệch bang đăng ký (${state})`, ads_score: 0, ads_tier: "F", ads_badges: [] };
     }
-    const mShell = `${state} ${addr} ${rec.registered_agent || ""}`.match(JS_US_SHELL_STATES_RE);
+    const mShell = `${state} ${addr}`.match(JS_US_SHELL_STATES_RE);
     if (mShell || ["WY", "DE", "NV", "NM"].includes(usSt)) {
       return { ...rec, us_state: usSt, ads_veto: true, ads_veto_reason: `Bang đại lý ảo Mỹ ('${usSt || mShell[0].trim()}') — dễ dính xác minh doanh nghiệp (BOV)!`, ads_score: 0, ads_tier: "F", ads_badges: [] };
     }

@@ -2202,7 +2202,7 @@ def evaluate_ads_camp_safety(rec):
                 "ads_tier": "F",
                 "ads_badges": [f"⛔ VETO: Lệch bang ({state})"],
             })
-        us_hay = f"{state} {addr} {rec.get('registered_agent', '')}"
+        us_hay = f"{state} {addr}"
         # Nhận diện Bang Mỹ từ cả mã chữ (CA, FL, WY...) lẫn 3 số đầu mã ZIP 5 số (D&B UPIK format: 'Miami, 33131 United States')
         m_zip5 = re.search(r"\b(\d{5})\b", addr)
         zip3 = int(m_zip5.group(1)[:3]) if m_zip5 else -1
@@ -2587,7 +2587,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 results.append(gh)
 
     # 3. Quét trong kho D&B UPIK (E:\Cladue\Cladue\5.Lay ma duns\output) — 100% mã D-U-N-S 9 số lấy từ https://www.dnb.com/de-de/upik-en.html
-    if os.path.isdir(DUNS_OUTPUT_DIR):
+    if os.path.isdir(DUNS_OUTPUT_DIR) and not (cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA")):
         tsv_files = []
         if cf != "ALL":
             for pat in (
