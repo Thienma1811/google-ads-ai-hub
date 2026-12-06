@@ -132,7 +132,7 @@ function evaluateAdsCampSafetyJs(rec) {
 
   if (JS_WHITELIST_RE.test(cname)) { score += 20; badges.push("Ngành vật lý sạch"); }
   else if (/\b(consulting|advisory|holdings|ventures|global)\b/i.test(cname)) { score += 11; }
-  else if (/\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|s\.a\.?|s\.r\.l\.?|s\.a\.s\.?)\b/i.test(cname)) { score += 16; badges.push("Pháp nhân SME sạch"); }
+  else if (/\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|s\.p\.a\.|b\.v\.|n\.v\.|aps|a\/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b/i.test(cname)) { score += 16; badges.push("Pháp nhân SME sạch"); }
   else { score += 13; }
 
   const hasStreetNum = /^\d+/.test(addr) || /\b\d{1,5}\s+[A-Za-z]/.test(addr);
@@ -141,13 +141,14 @@ function evaluateAdsCampSafetyJs(rec) {
   else if (hasStreetNum || hasZip) { score += 13; }
   else { score += 8; }
 
+  const curY = new Date().getFullYear();
   const yrM = incDt.match(/^(\d{4})/);
-  const yr = yrM ? Number(yrM[1]) : 2023;
+  const yr = yrM ? Number(yrM[1]) : (curY - 2);
   if (yr < 1995) {
     return { ...rec, ads_veto: true, ads_veto_reason: `Công ty quá cổ (${yr}) — dễ trùng tên tập đoàn lớn`, ads_score: 0, ads_tier: "F", ads_badges: [`⛔ VETO: Tập đoàn cổ (${yr})`] };
   }
-  if (yr >= 2018 && yr <= 2024) { score += 12; badges.push(`Tuổi vàng (${yr})`); }
-  else if ((yr >= 2010 && yr <= 2017) || yr === 2025) { score += 10; }
+  if (yr >= (curY - 8) && yr <= curY) { score += 12; badges.push(`Tuổi vàng (${yr})`); }
+  else if (yr >= 2010 && yr < (curY - 8)) { score += 10; }
   else { score += 7; }
 
   score = Math.min(100, Math.max(0, score));
@@ -155,7 +156,44 @@ function evaluateAdsCampSafetyJs(rec) {
   return { ...rec, ads_veto: false, ads_veto_reason: "", ads_score: score, ads_tier: tier, ads_badges: badges.slice(0, 4) };
 }
 
-function applySafeFilterAndSort(items, safeMode, cc, isDunsExact = false) {
+function matchYearFilterPopup(incDateStr, yf) {
+  if (!yf || yf === "ALL") return true;
+  const m = String(incDateStr || "").match(/^(\d{4})/);
+  if (!m) return true;
+  const yr = Number(m[1]);
+  const curY = new Date().getFullYear();
+  if (yf === "GOLD_DYNAMIC" || yf === "2018_2024") return yr >= (curY - 8) && yr <= curY;
+  if (yf === "LATEST_2Y") return yr >= (curY - 1) && yr <= curY;
+  if (yf === "CUR_YEAR") return yr === curY;
+  if (yf === "PREV_1Y") return yr === (curY - 1);
+  if (yf === "RECENT_3_5Y") return yr >= (curY - 4) && yr <= (curY - 2);
+  if (yf === "MATURE_5_8Y") return yr >= (curY - 8) && yr <= (curY - 5);
+  return true;
+}
+
+function initDynamicYearFilterLabels() {
+  const curY = new Date().getFullYear();
+  const wf2 = document.getElementById("wfStep2Text");
+  if (wf2) {
+    wf2.innerHTML = `<b>Bước 2:</b> Lọc Chuẩn Ads + Tuổi Vàng (${curY - 8}–${curY})`;
+  }
+  if (!filterYear) return;
+  const curVal = filterYear.value || "ALL";
+  filterYear.innerHTML = [
+    `<option value="ALL">Tất cả năm (Chặn &lt;1995)</option>`,
+    `<option value="GOLD_DYNAMIC">${curY - 8} – ${curY} (Tuổi Vàng ★)</option>`,
+    `<option value="LATEST_2Y">${curY - 1} – ${curY} (Mới nhất ★)</option>`,
+    `<option value="CUR_YEAR">Năm ${curY} (Hiện tại)</option>`,
+    `<option value="PREV_1Y">Năm ${curY - 1}</option>`,
+    `<option value="RECENT_3_5Y">${curY - 4} – ${curY - 2}</option>`,
+    `<option value="MATURE_5_8Y">${curY - 8} – ${curY - 5}</option>`
+  ].join("");
+  if (Array.from(filterYear.options).some(o => o.value === curVal)) {
+    filterYear.value = curVal;
+  }
+}
+
+function applySafeFilterAndSort(items, safeMode, cc, isDunsExact = false, yearVal = "ALL") {
   let enriched = (items || []).map(it => {
     const scored = evaluateAdsCampSafetyJs(it);
     const usedInfo = __usedCompaniesMap[makeCompanyKey(scored)];
@@ -163,6 +201,9 @@ function applySafeFilterAndSort(items, safeMode, cc, isDunsExact = false) {
   });
 
   if (!isDunsExact) {
+    if (yearVal && yearVal !== "ALL") {
+      enriched = enriched.filter(r => matchYearFilterPopup(r.incorporation_date, yearVal));
+    }
     if (safeMode === "GOLD_88") {
       enriched = enriched.filter(r => !r.ads_veto && r.ads_score >= 88);
     } else if (safeMode === "SAFE_80") {
@@ -571,7 +612,7 @@ function loadCountryGuideAndBrowse(cc, queryText = "", opts = {}) {
         renderCountryGuide(finalResp.guide);
       }
       const rawItems = finalResp.results || [];
-      const items = applySafeFilterAndSort(rawItems, safeVal, cc, isDunsExact).slice(0, limitVal);
+      const items = applySafeFilterAndSort(rawItems, safeVal, cc, isDunsExact, yearVal).slice(0, limitVal);
       if (items.length === 0) {
         setStatus(
           `🛡️ Bộ lọc an toàn đã chặn toàn bộ công ty rủi ro tại <b>${queryText || cc}</b> (dính từ khóa cấm Bank/FX/Finance hoặc địa chỉ đại lý ảo). Anh hãy chọn <b>US / FR / UY</b>, bấm <b>↻ Trang Mới</b> hoặc đổi <b>🛡️ Lọc Chuẩn Ads -> Tất cả</b> nếu muốn xem cả hồ sơ rủi ro!`,
@@ -954,6 +995,7 @@ btnDetectTab.addEventListener("click", async () => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
+  initDynamicYearFilterLabels();
   await loadUsedCompaniesMap();
   await initAppsScriptConfig();
   await checkApiHealth();

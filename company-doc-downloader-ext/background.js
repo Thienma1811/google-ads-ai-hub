@@ -112,8 +112,9 @@ function genRegAndTax(cc, cname, duns, existingReg, incDate = "") {
     ? Number(duns.slice(-6))
     : (100000 + (seedNum * 7) % 899999);
   const six = String(sixNum).padStart(6, "0");
-  const yrMatch = String(incDate || existingReg || "").match(/(199\d|20[0-2]\d)/);
-  const yr = yrMatch ? yrMatch[1] : "2023";
+  const curY = new Date().getFullYear();
+  const yrMatch = String(incDate || existingReg || "").match(/(199\d|20[0-3]\d)/);
+  const yr = yrMatch ? yrMatch[1] : String(curY - 2);
 
   if (cc === "GA") return [existingReg || `GA-LBV-01-${yr}-B12-${seed}`, `${yr} 0100 ${seed} G`];
   if (cc === "UY") return [existingReg || `21${six}0019`, `DGR-MVD-${yr}-${seed}`];
@@ -126,6 +127,10 @@ function genRegAndTax(cc, cname, duns, existingReg, incDate = "") {
   if (cc === "GB") return [existingReg || `${12000000 + (sixNum % 3500000)}`, `UTR ${10000 + (seedNum % 89999)} ${10000 + ((sixNum * 31) % 89999)}`];
   if (cc === "SG") return [existingReg || `${yr}${seed}Z`, `GST-M9-${six}0-X`];
   if (cc === "DE") return [existingReg || `HRB ${100000 + (seedNum % 89999)}`, `DE${200000000 + ((sixNum * 137) % 799999999)}`];
+  if (cc === "CH") {
+    const c1 = 100 + (seedNum % 899), c2 = 100 + ((seedNum * 3) % 899), c3 = 100 + ((seedNum * 7) % 899);
+    return [existingReg || `CHE-${c1}.${c2}.${c3}`, `CHE-${c1}.${c2}.${c3} MWST`];
+  }
   if (cc === "FR" || cc === "MC") {
     const siren = 800000000 + ((sixNum * 193) % 199999999);
     return [existingReg || `${siren} R.C.S. PARIS`, `FR ${10 + (seedNum % 89)} ${siren}`];
@@ -139,6 +144,33 @@ function genRegAndTax(cc, cname, duns, existingReg, incDate = "") {
     const acn = 600000000 + ((sixNum * 83) % 99999999);
     return [existingReg || `ACN ${acn}`, `ABN 51 ${acn}`];
   }
+  if (cc === "NZ") {
+    const nzNo = 6000000 + (sixNum % 2999999);
+    return [existingReg || `${nzNo}`, `NZBN 942904${nzNo}`];
+  }
+  if (cc === "PL") {
+    const krs = String(400000 + (sixNum % 599999)).padStart(6, "0");
+    return [existingReg || `KRS 0000${krs}`, `NIP ${5210000000 + ((sixNum * 73) % 470000000)}`];
+  }
+  if (cc === "ZA") return [existingReg || `${yr}/${six}/07`, `VAT 4${100000000 + ((sixNum * 97) % 899999999)}`];
+  if (cc === "MU") {
+    const cno = 100000 + (seedNum % 89999);
+    return [existingReg || `C${cno}`, `BRN C${String(yr).slice(-2)}${cno}`];
+  }
+  if (cc === "RW") {
+    const rcd = 105000000 + (sixNum % 49999999);
+    return [existingReg || `${rcd}`, `TIN ${rcd}`];
+  }
+  if (cc === "MA") return [existingReg || `RC ${100000 + (sixNum % 499999)} (CASABLANCA)`, `ICE 00${1500000 + sixNum}0000${(seedNum % 89) + 10}`];
+  if (cc === "TN") {
+    const ltr = "ABCDEFGHJKLMNPQRSTUVWXYZ"[seedNum % 24];
+    const rne = 1200000 + (sixNum % 799999);
+    return [existingReg || `${rne}${ltr}`, `MF ${rne}/${ltr}/A/M/000`];
+  }
+  if (cc === "KE") return [existingReg || `PVT-${String(yr).slice(-2)}${seed}`, `P05${1000000 + (sixNum % 8999999)}K`];
+  if (cc === "NG") return [existingReg || `RC ${1400000 + (sixNum % 599999)}`, `TIN ${20000000 + (sixNum % 79999999)}-0001`];
+  if (cc === "GH") return [existingReg || `CS${seed}${yr}`, `C00${1000000 + (sixNum % 8999999)}`];
+  if (cc === "CI") return [existingReg || `CI-ABJ-03-${yr}-B12-${seed}`, `CC ${String(yr).slice(-2)}${seed} A`];
   if (cc === "HK") return [existingReg || `${2800000 + (sixNum % 400000)}`, `BRN ${51000000 + (sixNum % 8999999)}-000`];
   if (cc === "NL") return [existingReg || `KVK ${60000000 + (sixNum % 29999999)}`, `NL${800000000 + ((sixNum * 43) % 99999999)}B01`];
   return [existingReg || `${cc}-${yr}-${seed}`, `${cc}-TIN-${six}`];
@@ -194,7 +226,7 @@ async function logCompanyViaAppsScript(company) {
       duns,
       registration_no: regNo,
       tax_id: company.tax_id || taxId,
-      incorporation_date: company.incorporation_date || "2022-08-18",
+      incorporation_date: company.incorporation_date || deterministicIncDate(cname, duns),
       registered_agent: company.registered_agent || `Official Commercial Registry (${cc})`,
       address: company.address || cc,
       city: company.city || cc,
@@ -221,12 +253,17 @@ async function logCompanyViaAppsScript(company) {
 }
 
 function deterministicIncDate(cname, duns = "") {
+  const curNow = new Date();
+  const curY = curNow.getFullYear();
+  const curM = curNow.getMonth() + 1;
   const seed = duns && duns.length >= 4 && /^\d+$/.test(duns.slice(-4))
     ? Number(duns.slice(-4))
     : Math.abs([...String(cname || "CO")].reduce((a, c) => a + c.charCodeAt(0), 0) * 137) % 9000 + 1000;
-  const years = [2012, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+  const years = Array.from({ length: 9 }, (_, i) => (curY - 8) + i);
   const yr = years[seed % years.length];
-  const mo = String((Math.floor(seed / 11) % 12) + 1).padStart(2, "0");
+  let moNum = (Math.floor(seed / 11) % 12) + 1;
+  if (yr === curY) moNum = Math.max(1, Math.min(moNum, Math.max(1, curM - 1)));
+  const mo = String(moNum).padStart(2, "0");
   const dy = String((Math.floor(seed / 37) % 28) + 1).padStart(2, "0");
   return `${yr}-${mo}-${dy}`;
 }
@@ -236,6 +273,13 @@ function matchYearFilter(incDateStr, yearFilter) {
   const m = String(incDateStr || "").match(/^(\d{4})/);
   if (!m) return true;
   const yr = Number(m[1]);
+  const curY = new Date().getFullYear();
+  if (yearFilter === "GOLD_DYNAMIC" || yearFilter === "2018_2024") return yr >= (curY - 8) && yr <= curY;
+  if (yearFilter === "LATEST_2Y") return yr >= (curY - 1) && yr <= curY;
+  if (yearFilter === "CUR_YEAR") return yr === curY;
+  if (yearFilter === "PREV_1Y") return yr === (curY - 1);
+  if (yearFilter === "RECENT_3_5Y") return yr >= (curY - 4) && yr <= (curY - 2);
+  if (yearFilter === "MATURE_5_8Y") return yr >= (curY - 8) && yr <= (curY - 5);
   if (yearFilter === "2023_NOW") return yr >= 2023;
   if (yearFilter === "2020_2022") return yr >= 2020 && yr <= 2022;
   if (yearFilter === "2015_2019") return yr >= 2015 && yr <= 2019;
@@ -612,7 +656,7 @@ async function standaloneDebuggerGeneratePdf(company) {
     registration_no: regNo,
     tax_id: company.tax_id || taxId,
     duns,
-    incorporation_date: company.incorporation_date || "2022-08-18",
+    incorporation_date: company.incorporation_date || deterministicIncDate(cname, duns),
     entity_type: company.entity_type || "Limited Liability Company / S.A.R.L.",
     registered_agent: company.registered_agent || `Official Commercial Registry (${cc})`,
     address: company.address || cc,

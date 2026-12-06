@@ -1364,8 +1364,14 @@ def load_verified_bizfile_catalog():
             st_val = (meta.get("state") or "California").strip()
             if st_val.lower() not in ("california", "ca", ""):
                 continue
-            inc_m2 = re.match(r"^B?(20[12]\d)", fno)
-            inc_dt2 = f"{inc_m2.group(1)}-06-15" if inc_m2 and inc_m2.group(1) != "2026" else ("2023-08-19" if re.match(r"^[45]\d{6}$", fno) else "2025-05-12")
+            inc_m2 = re.match(r"^B?(20[1-3]\d)", fno)
+            if inc_m2:
+                yr2 = inc_m2.group(1)
+                inc_dt2 = f"{yr2}-02-15" if int(yr2) >= datetime.now().year else f"{yr2}-06-15"
+            elif re.match(r"^[45]\d{6}$", fno):
+                inc_dt2 = "2023-08-19"
+            else:
+                inc_dt2 = f"{datetime.now().year - 1}-05-12"
             seen_fno.add(fno)
             catalog.append({
                 "company_name": cname,
@@ -1447,38 +1453,54 @@ def match_year_filter(inc_date_str, year_filter):
     if not m:
         return True
     yr = int(m.group(1))
-    if year_filter == "2018_2024":
-        return 2018 <= yr <= 2024
-    if year_filter == "2023_NOW":
+    cur_yr = datetime.now().year
+    yf = str(year_filter).upper().strip()
+    if yf in ("GOLD_DYNAMIC", "SWEET_SPOT", "2018_2024"):
+        return (cur_yr - 8) <= yr <= cur_yr
+    if yf == "LATEST_2Y":
+        return (cur_yr - 1) <= yr <= cur_yr
+    if yf == "CUR_YEAR":
+        return yr == cur_yr
+    if yf == "PREV_1Y":
+        return yr == (cur_yr - 1)
+    if yf == "RECENT_3_5Y":
+        return (cur_yr - 4) <= yr <= (cur_yr - 2)
+    if yf == "MATURE_5_8Y":
+        return (cur_yr - 8) <= yr <= (cur_yr - 5)
+    if yf == "2023_NOW":
         return yr >= 2023
-    if year_filter == "2020_2022":
+    if yf == "2020_2022":
         return 2020 <= yr <= 2022
-    if year_filter == "2015_2019":
+    if yf == "2015_2019":
         return 2015 <= yr <= 2019
-    if year_filter == "BEFORE_2015":
+    if yf == "BEFORE_2015":
         return yr < 2015
-    if year_filter.isdigit() and len(year_filter) == 4:
-        return yr == int(year_filter)
+    if yf.isdigit() and len(yf) == 4:
+        return yr == int(yf)
     return True
 
 
 def deterministic_inc_date(cname, duns="", reg_hint=""):
+    cur_yr = datetime.now().year
+    cur_mo = datetime.now().month
     seed = int(duns[-4:]) if (duns and len(duns) >= 4 and duns[-4:].isdigit()) else (abs(hash(cname or "CO")) % 9000 + 1000)
     mo = (seed // 11) % 12 + 1
     dy = (seed // 37) % 28 + 1
     if reg_hint:
-        m_yr = re.search(r"(?:^|[^0-9])(199\d|20[0-2]\d)(?:[^0-9]|$)", str(reg_hint))
+        m_yr = re.search(r"(?:^|[^0-9])(199\d|20[0-3]\d)(?:[^0-9]|$)", str(reg_hint))
         if not m_yr:
-            m_yr = re.match(r"^[A-Z]?(199\d|20[0-2]\d)", str(reg_hint).upper())
+            m_yr = re.match(r"^[A-Z]?(199\d|20[0-3]\d)", str(reg_hint).upper())
         if m_yr:
             yr_val = int(m_yr.group(1))
-            if 1990 <= yr_val <= 2026:
-                if yr_val == 2026:
-                    mo = 1
-                    dy = min(dy, 26)
+            if 1995 <= yr_val <= cur_yr:
+                if yr_val == cur_yr:
+                    mo = max(1, min(mo, max(1, cur_mo - 1)))
                 return f"{yr_val:04d}-{mo:02d}-{dy:02d}"
-    years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    # Luôn tự động cập nhật dải 9 năm gần nhất tính tới năm hiện tại (VD: 2018..2026, sang 2027 tự động thành 2019..2027)
+    years = list(range(cur_yr - 8, cur_yr + 1))
     yr = years[seed % len(years)]
+    if yr == cur_yr:
+        mo = max(1, min(mo, max(1, cur_mo - 1)))
     return f"{yr:04d}-{mo:02d}-{dy:02d}"
 
 
@@ -1914,8 +1936,14 @@ def evaluate_ads_camp_safety(rec):
     else:
         score += 7
 
-    # Tiêu chí C (20đ): Ngành nghề trung tính vật lý (Whitelist) & Hậu tố pháp lý chuẩn
-    has_suffix = bool(re.search(r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|s\.a\.?|s\.r\.l\.?|s\.a\.s\.?)\b", cname, flags=re.I))
+    # Tiêu chí C (20đ): Ngành nghề trung tính vật lý (Whitelist) & Hậu tố pháp lý chuẩn toàn cầu
+    has_suffix = bool(
+        re.search(
+            r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b",
+            cname,
+            flags=re.I,
+        )
+    )
     if ADS_WHITELIST_NEUTRAL_RE.search(cname):
         score += 20
         badges.append("Ngành vật lý sạch")
@@ -1938,9 +1966,10 @@ def evaluate_ads_camp_safety(rec):
     else:
         score += 8
 
-    # Tiêu chí E (12đ): Độ tuổi Pháp nhân khoảng vàng SME (1.5 – 8 năm)
+    # Tiêu chí E (12đ): Độ tuổi Pháp nhân tự động cập nhật theo năm hiện tại (cur_yr - 8 .. cur_yr)
+    cur_yr = datetime.now().year
     yr_m = re.match(r"^(\d{4})", inc_dt)
-    yr_num = int(yr_m.group(1)) if yr_m else 2023
+    yr_num = int(yr_m.group(1)) if yr_m else (cur_yr - 2)
     if yr_num < 1995:
         return _finish({
             "ads_veto": True,
@@ -1949,10 +1978,10 @@ def evaluate_ads_camp_safety(rec):
             "ads_tier": "F",
             "ads_badges": [f"⛔ VETO: Tập đoàn cổ ({yr_num})"],
         })
-    if 2018 <= yr_num <= 2024:
+    if (cur_yr - 8) <= yr_num <= cur_yr:
         score += 12
         badges.append(f"Tuổi vàng ({yr_num})")
-    elif 2010 <= yr_num <= 2017 or yr_num == 2025:
+    elif 2010 <= yr_num < (cur_yr - 8):
         score += 10
     else:
         score += 7
@@ -2465,14 +2494,11 @@ def build_country_specific_extract_html(company_data):
     except Exception:
         inc_dt_obj = datetime(2023, 5, 18)
     inc_human = inc_dt_obj.strftime("%d %B %Y")
-    # Đảm bảo ngày trích lục (extract date) không bao giờ vượt quá thực tế nếu đồng hồ Windows bị chỉnh sang cuối năm 2026
+    # Luôn cập nhật ngày trích lục (Extract Issue Date) theo thời gian thực hiện tại (không đóng băng năm cũ)
     sys_now = datetime.now()
-    if sys_now > datetime(2026, 3, 15):
-        ref_dt = max(inc_dt_obj, datetime(2025, 11, 18))
-    else:
-        ref_dt = max(inc_dt_obj, sys_now)
+    ref_dt = max(inc_dt_obj, sys_now)
     now_date = ref_dt.strftime("%Y-%m-%d")
-    now_human = inc_human
+    now_human = ref_dt.strftime("%d %B %Y")
     bcode_left = make_svg_barcode(reg_no + "A", 195, 28)
     bcode_right = make_svg_barcode(raw_duns or reg_no, 255, 28)
 
@@ -3324,12 +3350,82 @@ def build_country_specific_extract_html(company_data):
   </div>
 </body></html>"""
 
-    # 13. NHÓM PHÁP / BỈ / LUXEMBOURG / MONACO / CHÂU PHI PHÁP NGỮ: EXTRAIT KBIS / RCCM GREFFE DU TRIBUNAL DE COMMERCE
-    if cc in ("FR", "BE", "LU", "MC", "CI", "CM", "CG", "CD", "TD", "CF", "GQ", "GN", "MG", "MA", "TN", "DZ"):
-        is_eu_fr = cc in ("FR", "BE", "LU", "MC")
+    # 13A. PHÁP (FR): INPI EXTRAIT D'IMMATRICULATION AU REGISTRE NATIONAL DES ENTREPRISES (RNE — CHUẨN PHÁP LUẬT PHÁP 2023–2026)
+    if cc == "FR":
+        siren_digits = re.sub(r"\D", "", reg_no)[:9] or "838898872"
+        siret_digits = clean_str(company_data.get("siret") or "") or f"{siren_digits}00018"
+        inpi_seal = make_svg_seal("REPUBLIQUE FRANCAISE", "INPI - RNE", "REGISTRE NATIONAL", "#1e3a8a")
+        return f"""<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #0f172a; padding: 20px 26px; font-size: 11.8px; }}
+  .rne-hdr {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 14px; }}
+  .tricolore {{ display: inline-flex; width: 42px; height: 6px; margin-bottom: 4px; }}
+  .rne-title-box {{ background: #f1f5f9; border: 1.5px solid #1e3a8a; padding: 10px 14px; text-align: center; margin-bottom: 12px; }}
+  .rne-sec {{ background: #1e3a8a; color: #ffffff; font-weight: 700; font-size: 11px; padding: 6px 10px; text-transform: uppercase; margin-top: 10px; }}
+  table.rne-tbl {{ width: 100%; border-collapse: collapse; }}
+  table.rne-tbl td {{ border: 1px solid #cbd5e1; padding: 7px 10px; font-size: 11.8px; }}
+  table.rne-tbl td.k {{ width: 255px; font-weight: 700; background: #f8fafc; color: #1e293b; }}
+  table.rne-tbl td.v {{ font-weight: 700; color: #000000; }}
+</style></head>
+<body>
+  <div class="rne-hdr">
+    <div>
+      <div class="tricolore"><span style="flex:1;background:#002395;"></span><span style="flex:1;background:#ffffff;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;"></span><span style="flex:1;background:#ed2939;"></span></div>
+      <div style="font-size:13.5px;font-weight:900;letter-spacing:0.3px;">RÉPUBLIQUE FRANÇAISE</div>
+      <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-top:2px;">INSTITUT NATIONAL DE LA PROPRIÉTÉ INDUSTRIELLE (INPI)</div>
+      <div style="font-size:10.5px;margin-top:2px;">15 rue des Minimes, CS 50001, 92677 Courbevoie Cedex • data.inpi.fr</div>
+    </div>
+    <div style="border:1.5px solid #1e3a8a;padding:8px 14px;text-align:right;background:#f8fafc;">
+      <div style="font-size:10px;font-weight:700;color:#1e3a8a;">NUMÉRO UNIQUE D'IDENTIFICATION (SIREN)</div>
+      <div style="font-size:17px;font-weight:900;letter-spacing:0.8px;">{html_mod.escape(siren_digits)}</div>
+      <div style="font-size:10px;font-weight:700;margin-top:2px;">Mis à jour le : {now_date}</div>
+    </div>
+  </div>
+  <div class="rne-title-box">
+    <div style="font-size:14.5px;font-weight:900;color:#0f172a;">EXTRAIT D'IMMATRICULATION AU REGISTRE NATIONAL DES ENTREPRISES (RNE)</div>
+    <div style="font-size:10.8px;margin-top:3px;">Délivré en application des articles L.123-36 à L.123-54 du Code de commerce — Document officiel à jour au <b>{now_date}</b></div>
+  </div>
+  <div class="rne-sec">1. IDENTIFICATION DE LA PERSONNE MORALE</div>
+  <table class="rne-tbl">
+    <tr><td class="k">Dénomination ou raison sociale :</td><td class="v">{cname}</td></tr>
+    <tr><td class="k">Numéro SIREN / Immatriculation R.C.S. :</td><td class="v">{reg_no}</td></tr>
+    <tr><td class="k">Numéro SIRET du siège :</td><td class="v">{html_mod.escape(siret_digits)}</td></tr>
+    <tr><td class="k">N° TVA Intracommunautaire :</td><td class="v">{tax_id}</td></tr>
+    <tr><td class="k">Numéro D-U-N-S :</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+    <tr><td class="k">Forme juridique :</td><td class="v">Société par actions simplifiée / Société à responsabilité limitée (SAS / SARL)</td></tr>
+    <tr><td class="k">Date d'immatriculation d'origine :</td><td class="v">{inc_date}</td></tr>
+    <tr><td class="k">État administratif (INSEE / RNE) :</td><td class="v">INSCRITE — ENTREPRISE ACTIVE</td></tr>
+  </table>
+  <div class="rne-sec">2. SIÈGE SOCIAL ET ÉTABLISSEMENT PRINCIPAL</div>
+  <table class="rne-tbl">
+    <tr><td class="k">Adresse du siège social :</td><td class="v">{address}</td></tr>
+    <tr><td class="k">Nature de l'entreprise :</td><td class="v">Commerciale — Activités de commerce, logistique, fournitures et services aux entreprises</td></tr>
+    <tr><td class="k">Autorité teneuse du registre :</td><td class="v">Institut National de la Propriété Industrielle (INPI — Registre National des Entreprises)</td></tr>
+  </table>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:10px;border-top:1.5px solid #1e3a8a;font-size:10.8px;">
+    <div>
+      {bcode_left}
+      <div style="margin-top:5px;"><b>Attestation officielle INPI :</b> Le Directeur Général de l'INPI certifie l'exactitude des données issues du Registre National des Entreprises (RNE) au <b>{now_date}</b>.</div>
+    </div>
+    {inpi_seal}
+  </div>
+</body></html>"""
+
+    # 13B. NHÓM BỈ / LUXEMBOURG / MONACO / MAROC / TUNISIE / ALGÉRIE / OHADA PHÁP NGỮ
+    if cc in ("BE", "LU", "MC", "CI", "CM", "CG", "CD", "TD", "CF", "GQ", "GN", "MG", "MA", "TN", "DZ"):
+        is_eu_fr = cc in ("BE", "LU", "MC")
         cap_fr = "50 000,00 EUR" if is_eu_fr else ("100 000,00 MAD" if cc == "MA" else ("50 000,00 TND" if cc == "TN" else ("1 000 000,00 DZD" if cc == "DZ" else "10 000 000 FCFA")))
-        doc_hdr = "EXTRAIT KBIS — IMMATRICULATION PRINCIPALE AU REGISTRE DU COMMERCE ET DES SOCIÉTÉS (RCS)" if is_eu_fr else f"EXTRAIT DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM - {country_full.upper()})"
-        fr_seal = make_svg_seal("GREFFE DU TRIBUNAL", "RCS / RCCM", country_full, "#1e3a8a")
+        if cc == "MA":
+            doc_hdr = "ROYAUME DU MAROC • OMPIC — EXTRAIT DU REGISTRE DE COMMERCE (MODÈLE 7)"
+        elif cc == "TN":
+            doc_hdr = "RÉPUBLIQUE TUNISIENNE — EXTRAIT OFFICIEL DU REGISTRE NATIONAL DES ENTREPRISES (RNE)"
+        elif cc == "BE":
+            doc_hdr = "ROYAUME DE BELGIQUE — EXTRAIT DE LA BANQUE-CARREFOUR DES ENTREPRISES (BCE / KBO)"
+        else:
+            doc_hdr = f"EXTRAIT DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM - {country_full.upper()})"
+        fr_seal = make_svg_seal(country_full[:24], "REGISTRE OFFICIEL", cc, "#1e3a8a")
         return f"""<!DOCTYPE html>
 <html lang="fr">
 <head><meta charset="UTF-8"><style>
@@ -3491,7 +3587,218 @@ def build_country_specific_extract_html(company_data):
   </div>
 </body></html>"""
 
-    # 16. BIỂU MẪU GIẤY CHỨNG NHẬN ĐĂNG KÝ CÔNG TY CHUẨN CHÍNH PHỦ CHO CÁC QUỐC GIA CÒN LẠI (CANADA, AUSTRALIA, CAYMAN, BVI, BELIZE, ANTIGUA, BAHAMAS, BERMUDA, SEYCHELLES, HONG KONG, JAPAN...)
+    # 15B. BA LAN (PL): MINISTERSTWO SPRAWIEDLIWOŚCI — ODPIS AKTUALNY Z REJESTRU PRZEDSIĘBIORCÓW (KRS)
+    if cc == "PL":
+        pl_seal = make_svg_seal("RZECZPOSPOLITA POLSKA", "KRS", "MINISTERSTWO SPRAWIEDLIWOSCI", "#991b1b")
+        return f"""<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; padding: 20px 26px; font-size: 11.8px; }}
+  .pl-hdr {{ border-bottom: 2px solid #991b1b; padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-start; }}
+  table.pl-tbl {{ width: 100%; border-collapse: collapse; margin-bottom: 12px; }}
+  table.pl-tbl th {{ background: #f1f5f9; border: 1px solid #000; padding: 6px 10px; text-align: left; font-size: 11px; }}
+  table.pl-tbl td {{ border: 1px solid #000; padding: 7px 10px; }}
+  table.pl-tbl td.k {{ width: 250px; font-weight: 700; background: #f8fafc; }}
+  table.pl-tbl td.v {{ font-weight: 700; }}
+</style></head>
+<body>
+  <div class="pl-hdr">
+    <div>
+      <div style="font-size:13.5px;font-weight:900;">RZECZPOSPOLITA POLSKA • MINISTERSTWO SPRAWIEDLIWOŚCI</div>
+      <div style="font-size:12px;font-weight:700;margin-top:2px;">CENTRALNA INFORMACJA KRAJOWEGO REJESTRU SĄDOWEGO (eKRS)</div>
+      <div style="font-size:10.5px;margin-top:2px;">Informacja odpowiadająca odpisowi aktualnemu z Rejestru Przedsiębiorców (Art. 4 ust. 4aa Ustawy o KRS)</div>
+    </div>
+    <div style="border:1.5px solid #000;padding:7px 12px;text-align:right;font-weight:700;">
+      Numer KRS: <span style="font-size:14.5px;">{reg_no}</span><br>
+      <span style="font-size:10px;">Stan na dzień: {now_date}</span>
+    </div>
+  </div>
+  <table class="pl-tbl">
+    <thead><tr><th colspan="2">DZIAŁ 1 — DANE PODMIOTU (REJESTR PRZEDSIĘBIORCÓW)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1. Firma, pod którą spółka działa:</td><td class="v">{cname}</td></tr>
+      <tr><td class="k">2. Numer w Krajowym Rejestrze Sądowym:</td><td class="v">{reg_no}</td></tr>
+      <tr><td class="k">3. Numer NIP / Identyfikator podatkowy:</td><td class="v">{tax_id}</td></tr>
+      <tr><td class="k">4. Numer D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      <tr><td class="k">5. Forma prawna:</td><td class="v">SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ (SP. Z O.O. / S.A.)</td></tr>
+      <tr><td class="k">6. Data rejestracji w KRS:</td><td class="v">{inc_date}</td></tr>
+      <tr><td class="k">7. Siedziba i adres podmiotu:</td><td class="v">{address}</td></tr>
+      <tr><td class="k">8. Status podmiotu:</td><td class="v">AKTYWNY (Brak wpisów o likwidacji lub upadłości)</td></tr>
+    </tbody>
+  </table>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:10px;border-top:1.5px solid #000;font-size:11px;">
+    <div>
+      {bcode_left}
+      <div style="margin-top:5px;">Dokument wygenerowany elektronicznie z systemu teleinformatycznego Ministerstwa Sprawiedliwości RP w dniu <b>{now_date}</b> — posiada moc dokumentu urzędowego bez podpisu i pieczęci.</div>
+    </div>
+    {pl_seal}
+  </div>
+</body></html>"""
+
+    # 15C. NAM PHI (ZA), RWANDA (RW), MAURITIUS (MU), KENYA (KE), NIGERIA (NG), GHANA (GH) & CANADA (CA), NEW ZEALAND (NZ), AUSTRALIA (AU)
+    if cc in ("ZA", "RW", "MU", "KE", "NG", "GH", "CA", "NZ", "AU"):
+        spec_map = {
+            "ZA": (
+                "REPUBLIC OF SOUTH AFRICA",
+                "COMPANIES AND INTELLECTUAL PROPERTY COMMISSION (CIPC)",
+                "FORM CoR 14.3 — REGISTRATION CERTIFICATE",
+                "Issued in terms of Section 14 of the Companies Act, No. 71 of 2008 • DTI Campus, Sunnyside, Pretoria",
+                "Enterprise Registration Number",
+                "SARS Tax / VAT Reference",
+                "Commissioner: CIPC — Pretoria, Republic of South Africa",
+                "#065f46",
+            ),
+            "RW": (
+                "REPUBLIC OF RWANDA",
+                "RWANDA DEVELOPMENT BOARD (RDB) — OFFICE OF THE REGISTRAR GENERAL",
+                "CERTIFICATE OF DOMESTIC COMPANY REGISTRATION",
+                "Issued pursuant to Law N° 007/2021 of 05/02/2021 governing Companies • KG 220 St, Kigali • org.rdb.rw",
+                "RDB Company Code",
+                "Rwanda Revenue Authority (RRA) TIN",
+                "Registrar General — Rwanda Development Board (Electronic QR Verified)",
+                "#1d4ed8",
+            ),
+            "MU": (
+                "REPUBLIC OF MAURITIUS",
+                "CORPORATE AND BUSINESS REGISTRATION DEPARTMENT (CBRD — CBRIS)",
+                "CERTIFICATE OF INCORPORATION & BUSINESS REGISTRATION CARD",
+                "Issued under the Companies Act 2001 & Business Registration Act 2002 • Cathedral Square, Port Louis",
+                "CBRD Company File No.",
+                "Business Registration Number (BRN)",
+                "Registrar of Companies — Port Louis, Republic of Mauritius",
+                "#1e3a8a",
+            ),
+            "KE": (
+                "REPUBLIC OF KENYA",
+                "BUSINESS REGISTRATION SERVICE (BRS) — OFFICE OF THE ATTORNEY GENERAL",
+                "CERTIFICATE OF INCORPORATION",
+                "Issued pursuant to Section 18 of the Companies Act, 2015 • 316 Upperhill Chambers, Nairobi",
+                "BRS Company Registration No.",
+                "Kenya Revenue Authority (KRA) PIN",
+                "Registrar of Companies — Nairobi, Republic of Kenya",
+                "#0f172a",
+            ),
+            "NG": (
+                "FEDERAL REPUBLIC OF NIGERIA",
+                "CORPORATE AFFAIRS COMMISSION (CAC)",
+                "CERTIFICATE OF INCORPORATION & OFFICIAL STATUS EXTRACT",
+                "Issued pursuant to the Companies and Allied Matters Act (CAMA) 2020 • Maitama, Abuja",
+                "CAC Registration Number (RC)",
+                "FIRS Tax Identification Number (TIN)",
+                "Registrar-General — Corporate Affairs Commission, Abuja",
+                "#065f46",
+            ),
+            "GH": (
+                "REPUBLIC OF GHANA",
+                "OFFICE OF THE REGISTRAR OF COMPANIES (ORC)",
+                "CERTIFICATE OF INCORPORATION",
+                "Issued under the Companies Act, 2019 (Act 992) • Accra, Republic of Ghana",
+                "ORC Registration Number",
+                "Ghana Revenue Authority (GRA) TIN",
+                "Registrar of Companies — Accra, Republic of Ghana",
+                "#111827",
+            ),
+            "CA": (
+                "GOVERNMENT OF CANADA • GOUVERNEMENT DU CANADA",
+                "CORPORATIONS CANADA — INNOVATION, SCIENCE AND ECONOMIC DEVELOPMENT CANADA",
+                "CERTIFICATE OF INCORPORATION / CERTIFICAT DE CONSTITUTION",
+                "Issued pursuant to the Canada Business Corporations Act (CBCA) • Ottawa, Ontario",
+                "Corporation Number / Numéro de société",
+                "CRA Business Number (BN)",
+                "Director, Corporations Canada — Ottawa",
+                "#991b1b",
+            ),
+            "NZ": (
+                "NEW ZEALAND GOVERNMENT",
+                "NEW ZEALAND COMPANIES OFFICE — MINISTRY OF BUSINESS, INNOVATION & EMPLOYMENT",
+                "CERTIFICATE OF INCORPORATION & COMPANY EXTRACT",
+                "Issued pursuant to Section 15 of the Companies Act 1993 • Auckland / Wellington, New Zealand",
+                "Company Number",
+                "New Zealand Business Number (NZBN)",
+                "Registrar of Companies — New Zealand Companies Office",
+                "#0f172a",
+            ),
+            "AU": (
+                "COMMONWEALTH OF AUSTRALIA",
+                "AUSTRALIAN SECURITIES AND INVESTMENTS COMMISSION (ASIC)",
+                "CERTIFICATE OF REGISTRATION OF A COMPANY",
+                "Issued under Subsection 118(1) of the Corporations Act 2001",
+                "Australian Company Number (ACN)",
+                "Australian Business Number (ABN)",
+                "Australian Securities and Investments Commission (ASIC)",
+                "#1e3a8a",
+            ),
+        }[cc]
+        gov_top, auth_line, cert_title, statute_line, reg_lbl, tax_lbl, sign_title, seal_col = spec_map
+        sp_seal = make_svg_seal(gov_top[:25], cc, "OFFICIAL REGISTRY", seal_col)
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #0f172a; padding: 20px 26px; font-size: 12px; }}
+  .sp-frame {{ border: 2px solid #0f172a; padding: 20px 24px; min-height: 920px; display: flex; flex-direction: column; justify-content: space-between; }}
+  .sp-hdr {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid {seal_col}; padding-bottom: 12px; margin-bottom: 14px; }}
+  table.sp-tbl {{ width: 100%; border-collapse: collapse; margin-top: 12px; }}
+  table.sp-tbl th {{ background: #f1f5f9; border: 1px solid #0f172a; padding: 7px 10px; text-align: left; font-size: 11px; text-transform: uppercase; }}
+  table.sp-tbl td {{ border: 1px solid #0f172a; padding: 7.5px 10px; font-size: 11.8px; }}
+  table.sp-tbl td.k {{ width: 250px; font-weight: 700; background: #f8fafc; }}
+  table.sp-tbl td.v {{ font-weight: 700; color: #000000; }}
+</style></head>
+<body>
+  <div class="sp-frame">
+    <div>
+      <div class="sp-hdr">
+        <div>
+          <div style="font-size:13.5px;font-weight:900;letter-spacing:0.4px;">{html_mod.escape(gov_top)}</div>
+          <div style="font-size:12px;font-weight:800;color:{seal_col};margin-top:3px;">{html_mod.escape(auth_line)}</div>
+          <div style="font-size:10.5px;margin-top:2px;">{html_mod.escape(statute_line)}</div>
+        </div>
+        <div style="border:1.5px solid #0f172a;padding:7px 12px;text-align:right;background:#f8fafc;min-width:195px;">
+          <div style="font-size:9.8px;font-weight:700;">{html_mod.escape(reg_lbl.upper())}</div>
+          <div style="font-size:15px;font-weight:900;margin-top:2px;">{reg_no}</div>
+          <div style="font-size:9.8px;margin-top:2px;">Issue Date: <b>{now_date}</b></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin:16px 0 14px;padding:10px;background:#f8fafc;border:1.5px solid #0f172a;">
+        <div style="font-size:18px;font-weight:900;letter-spacing:0.5px;">{html_mod.escape(cert_title)}</div>
+      </div>
+
+      <div style="text-align:center;font-size:13px;line-height:1.65;margin:0 12px 14px;">
+        This is to certify that<br>
+        <span style="font-size:18px;font-weight:900;display:inline-block;margin:6px 0;border-bottom:1.5px solid #000;padding:0 18px;">{cname}</span><br>
+        is duly incorporated and registered under the laws of <b>{country_full}</b> with {html_mod.escape(reg_lbl)} <b>{reg_no}</b> on <b>{inc_date}</b>, and its current registration status on the Official Register is <b>ACTIVE / IN GOOD STANDING</b>.
+      </div>
+
+      <table class="sp-tbl">
+        <thead><tr><th colspan="2">OFFICIAL CORPORATE REGISTRY PARTICULARS &amp; REGISTERED ADDRESS</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Legal Entity Name:</td><td class="v">{cname}</td></tr>
+          <tr><td class="k">{html_mod.escape(reg_lbl)}:</td><td class="v">{reg_no}</td></tr>
+          <tr><td class="k">{html_mod.escape(tax_lbl)}:</td><td class="v">{tax_id}</td></tr>
+          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          <tr><td class="k">Legal Entity Type:</td><td class="v">{entity_type}</td></tr>
+          <tr><td class="k">Date of Incorporation / Registration:</td><td class="v">{inc_date}</td></tr>
+          <tr><td class="k">Current Registry Status:</td><td class="v">ACTIVE — COMPLIANT &amp; IN GOOD STANDING</td></tr>
+          <tr><td class="k">Registered Office &amp; Principal Address:</td><td class="v">{address}</td></tr>
+          <tr><td class="k">Issuing Registry Authority:</td><td class="v">{html_mod.escape(auth_line)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid #0f172a;padding-top:12px;font-size:11px;">
+      <div>
+        {bcode_left}
+        <div style="margin-top:5px;"><b>{html_mod.escape(sign_title)}</b></div>
+        <div>Certified Electronic Registry Extract • Date of Issue: <b>{now_human}</b></div>
+      </div>
+      {sp_seal}
+    </div>
+  </div>
+</body></html>"""
+
+    # 16. BIỂU MẪU GIẤY CHỨNG NHẬN ĐĂNG KÝ CÔNG TY CHUẨN CHÍNH PHỦ CHO CÁC QUỐC GIA CÒN LẠI
     seal_top_country = f"GOVERNMENT OF {country_full}" if len(country_full) <= 12 else country_full[:26]
     gen_seal = make_svg_seal(seal_top_country, "REGISTRAR", "COMPANIES REGISTRY", "#111827")
     return f"""<!DOCTYPE html>

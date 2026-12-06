@@ -123,7 +123,7 @@
       <div class="workflow-steps-strip">
         <span class="wf-step wf-step-active"><b>Bước 1:</b> Chọn nước Hạng S / Châu Phi 0 Cọc</span>
         <span class="wf-arrow">→</span>
-        <span class="wf-step wf-step-active"><b>Bước 2:</b> Bật Lọc Chuẩn Ads + Tuổi Vàng 2018–2024</span>
+        <span id="wfStep2Text" class="wf-step wf-step-active"><b>Bước 2:</b> Bật Lọc Chuẩn Ads + Tuổi Vàng Mới Nhất</span>
         <span class="wf-arrow">→</span>
         <span class="wf-step wf-step-emerald"><b>Bước 3:</b> Bấm 🎲 Bốc 1 Cty Chưa Dùng &amp; Điền Khớp Billing</span>
       </div>
@@ -255,12 +255,14 @@
 
           <div class="filter-group">
             <label for="filterYear">Thành lập</label>
-            <select id="filterYear">
-              <option value="ALL" selected>Tất cả (Đã chặn &lt;1995)</option>
-              <option value="2018_2024">2018 – 2024 (Tuổi Vàng SME ★)</option>
-              <option value="2020_2022">2020 – 2022</option>
-              <option value="2023_NOW">2023 – Nay</option>
-              <option value="2015_2019">2015 – 2019</option>
+            <select id="filterYear" title="Tự động cập nhật theo năm hiện tại của hệ thống">
+              <option value="ALL" selected>Tất cả (Chặn &lt;1995)</option>
+              <option value="GOLD_DYNAMIC">Tuổi Vàng Mới Nhất ★</option>
+              <option value="LATEST_2Y">2 Năm Gần Nhất</option>
+              <option value="CUR_YEAR">Năm Hiện Tại</option>
+              <option value="PREV_1Y">Năm Ngoái</option>
+              <option value="RECENT_3_5Y">3 – 5 Năm Trước</option>
+              <option value="MATURE_5_8Y">5 – 8 Năm Trước</option>
             </select>
           </div>
 
