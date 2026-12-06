@@ -79,9 +79,9 @@ def update_embedded_verified_data():
     except Exception as e:
         print(f"[!] Bỏ qua pre-cache FR live: {e}")
 
-    for pre_cc in ("CA", "CL", "EC", "CR", "CH", "GE", "JM", "IE", "CZ", "DK", "BE", "FI", "ZA", "MU", "RW", "BW", "TN", "MA", "NZ"):
+    for pre_cc in ("CZ", "GB", "CA", "CL", "EC", "CR", "CH", "GE", "JM", "IE", "DK", "BE", "FI", "ZA", "MU", "RW", "BW", "TN", "MA", "NZ"):
         try:
-            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=12, safe_filter="SAFE_80")
+            pre_hits = eng.search_local_duns_and_sheets("", pre_cc, limit=15, safe_filter="SAFE_80")
             if pre_hits:
                 db["data"][pre_cc] = pre_hits
         except Exception as e:
@@ -118,7 +118,7 @@ def update_embedded_verified_data():
         cleaned_list.sort(
             key=lambda c: (
                 0 if c.get("ads_veto") else 1,
-                1 if c.get("is_real_gov_pdf") else 0,
+                1 if (c.get("is_real_gov_pdf") or c.get("has_live_gov_pdf")) else 0,
                 int(c.get("ads_score") or 0),
                 1 if c.get("duns") else 0,
             ),

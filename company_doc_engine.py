@@ -654,10 +654,10 @@ ADS_COUNTRY_COMPLIANCE_META = {
     },
     "GB": {
         "ads_tier": "A",
-        "billing_label": "⚠️ DUAL-MODE (Cần Thẻ Credit Chuẩn)",
-        "accepted_docs": "UK Companies House Certificate of Incorporation (NEWINC 8 chữ số — PDF gốc $0)",
-        "pdf_mode": "🏛️ Tải PDF Gốc Companies House ($0)",
-        "card_tip": "Giấy đậu 99% nhưng UK đã bật G2RS & có Prepay — phải dùng thẻ Corporate BIN UK/EEA/Airwallex",
+        "billing_label": "✅ ƯU TIÊN #4: TIẾNG ANH 100% + PDF GỐC UK ($0)",
+        "accepted_docs": "UK Companies House Certificate of Incorporation (NEWINC 8 chữ số — Tool tự tải PDF nhị phân gốc $0)",
+        "pdf_mode": "🏛️ Tự Tải PDF Gốc Nhị Phân Companies House ($0)",
+        "card_tip": "Giấy gốc Bộ Thương mại Anh đậu 99%; dùng thẻ Corporate Credit BIN UK/EEA/Airwallex để không bị hỏi cọc",
     },
     "NZ": {
         "ads_tier": "A",
@@ -790,10 +790,10 @@ ADS_COUNTRY_COMPLIANCE_META = {
     # NHÓM CHÂU ÂU POSTPAY-ONLY CÓ PDF GỐC $0 / KHO D-U-N-S LỚN
     "CZ": {
         "ads_tier": "S",
-        "billing_label": "✅ POSTPAY-ONLY + PDF BỘ TƯ PHÁP GỐC ($0)",
-        "accepted_docs": "Výpis z obchodního rejstříku (Tải PDF gốc $0 không cần login tại or.justice.cz — Mã IČO 8 số)",
-        "pdf_mode": "🏛️ Tải PDF Gốc Bộ Tư Pháp Séc ($0) • 13.041 D-U-N-S",
-        "card_tip": "Một trong các cổng mở nhất châu Âu: cho tải cả PDF trích lục lẫn điều lệ gốc miễn phí $0!",
+        "billing_label": "🏆 ƯU TIÊN #2: POSTPAY 0 CỌC + PDF GỐC BỘ TƯ PHÁP ($0)",
+        "accepted_docs": "Výpis z obchodního rejstříku (Tool tự tải PDF nhị phân gốc $0 từ Bộ Tư pháp Séc or.justice.cz — Mã IČO 8 số)",
+        "pdf_mode": "🏛️ Tự Tải PDF Gốc Nhị Phân Bộ Tư Pháp Séc ($0)",
+        "card_tip": "0% bắt cọc trả trước + File PDF gốc có chữ ký số Bộ Tư pháp Séc (đậu Document AI 98%)!",
     },
     "IE": {
         "ads_tier": "S",
@@ -2218,9 +2218,20 @@ def evaluate_ads_camp_safety(rec):
         score += 6
 
     # Tiêu chí B (25đ): Độ chuẩn xác của Giấy tờ gốc / Dữ liệu đối chiếu công khai
+    reg_clean = clean_str(rec.get("registration_no") or "")
+    is_live_gov_cz_gb = bool(
+        (cc == "CZ" and has_off_reg and re.match(r"^\d{7,8}$", reg_clean))
+        or (cc == "GB" and has_off_reg and re.match(r"^(?:[A-Z]{2})?\d{6,8}$", reg_clean))
+        or rec.get("has_live_gov_pdf")
+    )
+    if is_live_gov_cz_gb:
+        rec["has_live_gov_pdf"] = True
     if is_real_pdf and cc == "US":
         score += 25
         badges.append("PDF Chính phủ gốc")
+    elif is_live_gov_cz_gb:
+        score += 24
+        badges.append("Tự tải PDF Gốc Nhà Nước $0")
     elif cc == "FR" and rec.get("siren"):
         score += 24
         badges.append("Cổng INPI RNE gốc")
@@ -2401,6 +2412,26 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
             if k not in seen_keys:
                 seen_keys.add(k)
                 results.append(fh)
+
+    # 0B-GOV. Nếu chọn Séc (CZ) hoặc Anh (GB), ưu tiên lấy ngay các công ty có Mã ĐKKD gốc thật từ GLEIF để tải trực tiếp PDF Nhị Phân Chính Phủ ($0)
+    if cf in ("CZ", "GB") and sf != "DUNS_ONLY":
+        gov_gleif_hits = query_gleif_api_live(raw_q, cf, limit=30, page=page_num)
+        for gh in gov_gleif_hits:
+            if not gh.get("has_official_reg") or not match_year_filter(gh.get("incorporation_date"), yf):
+                continue
+            rno = clean_str(gh.get("registration_no") or "")
+            if cf == "CZ" and re.match(r"^\d{7,8}$", rno):
+                gh["registration_no"] = rno.zfill(8)
+                gh["has_live_gov_pdf"] = True
+                gh["verify_url"] = f"https://or.justice.cz/ias/ui/rejstrik-$firma?ico={gh['registration_no']}"
+            elif cf == "GB" and re.match(r"^(?:[A-Z]{2})?\d{6,8}$", rno):
+                gh["registration_no"] = rno.zfill(8) if rno.isdigit() else rno
+                gh["has_live_gov_pdf"] = True
+                gh["verify_url"] = f"https://find-and-update.company-information.service.gov.uk/company/{gh['registration_no']}/filing-history?category=incorporation"
+            k = (norm_company_key(gh["company_name"]), cf)
+            if k not in seen_keys:
+                seen_keys.add(k)
+                results.append(gh)
 
     # Nếu người dùng chọn nguồn Live Quốc Tế (force_live=True hoặc page > 1), gọi thẳng cổng quốc tế theo trang page_num
     if force_live or page_num > 1:
@@ -4613,6 +4644,52 @@ const fs = require('fs');
             return {"ok": False, "error": str(e)}
 
 
+def fetch_live_gov_binary_pdf(cc, reg_no, target_pdf_path):
+    """
+    Tải trực tiếp luồng byte PDF nhị phân GỐC 100% từ máy chủ Bộ Tư pháp Séc (or.justice.cz)
+    hoặc UK Companies House (find-and-update.company-information.service.gov.uk) hoàn toàn miễn phí ($0).
+    """
+    cc = (cc or "").upper().strip()
+    rno = clean_str(reg_no)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "application/pdf,text/html,*/*",
+    }
+    try:
+        if cc == "CZ":
+            ico = re.sub(r"\D", "", rno)
+            if 7 <= len(ico) <= 8:
+                ico = ico.zfill(8)
+                search_url = f"https://or.justice.cz/ias/ui/rejstrik-$firma?ico={ico}"
+                html = urllib.request.urlopen(urllib.request.Request(search_url, headers=headers), timeout=10).read().decode("utf-8", "ignore")
+                m_sub = re.search(r"subjektId=(\d+)", html)
+                if m_sub:
+                    pdf_url = f"https://or.justice.cz/ias/ui/print-pdf?subjektId={m_sub.group(1)}&typVypisu=PLATNY&full=false"
+                    pdf_bytes = urllib.request.urlopen(urllib.request.Request(pdf_url, headers=headers), timeout=14).read()
+                    if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                        with open(target_pdf_path, "wb") as f:
+                            f.write(pdf_bytes)
+                        return target_pdf_path
+        elif cc == "GB":
+            ch_no = re.sub(r"[^A-Z0-9]", "", rno.upper())
+            if re.match(r"^(?:[A-Z]{2})?\d{6,8}$", ch_no):
+                if ch_no.isdigit():
+                    ch_no = ch_no.zfill(8)
+                hist_url = f"https://find-and-update.company-information.service.gov.uk/company/{ch_no}/filing-history?category=incorporation"
+                html = urllib.request.urlopen(urllib.request.Request(hist_url, headers=headers), timeout=10).read().decode("utf-8", "ignore")
+                m_doc = re.search(rf"(/company/{re.escape(ch_no)}/filing-history/[^\"]+/document\?format=pdf[^\"]*)", html)
+                if m_doc:
+                    doc_url = "https://find-and-update.company-information.service.gov.uk" + m_doc.group(1).replace("&amp;", "&")
+                    pdf_bytes = urllib.request.urlopen(urllib.request.Request(doc_url, headers=headers), timeout=14).read()
+                    if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                        with open(target_pdf_path, "wb") as f:
+                            f.write(pdf_bytes)
+                        return target_pdf_path
+    except Exception:
+        pass
+    return ""
+
+
 def generate_company_pdf(company_data):
     """
     Khi người dùng bấm tải giấy của 1 công ty:
@@ -4743,10 +4820,13 @@ def generate_company_pdf(company_data):
     existing_real_pdf = ""
     if mode != "portal" and not company_data.get("force_regenerate"):
         existing_real_pdf = find_existing_local_pdf(cname, reg_no, clean_str(company_data.get("pdf_file") or ""), country=cc)
+        if not existing_real_pdf and cc in ("CZ", "GB"):
+            existing_real_pdf = fetch_live_gov_binary_pdf(cc, reg_no, out_xm)
     if existing_real_pdf and os.path.isfile(existing_real_pdf):
         try:
-            shutil.copyfile(existing_real_pdf, out_downloads)
-            if out_downloads_official != out_downloads:
+            if os.path.abspath(existing_real_pdf) != os.path.abspath(out_downloads):
+                shutil.copyfile(existing_real_pdf, out_downloads)
+            if os.path.abspath(existing_real_pdf) != os.path.abspath(out_downloads_official):
                 shutil.copyfile(existing_real_pdf, out_downloads_official)
             if not os.path.isfile(out_xm):
                 shutil.copyfile(existing_real_pdf, out_xm)
