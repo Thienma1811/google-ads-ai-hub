@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Company Doc Pro v4.6 — Tải Giấy ĐKKD Chính Phủ Gốc & Tra Cứu D-U-N-S® (200+ Quốc Gia)",
-  "version": "4.6.0",
-  "description": "Tải Giấy ĐKKD Chính Phủ Gốc (BizFile Secretary of State US, ROCIP, FSA, RCCM, RUT, CROS...) chuẩn Verify Google Ads 100% & đồng bộ Sheet 0.2s.",
+  "name": "Company Doc Pro v4.7 Cloud — 4 Nhóm Quốc Gia 0 Cọc & Tải PDF Gốc Mọi Máy",
+  "version": "4.7.0",
+  "description": "Phân 4 Nhóm Quốc Gia chuẩn 0 Cọc & Né Live XMDT, Cloud 230 PDF Gốc Mỹ + Tự tải PDF Nhà Nước (US, CZ, FR, GB) & 76+ nước trên mọi máy.",
   "permissions": [
     "storage",
     "downloads",
@@ -15,6 +15,15 @@
   "host_permissions": [
     "http://localhost:8686/*",
     "http://127.0.0.1:8686/*",
+    "http://localhost:8585/*",
+    "https://raw.githubusercontent.com/*",
+    "https://thienma1811.github.io/*",
+    "https://or.justice.cz/*",
+    "https://find-and-update.company-information.service.gov.uk/*",
+    "https://*.service.gov.uk/*",
+    "https://data.brreg.no/*",
+    "https://avoindata.prh.fi/*",
+    "https://api-krs.ms.gov.pl/*",
     "https://ads.google.com/*",
     "https://payments.google.com/*",
     "https://fsasvg.com/*",
@@ -35,7 +44,7 @@
     "128": "icon128.png"
   },
   "action": {
-    "default_title": "Company Doc Pro v4.6 — Tải Giấy ĐKKD Chính Phủ Gốc & Ánh Xạ Google Sheet 0.2s",
+    "default_title": "Company Doc Pro v4.7 Cloud — 4 Nhóm Quốc Gia & Tải PDF Gốc Mọi Máy",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icon16.png",

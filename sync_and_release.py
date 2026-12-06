@@ -37,6 +37,7 @@ GPM_EXT_DIR = os.path.join(GPM_EXT_ROOT, GPM_FIXED_EXT_ID)
 
 ZIP_V45_NAME = "Company-Doc-Downloader-Pro-v4.5-Latest.zip"
 ZIP_V46_NAME = "Company-Doc-Downloader-Pro-v4.6-GovCert-Official.zip"
+ZIP_V47_NAME = "Company-Doc-Downloader-Pro-v4.7-Cloud-4Groups-Latest.zip"
 
 
 def update_embedded_verified_data():
@@ -174,14 +175,17 @@ def ensure_two_distinct_zips():
             if os.path.isfile(fp):
                 zf.write(fp, arcname=fn)
     v46_size = os.path.getsize(zip_v46_repo)
-    print(f"[2/6] Đã đóng gói Bản 2 (v4.6 mới): {ZIP_V46_NAME} ({v46_size:,} bytes)")
+    zip_v47_repo = os.path.join(REPO_DIR, ZIP_V47_NAME)
+    shutil.copy2(zip_v46_repo, zip_v47_repo)
+    print(f"[2/6] Đã đóng gói Bản mới (v4.7 Cloud / v4.6 GovCert): {ZIP_V47_NAME} & {ZIP_V46_NAME} ({v46_size:,} bytes)")
 
-    # Copy cả 2 bản ZIP ra Desktop để Anh tiện lấy bất kỳ lúc nào
+    # Copy đầy đủ các bản ZIP ra Desktop để Anh tiện lấy bất kỳ lúc nào
     if os.path.isdir(DESKTOP_DIR):
         if os.path.isfile(zip_v45_repo):
             shutil.copy2(zip_v45_repo, os.path.join(DESKTOP_DIR, ZIP_V45_NAME))
         shutil.copy2(zip_v46_repo, os.path.join(DESKTOP_DIR, ZIP_V46_NAME))
-        print(f"[2/6] Đã copy cả 2 bản ZIP (v4.5 & v4.6) ra Desktop ({DESKTOP_DIR})")
+        shutil.copy2(zip_v47_repo, os.path.join(DESKTOP_DIR, ZIP_V47_NAME))
+        print(f"[2/6] Đã copy các bản ZIP (v4.5, v4.6 & v4.7 Cloud Latest) ra Desktop ({DESKTOP_DIR})")
 
 
 def sync_runtime_directories():
@@ -261,8 +265,8 @@ def sync_runtime_directories():
             items.append({
                 "id": GPM_FIXED_EXT_ID,
                 "local_path": GPM_FIXED_EXT_ID,
-                "name": "Company Doc Pro v4.6 — Tải Giấy ĐKKD Chính Phủ Gốc & Tra Cứu D-U-N-S®",
-                "version": "4.6.0",
+                "name": "Company Doc Pro v4.7 Cloud — 4 Nhóm Quốc Gia 0 Cọc & Tải PDF Gốc Mọi Máy",
+                "version": "4.7.0",
                 "is_active": True,
                 "active_specific_group_ids": None,
                 "description": "Tải Giấy ĐKKD Chính Phủ Gốc (BizFile Secretary of State US, ROCIP, FSA, RCCM, RUT, CROS...) chuẩn Verify Google Ads 100% & đồng bộ Sheet 0.2s",
