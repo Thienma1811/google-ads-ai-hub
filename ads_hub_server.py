@@ -2019,6 +2019,24 @@ function main() {
                     "desc": "Form chính thức của Google Credit Underwriting để nâng cấp MCC đã có D-U-N-S & lịch sử chi tiêu cộng gộp lên Monthly Invoicing / Consolidated Billing.",
                     "url": "https://support.google.com/google-ads/contact/monthly_invoicing",
                 },
+                {
+                    "name": "11. Cổng MCC Partner Premium HubSpot Free CRM ($0 — Người mời: adwords@hubspot.com)",
+                    "badge": "Premier Partner OAuth • 3 CID / 1 Portal Catch-All",
+                    "desc": "Vào Settings -> Marketing -> Ads -> Connect account -> Google Ads -> Create a new Google Ads account (dùng Gmail trắng 0 TK lẻ, tắt AdBlock). Đẻ CID mang gốc adwords@hubspot.com rồi Unlink HubSpot!",
+                    "url": "https://app.hubspot.com/signup-hubspot/crm",
+                },
+                {
+                    "name": "12. Cổng Google Local Services Ads Bridge (ads.google.com/localservices/signup)",
+                    "badge": "Đẻ CID Mang Cờ LOCAL_SERVICES_ENTITY Thuần Chủng",
+                    "desc": "Điền Bang 0% Tax (OR/DE/NH/MT, ZIP 97205) ở Bước 1-2 nháp để Google cấp mã CID 10 số mang cờ gốc Local Services (dừng trước bước Evident ID), sau đó mở thẳng /aw/overview!",
+                    "url": f"https://ads.google.com/localservices/signup?hl=en&gl=US&authuser={authuser}",
+                },
+                {
+                    "name": "13. Cổng Khai Quật & Hồi Sinh Tài Khoản Local Cổ / AdWords Express Cổ (2016–2024)",
+                    "badge": "Hồi Sinh CID Local Cổ Thật 100% Trên Kho Gmail Cổ",
+                    "desc": "Mở danh sách tài khoản trên kho Gmail cổ -> Bấm vào các CID xám Cancelled / Smart / Express -> Vào /aw/preferences bấm Reactivate my account + Switch to Expert Mode!",
+                    "url": f"https://ads.google.com/nav/selectaccount?authuser={authuser}",
+                },
             ]
 
             hotels_pool = [

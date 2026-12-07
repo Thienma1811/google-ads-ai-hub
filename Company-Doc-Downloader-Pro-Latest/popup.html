@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Doc Pro v4.7 Cloud — Phân 4 Nhóm Quốc Gia Chuẩn 0 Cọc &amp; Tải PDF Gốc Mọi Máy</title>
+  <link rel="icon" type="image/png" href="icon48.png">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER GỌN SẠCH: TOOLBAR + 4 Ô GOM NHÓM QUỐC GIA NGẮN GỌN -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="60" height="60" rx="15" fill="#1E3A8A"/>
+              <path d="M18 13C18 11.3431 19.3431 10 21 10H37L46 19V48C46 49.6569 44.6569 51 43 51H21C19.3431 51 18 49.6569 18 48V13Z" fill="#FFFFFF"/>
+              <rect x="23" y="17" width="11" height="4" rx="2" fill="#F59E0B"/>
+              <rect x="23" y="25" width="18" height="3.2" rx="1.6" fill="#1E3A8A"/>
+              <rect x="23" y="32" width="16" height="3" rx="1.5" fill="#64748B"/>
+              <rect x="23" y="39" width="12" height="3" rx="1.5" fill="#94A3B8"/>
+              <circle cx="46" cy="46" r="10.5" fill="#059669"/>
+              <path d="M41.5 46.2L44.4 49L50.5 42.8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-title-line">
+            <h1>Company Doc Pro</h1>
+            <span class="ver-pill">v4.7 Cloud</span>
+            <span id="apiStatus" class="status-badge online">● Sẵn sàng mọi máy</span>
+          </div>
+        </div>
+
+        <div class="brand-right">
+          <button id="btnPickCleanUnused" class="btn-emerald-pick" type="button" title="Tự động bốc 1 công ty Hạng S sạch 100% CHƯA TỪNG DÙNG">🎲 Bốc 1 Cty Mới Chưa Dùng</button>
+          <div class="toolbar-divider" aria-hidden="true"></div>
+          <button id="btnOpenFullTab" class="btn-view-mode" type="button">⛶ Toàn màn hình</button>
+          <button id="btnOpenPopupWin" class="top-link-btn" type="button">❐ Cửa sổ</button>
+          <a href="https://docs.google.com/spreadsheets/d/1xOZIBRQEUF2-nI01oPzbcFLeIcdFWDnBucX-HomFgSc/edit" target="_blank" rel="noopener" class="top-link">Sheet ↗</a>
+          <button id="btnToggleGuide" class="top-link-btn" type="button">Chuẩn giấy ▾</button>
+          <button id="btnToggleAppsScript" class="top-link-btn" type="button">Webhook ▾</button>
+        </div>
+      </div>
+
+      <!-- 4 Ô GOM NHÓM QUỐC GIA NGẮN GỌN (100% CẢ 4 NHÓM ĐỀU TẢI ĐƯỢC ĐẦY ĐỦ GIẤY PDF TRÊN MỌI MÁY) -->
+      <div class="group-tabs-bar" id="quickCountryChips">
+        <button class="group-tab gtab-1 active" data-group="G1" type="button" title="Nhóm 1 Đỉnh Nhất: 100% Không bắt thanh toán trước (0 Cọc) + Tải thẳng File PDF Nhị Phân Gốc Nhà Nước ($0) trên MỌI MÁY TÍNH">
+          <span class="gtab-badge">NHÓM 1 ★</span>
+          <span class="gtab-text">
+            <b>0 Cọc + PDF Gốc Nhà Nước ($0)</b>
+            <small>3 Nước (US · CZ · FR) — Tải PDF gốc mọi máy</small>
+          </span>
+        </button>
+
+        <button class="group-tab gtab-2" data-group="G2" type="button" title="Nhóm 2: 24 Quốc gia 0% bắt cọc trả trước — Tải đầy đủ Giấy ĐKKD chuẩn cơ quan nhà nước từng nước + Mã D-U-N-S 9 số">
+          <span class="gtab-badge">NHÓM 2</span>
+          <span class="gtab-text">
+            <b>0 Cọc + Tải ĐKKD Quốc Gia &amp; DUNS</b>
+            <small>24 Nước (EC · CA · CL · ZA · IE · NO · FI...) — Tải đủ 100%</small>
+          </span>
+        </button>
+
+        <button class="group-tab gtab-3" data-group="G3" type="button" title="Nhóm 3: 5 Quốc gia Tiếng Anh / EU — Tải PDF Gốc UK Companies House ($0) &amp; ĐKKD Quốc gia chuẩn, cần thẻ Credit ngoại">
+          <span class="gtab-badge">NHÓM 3</span>
+          <span class="gtab-text">
+            <b>Tải PDF Gốc Tiếng Anh / EU ($0)</b>
+            <small>5 Nước (GB · EE · NZ · PL · AU) — Tải đủ 100%</small>
+          </span>
+        </button>
+
+        <button class="group-tab gtab-4" data-group="G4" type="button" title="Nhóm 4: Toàn bộ 200+ quốc gia còn lại — Tải đầy đủ Giấy ĐKKD riêng từng nước &amp; tra mọi Mã D-U-N-S">
+          <span class="gtab-badge">NHÓM 4</span>
+          <span class="gtab-text">
+            <b>Tải ĐKKD Mở Rộng (200+ Nước)</b>
+            <small>42+ Nước (NL · SE · JP · RO · SG · VN...) — Tải đủ 100%</small>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- APPS SCRIPT WEBHOOK DRAWER (ẨN MẶC ĐỊNH) -->
+    <section id="appsScriptBox" class="apps-script-box hidden">
+      <div class="apps-script-head">
+        <span class="apps-script-title">Google Apps Script Web App — Ghi Sheet ngầm 0.2s không mở tab</span>
+        <span id="appsScriptBadge" class="apps-script-badge">● Đồng bộ ngầm tự động</span>
+      </div>
+      <div class="apps-script-row">
+        <input type="text" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        <button id="btnSaveAppsScriptUrl" class="btn-primary" type="button">Lưu Webhook</button>
+        <button id="btnAutoInstallAppsScript" class="btn-outline" type="button">Tự Cài Lên Sheet (1-Click)</button>
+        <button id="btnCopyAppsScriptCode" class="btn-outline" type="button">Copy Code .gs</button>
+      </div>
+    </section>
+
+    <!-- THANH CHỌN NƯỚC TRONG NHÓM + CHỌN BANG MỸ SẠCH + TÌM KIẾM 1 DÒNG -->
+    <section class="search-panel">
+      <div class="input-row">
+        <select id="countrySelect" title="Danh sách quốc gia thuộc Nhóm đang chọn"></select>
+
+        <!-- BỘ CHỌN BANG MỸ SẠCH (TỰ HIỆN KHI CHỌN MỸ US — CHẶN SẠCH WY/DE/NV/NM) -->
+        <select id="usStateSelect" class="compact-select us-state-select" title="Chọn Bang tại Mỹ: Tự động chặn 4 bang đại lý ảo (Wyoming, Delaware, Nevada, New Mexico) để lên camp không dính XMDT!">
+          <option value="CA_CLOUD" selected>⭐ Bang CA (230 PDF Gốc Mọi Máy)</option>
+          <option value="CLEAN_STATES_ALL">🇺🇸 Mọi Bang Sạch (Chặn WY/DE/NV/NM)</option>
+          <option value="FL">🌴 Bang Florida (Sunbiz PDF $0)</option>
+          <option value="CO">🏔️ Bang Colorado (SOS PDF $0)</option>
+          <option value="TX">🤠 Bang Texas (Main-Street DUNS)</option>
+          <option value="NC_GA_WA">🌲 Bang NC / GA / WA / IL / OH</option>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="Tìm tên cty, ngành sạch (Logistics, Home, Food...) hoặc D-U-N-S 9 số..." autofocus>
+
+        <select id="filterAdsSafe" class="compact-select safe-select" title="Chặn tự động 85+ từ khóa cấm (Bank/FX/Finance/Y tế), 4 bang ảo Mỹ (WY/DE/NV/NM) &amp; địa chỉ đại lý dùng chung">
+          <option value="SAFE_80" selected>🛡️ Chuẩn 0 Cọc (≥78đ)</option>
+          <option value="GOLD_88">💎 Hạng S + Giấy Gốc</option>
+          <option value="UNFILTERED">Tất cả (Tắt lọc)</option>
+        </select>
+
+        <select id="filterYear" class="compact-select" title="Năm thành lập — luôn tự cập nhật năm mới nhất">
+          <option value="ALL" selected>Mọi năm sạch</option>
+        </select>
+
+        <button id="btnSearch" class="btn-primary" type="button">🔍 Lọc</button>
+        <button id="btnLoadMoreLive" class="btn-outline" type="button" title="Lấy thêm trang công ty mới từ Cổng Quốc Tế">↻ Đổi trang</button>
+        <button id="btnToggleExtraTools" class="btn-outline" type="button">⚙ Nâng cao ▾</button>
+      </div>
+
+      <!-- NGĂN CÔNG CỤ NÂNG CAO (ẨN MẶC ĐỊNH) -->
+      <div id="extraToolsRow" class="filter-row hidden">
+        <div class="filters-cluster">
+          <div class="filter-group">
+            <label for="filterSource">Nguồn</label>
+            <select id="filterSource">
+              <option value="ALL" selected>Cloud + D&amp;B + Cổng Gốc</option>
+              <option value="DUNS_ONLY">Chỉ cty có sẵn D-U-N-S®</option>
+              <option value="LIVE_ONLY">Live API Cổng Quốc Tế</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterLimit">Hiển thị</label>
+            <select id="filterLimit">
+              <option value="15">15 cty</option>
+              <option value="25" selected>25 cty</option>
+              <option value="35">35 cty</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <button id="btnInstantDunsDownload" class="btn-duns-instant" type="button">⚡ Tải Ngay D-U-N-S</button>
+          <button id="btnBrowseCountry" class="btn-soft-primary" type="button">📋 Nạp Lại DS</button>
+          <button id="btnDetectTab" class="btn-outline" type="button">◎ Quét Tab Ads</button>
+          <button id="btnToggleCustom" class="btn-outline" type="button">✎ Nhập Tay</button>
+          <button id="btnClearResults" class="btn-outline btn-danger-subtle" type="button">✕ Xóa</button>
+        </div>
+      </div>
+
+      <!-- FORM NHẬP TAY (ẨN MẶC ĐỊNH) -->
+      <div id="customForm" class="custom-form hidden">
+        <div class="custom-form-head">Nhập thông tin công ty tùy chỉnh để xuất bản trích lục ngay</div>
+        <div class="form-grid">
+          <div>
+            <label>Mã ĐKKD (Reg / IČO / SIREN)</label>
+            <input type="text" id="custRegNo" placeholder="Tự động nếu để trống">
+          </div>
+          <div>
+            <label>Mã D-U-N-S® (9 số)</label>
+            <input type="text" id="custDuns" placeholder="VD: 558018203">
+          </div>
+          <div>
+            <label>Ngày thành lập</label>
+            <input type="text" id="custIncDate" placeholder="VD: 2022-08-18">
+          </div>
+          <div>
+            <label>Loại hình pháp lý</label>
+            <input type="text" id="custType" placeholder="LLC / INC / s.r.o. / SAS">
+          </div>
+        </div>
+        <div class="custom-addr-row">
+          <div style="flex:1; min-width: 240px;">
+            <label>Địa chỉ đăng ký đầy đủ (Street Address)</label>
+            <input type="text" id="custAddress" placeholder="Nhập đầy đủ số nhà, tên đường, thành phố, mã bưu chính">
+          </div>
+          <div class="custom-btn-group">
+            <button id="btnInstantTemplate" class="btn-primary" type="button">📥 Xuất Giấy + Ghi Sheet</button>
+            <button id="btnInstantPortal" class="btn-outline" type="button">🌐 Bản Web Đối Chiếu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANH TÓM TẮT 1 DÒNG -->
+    <div id="countryGuideBox" class="guide-box"></div>
+
+    <!-- THANH TRẠNG THÁI 1 DÒNG -->
+    <div id="statusMsg" class="status-msg">Đang tải danh sách công ty sạch...</div>
+
+    <!-- DANH SÁCH CÔNG TY -->
+    <div id="resultsList" class="results-list"></div>
+  </div>
+
+  <script src="verified_data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
