@@ -2026,16 +2026,16 @@ function main() {
                     "url": "https://app.hubspot.com/signup-hubspot/crm",
                 },
                 {
-                    "name": "12. Cổng Google Local Services Ads Bridge (ads.google.com/localservices/signup)",
-                    "badge": "Đẻ CID Mang Cờ LOCAL_SERVICES_ENTITY Thuần Chủng",
-                    "desc": "Điền Bang 0% Tax (OR/DE/NH/MT, ZIP 97205) ở Bước 1-2 nháp để Google cấp mã CID 10 số mang cờ gốc Local Services (dừng trước bước Evident ID), sau đó mở thẳng /aw/overview!",
-                    "url": f"https://ads.google.com/localservices/signup?hl=en&gl=US&authuser={authuser}",
+                    "name": "12. Cổng Google Local Services Ads Eligibility (ads.google.com/localservices/signup/eligibility)",
+                    "badge": "Đẻ CID Google Ads Local (GLS_LOCAL_SERVICES_ENTITY)",
+                    "desc": "Chọn Bang sạch (OR/CA/FL/TX, ZIP 97205/90807) & ngành không khóa mã License ở Bước 1 (House Cleaning, Event Planning, Photographer) để cấp CID 10 số Google Ads Local ở Bước 2 rồi mở /aw/overview!",
+                    "url": f"https://ads.google.com/localservices/signup/eligibility?hl=en&gl=US&authuser={authuser}",
                 },
                 {
-                    "name": "13. Cổng Khai Quật & Hồi Sinh Tài Khoản Local Cổ / AdWords Express Cổ (2016–2024)",
-                    "badge": "Hồi Sinh CID Local Cổ Thật 100% Trên Kho Gmail Cổ",
-                    "desc": "Mở danh sách tài khoản trên kho Gmail cổ -> Bấm vào các CID xám Cancelled / Smart / Express -> Vào /aw/preferences bấm Reactivate my account + Switch to Expert Mode!",
-                    "url": f"https://ads.google.com/nav/selectaccount?authuser={authuser}",
+                    "name": "13. Cổng Google Hotel Center & Business Profile Maps Local",
+                    "badge": "Đẻ CID Lưu Trú / Địa Điểm Google Maps Local",
+                    "desc": "Khởi tạo tài khoản Google Ads Local gắn trực tiếp với hồ sơ địa điểm doanh nghiệp Google Maps (Service Business ẩn số nhà / Verify later) để tích hợp sẵn Location Assets!",
+                    "url": f"https://business.google.com/create?hl=en&authuser={authuser}",
                 },
             ]
 
