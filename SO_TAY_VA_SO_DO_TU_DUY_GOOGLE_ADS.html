@@ -7844,7 +7844,7 @@ function openLocalAncientPortal(kind) {
 
 function copyLocalAncientScript(btnEl) {
   const code = [
-    "// GOOGLE ADS SCRIPT KHÓA BẤT TỬ LÒ Ủ LOCAL CỔ / PARTNER CỔ (CHỐNG GOOGLE HỦY 90 NGÀY Ở SỐ DƯ 0.00Đ)",
+    "// GOOGLE ADS SCRIPT BƠM CAMP MỒI LOCAL SEARCH PAUSED Ở SỐ DƯ 0.00Đ (CHỐNG GOOGLE HỦY 90 NGÀY)",
     "// Dán vào: Tools -> Bulk actions -> Scripts -> + New script -> Run!",
     "function main() {",
     "  var account = AdsApp.currentAccount();",
@@ -7853,7 +7853,7 @@ function copyLocalAncientScript(btnEl) {
     "    return;",
     "  }",
     "  var cols = ['Row Type','Action','Campaign Status','Campaign','Campaign Type','Networks','Budget','Bid Strategy Type','Ad Group','Ad Group Status','Default max. CPC','Keyword','Match Type','Headline 1','Headline 2','Headline 3','Description 1','Description 2','Final URL'];",
-    "  var cName = 'Local_Keepalive_Draft_' + Utilities.formatDate(new Date(), account.getTimeZone(), 'yyyyMMdd');",
+    "  var cName = 'Local_Business_Stay_' + Utilities.formatDate(new Date(), account.getTimeZone(), 'yyyyMMdd');",
     "  var agName = 'Local_Service_Desk';",
     "  var up = AdsApp.bulkUploads().newCsvUpload(cols, { moneyInMicros: false });",
     "  up.append({'Row Type':'Campaign','Action':'Add','Campaign Status':'Paused','Campaign':cName,'Campaign Type':'Search','Networks':'Google search','Budget':'2.00','Bid Strategy Type':'Manual CPC'});",
@@ -7861,16 +7861,16 @@ function copyLocalAncientScript(btnEl) {
     "  up.append({'Row Type':'Keyword','Action':'Add','Campaign':cName,'Ad Group':agName,'Keyword':'local hotel front desk reservation','Match Type':'Exact'});",
     "  up.append({'Row Type':'Ad','Action':'Add','Campaign':cName,'Ad Group':agName,'Headline 1':'Local Guest Front Desk','Headline 2':'Official Property Info','Headline 3':'Check Local Hours Online','Description 1':'View official local guest check-in hours, directions and property amenities.','Description 2':'Contact our local desk directly for reservations and visitor information.','Final URL':'https://www.hilton.com'});",
     "  up.apply();",
-    "  Logger.log('🏺 Đã khóa bất tử Lò Ủ Local/Partner Cổ cho CID: ' + account.getCustomerId());",
+    "  Logger.log('📍 Đã tạo Camp Mồi Local Search PAUSED cho CID: ' + account.getCustomerId());",
     "}"
   ].join("\n");
   navigator.clipboard.writeText(code).then(() => {
     if (btnEl) {
       const old = btnEl.innerHTML;
-      btnEl.innerHTML = "✅ Đã Copy Script Lò Ủ Local Cổ!";
+      btnEl.innerHTML = "✅ Đã Copy Script Camp Mồi Local!";
       setTimeout(() => { btnEl.innerHTML = old; }, 2000);
     }
-    showToast("📋 Đã copy Google Ads Script Khóa Bất Tử Lò Ủ Local/Partner Cổ!");
+    showToast("📋 Đã copy Google Ads Script Camp Mồi Local Search PAUSED!");
   });
 }
 </script>
