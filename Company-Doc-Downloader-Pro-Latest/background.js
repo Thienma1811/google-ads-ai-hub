@@ -58,38 +58,196 @@ const CLOUD_NEW_SHEET_GIDS = {
   VC: "849465842", MN: "2094722254", AM: "554758092", AZ: "1867118607"
 };
 
-const CLOUD_COUNTRY_NAMES = {
-  AL: "Albania", DZ: "Algeria", AO: "Angola", AG: "Antigua and Barbuda", AR: "Argentina",
-  AM: "Armenia", AU: "Australia", AT: "Austria", AZ: "Azerbaijan", BS: "Bahamas",
-  BD: "Bangladesh", BY: "Belarus", BE: "Belgium", BZ: "Belize", BM: "Bermuda",
-  BO: "Bolivia", BW: "Botswana", BR: "Brazil", BN: "Brunei Darussalam", BG: "Bulgaria",
-  KH: "Cambodia", CM: "Cameroon", CA: "Canada", CL: "Chile", CN: "China",
-  CO: "Colombia", KM: "Comoros", CG: "Congo", CD: "DR Congo", CR: "Costa Rica",
-  CI: "Côte d'Ivoire", HR: "Croatia", CZ: "Czechia", DK: "Denmark", DO: "Dominican Republic",
-  EC: "Ecuador", EG: "Egypt", GQ: "Equatorial Guinea", ER: "Eritrea", EE: "Estonia",
-  ET: "Ethiopia", FJ: "Fiji", FI: "Finland", FR: "France", GM: "Gambia",
-  GE: "Georgia", DE: "Germany", GR: "Greece", GT: "Guatemala", GN: "Guinea",
-  HT: "Haiti", HK: "Hong Kong", HU: "Hungary", IS: "Iceland", IN: "India",
-  IE: "Ireland", IL: "Israel", IT: "Italy", JP: "Japan", KZ: "Kazakhstan",
-  KE: "Kenya", KW: "Kuwait", KG: "Kyrgyzstan", LV: "Latvia", LI: "Liechtenstein",
-  LT: "Lithuania", LU: "Luxembourg", MG: "Madagascar", MY: "Malaysia", MT: "Malta",
-  MU: "Mauritius", MC: "Monaco", MN: "Mongolia", ME: "Montenegro", MA: "Morocco",
-  NA: "Namibia", NP: "Nepal", NL: "Netherlands", NZ: "New Zealand", NI: "Nicaragua",
-  NG: "Nigeria", NO: "Norway", OM: "Oman", PK: "Pakistan", PW: "Palau",
-  PA: "Panama", PG: "Papua New Guinea", PY: "Paraguay", PE: "Peru", PH: "Philippines",
-  PL: "Poland", PT: "Portugal", QA: "Qatar", RO: "Romania", RW: "Rwanda",
-  LC: "Saint Lucia", VC: "Saint Vincent and the Grenadines", WS: "Samoa", SA: "Saudi Arabia", SN: "Senegal",
-  RS: "Serbia", SC: "Seychelles", SL: "Sierra Leone", SG: "Singapore", SK: "Slovakia",
-  SI: "Slovenia", SO: "Somalia", ZA: "South Africa", KR: "South Korea", ES: "Spain",
-  LK: "Sri Lanka", SR: "Suriname", SZ: "Eswatini", SE: "Sweden", CH: "Switzerland",
-  TW: "Taiwan", TH: "Thailand", TO: "Tonga", TR: "Turkey", TV: "Tuvalu",
-  UG: "Uganda", AE: "United Arab Emirates", GB: "United Kingdom", US: "United States", UY: "Uruguay",
-  UZ: "Uzbekistan", VU: "Vanuatu", VE: "Venezuela", VG: "British Virgin Islands", YE: "Yemen",
-  ZW: "Zimbabwe", TJ: "Tajikistan", TM: "Turkmenistan", IQ: "Iraq", JO: "Jordan",
-  LB: "Lebanon", CY: "Cyprus", TN: "Tunisia", TT: "Trinidad and Tobago", GA: "Gabon",
-  TD: "Chad", CF: "Central African Republic", GY: "Guyana", GI: "Gibraltar", KN: "Saint Kitts and Nevis",
-  AI: "Anguilla", GH: "Ghana", KY: "Cayman Islands", JM: "Jamaica", HN: "Honduras", VN: "Vietnam", ID: "Indonesia", MX: "Mexico"
-};
+const CLOUD_COUNTRY_NAMES = {"AD": "Andorra", "AE": "United Arab Emirates", "AF": "Afghanistan", "AG": "Antigua and Barbuda", "AI": "Anguilla", "AL": "Albania", "AM": "Armenia", "AO": "Angola", "AQ": "Antarctica", "AR": "Argentina", "AS": "American Samoa", "AT": "Austria", "AU": "Australia", "AW": "Aruba", "AX": "Åland Islands", "AZ": "Azerbaijan", "BA": "Bosnia and Herzegovina", "BB": "Barbados", "BD": "Bangladesh", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain", "BI": "Burundi", "BJ": "Benin", "BL": "Saint Barthélemy", "BM": "Bermuda", "BN": "Brunei", "BO": "Bolivia", "BQ": "Caribbean Netherlands", "BR": "Brazil", "BS": "Bahamas", "BT": "Bhutan", "BW": "Botswana", "BY": "Belarus", "BZ": "Belize", "CA": "Canada", "CC": "Cocos Islands", "CD": "DR Congo", "CF": "Central African Republic", "CG": "Republic of the Congo", "CH": "Switzerland", "CI": "Côte d'Ivoire", "CK": "Cook Islands", "CL": "Chile", "CM": "Cameroon", "CN": "China", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba", "CV": "Cabo Verde", "CW": "Curaçao", "CX": "Christmas Island", "CY": "Cyprus", "CZ": "Czechia", "DE": "Germany", "DJ": "Djibouti", "DK": "Denmark", "DM": "Dominica", "DO": "Dominican Republic", "DZ": "Algeria", "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "EH": "Western Sahara", "ER": "Eritrea", "ES": "Spain", "ET": "Ethiopia", "FI": "Finland", "FJ": "Fiji", "FK": "Falkland Islands", "FM": "Micronesia", "FO": "Faroe Islands", "FR": "France", "GA": "Gabon", "GB": "United Kingdom", "GD": "Grenada", "GE": "Georgia", "GF": "French Guiana", "GG": "Guernsey", "GH": "Ghana", "GI": "Gibraltar", "GL": "Greenland", "GM": "Gambia", "GN": "Guinea", "GP": "Guadeloupe", "GQ": "Equatorial Guinea", "GR": "Greece", "GT": "Guatemala", "GU": "Guam", "GW": "Guinea-Bissau", "GY": "Guyana", "HK": "Hong Kong", "HN": "Honduras", "HR": "Croatia", "HT": "Haiti", "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel", "IM": "Isle of Man", "IN": "India", "IQ": "Iraq", "IR": "Iran", "IS": "Iceland", "IT": "Italy", "JE": "Jersey", "JM": "Jamaica", "JO": "Jordan", "JP": "Japan", "KE": "Kenya", "KG": "Kyrgyzstan", "KH": "Cambodia", "KI": "Kiribati", "KM": "Comoros", "KN": "Saint Kitts and Nevis", "KP": "North Korea", "KR": "South Korea", "KW": "Kuwait", "KY": "Cayman Islands", "KZ": "Kazakhstan", "LA": "Laos", "LB": "Lebanon", "LC": "Saint Lucia", "LI": "Liechtenstein", "LK": "Sri Lanka", "LR": "Liberia", "LS": "Lesotho", "LT": "Lithuania", "LU": "Luxembourg", "LV": "Latvia", "LY": "Libya", "MA": "Morocco", "MC": "Monaco", "MD": "Moldova", "ME": "Montenegro", "MF": "Saint Martin", "MG": "Madagascar", "MH": "Marshall Islands", "MK": "North Macedonia", "ML": "Mali", "MM": "Myanmar", "MN": "Mongolia", "MO": "Macao", "MP": "Northern Mariana Islands", "MQ": "Martinique", "MR": "Mauritania", "MS": "Montserrat", "MT": "Malta", "MU": "Mauritius", "MV": "Maldives", "MW": "Malawi", "MX": "Mexico", "MY": "Malaysia", "MZ": "Mozambique", "NA": "Namibia", "NC": "New Caledonia", "NE": "Niger", "NF": "Norfolk Island", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway", "NP": "Nepal", "NR": "Nauru", "NU": "Niue", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama", "PE": "Peru", "PF": "French Polynesia", "PG": "Papua New Guinea", "PH": "Philippines", "PK": "Pakistan", "PL": "Poland", "PM": "Saint Pierre and Miquelon", "PR": "Puerto Rico", "PS": "Palestine", "PT": "Portugal", "PW": "Palau", "PY": "Paraguay", "QA": "Qatar", "RE": "Réunion", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "RW": "Rwanda", "SA": "Saudi Arabia", "SB": "Solomon Islands", "SC": "Seychelles", "SD": "Sudan", "SE": "Sweden", "SG": "Singapore", "SH": "Saint Helena", "SI": "Slovenia", "SK": "Slovakia", "SL": "Sierra Leone", "SM": "San Marino", "SN": "Senegal", "SO": "Somalia", "SR": "Suriname", "SS": "South Sudan", "ST": "São Tomé and Príncipe", "SV": "El Salvador", "SX": "Sint Maarten", "SY": "Syria", "SZ": "Eswatini", "TC": "Turks and Caicos Islands", "TD": "Chad", "TG": "Togo", "TH": "Thailand", "TJ": "Tajikistan", "TL": "Timor-Leste", "TM": "Turkmenistan", "TN": "Tunisia", "TO": "Tonga", "TR": "Turkey", "TT": "Trinidad and Tobago", "TV": "Tuvalu", "TW": "Taiwan", "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "US": "United States", "UY": "Uruguay", "UZ": "Uzbekistan", "VA": "Vatican City", "VC": "Saint Vincent and the Grenadines", "VE": "Venezuela", "VG": "British Virgin Islands", "VI": "U.S. Virgin Islands", "VN": "Vietnam", "VU": "Vanuatu", "WF": "Wallis and Futuna", "WS": "Samoa", "XK": "Kosovo", "YE": "Yemen", "YT": "Mayotte", "ZA": "South Africa", "ZM": "Zambia", "ZW": "Zimbabwe"};
+
+const DUNS_P3_MAP = {"001": ["US"], "002": ["US"], "003": ["US"], "004": ["US"], "005": ["US"], "006": ["US"], "007": ["US"], "008": ["US"], "009": ["US"], "010": ["US"], "011": ["US"], "012": ["US"], "013": ["US"], "014": ["US"], "015": ["US"], "016": ["US"], "017": ["US"], "018": ["US"], "019": ["US"], "020": ["US"], "021": ["US"], "022": ["US"], "023": ["US"], "024": ["US"], "025": ["US"], "026": ["US"], "027": ["US"], "028": ["US"], "029": ["US"], "030": ["US"], "031": ["US"], "032": ["US"], "033": ["US"], "034": ["US"], "035": ["US"], "036": ["US"], "037": ["US"], "038": ["US"], "039": ["US"], "040": ["US"], "041": ["US"], "042": ["US"], "043": ["US"], "044": ["US"], "045": ["US"], "046": ["US"], "047": ["US"], "048": ["US"], "049": ["US"], "050": ["US"], "051": ["US"], "052": ["US"], "053": ["US"], "054": ["US"], "055": ["US"], "056": ["US"], "057": ["US"], "058": ["US"], "059": ["US"], "060": ["US"], "061": ["US"], "062": ["US"], "063": ["US"], "064": ["US"], "065": ["US"], "066": ["US"], "067": ["US"], "068": ["US"], "069": ["US"], "070": ["US"], "071": ["US"], "072": ["US"], "073": ["US"], "074": ["US"], "075": ["US"], "076": ["US"], "077": ["US"], "078": ["US"], "079": ["US"], "080": ["US"], "081": ["US"], "082": ["US"], "083": ["US"], "084": ["US"], "085": ["US"], "086": ["US"], "087": ["US"], "088": ["US"], "089": ["US"], "090": ["US"], "091": ["US"], "092": ["US"], "093": ["US"], "094": ["US"], "095": ["US"], "096": ["US"], "097": ["US"], "098": ["US"], "099": ["US"], "100": ["US"], "101": ["US"], "102": ["US"], "103": ["US"], "104": ["US"], "105": ["US"], "106": ["US"], "107": ["US"], "108": ["US"], "109": ["US"], "110": ["US"], "111": ["US"], "112": ["US"], "113": ["US"], "114": ["US"], "115": ["US"], "116": ["US"], "117": ["US"], "118": ["US"], "119": ["US"], "120": ["US"], "121": ["US"], "122": ["US"], "123": ["US"], "124": ["US"], "125": ["US"], "126": ["US"], "127": ["US"], "128": ["US"], "129": ["US"], "130": ["US"], "131": ["US"], "132": ["US"], "133": ["US"], "134": ["US"], "135": ["US"], "136": ["US"], "137": ["US"], "138": ["US"], "139": ["US"], "140": ["US"], "141": ["US"], "142": ["US"], "143": ["US"], "144": ["US"], "145": ["US"], "146": ["US"], "147": ["US"], "148": ["US"], "149": ["US"], "150": ["US"], "151": ["US"], "152": ["US"], "153": ["US"], "154": ["US"], "155": ["US"], "156": ["US"], "157": ["US"], "158": ["US"], "159": ["US"], "160": ["US"], "161": ["US"], "162": ["US"], "163": ["US"], "164": ["US"], "165": ["US"], "166": ["US"], "167": ["US"], "168": ["US"], "170": ["US"], "171": ["US"], "172": ["US"], "173": ["US"], "174": ["US"], "175": ["US"], "176": ["US"], "177": ["US"], "178": ["US"], "179": ["US"], "180": ["US"], "181": ["US"], "183": ["US"], "184": ["US"], "185": ["US"], "186": ["US"], "187": ["US"], "188": ["US"], "189": ["US"], "190": ["US"], "191": ["US"], "192": ["US"], "193": ["US"], "194": ["US"], "195": ["US"], "196": ["US"], "197": ["US"], "198": ["US"], "199": ["US"], "200": ["CA"], "201": ["CA"], "202": ["CA"], "203": ["CA"], "204": ["CA"], "205": ["CA"], "206": ["CA"], "207": ["CA"], "208": ["CA"], "209": ["CA"], "210": ["GB"], "211": ["GB", "IE"], "212": ["GB"], "213": ["GB"], "214": ["GB"], "215": ["GB"], "216": ["GB"], "217": ["GB"], "218": ["GB"], "219": ["GB", "IE"], "220": ["GB"], "221": ["GB"], "222": ["GB"], "223": ["GB"], "224": ["GB"], "225": ["GB"], "226": ["GB"], "227": ["GB"], "228": ["GB"], "229": ["GB", "IE"], "230": ["GB"], "231": ["GB"], "232": ["GB"], "233": ["GB", "IE"], "234": ["GB", "IE"], "235": ["GB"], "236": ["GB"], "237": ["GB", "IE"], "238": ["GB", "IE"], "239": ["GB"], "240": ["CA"], "241": ["CA"], "242": ["CA"], "243": ["CA"], "244": ["CA"], "245": ["CA"], "246": ["CA"], "247": ["CA"], "248": ["CA"], "249": ["CA"], "250": ["CA"], "251": ["CA"], "252": ["CA"], "253": ["CA"], "254": ["CA"], "255": ["CA"], "256": ["CA"], "257": ["CA"], "258": ["CA"], "259": ["CA"], "260": ["FR", "GP", "MQ"], "261": ["FR", "GP", "MQ", "MC"], "262": ["FR", "GP", "MQ", "MC"], "263": ["FR", "MQ", "GP"], "264": ["FR", "MQ", "GP", "MC"], "265": ["FR", "GP", "MQ"], "266": ["FR", "GP", "MQ"], "267": ["FR", "GP", "MQ", "MC"], "268": ["FR", "MC", "GP", "MQ"], "269": ["FR", "MQ", "GP", "MC"], "270": ["FR", "GP", "MQ", "MC"], "271": ["FR", "GP", "MQ", "MC"], "272": ["FR", "GP", "MQ", "MC"], "273": ["FR", "MQ", "GP", "MC"], "274": ["FR", "GP", "MQ", "MC"], "275": ["FR", "MQ", "GP", "MC"], "276": ["FR", "MQ", "GP", "MC"], "277": ["FR", "GP", "MQ", "MC"], "278": ["FR", "GP", "MQ", "MC"], "279": ["FR", "GP", "MQ", "MC"], "280": ["FR", "GP", "MQ", "MC"], "281": ["FR", "MQ", "GP", "MC"], "282": ["GP", "MQ", "FR", "BE", "MC"], "283": ["GP", "MQ", "FR", "BE", "MC"], "284": ["GP", "MQ", "FR", "MC", "BE"], "285": ["FR", "MQ", "GP", "MC", "BE"], "286": ["FR", "GP", "MQ", "MC", "BE"], "287": ["FR", "MQ", "GP", "MC", "BE"], "288": ["FR", "MQ", "GB", "GP", "MC", "BE"], "289": ["FR", "GP", "GB", "MQ", "MC"], "290": ["GP", "FR", "MQ", "GB"], "291": ["FR", "MQ", "GB", "GP"], "292": ["FR", "GB", "MQ", "GP", "MC"], "293": ["FR", "GP", "MQ", "GB"], "294": ["FR", "GP", "GB", "MQ"], "295": ["FR", "BE", "GP", "GB", "MQ"], "296": ["BE", "FR", "GP", "MQ", "GB"], "297": ["FR", "BE", "GP", "MQ", "GB"], "298": ["FR", "BE", "GP", "MQ", "GB"], "299": ["GP", "BE", "FR", "MQ", "GB"], "300": ["AT"], "301": ["KZ", "AT", "HU"], "302": ["KZ", "HU", "AT"], "303": ["RO", "AT", "IN", "AU"], "304": ["IN", "BG", "IE", "AT"], "305": ["DK"], "306": ["DK", "IN"], "307": ["DK", "IN"], "308": ["DK", "IN"], "309": ["DK", "IN"], "310": ["DK", "IN"], "311": ["DK", "IN"], "312": ["DE", "DK", "IN", "SG", "HK"], "313": ["DE"], "314": ["DE"], "315": ["DE", "SE"], "316": ["DE"], "317": ["DE"], "318": ["DE"], "319": ["DE"], "320": ["DE"], "321": ["DE", "AM"], "322": ["DE"], "323": ["DE"], "324": ["DE"], "325": ["DE"], "326": ["DE"], "327": ["DE"], "328": ["DE"], "329": ["DE"], "330": ["DE"], "331": ["DE"], "332": ["DE"], "333": ["DE"], "339": ["GB"], "340": ["DE"], "341": ["DE"], "342": ["DE"], "343": ["DE"], "344": ["DE"], "345": ["GB", "BE"], "346": ["GB", "BE", "FR"], "347": ["GB", "FR", "BE"], "348": ["GB", "BE", "FR"], "349": ["TR", "LU", "BE", "GB", "FR", "GP"], "350": ["SE"], "351": ["SE", "SK", "CZ"], "352": ["SE", "LK", "AR", "AU", "MH"], "353": ["MA", "DZ", "SE"], "354": ["MA", "TR", "RO", "SE"], "355": ["TR", "RO", "GR", "SE"], "356": ["TR", "SE"], "357": ["SE"], "358": ["SE"], "359": ["SE"], "360": ["SK", "LV", "RO", "MT", "SI", "CZ"], "361": ["SK", "CZ", "US"], "362": ["DZ", "TN", "EE", "GE"], "363": ["PE", "TN", "EE", "GR", "IS", "US"], "364": ["SI", "HR", "HU", "CZ", "TR", "SK"], "365": ["LV", "IS", "TR", "LT", "DK", "EG"], "366": ["HU", "LT", "CZ", "LV", "IS", "LK"], "367": ["DZ", "TN", "MA", "SK", "CZ", "FI"], "368": ["FI", "GB"], "369": ["FI", "MU", "BG", "CM", "AO", "RS"], "370": ["LU", "BE"], "371": ["LU", "BE"], "372": ["LU", "BE"], "373": ["BE", "LU", "GA", "KZ", "SE"], "374": ["HK", "KZ", "BE", "LU", "HU"], "375": ["BE"], "376": ["BE", "LU"], "377": ["BE", "LU", "GB"], "378": ["BE", "GB", "FR", "MQ"], "379": ["MQ", "GP", "GB", "FR"], "380": ["MC", "FR"], "381": ["MC", "FR"], "382": ["MC", "FR"], "383": ["MC", "FR", "MQ"], "384": ["FR"], "385": ["BE", "GB", "FR"], "387": ["SN", "GB"], "388": ["DE"], "389": ["DE"], "390": ["FR", "MQ", "GP"], "391": ["FR", "GP", "GB"], "392": ["FR", "MQ", "GP", "GB"], "393": ["BE", "FR", "MQ"], "394": ["FR", "BE", "MQ", "GP", "GB"], "395": ["FR"], "396": ["FR", "BE", "GB", "GP"], "397": ["BE", "FR", "GB"], "398": ["BE", "FR", "GB"], "399": ["BE", "GB", "FR"], "400": ["LU", "BE", "PE"], "401": ["HU", "LU", "BE", "FI", "MC"], "402": ["EE", "HU", "RS", "CN"], "403": ["CN"], "404": ["CN"], "405": ["CN"], "406": ["CN"], "407": ["CN"], "408": ["CN"], "409": ["CN"], "410": ["CN"], "411": ["CN"], "412": ["CN"], "413": ["CN"], "414": ["CN"], "415": ["CN"], "416": ["DO", "CL", "CN"], "417": ["CL", "CN"], "418": ["CN"], "419": ["CI", "CN"], "420": ["CN"], "421": ["CN"], "422": ["SE"], "423": ["GB", "GR", "AE"], "424": ["GB"], "425": ["HU", "SE"], "426": ["HU", "SE"], "427": ["HU", "SE"], "442": ["IE"], "443": ["CN"], "444": ["CN"], "445": ["CN"], "446": ["CN"], "447": ["JM", "DO", "MY", "KG"], "448": ["LI", "RO", "TR", "SA", "HU"], "449": ["CN"], "450": ["CN"], "451": ["CN"], "452": ["CN"], "454": ["CN"], "455": ["CN"], "456": ["CN"], "457": ["CN"], "458": ["KE", "BE", "GB"], "459": ["KE", "FI"], "473": ["MY", "KY"], "474": ["PE", "PK", "CO", "HR", "QA"], "480": ["CH"], "481": ["CH"], "482": ["CH"], "483": ["CH"], "484": ["CH"], "485": ["CH"], "486": ["CH"], "487": ["CH"], "488": ["HU", "CH"], "490": ["GB", "FR", "BE", "MQ"], "491": ["FR", "GB", "BE", "GP"], "492": ["FR", "BE", "GP", "GB"], "493": ["GB", "FR", "GP", "BE"], "494": ["GB", "FR", "BE"], "495": ["CZ", "SK"], "496": ["SK", "CZ", "BG"], "497": ["JP", "BG", "EE", "SI", "CZ", "SK"], "498": ["JP", "LT", "GR", "DE", "AL"], "499": ["RS", "ME", "GR", "HR", "SI", "RO"], "500": ["IS", "SI", "RO", "HR", "BG", "BE"], "501": ["GE", "TR", "BE", "FR", "GB"], "502": ["TR", "FR", "BE", "GP"], "503": ["BG", "RO", "GR", "TR", "HR", "BE"], "504": ["BG", "TR", "BE", "KZ", "GB", "FR"], "505": ["EE", "RO", "TR", "KZ", "BE", "FR"], "506": ["LV", "AZ", "GE", "AM", "RS", "RO"], "507": ["BG", "SI", "MT", "DE", "SE", "GR"], "508": ["SE"], "509": ["SE", "EE", "MC", "CN"], "510": ["SK", "CZ", "CN", "BE", "MC"], "511": ["CZ", "CN"], "512": ["CN"], "513": ["CN"], "514": ["IL", "EE", "CN"], "515": ["GB", "CN"], "516": ["GB", "CN"], "517": ["GB", "CN"], "518": ["CN"], "519": ["TR", "GB", "CN"], "520": ["MT", "SI", "HU", "TR", "KZ", "LT"], "521": ["LV", "EE", "IL", "KZ", "SK", "CZ"], "522": ["KG", "RS", "SI", "SK", "CZ", "IL"], "523": ["BG", "RO", "GR", "SK", "CZ", "GB"], "524": ["BG", "GR", "RO", "SK", "CZ"], "525": ["GR", "BG", "RO", "HU", "SK", "TR"], "526": ["CN", "FR", "MQ", "GB"], "527": ["CN"], "528": ["CN"], "529": ["CN"], "530": ["CN"], "531": ["IL", "FR", "CN", "GP"], "532": ["IL", "RO"], "533": ["ME", "IL", "MT", "RO", "TR"], "534": ["BY", "MT", "RO", "SI", "IL", "MY"], "535": ["BY", "MA", "RO", "EG", "TR", "SA"], "536": ["MA", "EE", "RO", "LT", "HR", "SI"], "537": ["LT", "SI", "HR", "DE", "FI", "RS"], "538": ["RS", "ZA", "SI", "FI", "BW", "NA"], "539": ["FI", "BW", "NA", "ZA", "SZ", "CN"], "540": ["FI", "CN"], "541": ["CN"], "542": ["MT", "CN", "FR", "JO", "GP", "AE"], "543": ["CN", "FR", "BE", "GB", "MC"], "544": ["CN", "FR", "MQ", "MC", "GP", "BE"], "545": ["CN"], "546": ["CN"], "547": ["CN"], "548": ["CN", "GB", "CM"], "549": ["CN", "FR", "MQ", "GB"], "550": ["CN", "GB", "GA", "EE"], "551": ["DE", "CN", "FR", "GP"], "552": ["EG", "MT", "SI", "MU", "AE", "GI"], "553": ["EE", "CN", "KE"], "554": ["CN", "SE"], "555": ["SE", "EE", "US", "CN"], "556": ["US"], "557": ["SA", "AE", "OM", "NP", "KW", "QA"], "558": ["MU", "EG", "MG", "CM", "SN", "QA"], "559": ["CM", "BD", "KE", "MU", "LK", "MG"], "560": ["CN", "SE"], "561": ["MU", "AE", "LK", "SA", "EG", "KE"], "562": ["KZ", "UZ", "JO"], "563": ["KZ"], "564": ["ME", "KZ"], "565": ["EE", "MT", "GI", "ZW", "LV", "KZ"], "566": ["RO", "PE", "TR", "DK", "GI"], "567": ["RO", "ZA", "BW", "DK", "CN"], "568": ["ZA", "BW", "NA", "SZ", "CN"], "569": ["ZA", "NA", "BW", "BE", "SZ", "FR"], "570": ["CO", "BE", "GB", "FR", "CN"], "571": ["MG", "AE", "ZA", "CO", "BR", "FR"], "572": ["BR", "FR"], "573": ["BR", "FR"], "574": ["BR", "FR"], "575": ["QA", "SI", "BR", "FR", "CN"], "576": ["FR", "MQ", "CN"], "577": ["FR", "CN"], "578": ["BR", "BE", "GB", "CN"], "579": ["BR", "FR"], "580": ["BR", "GP", "GB"], "581": ["IN", "BR"], "582": ["IN", "BR", "FR", "MQ"], "583": ["BR", "FR"], "584": ["BR", "FR", "MQ", "GB"], "585": ["CN"], "586": ["BN", "DK", "MG", "CN"], "587": ["DK", "EE", "MU"], "588": ["ZA", "DK"], "590": ["NZ"], "591": ["NZ"], "592": ["NZ"], "593": ["NZ"], "594": ["NZ"], "595": ["SG", "NZ", "TR", "HR"], "596": ["ZA", "MY"], "597": ["ZA", "MY"], "598": ["ZA", "BW", "NA", "SZ"], "599": ["SG", "RO", "BW", "SZ", "ZA", "NA"], "600": ["IL", "EG", "TR", "MT", "BY", "SN"], "601": ["CN", "US"], "602": ["CN", "US"], "603": ["US", "CN"], "604": ["US"], "605": ["US", "CN"], "606": ["US"], "607": ["US"], "608": ["US", "CN"], "609": ["US"], "610": ["US"], "611": ["US", "CN"], "612": ["US"], "613": ["CN"], "614": ["US", "CN"], "615": ["CN", "US"], "616": ["CN", "US"], "617": ["CN", "US"], "618": ["US", "CN"], "619": ["CN", "US"], "620": ["CN", "US"], "621": ["CN", "US"], "622": ["CN", "US"], "623": ["US", "CN"], "624": ["CN"], "625": ["IL", "US", "CN"], "626": ["IL", "BR"], "627": ["BR", "US"], "628": ["BR", "SG", "MT", "BY", "TR", "BG"], "629": ["BR"], "630": ["KZ", "BR"], "631": ["LT", "FJ", "HR", "GM", "IS", "SE"], "632": ["SE", "CN"], "633": ["EE", "SE", "BY", "FR", "MQ", "CN"], "634": ["FR", "CN", "MC", "GB"], "635": ["ZA", "NA", "KW", "BW", "FR", "SZ"], "636": ["BW", "ZA", "NA", "SZ", "CN"], "637": ["BW", "ZA", "NA", "SZ", "CN"], "638": ["ZA", "NA", "BW", "SZ", "CN"], "639": ["ZA", "IN", "NA", "BW", "SZ", "CN"], "640": ["IN", "ZA", "GB", "FR", "BW", "NA"], "641": ["IN", "GB"], "642": ["IN", "GB"], "643": ["HR", "IN", "MT", "EG", "MU", "TR"], "644": ["SI", "IN", "EG", "MT", "SA", "HR"], "645": ["PK", "IN", "EG", "MT", "SN", "GI"], "646": ["IN", "BR"], "647": ["MT", "BR", "EE", "IS", "LT", "FR"], "648": ["BR", "AT", "FR", "MC"], "649": ["IL", "BR", "AT", "AE"], "650": ["IN", "BR"], "651": ["FI", "BR", "IN"], "652": ["MY", "BW", "BR", "NA", "ZA", "SZ"], "653": ["ZA", "NA", "BW", "SZ", "SG", "CN"], "654": ["ZA", "CN"], "655": ["HK", "ZA", "SI", "BW"], "659": ["TH", "LK", "SG", "KH", "NP", "MY"], "660": ["TH", "MY", "SG"], "661": ["TH"], "662": ["TH", "HK", "LV", "RO", "CZ", "SK"], "663": ["HK", "RO", "NA", "SC", "IQ", "OM"], "664": ["HK", "PE", "KH"], "665": ["HK", "BG", "OM"], "666": ["HK", "BG"], "667": ["LK", "HK", "SC", "RO", "LV", "LT"], "668": ["HK", "ET"], "669": ["HK", "ET", "MU", "GH", "CI", "LK"], "670": ["PE", "HK"], "671": ["TH", "NZ", "PE", "GB"], "672": ["HR", "TH", "SI", "SA", "GB"], "673": ["BG", "KH", "SI", "HR", "SA", "LV"], "674": ["BZ", "GR", "ZA", "NA"], "675": ["BZ", "CL", "IN", "JM", "HN", "TT"], "676": ["IN"], "677": ["IN"], "678": ["BR"], "679": ["UY", "LV", "CO", "RS", "BR", "CN"], "680": ["RS", "JP", "HK", "KZ"], "681": ["RO", "LV", "BG", "LT", "TR", "KZ"], "682": ["RO"], "683": ["RO", "GE", "AZ", "BY", "AM", "KG"], "684": ["RO"], "685": ["HK", "KZ", "RO"], "686": ["HK", "EE", "CO", "CR", "KZ", "GI"], "687": ["HK", "LT", "KR", "MY"], "688": ["KR"], "689": ["KR"], "690": ["JP", "KR"], "691": ["JP"], "692": ["JP"], "693": ["JP", "KR"], "694": ["KR", "JP"], "695": ["KR", "JP"], "696": ["JP", "KR"], "697": ["JP", "CN"], "698": ["JP", "CN"], "699": ["JP", "CN"], "700": ["JP", "CN"], "701": ["JP", "CN"], "702": ["JP", "CN"], "703": ["JP", "CN"], "704": ["JP", "CN"], "705": ["JP", "CN"], "706": ["JP", "CN"], "707": ["JP", "CN"], "708": ["JP", "CN"], "709": ["JP", "CN"], "710": ["JP", "CN"], "711": ["JP", "CN"], "712": ["JP", "CN"], "713": ["JP", "CN"], "714": ["JP", "CN"], "715": ["JP", "CN"], "716": ["JP", "CN"], "717": ["JP"], "718": ["JP", "GB", "CN"], "719": ["GB", "CN"], "720": ["CN"], "721": ["SK", "CZ", "CN"], "722": ["SK", "CZ", "CN"], "723": ["CN"], "724": ["IN", "CN"], "725": ["IN", "CN"], "726": ["BO", "PA", "BM", "IN", "CN"], "727": ["PA", "CR", "PE", "DO", "UZ", "CN"], "728": ["GR", "CN"], "729": ["CN"], "730": ["CN"], "731": ["BD", "LV", "CN"], "732": ["BD", "GB", "CN", "BE"], "733": ["GB", "FR", "CN"], "734": ["GB", "FR", "CN"], "735": ["GB", "FR"], "736": ["GB", "CN"], "737": ["IN", "GB", "BE", "FR", "GP"], "738": ["IN", "GB", "BE", "FR"], "739": ["JP", "GB", "IN", "BE", "FR", "MQ"], "740": ["AU"], "741": ["AU"], "742": ["AU"], "743": ["AU"], "744": ["AU"], "745": ["AU"], "746": ["AU"], "747": ["AU"], "748": ["NZ", "AU"], "749": ["AU"], "750": ["AU"], "751": ["PE", "AU", "TR"], "752": ["AU"], "753": ["PK", "AU"], "754": ["PK", "AU", "IN", "RS"], "755": ["AU", "IN", "HR"], "756": ["NP", "AU", "IN"], "757": ["NP", "PK", "GH", "MU", "AU"], "758": ["PE", "NZ", "CL", "AU", "KZ"], "759": ["PE", "AU"], "760": ["NZ", "BR"], "761": ["PG", "BR"], "762": ["BR", "BE", "FR", "GP", "LU"], "763": ["IE", "BR", "BE", "ET", "GB", "FR"], "764": ["CM", "DO", "SK", "ET", "CZ", "JO"], "765": ["HK", "CL", "ME", "SI", "JO", "BE"], "766": ["CZ", "SK", "IN", "GB", "BE", "MQ"], "767": ["CZ", "SK", "IN", "BE", "FR", "MQ"], "768": ["SK", "CZ", "IE", "JP", "LB", "AO"], "769": ["IN", "RS", "GB", "BE"], "770": ["IN", "BE", "GB", "FR"], "771": ["IN", "GB", "BE", "FR"], "772": ["HR", "IN", "AU", "FR", "GP"], "773": ["HK", "PK", "SK", "CZ", "AU", "SE"], "774": ["BD", "CI", "GN", "PE", "CD", "AO"], "775": ["GH", "AU", "PK", "SE", "BE", "GB"], "776": ["MG", "GH", "DO", "CL", "OM", "SE"], "777": ["SE", "GB", "FR", "CN", "BE"], "778": ["SE", "BE", "FR", "GB", "CN", "GP"], "779": ["GB", "BE", "GH", "FR", "CN"], "780": ["GH", "US"], "781": ["AU", "US"], "783": ["US"], "784": ["US"], "785": ["US"], "786": ["US"], "787": ["US"], "788": ["US"], "789": ["US"], "790": ["US"], "791": ["US"], "792": ["US"], "793": ["US"], "794": ["US"], "795": ["US"], "796": ["US"], "797": ["US"], "798": ["US"], "799": ["US"], "800": ["US"], "801": ["US"], "803": ["US"], "804": ["US"], "805": ["US"], "806": ["US"], "807": ["US"], "808": ["US"], "809": ["US"], "810": ["CZ", "SK"], "811": ["CZ", "SK"], "812": ["JM", "CZ", "SK"], "813": ["UY", "BS", "EG", "MY", "EC", "IN"], "814": ["KZ", "IN", "CO", "SK", "CZ"], "815": ["CR", "BS", "KY", "DO", "AG", "BM"], "816": ["AI", "GT", "LC", "HN", "NI", "PA"], "817": ["LC", "GT", "DO", "VE", "VC", "TT"], "818": ["BR", "SK", "CZ"], "819": ["BR", "SK", "CZ"], "820": ["BR", "CZ"], "821": ["BR", "CZ"], "822": ["BR", "CZ"], "823": ["BR", "CZ"], "824": ["BR", "US", "CZ"], "825": ["BR", "US"], "826": ["BR", "US"], "827": ["US"], "828": ["US", "BR"], "829": ["US"], "830": ["US"], "831": ["US", "BR"], "832": ["US"], "833": ["US", "BR"], "834": ["BR", "US"], "835": ["US"], "836": ["US"], "837": ["BR"], "838": ["US", "BR"], "839": ["US", "BR"], "840": ["GT", "US", "CN"], "841": ["US", "CN"], "842": ["CN", "US"], "843": ["CN", "US"], "844": ["CN", "US"], "845": ["US", "CN"], "846": ["GT", "BE", "LU", "GB", "AI", "CN"], "847": ["US", "CN"], "848": ["BG", "EG", "US", "CN"], "849": ["EG", "AE", "KZ", "US"], "850": ["HN", "AE", "BZ", "EG", "LK", "KE"], "851": ["LV", "AE", "EG", "HU", "MU", "NP"], "852": ["NI", "IN", "PA", "HN", "AI", "TT"], "853": ["CR", "PA", "IN", "AI", "NI", "DO"], "854": ["MH", "VU", "WS", "JP", "FJ", "IN"], "855": ["VE", "AW", "SI", "IN", "KE", "LC"], "856": ["KE", "IN", "GB", "AI", "AW"], "857": ["TT", "IN", "AI"], "858": ["IN", "US"], "859": ["IN"], "860": ["HU", "IN", "BZ", "BS", "VC", "LC"], "861": ["IN", "US"], "862": ["IN"], "863": ["AG", "LC", "VC", "IN", "KN", "AI"], "864": ["KY", "AI", "AG", "AE", "IN", "HU"], "865": ["KN", "MY", "VC", "AI", "MS"], "866": ["LC", "IN"], "867": ["IN", "US"], "868": ["IN", "US"], "869": ["IN", "AE", "US", "TR", "LV"], "870": ["IN"], "871": ["DO", "IN", "AI", "PA", "GT"], "872": ["HT", "IN", "HN", "US", "LC", "AI"], "873": ["NP", "IN", "JM", "IQ", "AI", "NI"], "874": ["NP", "IN", "IQ"], "875": ["BM", "BS", "AI", "LC", "VC", "BO"], "876": ["IN", "US"], "877": ["IN", "US"], "878": ["IN", "US"], "879": ["IN", "US"], "880": ["CO", "VC", "CR", "AI"], "881": ["CO"], "882": ["CO"], "883": ["CO", "US"], "884": ["CO", "US"], "885": ["VE", "CO", "CZ", "AI"], "886": ["VE", "EC", "CO", "AI", "CZ", "BS"], "887": ["EC", "SK", "CZ"], "888": ["EC", "SK", "CZ"], "889": ["EC", "AU"], "890": ["AU"], "891": ["AU"], "892": ["AU"], "893": ["AU", "BR"], "894": ["MY", "SG", "BR"], "895": ["GY", "BR", "GT"], "896": ["IE", "BR", "BE", "GB", "FR"], "897": ["BR"], "898": ["BR"], "899": ["BR"], "900": ["BR"], "901": ["BR"], "902": ["BR"], "903": ["BR"], "904": ["BR"], "905": ["BR"], "906": ["BR"], "907": ["BR"], "908": ["BR"], "909": ["BR"], "910": ["BR"], "911": ["BR"], "912": ["BR"], "913": ["IN", "BR"], "914": ["BR", "IN"], "915": ["IN", "BR"], "916": ["IN", "BR"], "917": ["BR", "IN"], "918": ["IN", "BR"], "919": ["BR", "IN"], "920": ["BR", "IN"], "921": ["BR", "IN"], "922": ["BR", "IN"], "923": ["BR", "IN"], "924": ["IN"], "925": ["SR", "BR", "IN", "PA"], "926": ["BR", "US"], "927": ["BR"], "928": ["BR", "US"], "929": ["BR", "IN", "US"], "930": ["IN"], "931": ["CL", "IN", "US"], "932": ["IN", "ZA", "NA", "US"], "933": ["SK", "CI", "ZA", "MY", "BW", "AM"], "934": ["PE"], "935": ["PE", "EC", "BR", "AI", "TT", "NI"], "936": ["BR", "SG"], "937": ["SG", "BR", "US"], "938": ["BR"], "939": ["BR", "US"], "940": ["BR", "US"], "941": ["BR", "US"], "942": ["BR", "US"], "943": ["BR", "US"], "944": ["BR", "US"], "945": ["BR", "US"], "946": ["BR", "US"], "947": ["BR", "US"], "948": ["BR", "US"], "949": ["US"], "950": ["BO", "PE", "BR", "AI"], "951": ["PE", "BR"], "952": ["TN", "MA", "DZ", "AR", "CL", "PE"], "953": ["PE", "CL"], "954": ["CL", "PE", "CO", "EG", "MU", "DZ"], "955": ["PY", "IN", "CO"], "956": ["IN", "US"], "957": ["IN", "US"], "958": ["EC", "IN", "US"], "959": ["EC", "IN", "US"], "960": ["IN", "US"], "961": ["IN", "US"], "962": ["IN", "US"], "963": ["KR", "CO", "IN", "US"], "964": ["JP", "LB", "MU", "CL", "ET", "BG"], "965": ["AR", "MY", "CL", "LV", "MU", "JO"], "966": ["UY", "AR", "BR", "KW", "UZ", "AL"], "967": ["BR", "US"], "968": ["BR", "US"], "969": ["BS", "BR", "GE", "US"], "970": ["AR"], "971": ["AR"], "972": ["AR"], "973": ["AR", "EC"], "974": ["AR", "EC", "CN"], "975": ["AR", "CN"], "976": ["AR", "CN"], "977": ["AR", "CN"], "978": ["AR", "CN"], "979": ["AR", "EC", "IE"], "980": ["EC", "CL"], "981": ["CL", "EC"], "982": ["DO", "CL"], "983": ["CR", "OM", "PK", "DO", "CD", "CM"], "984": ["MG", "IE", "LT", "SK", "AR", "CZ"], "985": ["IE"], "986": ["IE", "SK", "SA", "CZ", "CO"], "987": ["EE", "KZ", "HU", "CO", "IE", "KR"], "988": ["AW", "EE", "KZ", "SI", "MU", "IE"], "989": ["AG", "HK", "KZ", "IE", "IS", "HR"]};
+
+const __tsvMemCache = new Map();
+const TSV_CACHE_TTL_MS = 10 * 60 * 1000;
+
+async function fetchSheetTsvCached(sheetId, gid) {
+  const key = `${sheetId}:${gid}`;
+  const now = Date.now();
+  const hit = __tsvMemCache.get(key);
+  if (hit && (now - hit.ts) < TSV_CACHE_TTL_MS) return hit.text;
+  const tsvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=tsv&gid=${gid}`;
+  const text = await (await fetchWithTimeout(tsvUrl, {}, 7500)).text();
+  if (text && text.length > 40) {
+    if (__tsvMemCache.size > 45) {
+      const firstKey = __tsvMemCache.keys().next().value;
+      __tsvMemCache.delete(firstKey);
+    }
+    __tsvMemCache.set(key, { ts: now, text });
+  }
+  return text;
+}
+
+function normCompanyKeyBg(s) {
+  let str = String(s || "");
+  if (/[^\x00-\x7f]/.test(str)) {
+    str = str.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d");
+  }
+  return str
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b(ltd|limited|inc|incorporated|llc|sa|sarl|sas|sasu|srl|corp|corporation|co|company|gmbh|ag|bv|nv|oy|ab|as|aps|sro|spol|kft|zrt|doo|shpk|ltda|spa|plc|pty|pte)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function detectCountriesFromQueryHint(rawQ) {
+  const s = String(rawQ || "").trim();
+  const hints = [];
+  const add = (...ccs) => ccs.forEach(c => { if (c && !hints.includes(c)) hints.push(c); });
+  if (/\b(spol\.?\s*s\s*r\.?\s*o\.?|s\.?\s*r\.?\s*o\.?)\b/i.test(s)) add("CZ", "SK");
+  if (/\bsp\.?\s*z\s*o\.?\s*o\.?\b/i.test(s)) add("PL");
+  if (/\bgmbh\b/i.test(s)) add("DE", "AT", "CH");
+  if (/\b(b\.?v\.?|n\.?v\.?)\b/i.test(s)) add("NL", "BE");
+  if (/\b(oy|oyj)\b/i.test(s)) add("FI");
+  if (/\bab\b/i.test(s)) add("SE");
+  if (/\b(aps|a\/s)\b/i.test(s)) add("DK", "NO");
+  if (/\bpte\.?\s*ltd\b/i.test(s)) add("SG");
+  if (/\bsdn\.?\s*bhd\b/i.test(s)) add("MY");
+  if (/\(?pty\)?\s*ltd\b/i.test(s)) add("ZA", "AU");
+  if (/\bkft\.?\b/i.test(s)) add("HU");
+  if (/\buab\b/i.test(s)) add("LT");
+  if (/\b(oü|ou)\b/i.test(s)) add("EE");
+  if (/\bsia\b/i.test(s)) add("LV");
+  if (/\bd\.?o\.?o\.?\b/i.test(s)) add("SI", "HR", "RS", "ME", "BA");
+  if (/\bsh\.?p\.?k\.?\b/i.test(s)) add("AL");
+  if (/\bltda\.?\b/i.test(s)) add("BR", "CL", "CO");
+  if (/\b(s\.?a\.?s\.?|s\.?a\.?r\.?l\.?)\b/i.test(s)) add("FR", "EC", "CO", "UY", "MA", "BE", "LU");
+  if (/\b(llc|inc\.?|corp\.?)\b/i.test(s)) add("US", "CA");
+  if (/\b(limited|ltd\.?|plc)\b/i.test(s)) add("GB", "IE", "HK", "NZ", "CA", "KE", "JM", "MU");
+  return hints;
+}
+
+const __localApiState = { online: null, base: "", checkedAt: 0 };
+let __localApiProbePromise = null;
+const LOCAL_API_OFFLINE_TTL_MS = 30000;
+const LOCAL_API_PROBE_TIMEOUT_MS = 650;
+
+async function probeLocalApiBase() {
+  if (__localApiProbePromise) return __localApiProbePromise;
+  const bases = ["http://127.0.0.1:8686", "http://localhost:8686"];
+  __localApiProbePromise = (async () => {
+    try {
+      const winningBase = await Promise.any(
+        bases.map(async base => {
+          const r = await fetchWithTimeout(`${base}/api/company-doc/countries`, {}, LOCAL_API_PROBE_TIMEOUT_MS);
+          if (!r || !r.ok) throw new Error("probe_not_ok");
+          return base;
+        })
+      );
+      __localApiState.online = true;
+      __localApiState.base = winningBase;
+      __localApiState.checkedAt = Date.now();
+      return winningBase;
+    } catch (_) {
+      __localApiState.online = false;
+      __localApiState.base = "";
+      __localApiState.checkedAt = Date.now();
+      return "";
+    } finally {
+      __localApiProbePromise = null;
+    }
+  })();
+  return __localApiProbePromise;
+}
+
+async function fetchLocalApi(path, opts = {}, timeoutMs = 6500) {
+  const now = Date.now();
+  if (__localApiState.online === false && (now - __localApiState.checkedAt) < LOCAL_API_OFFLINE_TTL_MS) {
+    return null;
+  }
+  if (__localApiState.online === true && __localApiState.base) {
+    try {
+      const r = await fetchWithTimeout(`${__localApiState.base}${path}`, opts, timeoutMs);
+      if (r && r.ok) return r;
+      return null;
+    } catch (_) {
+      __localApiState.online = false;
+      __localApiState.base = "";
+      __localApiState.checkedAt = Date.now();
+      return null;
+    }
+  }
+  const base = await probeLocalApiBase();
+  if (!base) return null;
+  try {
+    const r = await fetchWithTimeout(`${base}${path}`, opts, timeoutMs);
+    if (r && r.ok) return r;
+    return null;
+  } catch (_) {
+    __localApiState.online = false;
+    __localApiState.base = "";
+    __localApiState.checkedAt = Date.now();
+    return null;
+  }
+}
+
+const CLOUD_DUNS_CDN_BASES = [
+  "https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/cloud_duns_index",
+  "https://thienma1811.github.io/google-ads-ai-hub/cloud_duns_index",
+  "https://raw.githubusercontent.com/Thienma1811/taigiaymoiquocgia/main/cloud_duns_index"
+];
+
+const __cloudShardMemCache = new Map();
+const __cloudShardInflight = new Map();
+const CLOUD_SHARD_MAX_ITEMS = 24;
+const CLOUD_SHARD_TTL_MS = 15 * 60 * 1000;
+
+async function decompressGzipOrTextBuffer(ab) {
+  const bytes = new Uint8Array(ab);
+  if (!bytes || bytes.length === 0) return "";
+  if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    const decompressedStream = new Blob([ab]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(decompressedStream).text();
+  }
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+async function fetchCloudGzipShardText(relPath) {
+  const cleanRel = String(relPath || "").replace(/^\/+/, "").trim();
+  if (!cleanRel) return "";
+  const now = Date.now();
+  const hit = __cloudShardMemCache.get(cleanRel);
+  if (hit && (now - hit.ts) < CLOUD_SHARD_TTL_MS) {
+    __cloudShardMemCache.delete(cleanRel);
+    __cloudShardMemCache.set(cleanRel, hit);
+    return hit.text;
+  }
+  if (hit) __cloudShardMemCache.delete(cleanRel);
+  if (__cloudShardInflight.has(cleanRel)) return __cloudShardInflight.get(cleanRel);
+
+  const p = (async () => {
+    for (const base of CLOUD_DUNS_CDN_BASES) {
+      try {
+        const res = await fetchWithTimeout(`${base}/${cleanRel}`, {}, 6000);
+        if (!res || !res.ok) continue;
+        const ab = await res.arrayBuffer();
+        const text = await decompressGzipOrTextBuffer(ab);
+        if (text && text.length > 8 && !/^\s*<!doctype\s+html|^\s*<html/i.test(text)) {
+          if (__cloudShardMemCache.size >= CLOUD_SHARD_MAX_ITEMS) {
+            const oldestKey = __cloudShardMemCache.keys().next().value;
+            if (oldestKey !== undefined) __cloudShardMemCache.delete(oldestKey);
+          }
+          __cloudShardMemCache.set(cleanRel, { ts: Date.now(), text });
+          return text;
+        }
+      } catch (_) {}
+    }
+    return "";
+  })();
+
+  __cloudShardInflight.set(cleanRel, p);
+  try {
+    return await p;
+  } finally {
+    __cloudShardInflight.delete(cleanRel);
+  }
+}
+
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -307,8 +465,8 @@ async function getConfiguredAppsScriptUrl() {
     if (url.startsWith("https://script.google.com/macros/s/")) return url;
   } catch (_) { }
   try {
-    const r = await fetchWithTimeout(`${API_BASE}/api/company-doc/webhook`, {}, 1500);
-    if (r.ok) {
+    const r = await fetchLocalApi("/api/company-doc/webhook", {}, 1500);
+    if (r && r.ok) {
       const j = await r.json();
       if (j && j.webhook_url && j.webhook_url.startsWith("https://script.google.com/macros/s/")) {
         await chrome.storage.local.set({ cdp_apps_script_url: j.webhook_url });
@@ -415,96 +573,615 @@ function extractDunsFromQuery(rawQ) {
   return { duns9, nameHint: rem };
 }
 
-function inferCountryFromDunsPrefix(duns9, preferredCc = "ALL") {
+function getCandidateCountriesForDuns(duns9, preferredCc = "ALL") {
+  const p3 = String(duns9 || "").slice(0, 3);
+  const fromMap = Array.isArray(DUNS_P3_MAP[p3]) ? [...DUNS_P3_MAP[p3]] : [];
   const pref = String(preferredCc || "ALL").toUpperCase().trim();
-  if (pref && pref !== "ALL") return pref;
-  const p2 = duns9.slice(0, 2);
-  const map = {
-    "55": "GA", "69": "UY", "81": "VC", "85": "TT", "53": "SN", "98": "AG",
-    "20": "GB", "21": "GB", "22": "GB", "23": "GB",
-    "30": "DE", "31": "DE", "32": "DE", "33": "DE",
-    "26": "FR", "27": "FR", "28": "FR",
-    "40": "IT", "41": "IT", "42": "IT",
-    "48": "CH", "37": "NL", "46": "ES",
-    "59": "SG", "89": "SG", "66": "HK", "68": "JP", "74": "AU", "24": "CA"
-  };
-  return map[p2] || "US";
+  const out = [];
+  for (const c of fromMap) {
+    if (!out.includes(c)) out.push(c);
+  }
+  if (pref && pref !== "ALL" && !out.includes(pref)) out.push(pref);
+  if (out.length === 0) out.push("US");
+  return out;
 }
 
-// Tìm kiếm Cloud độc lập trên mọi máy khi không có localhost:8686 (Hỗ trợ 200+ quốc gia, tự giải quyết mọi Mã D-U-N-S 9 số & phân trang Live API)
-async function standaloneCloudSearch(query, country, limit = 35, page = 1, forceLive = false, yearFilter = "ALL", sourceFilter = "ALL") {
-  let cc = (country || "GA").toUpperCase();
-  const rawQ = String(query || "").trim();
-  const q = rawQ.toLowerCase();
-  const pageNum = Math.max(1, Number(page) || 1);
-  const results = [];
+function inferCountryFromDunsPrefix(duns9, preferredCc = "ALL") {
+  return getCandidateCountriesForDuns(duns9, preferredCc)[0] || "US";
+}
+
+function cleanTsvDuns(rawVal) {
+  const s = String(rawVal || "").replace(/^["'\s]+|["'\s]+$/g, "");
+  if (/^\d{9}$/.test(s)) return s;
+  const digits = s.replace(/\D/g, "");
+  return digits.length === 9 ? digits : "";
+}
+
+function cleanAddressBg(rawAddr) {
+  return String(rawAddr || "")
+    .replace(/^"|"$/g, "")
+    .replace(/=C\.?=?/g, "")
+    .replace(/Czech Republic\s+CzechRepublic$/i, "Czech Republic")
+    .replace(/Ivory Coast\s+CotedIvoire$/i, "Côte d'Ivoire")
+    .replace(/Hong Kong\s+HongKong$/i, "Hong Kong")
+    .replace(/Belize\s+Belize$/i, "Belize")
+    .replace(/Singapore\s+Singapore$/i, "Singapore")
+    .replace(/South Africa\s+SouthAfrica$/i, "South Africa")
+    .replace(/Costa Rica\s+CostaRica$/i, "Costa Rica")
+    .replace(/New Zealand\s+NewZealand$/i, "New Zealand")
+    .replace(/United Kingdom\s+UnitedKingdom$/i, "United Kingdom")
+    .replace(/United States\s+UnitedStates$/i, "United States")
+    .replace(/\b(Guatemala|Monaco|Panama|Luxembourg)\s+\1$/i, "$1, $1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+const BG_VETO_KEYWORDS_RE = /\b(bank|banque|banques|banco|banking|scotiabank|ecobank|fintech|mfin|fx|forex|broker|brokers|brokerage|corredor|bolsa|securities|stock\s+exchange|finance|finances|financial|financiero|financiere|financieres|capital|invest|investing|investment|investments|investissement|investissements|inversiones|treasury|fund|funds|asset|assets|wealth|credit|loan|loans|lending|mortgage|insurance|assurance|assurances|mutuelle|courtage|courtier|patrimoine|fiduciaire|seguros|ascoma|trust|trustees|holding|holdings|crypto|bitcoin|blockchain|token|wallet|remittance|payment|payments|bookkeeping|blocker|aggregator|hospital|clinic|medical|healthcare|anesthesia|nursing|pharma|pharmacy|drug|cannabis|cbd|vape|tobacco|liquor|casino|betting|gambling|lottery|government|ministry|federal|municipal|embassy|consulate|airport|petty\s+officers|navy|military|institut\s+pasteur|banque\s+mondiale|world\s+bank|telecom|telecommunications|petroleum|unilever|delivery\s+hero|law\s+inc|attorney|commodities|amazon|google|alphabet|microsoft|apple\s+inc|facebook|netflix|samsung|toyota|coca-cola|pepsi|nestle|siemens|bosch|pfizer|novartis|bayer|sanofi|chevron|exxon|totalenergies|fedex|maersk|deloitte|kpmg|accenture|oracle|ibm|intel|nvidia)\b/i;
+
+const BG_AGENT_CLUSTER_RE = /(30\s+n\.?\s+gould|sheridan,\s*wy|2108\s+n\s+st|1401\s+21st\s+st|sotheby\s+building|rodney\s+court|euro-caribbean\s+trustees|wilfred\s+services|morning\s+star\s+holdings|fortgate\s+offshore|corporate\s+agents|\bc\/o\b|\bp\.?o\.?\s*box\b|\bpmb\s*\d)/i;
+
+const BG_US_SHELL_STATES_RE = /(?:\b(?:wyoming|delaware|nevada|new\s+mexico|sheridan|las\s+vegas|carson\s+city|albuquerque|santa\s+fe)\b|,\s*(WY|DE|NV|NM)\b|\b(?:RA000602|RA000627|RA000643|RA000626)\b)/i;
+
+function detectUsStateBg(addr) {
+  const s = String(addr || "");
+  const m = s.match(/,\s*(CA|FL|TX|CO|NC|GA|WA|IL|OH|PA|VA|NY|MI|AZ|MA|MN|WI|IN|TN|MO|MD|OR|UT|SC|AL|KY|IA|KS|OK|NJ|WY|DE|NV|NM)\b/);
+  if (m) return m[1].toUpperCase();
+  const mz = s.match(/\b(\d{5})\b/);
+  if (mz) {
+    const z3 = Number(mz[1].slice(0, 3));
+    if (z3 >= 900 && z3 <= 961) return "CA";
+    if (z3 >= 320 && z3 <= 349) return "FL";
+    if (z3 >= 800 && z3 <= 816) return "CO";
+    if (z3 >= 750 && z3 <= 799) return "TX";
+    if (z3 >= 270 && z3 <= 289) return "NC";
+    if (z3 >= 300 && z3 <= 319) return "GA";
+    if (z3 >= 980 && z3 <= 994) return "WA";
+    if (z3 >= 600 && z3 <= 629) return "IL";
+    if (z3 >= 430 && z3 <= 459) return "OH";
+    if (z3 >= 820 && z3 <= 831) return "WY";
+    if (z3 >= 197 && z3 <= 199) return "DE";
+    if (z3 >= 889 && z3 <= 898) return "NV";
+    if (z3 >= 870 && z3 <= 884) return "NM";
+  }
+  if (/california/i.test(s)) return "CA";
+  if (/florida/i.test(s)) return "FL";
+  if (/colorado/i.test(s)) return "CO";
+  if (/texas/i.test(s)) return "TX";
+  return "";
+}
+
+function isCleanForBrowseBg(cname, addr, rowCc = "US") {
+  const nm = String(cname || "").trim();
+  const ad = String(addr || "").trim();
+  if (!nm || ad.length < 16) return false;
+  if (/^[@#=\\*?]/.test(nm) || nm.includes("=") || nm.includes("\\") || nm.toLowerCase().includes("không dùng được")) return false;
+  if (/^\d+\s*(llc|inc|ltd)\b/i.test(nm)) return false;
+  const coreClean = nm.replace(/\b(llc|l\.l\.c\.|inc|inc\.|corp|corp\.|corporation|ltd|ltd\.|limited|co|company|sa|s\.a\.|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|srl|s\.r\.l\.)\b/gi, "");
+  if (coreClean.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 3) return false;
+  if (BG_VETO_KEYWORDS_RE.test(nm)) return false;
+  if (BG_AGENT_CLUSTER_RE.test(ad)) return false;
+  if (String(rowCc || "").toUpperCase() === "US") {
+    if (BG_US_SHELL_STATES_RE.test(ad)) return false;
+    const st = detectUsStateBg(ad);
+    if (st && ["WY", "DE", "NV", "NM"].includes(st)) return false;
+  }
+  return true;
+}
+
+function parseCloudShardLine(line, fallbackCc = "US") {
+  if (!line) return null;
+  const parts = line.split("\t");
+  if (parts.length < 2) return null;
+  const duns = cleanTsvDuns(parts[0]);
+  if (!duns) return null;
+  const cname = String(parts[1] || "").replace(/^"|"$/g, "").replace(/=C\.?=?/g, "").trim();
+  if (!cname || cname === "#ERROR!") return null;
+  const addr = cleanAddressBg(parts[2] || "");
+  const rawCc = String(parts[3] || fallbackCc || "US").trim().toUpperCase();
+  const cc = (rawCc && rawCc !== "ALL" && /^[A-Z]{2}$/.test(rawCc)) ? rawCc : (fallbackCc !== "ALL" ? fallbackCc : "US");
+  return { duns, cname, addr, cc };
+}
+
+function buildCloudDunsRecord(duns, cname, addr, rowCc, requestedCc = "ALL", sourceLabel = "") {
+  const cc = String(rowCc || "US").toUpperCase().trim();
+  const cFull = CLOUD_COUNTRY_NAMES[cc] || cc;
+  const incDt = deterministicIncDate(cname, duns);
+  const [regNo, taxId] = genRegAndTax(cc, cname, duns, "", incDt);
+  let agent = `Official Commercial Registry (${cc})`;
+  if (addr && /\bc\/o\b/i.test(addr)) {
+    const mCo = addr.match(/c\/o:?\s*([^,]+)/i);
+    if (mCo && mCo[1]) agent = mCo[1].trim();
+  }
+  let verifyUrl = "https://www.dnb.com/de-de/upik-en.html";
+  if (cc === "US") {
+    const st = detectUsStateBg(addr);
+    if (st === "FL") verifyUrl = "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName";
+    else if (st === "CO") verifyUrl = "https://www.coloradosos.gov/biz/BusinessEntityCriteriaExt.do";
+    else if (st === "TX") verifyUrl = "https://mycpa.cpa.state.tx.us/coa/";
+    else if (st === "NC") verifyUrl = "https://www.sosnc.gov/online_services/search/by_title/_Business_Registration";
+  }
+  const rec = {
+    company_name: cname,
+    registration_no: regNo,
+    tax_id: taxId,
+    entity_type: "S.A.R.L. / LLC / Corporation",
+    status: "Active",
+    incorporation_date: incDt,
+    registered_agent: agent,
+    country: cc,
+    country_name: cFull,
+    address: addr || cFull,
+    duns,
+    is_double_verified: true,
+    verify_url: verifyUrl,
+    upik_url: "https://www.dnb.com/de-de/upik-en.html",
+    source: sourceLabel || `✅ D&B UPIK Cloud Index (${cFull} • DUNS: ${duns})`
+  };
+  if (requestedCc && requestedCc !== "ALL" && cc !== requestedCc) {
+    rec.cross_country_from = requestedCc;
+  }
+  return rec;
+}
+
+function lookupDunsInShardText(shardText, duns9, fallbackCc = "US") {
+  if (!shardText || !shardText.includes(duns9)) return null;
+  let lineStart = -1;
+  if (shardText.startsWith(duns9 + "\t")) {
+    lineStart = 0;
+  } else {
+    const idx = shardText.indexOf("\n" + duns9 + "\t");
+    if (idx !== -1) lineStart = idx + 1;
+  }
+  if (lineStart !== -1) {
+    let lineEnd = shardText.indexOf("\n", lineStart);
+    if (lineEnd === -1) lineEnd = shardText.length;
+    const line = shardText.slice(lineStart, lineEnd).replace(/\r$/, "");
+    const parsed = parseCloudShardLine(line, fallbackCc);
+    if (parsed && parsed.duns === duns9) return parsed;
+  }
+  let pos = 0;
+  const len = shardText.length;
+  while (pos < len) {
+    let nl = shardText.indexOf("\n", pos);
+    if (nl === -1) nl = len;
+    const line = shardText.slice(pos, nl).replace(/\r$/, "");
+    pos = nl + 1;
+    if (!line.includes(duns9)) continue;
+    const parsed = parseCloudShardLine(line, fallbackCc);
+    if (parsed && parsed.duns === duns9) return parsed;
+  }
+  return null;
+}
+
+async function saveDunsToLocalCache(duns9, rec) {
+  try {
+    const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
+    const cache = st.cdp_duns_cloud_cache || {};
+    const cleanCopy = { ...rec };
+    delete cleanCopy.cross_country_from;
+    cache[duns9] = cleanCopy;
+    const keys = Object.keys(cache);
+    if (keys.length > 500) {
+      for (let i = 0; i < keys.length - 500; i++) delete cache[keys[i]];
+    }
+    await chrome.storage.local.set({ cdp_duns_cloud_cache: cache });
+  } catch (_) {}
+}
+
+function scanCloudShardForBrowse(shardText, fallbackCc, {
+  maxOut = 75,
+  pageOffset = 0,
+  yearFilter = "ALL",
+  safeFilter = "SAFE_80",
+  usState = "ALL",
+  isDedicatedStateShard = true,
+  requestedCc = "ALL"
+} = {}) {
+  if (!shardText) return [];
+  const enforceSafe = safeFilter !== "UNFILTERED";
+  const ust = String(usState || "ALL").toUpperCase().trim();
+  const stateMap = {
+    CA_CLOUD: ["CA"],
+    CA_DUNS: ["CA"],
+    CA: ["CA"],
+    FL: ["FL"],
+    CO: ["CO"],
+    TX: ["TX"],
+    NC_GA_WA: ["NC", "GA", "WA", "IL", "OH"]
+  };
+  const allowedStates = fallbackCc === "US" ? (stateMap[ust] || null) : null;
+
+  const out = [];
+  const seen = new Set();
+  const wrapPool = pageOffset > 0 ? [] : null;
+  let matchedIdx = 0;
+  let pos = 0;
+  const len = shardText.length;
+
+  while (pos < len) {
+    let nl = shardText.indexOf("\n", pos);
+    if (nl === -1) nl = len;
+    let line = shardText.slice(pos, nl);
+    if (line.endsWith("\r")) line = line.slice(0, -1);
+    pos = nl + 1;
+    if (!line) continue;
+
+    const parsed = parseCloudShardLine(line, fallbackCc);
+    if (!parsed) continue;
+    const { duns, cname, addr, cc } = parsed;
+
+    if (enforceSafe && !isCleanForBrowseBg(cname, addr, cc)) continue;
+    if (!enforceSafe && addr.length < 6) continue;
+
+    if (allowedStates) {
+      const st = detectUsStateBg(addr);
+      if (isDedicatedStateShard) {
+        if (st && !allowedStates.includes(st)) continue;
+      } else {
+        if (!allowedStates.includes(st)) continue;
+      }
+    }
+
+    const incDt = deterministicIncDate(cname, duns);
+    if (!matchYearFilter(incDt, yearFilter)) continue;
+
+    const dedupKey = `${cc}::${duns}`;
+    if (seen.has(dedupKey)) continue;
+    seen.add(dedupKey);
+
+    if (matchedIdx >= pageOffset) {
+      out.push(buildCloudDunsRecord(duns, cname, addr, cc, requestedCc));
+      if (out.length >= maxOut) break;
+    } else if (wrapPool && wrapPool.length < maxOut) {
+      wrapPool.push({ duns, cname, addr, cc });
+    }
+    matchedIdx++;
+  }
+
+  if (out.length === 0 && wrapPool && wrapPool.length > 0 && matchedIdx > 0) {
+    const startWrap = pageOffset % wrapPool.length;
+    const rotated = [...wrapPool.slice(startWrap), ...wrapPool.slice(0, startWrap)].slice(0, maxOut);
+    return rotated.map(p => buildCloudDunsRecord(p.duns, p.cname, p.addr, p.cc, requestedCc));
+  }
+  return out;
+}
+
+function scanCloudShardForQuery(shardText, fallbackCc, rawQ, {
+  maxOut = 75,
+  pageOffset = 0,
+  exactOnly = false,
+  requestedCc = "ALL"
+} = {}) {
+  if (!shardText || !rawQ) return [];
+  const q = String(rawQ || "").trim().toLowerCase();
+  const nq = normCompanyKeyBg(rawQ);
+  if (exactOnly && !nq) return [];
+
+  const firstTok = nq ? nq.split(" ")[0] : "";
+  const hasFastTok = firstTok.length >= 2 && /^[a-z0-9]+$/.test(firstTok);
+
+  const exactHits = [];
+  const prefixHits = [];
+  const subHits = [];
   const seen = new Set();
 
-  const { duns9, nameHint } = extractDunsFromQuery(rawQ);
-  if (duns9) {
-    // 1. Kiểm tra cache D-U-N-S trên trình duyệt của máy
-    try {
-      const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
-      const cache = st.cdp_duns_cloud_cache || {};
-      if (cache[duns9]) {
-        const hit = { ...cache[duns9] };
-        if (nameHint && nameHint.length >= 3) hit.company_name = nameHint;
-        return { ok: true, country: hit.country || cc, page: 1, count: 1, results: [hit] };
+  let pos = 0;
+  const len = shardText.length;
+  while (pos < len) {
+    let nl = shardText.indexOf("\n", pos);
+    if (nl === -1) nl = len;
+    let line = shardText.slice(pos, nl);
+    if (line.endsWith("\r")) line = line.slice(0, -1);
+    pos = nl + 1;
+    if (!line) continue;
+
+    const isAscii = !/[^\x00-\x7f]/.test(line);
+    if (isAscii && hasFastTok) {
+      const ll = line.toLowerCase();
+      if (!ll.includes(firstTok) && (!q || !ll.includes(q))) continue;
+    }
+
+    const parsed = parseCloudShardLine(line, fallbackCc);
+    if (!parsed) continue;
+    const { duns, cname, addr, cc } = parsed;
+
+    const nc = normCompanyKeyBg(cname);
+    const cnameLower = cname.toLowerCase();
+    let tier = -1;
+    if (nq && nc === nq) {
+      tier = 0;
+    } else if (!exactOnly) {
+      if ((nq && nc.startsWith(nq)) || cnameLower.startsWith(q) || duns.startsWith(q)) {
+        tier = 1;
+      } else if (
+        (nq && nc.includes(nq)) ||
+        cnameLower.includes(q) ||
+        duns.includes(q) ||
+        (fallbackCc && fallbackCc !== "ALL" && addr.toLowerCase().includes(q))
+      ) {
+        tier = 2;
       }
-    } catch (_) {}
+    }
+    if (tier === -1) continue;
 
-    const targetCc = inferCountryFromDunsPrefix(duns9, cc);
-    const sheetRefs = [];
-    if (CLOUD_DNB_GIDS[targetCc]) sheetRefs.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[targetCc], cc: targetCc });
-    if (CLOUD_NEW_SHEET_GIDS[targetCc]) sheetRefs.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[targetCc], cc: targetCc });
+    const dedupKey = `${cc}::${duns}`;
+    if (seen.has(dedupKey)) continue;
+    seen.add(dedupKey);
 
-    for (const ref of sheetRefs) {
+    const rec = buildCloudDunsRecord(duns, cname, addr, cc, requestedCc);
+    if (tier === 0) {
+      if (cnameLower === q) exactHits.unshift(rec);
+      else exactHits.push(rec);
+      if (exactOnly && exactHits.length >= maxOut) break;
+      if (!exactOnly && exactHits.length >= maxOut + pageOffset) break;
+    } else if (tier === 1) {
+      if (prefixHits.length < maxOut + pageOffset) prefixHits.push(rec);
+    } else {
+      if (subHits.length < maxOut + pageOffset) subHits.push(rec);
+    }
+  }
+
+  const combined = exactOnly ? exactHits : [...exactHits, ...prefixHits, ...subHits];
+  if (pageOffset > 0 && combined.length > pageOffset) {
+    return combined.slice(pageOffset, pageOffset + maxOut);
+  }
+  return combined.slice(0, maxOut);
+}
+
+async function searchCloudSheetsForCountries(ccs, rawQ, yearFilter = "ALL", limit = 35, safeFilter = "SAFE_80") {
+  const q = String(rawQ || "").trim().toLowerCase();
+  const nq = normCompanyKeyBg(rawQ);
+  const enforceSafe = !q && safeFilter !== "UNFILTERED";
+  const refs = [];
+  for (const c of ccs) {
+    if (CLOUD_DNB_GIDS[c]) refs.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[c], cc: c });
+    if (CLOUD_NEW_SHEET_GIDS[c]) refs.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[c], cc: c });
+  }
+  const out = [];
+  const seen = new Set();
+  const fetched = await Promise.all(
+    refs.map(async ref => {
       try {
-        const tsvUrl = `https://docs.google.com/spreadsheets/d/${ref.sheetId}/export?format=tsv&gid=${ref.gid}`;
-        const tsv = await (await fetchWithTimeout(tsvUrl, {}, 7500)).text();
-        for (const line of tsv.split(/\r?\n/)) {
-          if (!line.includes(duns9)) continue;
-          const parts = line.split("\t");
-          if (parts.length >= 2 && parts[1].replace(/^'/, "").trim() === duns9) {
-            const cname = parts[0].replace(/^"|"$/g, "").trim();
-            const addr = (parts[2] || "").replace(/^"|"$/g, "").trim();
-            const [regNo, taxId] = genRegAndTax(ref.cc, cname, duns9, "");
-            const rec = {
-              company_name: cname,
-              registration_no: regNo,
-              tax_id: taxId,
-              entity_type: "S.A.R.L. / LLC / Corporation",
-              status: "Active",
-              incorporation_date: deterministicIncDate(cname, duns9),
-              registered_agent: `Official Commercial Registry (${ref.cc})`,
-              country: ref.cc,
-              country_name: CLOUD_COUNTRY_NAMES[ref.cc] || ref.cc,
-              address: addr || `${CLOUD_COUNTRY_NAMES[ref.cc] || ref.cc}`,
-              duns: duns9,
-              verify_url: "https://www.dnb.com/de-de/upik-en.html",
-              source: `✅ D&B UPIK Cloud Verified (DUNS: ${duns9})`
-            };
-            try {
-              const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
-              const cache = st.cdp_duns_cloud_cache || {};
-              cache[duns9] = rec;
-              await chrome.storage.local.set({ cdp_duns_cloud_cache: cache });
-            } catch (_) {}
-            return { ok: true, country: ref.cc, page: 1, count: 1, results: [rec] };
+        const tsv = await fetchSheetTsvCached(ref.sheetId, ref.gid);
+        return { ref, tsv };
+      } catch (_) {
+        return { ref, tsv: "" };
+      }
+    })
+  );
+  for (const { ref, tsv } of fetched) {
+    if (!tsv || out.length >= limit) continue;
+    for (const line of tsv.split(/\r?\n/)) {
+      if (out.length >= limit) break;
+      const ll = line.toLowerCase();
+      if (!ll || ll.includes("không dùng được") || ll.startsWith("company_name\t")) continue;
+      if (q && !ll.includes(q) && (!nq || !normCompanyKeyBg(line.split("\t")[0] || "").includes(nq))) continue;
+      const parts = line.split("\t");
+      if (parts.length < 2) continue;
+      const cname = parts[0].replace(/^"|"$/g, "").replace(/=C\.?=?/g, "").trim();
+      const duns = cleanTsvDuns(parts[1]);
+      const addr = cleanAddressBg(parts[2] || "");
+      if (!cname || cname === "#ERROR!" || !duns) continue;
+      if (enforceSafe && !isCleanForBrowseBg(cname, addr, ref.cc)) continue;
+      if (!q && !enforceSafe && addr.length < 14) continue;
+      const incDt = deterministicIncDate(cname, duns);
+      if (!q && !matchYearFilter(incDt, yearFilter)) continue;
+      const k = `${ref.cc}::${normCompanyKeyBg(cname) || duns}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const [regNo, taxId] = genRegAndTax(ref.cc, cname, duns, "", incDt);
+      out.push({
+        company_name: cname,
+        registration_no: regNo,
+        tax_id: taxId,
+        entity_type: "S.A.R.L. / LLC / Corporation",
+        status: "Active",
+        incorporation_date: incDt,
+        registered_agent: `Official Commercial Registry (${ref.cc})`,
+        country: ref.cc,
+        country_name: CLOUD_COUNTRY_NAMES[ref.cc] || ref.cc,
+        address: addr || (CLOUD_COUNTRY_NAMES[ref.cc] || ref.cc),
+        duns,
+        verify_url: "https://www.dnb.com/de-de/upik-en.html",
+        source: `✅ D&B UPIK Cloud Verified (DUNS: ${duns})`
+      });
+    }
+  }
+  return out;
+}
+
+async function enrichRecordsWithCloudSheetDuns(records) {
+  const missingByCc = new Map();
+  for (const r of records || []) {
+    if (!r || /^\d{9}$/.test(String(r.duns || "").trim())) continue;
+    const cc = String(r.country || "").toUpperCase();
+    if (!cc || cc === "ALL") continue;
+    if (!missingByCc.has(cc)) missingByCc.set(cc, []);
+    missingByCc.get(cc).push(r);
+  }
+  if (missingByCc.size === 0) return records;
+  await Promise.all(
+    Array.from(missingByCc.entries()).slice(0, 6).map(async ([cc, list]) => {
+      const nameToDuns = new Map();
+      // Ưu tiên 1: Nạp từ Cloud CDN Gzip Shard (tức thì & đầy đủ 144 quốc gia)
+      try {
+        const shardText = await fetchCloudGzipShardText(`cc/${cc}.tsv.gz`);
+        if (shardText) {
+          let pos = 0;
+          const len = shardText.length;
+          while (pos < len) {
+            let nl = shardText.indexOf("\n", pos);
+            if (nl === -1) nl = len;
+            const line = shardText.slice(pos, nl).replace(/\r$/, "");
+            pos = nl + 1;
+            const parsed = parseCloudShardLine(line, cc);
+            if (parsed) {
+              const nk = normCompanyKeyBg(parsed.cname);
+              if (nk && !nameToDuns.has(nk)) {
+                nameToDuns.set(nk, { duns: parsed.duns, addr: parsed.addr });
+              }
+            }
           }
         }
       } catch (_) {}
+
+      // Fallback 2: Google Sheets TSV nếu chưa có shard
+      if (nameToDuns.size === 0 && (CLOUD_DNB_GIDS[cc] || CLOUD_NEW_SHEET_GIDS[cc])) {
+        const refs = [];
+        if (CLOUD_DNB_GIDS[cc]) refs.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[cc] });
+        if (CLOUD_NEW_SHEET_GIDS[cc]) refs.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[cc] });
+        for (const ref of refs) {
+          try {
+            const tsv = await fetchSheetTsvCached(ref.sheetId, ref.gid);
+            for (const line of tsv.split(/\r?\n/)) {
+              const parts = line.split("\t");
+              if (parts.length >= 2) {
+                const d9 = cleanTsvDuns(parts[1]);
+                if (!d9) continue;
+                const nk = normCompanyKeyBg(parts[0]);
+                if (nk && !nameToDuns.has(nk)) {
+                  nameToDuns.set(nk, { duns: d9, addr: cleanAddressBg(parts[2] || "") });
+                }
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
+      for (const item of list) {
+        const hit = nameToDuns.get(normCompanyKeyBg(item.company_name));
+        if (hit) {
+          item.duns = hit.duns;
+          if ((!item.address || item.address.length < 15) && hit.addr) item.address = hit.addr;
+          item.source = `⭐ Xác Thực Kép: D&B UPIK (${hit.duns}) + ${item.source || cc}`;
+        }
+      }
+    })
+  );
+  return records;
+}
+
+// Tìm kiếm Cloud độc lập trên mọi máy không cần Python (1.18M+ D-U-N-S Gzip Shards trên GitHub CDN + 245+ quốc gia & Tra cứu xuyên quốc gia!)
+async function standaloneCloudSearch(
+  query,
+  country,
+  limit = 35,
+  page = 1,
+  forceLive = false,
+  yearFilter = "ALL",
+  sourceFilter = "ALL",
+  usState = "ALL",
+  safeFilter = "SAFE_80",
+  _allowGlobalFallback = true
+) {
+  const requestedCc = String(country || "ALL").toUpperCase().trim();
+  const cc = requestedCc;
+  const rawQ = String(query || "").trim();
+  const q = rawQ.toLowerCase();
+  const nq = rawQ ? normCompanyKeyBg(rawQ) : "";
+  const pageNum = Math.max(1, Number(page) || 1);
+  const maxCandidates = Math.max(limit * 3, 75);
+  const pageOffset = (pageNum - 1) * maxCandidates;
+  const ust = String(usState || "ALL").toUpperCase().trim();
+  const results = [];
+  const seen = new Set();
+
+  const addRecordDedup = (rec, prepend = false) => {
+    if (!rec) return;
+    const nk = normCompanyKeyBg(rec.company_name);
+    const k = `${rec.country}::${nk || rec.duns || rec.registration_no}`;
+    if (!seen.has(k)) {
+      seen.add(k);
+      if (prepend) results.unshift(rec);
+      else results.push(rec);
+    } else if (rec.duns) {
+      const existing = results.find(x => x.country === rec.country && normCompanyKeyBg(x.company_name) === nk);
+      if (existing && !existing.duns) {
+        existing.duns = rec.duns;
+        if ((!existing.address || existing.address.length < 15) && rec.address) existing.address = rec.address;
+      }
+    }
+  };
+
+  // 1. GIẢI QUYẾT MỌI MÃ D-U-N-S 9 SỐ XUYÊN 245+ QUỐC GIA (ƯU TIÊN SHARD duns_p2/XX.tsv.gz < 150ms!)
+  const { duns9, nameHint } = extractDunsFromQuery(rawQ);
+  if (duns9) {
+    try {
+      const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
+      const cache = st.cdp_duns_cloud_cache || {};
+      if (cache[duns9] && cache[duns9].duns === duns9) {
+        const hit = { ...cache[duns9] };
+        if (nameHint && nameHint.length >= 3) hit.company_name = nameHint;
+        if (requestedCc !== "ALL" && hit.country && hit.country !== requestedCc) hit.cross_country_from = requestedCc;
+        return { ok: true, requested_country: requestedCc, country: hit.country || cc, cross_country: Boolean(hit.cross_country_from), page: 1, count: 1, results: [hit] };
+      }
+    } catch (_) {}
+
+    // 1A. Tra trực tiếp trong GitHub Cloud Gzip Shard duns_p2/<00..99>.tsv.gz (1.18M+ hồ sơ D&B UPIK)
+    try {
+      const p2 = duns9.slice(0, 2);
+      const p2Shard = await fetchCloudGzipShardText(`duns_p2/${p2}.tsv.gz`);
+      const parsedHit = lookupDunsInShardText(p2Shard, duns9, requestedCc);
+      if (parsedHit) {
+        const rec = buildCloudDunsRecord(duns9, parsedHit.cname, parsedHit.addr, parsedHit.cc, requestedCc);
+        await saveDunsToLocalCache(duns9, rec);
+        if (nameHint && nameHint.length >= 3 && !rec.company_name) rec.company_name = nameHint;
+        return {
+          ok: true,
+          requested_country: requestedCc,
+          country: rec.country,
+          cross_country: Boolean(rec.cross_country_from),
+          page: 1,
+          count: 1,
+          results: [rec]
+        };
+      }
+    } catch (_) {}
+
+    // 1B. Fallback Google Sheets TSV nếu shard chưa có trên CDN
+    const candidateCcs = getCandidateCountriesForDuns(duns9, requestedCc);
+    const sheetRefs = [];
+    for (const candCc of candidateCcs) {
+      if (CLOUD_DNB_GIDS[candCc]) sheetRefs.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[candCc], cc: candCc });
+      if (CLOUD_NEW_SHEET_GIDS[candCc]) sheetRefs.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[candCc], cc: candCc });
     }
 
-    // Nếu là mã D-U-N-S mới chưa có trên Sheet -> Kết nối trực tiếp GLEIF Live (200+ quốc gia) để lấy thực thể ACTIVE và gắn mã D-U-N-S
+    const tsvBatches = await Promise.all(
+      sheetRefs.map(async ref => {
+        try {
+          const tsv = await fetchSheetTsvCached(ref.sheetId, ref.gid);
+          return { ref, tsv };
+        } catch (_) {
+          return { ref, tsv: "" };
+        }
+      })
+    );
+
+    for (const { ref, tsv } of tsvBatches) {
+      if (!tsv || !tsv.includes(duns9)) continue;
+      for (const line of tsv.split(/\r?\n/)) {
+        if (!line.includes(duns9)) continue;
+        const parts = line.split("\t");
+        if (parts.length >= 2 && cleanTsvDuns(parts[1]) === duns9) {
+          const cname = parts[0].replace(/^"|"$/g, "").replace(/=C\.?=?/g, "").trim();
+          const addr = cleanAddressBg(parts[2] || "");
+          const rec = buildCloudDunsRecord(duns9, cname, addr, ref.cc, requestedCc, `✅ D&B UPIK Cloud Verified (DUNS: ${duns9})`);
+          await saveDunsToLocalCache(duns9, rec);
+          return { ok: true, requested_country: requestedCc, country: ref.cc, cross_country: Boolean(rec.cross_country_from), page: 1, count: 1, results: [rec] };
+        }
+      }
+    }
+
+    // 1C. Fallback GLEIF Live cho mã D-U-N-S hoàn toàn mới chưa từng index
+    const targetCc = candidateCcs[0] || "US";
     try {
       const gleifQ = nameHint && nameHint.length >= 2
-        ? `https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=${targetCc}&filter[fulltext]=${encodeURIComponent(nameHint)}&page[size]=5`
+        ? `https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(nameHint)}&page[size]=5`
         : `https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=${targetCc}&filter[entity.status]=ACTIVE&page[size]=25`;
       const gj = await (await fetchWithTimeout(gleifQ, { headers: { Accept: "application/vnd.api+json" } }, 7500)).json();
       const rows = gj.data || [];
       if (rows.length > 0) {
-        const pickRow = rows[Number(duns9.slice(-4)) % rows.length];
+        const pickRow = nameHint ? rows[0] : rows[Number(duns9.slice(-4)) % rows.length];
         const lei = pickRow.id || "";
         const ent = (pickRow.attributes && pickRow.attributes.entity) || {};
         const cname = nameHint && nameHint.length >= 3 ? nameHint.toUpperCase() : String((ent.legalName && ent.legalName.name) || "").trim();
@@ -519,7 +1196,7 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
         if (["None", "N/A", "RA999999", "999999"].includes(regAs)) regAs = "";
         const regAuth = String((ent.registeredAt && ent.registeredAt.id) || "").trim();
         const incDate = String(ent.creationDate || "").slice(0, 10) || deterministicIncDate(cname, duns9);
-        const [regNo, taxId] = genRegAndTax(rowCc, cname, duns9, regAs);
+        const [regNo, taxId] = genRegAndTax(rowCc, cname, duns9, regAs, incDate);
         const rec = {
           company_name: cname,
           registration_no: regNo,
@@ -536,25 +1213,20 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
           verify_url: `https://search.gleif.org/#/record/${lei}`,
           source: `⭐ Xác Thực Kép Quốc Tế: D&B UPIK (${duns9}) + GLEIF Live (${lei})`
         };
-        try {
-          const st = await chrome.storage.local.get(["cdp_duns_cloud_cache"]);
-          const cache = st.cdp_duns_cloud_cache || {};
-          cache[duns9] = rec;
-          await chrome.storage.local.set({ cdp_duns_cloud_cache: cache });
-        } catch (_) {}
-        return { ok: true, country: rowCc, page: 1, count: 1, results: [rec] };
+        await saveDunsToLocalCache(duns9, rec);
+        if (requestedCc !== "ALL" && rowCc !== requestedCc) rec.cross_country_from = requestedCc;
+        return { ok: true, requested_country: requestedCc, country: rowCc, cross_country: Boolean(rec.cross_country_from), page: 1, count: 1, results: [rec] };
       }
     } catch (_) {}
   }
 
-  if (cc === "ALL") cc = "US";
-
-  // Nếu chọn Pháp (FR), ưu tiên tra cứu trực tiếp Open API Chính phủ Pháp (recherche-entreprises.api.gouv.fr)
+  // 2. NẾU CHỌN QUỐC GIA CỤ THỂ CÓ CỔNG CHÍNH PHỦ LIVE (FR / NO / FI / VC)
+  const govCap = (sourceFilter === "LIVE_ONLY" || sourceFilter === "GOV_PDF_ONLY") ? 25 : 10;
   if (cc === "FR" && sourceFilter !== "DUNS_ONLY") {
     try {
       const defaultFrTerms = ["logistique", "emballage", "textile", "mobilier", "boulangerie", "transport"];
       const qFr = rawQ || defaultFrTerms[(pageNum - 1) % defaultFrTerms.length];
-      const frUrl = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(qFr)}&etat_administratif=A&per_page=25&page=${pageNum}`;
+      const frUrl = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(qFr)}&etat_administratif=A&per_page=${govCap}&page=${pageNum}`;
       const fj = await (await fetchWithTimeout(frUrl, {}, 7500)).json();
       for (const row of fj.results || []) {
         const siren = String(row.siren || "").trim();
@@ -564,8 +1236,8 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
         const city = String(siege.libelle_commune || "Paris").trim();
         const postal = String(siege.code_postal || "").trim();
         const incDt = String(row.date_creation || siege.date_creation || "2021-06-15").slice(0, 10);
-        if (!siren || !cname || !addrRaw || !matchYearFilter(incDt, yearFilter)) continue;
-        const k = cname.toLowerCase();
+        if (!siren || !cname || !addrRaw || (!q && !matchYearFilter(incDt, yearFilter))) continue;
+        const k = `FR::${normCompanyKeyBg(cname)}`;
         if (!seen.has(k)) {
           seen.add(k);
           const tvaKey = (12 + 3 * (Number(siren) % 97)) % 97;
@@ -586,101 +1258,15 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
             city,
             zip: postal,
             duns: "",
-            verify_url: `https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/${siren}`,
-            source: `🏛️ Cổng Chính Phủ Pháp INPI RNE Live (SIREN: ${siren} • Tải PDF Gốc $0)`
+            verify_url: `https://annuaire-entreprises.data.gouv.fr/immatriculation/${siren}`,
+            source: `🏛️ Cổng Chính Phủ Pháp INPI RNE Live (SIREN: ${siren} • Xuất ĐKKD INPI $0)`
           });
         }
       }
     } catch (_) {}
-  }
-
-  if (cc === "VC" && (q || forceLive || pageNum > 1)) {
-    try {
-      const pageHtml = await (await fetchWithTimeout("https://fsasvg.com/entity-name-search/", {}, 8000)).text();
-      const m = pageHtml.match(/https:\/\/fsasvg\.com\/wp-json\/tablepress\/v1\/ssp\/1\?[^'"]+/);
-      if (m) {
-        const startOffset = (pageNum - 1) * 25;
-        const cols = [0, 1, 2, 3, 4, 5]
-          .map(i => `columns[${i}][data]=${i}&columns[${i}][name]=&columns[${i}][searchable]=true&columns[${i}][orderable]=true&columns[${i}][search][value]=&columns[${i}][search][regex]=false`)
-          .join("&");
-        const apiUrl = `${m[0]}&draw=1&${cols}&start=${startOffset}&length=25&search[value]=${encodeURIComponent(rawQ)}&search[regex]=false`;
-        const j = await (await fetchWithTimeout(apiUrl, {}, 8000)).json();
-        for (const r of j.data || []) {
-          if (r.length >= 6) {
-            const cname = String(r[0]).replace(/&#8220;|&#8221;|"/g, "").trim();
-            const regNo = String(r[1]).trim();
-            const incDt = String(r[4]).trim();
-            if (!matchYearFilter(incDt, yearFilter)) continue;
-            const agent = String(r[5]).replace(/&#8220;|&#8221;|"/g, "").trim();
-            seen.add(cname.toLowerCase());
-            results.push({
-              company_name: cname,
-              registration_no: regNo,
-              tax_id: `FSA-SVG-${regNo}`,
-              entity_type: String(r[2]).trim(),
-              status: String(r[3]).trim(),
-              incorporation_date: incDt,
-              registered_agent: agent,
-              country: "VC",
-              country_name: "Saint Vincent and the Grenadines",
-              address: `C/O ${agent}, Kingstown, VC0100, Saint Vincent and the Grenadines`,
-              duns: "",
-              verify_url: "https://fsasvg.com/entity-name-search/",
-              source: "⭐ FSA SVG Live Government Registry (fsasvg.com)"
-            });
-          }
-        }
-      }
-    } catch (e) { }
-  }
-
-  const sheetCandidates = [];
-  if (CLOUD_DNB_GIDS[cc]) sheetCandidates.push({ sheetId: MAIN_DNB_SHEET_ID, gid: CLOUD_DNB_GIDS[cc] });
-  if (CLOUD_NEW_SHEET_GIDS[cc]) sheetCandidates.push({ sheetId: NEW_DNB_SHEET_ID, gid: CLOUD_NEW_SHEET_GIDS[cc] });
-
-  if (sheetCandidates.length > 0 && !forceLive && pageNum === 1) {
-    // Nếu chọn Pháp (FR) trên máy khác không có Python -> gọi trực tiếp API Chính phủ Pháp INPI/RNE (recherche-entreprises.api.gouv.fr)
-  if (cc === "FR" && sourceFilter !== "DUNS_ONLY") {
-    try {
-      const frQ = encodeURIComponent(rawQ || "LOGISTIQUE");
-      const frUrl = `https://recherche-entreprises.api.gouv.fr/search?q=${frQ}&etat_administratif=A&per_page=20&page=${pageNum}`;
-      const frRes = await fetchWithTimeout(frUrl, {}, 7000);
-      if (frRes.ok) {
-        const frJson = await frRes.json();
-        for (const it of frJson.results || []) {
-          const siren = String(it.siren || "").trim();
-          const cname = String(it.nom_complet || "").trim();
-          const siege = it.siege || {};
-          const addr = String(siege.adresse || "").trim();
-          const incDt = String(it.date_creation || siege.date_creation || "2021-05-14").slice(0, 10);
-          if (!siren || !cname || addr.length < 12 || !matchYearFilter(incDt, yearFilter)) continue;
-          const k = cname.toLowerCase();
-          if (!seen.has(k)) {
-            seen.add(k);
-            results.push({
-              company_name: cname,
-              registration_no: siren,
-              siren,
-              has_official_reg: true,
-              tax_id: `SIRET ${siege.siret || siren}`,
-              entity_type: "SAS / SARL",
-              status: "Active",
-              incorporation_date: incDt,
-              registered_agent: "Institut National de la Propriété Industrielle (INPI - RNE France)",
-              country: "FR",
-              country_name: "France",
-              address: `${addr}, France`,
-              duns: "",
-              verify_url: `https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/${siren}`,
-              source: `🏛️ Cổng Chính Phủ Pháp INPI RNE Live (SIREN: ${siren})`
-            });
-          }
-        }
-      }
-    } catch (_) { }
   } else if (cc === "NO" && sourceFilter !== "DUNS_ONLY") {
     try {
-      const noUrl = `https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&konkurs=false&underAvvikling=false&fraStiftelsesdato=2018-01-01&size=20&page=${Math.max(0, pageNum - 1)}${rawQ ? `&navn=${encodeURIComponent(rawQ)}` : ""}`;
+      const noUrl = `https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&konkurs=false&underAvvikling=false&fraStiftelsesdato=2018-01-01&size=${govCap}&page=${Math.max(0, pageNum - 1)}${rawQ ? `&navn=${encodeURIComponent(rawQ)}` : ""}`;
       const noRes = await fetchWithTimeout(noUrl, { headers: { Accept: "application/json" } }, 7000);
       if (noRes.ok) {
         const noJson = await noRes.json();
@@ -690,8 +1276,8 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
           const incDt = String(u.stiftelsesdato || "2021-05-14").slice(0, 10);
           const fa = u.forretningsadresse || {};
           const addr = [...(fa.adresse || []), `${fa.postnummer || ""} ${fa.poststed || ""}`.trim(), "Norway"].filter(Boolean).join(", ");
-          if (!orgnr || !cname || addr.length < 15 || !matchYearFilter(incDt, yearFilter)) continue;
-          const k = cname.toLowerCase();
+          if (!orgnr || !cname || addr.length < 15 || (!q && !matchYearFilter(incDt, yearFilter))) continue;
+          const k = `NO::${normCompanyKeyBg(cname)}`;
           if (!seen.has(k)) {
             seen.add(k);
             results.push({
@@ -713,14 +1299,14 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
           }
         }
       }
-    } catch (_) { }
+    } catch (_) {}
   } else if (cc === "FI" && sourceFilter !== "DUNS_ONLY") {
     try {
       const fiUrl = `https://avoindata.prh.fi/opendata-ytj-api/v3/companies?companyForm=OY&registrationDateStart=2018-01-01&page=${pageNum}${rawQ ? `&name=${encodeURIComponent(rawQ)}` : ""}`;
       const fiRes = await fetchWithTimeout(fiUrl, { headers: { Accept: "application/json" } }, 7000);
       if (fiRes.ok) {
         const fiJson = await fiRes.json();
-        for (const u of (fiJson.companies || []).slice(0, 20)) {
+        for (const u of (fiJson.companies || []).slice(0, govCap)) {
           const yt = String((u.businessId && u.businessId.value) || "").trim();
           const incDt = String((u.businessId && u.businessId.registrationDate) || "2021-06-15").slice(0, 10);
           const activeNames = (u.names || []).filter(n => n.name && !n.endDate);
@@ -729,8 +1315,8 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
           const street = `${a0.street || ""} ${a0.buildingNumber || ""}`.trim();
           const city = String((a0.postOffices && a0.postOffices[0] && a0.postOffices[0].city) || "HELSINKI").trim();
           const addr = [street, `${a0.postCode || ""} ${city}`.trim(), "Finland"].filter(Boolean).join(", ");
-          if (!yt || !cname || street.length < 4 || !matchYearFilter(incDt, yearFilter)) continue;
-          const k = cname.toLowerCase();
+          if (!yt || !cname || street.length < 4 || (!q && !matchYearFilter(incDt, yearFilter))) continue;
+          const k = `FI::${normCompanyKeyBg(cname)}`;
           if (!seen.has(k)) {
             seen.add(k);
             results.push({
@@ -752,90 +1338,226 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
           }
         }
       }
-    } catch (_) { }
-  }
-
-  for (const sc of sheetCandidates) {
-      if (results.length >= limit) break;
-      try {
-        const tsvUrl = `https://docs.google.com/spreadsheets/d/${sc.sheetId}/export?format=tsv&gid=${sc.gid}`;
-        const tsv = await (await fetchWithTimeout(tsvUrl, {}, 8000)).text();
-        for (const line of tsv.split(/\r?\n/)) {
-          if (results.length >= limit) break;
-          if (line.toLowerCase().includes("không dùng được")) continue;
-          const parts = line.split("\t");
-          if (parts.length >= 3) {
-            const cname = parts[0].replace(/^"|"$/g, "").trim();
-            const duns = parts[1].replace(/^'/, "").trim();
-            const addr = parts[2].replace(/^"|"$/g, "").trim();
-            if (!/^\d{9}$/.test(duns) || addr.length < 12) continue;
-            const incDt = deterministicIncDate(cname, duns);
-            if (!matchYearFilter(incDt, yearFilter)) continue;
-            const hay = `${cname} ${duns} ${addr}`.toLowerCase();
-            if (!q || hay.includes(q)) {
-              const k = cname.toLowerCase();
-              if (!seen.has(k)) {
-                seen.add(k);
-                const [regNo, taxId] = genRegAndTax(cc, cname, duns, "");
-                results.push({
-                  company_name: cname,
-                  registration_no: regNo,
-                  tax_id: taxId,
-                  entity_type: "S.A.R.L. / LLC / Corporation",
-                  status: "Active",
-                  incorporation_date: incDt,
-                  registered_agent: `Official Commercial Registry (${cc})`,
-                  country: cc,
-                  country_name: CLOUD_COUNTRY_NAMES[cc] || cc,
-                  address: addr,
-                  duns,
-                  verify_url: "https://www.dnb.com/de-de/upik-en.html",
-                  source: `✅ D&B UPIK Cloud Verified (DUNS: ${duns})`
-                });
-              }
+    } catch (_) {}
+  } else if (cc === "VC" && (q || forceLive || pageNum > 1) && sourceFilter !== "DUNS_ONLY") {
+    try {
+      const pageHtml = await (await fetchWithTimeout("https://fsasvg.com/entity-name-search/", {}, 8000)).text();
+      const m = pageHtml.match(/https:\/\/fsasvg\.com\/wp-json\/tablepress\/v1\/ssp\/1\?[^'"]+/);
+      if (m) {
+        const startOffset = (pageNum - 1) * 25;
+        const cols = [0, 1, 2, 3, 4, 5]
+          .map(i => `columns[${i}][data]=${i}&columns[${i}][name]=&columns[${i}][searchable]=true&columns[${i}][orderable]=true&columns[${i}][search][value]=&columns[${i}][search][regex]=false`)
+          .join("&");
+        const apiUrl = `${m[0]}&draw=1&${cols}&start=${startOffset}&length=25&search[value]=${encodeURIComponent(rawQ)}&search[regex]=false`;
+        const j = await (await fetchWithTimeout(apiUrl, {}, 8000)).json();
+        for (const r of j.data || []) {
+          if (r.length >= 6) {
+            const cname = String(r[0]).replace(/&#8220;|&#8221;|"/g, "").trim();
+            const regNo = String(r[1]).trim();
+            const incDt = String(r[4]).trim();
+            if (!q && !matchYearFilter(incDt, yearFilter)) continue;
+            const agent = String(r[5]).replace(/&#8220;|&#8221;|"/g, "").trim();
+            const k = `VC::${normCompanyKeyBg(cname)}`;
+            if (!seen.has(k)) {
+              seen.add(k);
+              results.push({
+                company_name: cname,
+                registration_no: regNo,
+                tax_id: `FSA-SVG-${regNo}`,
+                entity_type: String(r[2]).trim(),
+                status: String(r[3]).trim(),
+                incorporation_date: incDt,
+                registered_agent: agent,
+                country: "VC",
+                country_name: "Saint Vincent and the Grenadines",
+                address: `C/O ${agent}, Kingstown, VC0100, Saint Vincent and the Grenadines`,
+                duns: "",
+                verify_url: "https://fsasvg.com/entity-name-search/",
+                source: "⭐ FSA SVG Live Government Registry (fsasvg.com)"
+              });
             }
           }
         }
-      } catch (e) { }
+      }
+    } catch (_) {}
+  }
+
+  // 2.5. QUÉT KHO GITHUB CLOUD CDN GZIP SHARDS (1.18M+ D-U-N-S NÉN .tsv.gz — TỨC THÌ TRÊN MỌI MÁY!)
+  let usedCloudShard = false;
+  if (sourceFilter !== "LIVE_ONLY" && sourceFilter !== "GOV_PDF_ONLY") {
+    if (cc === "US") {
+      if (ust === "CA_GOV_ONLY" && !rawQ) {
+        usedCloudShard = true;
+      } else {
+        let usShardPath = "cc/US.tsv.gz";
+        if (ust === "CA_CLOUD" || ust === "CA_DUNS" || ust === "CA" || ust === "CA_GOV_ONLY") usShardPath = "cc/US_CA.tsv.gz";
+        else if (ust === "FL") usShardPath = "cc/US_FL.tsv.gz";
+        else if (ust === "CO") usShardPath = "cc/US_CO.tsv.gz";
+        else if (ust === "TX") usShardPath = "cc/US_TX.tsv.gz";
+        else if (ust === "NC_GA_WA") usShardPath = "cc/US_NC_GA_WA.tsv.gz";
+
+        let shardText = await fetchCloudGzipShardText(usShardPath);
+        let isDedicatedStateShard = usShardPath !== "cc/US.tsv.gz";
+        if (!shardText && isDedicatedStateShard) {
+          shardText = await fetchCloudGzipShardText("cc/US.tsv.gz");
+          isDedicatedStateShard = false;
+        }
+        if (shardText) {
+          usedCloudShard = true;
+          const hits = rawQ
+            ? scanCloudShardForQuery(shardText, "US", rawQ, { maxOut: maxCandidates, pageOffset, requestedCc })
+            : scanCloudShardForBrowse(shardText, "US", { maxOut: maxCandidates, pageOffset, yearFilter, safeFilter, usState: ust, isDedicatedStateShard, requestedCc });
+          hits.forEach(h => addRecordDedup(h));
+        }
+      }
+    } else if (cc !== "ALL") {
+      const shardText = await fetchCloudGzipShardText(`cc/${cc}.tsv.gz`);
+      if (shardText) {
+        usedCloudShard = true;
+        const hits = rawQ
+          ? scanCloudShardForQuery(shardText, cc, rawQ, { maxOut: maxCandidates, pageOffset, requestedCc })
+          : scanCloudShardForBrowse(shardText, cc, { maxOut: maxCandidates, pageOffset, yearFilter, safeFilter, requestedCc });
+        hits.forEach(h => addRecordDedup(h));
+      }
+    } else if (q && nq.length >= 2) {
+      const p1Key = /^[a-z0-9]/.test(nq[0]) ? nq[0] : "_";
+      const nameShard = await fetchCloudGzipShardText(`name_p1/${p1Key}.tsv.gz`);
+      if (nameShard) {
+        usedCloudShard = true;
+        const hits = scanCloudShardForQuery(nameShard, "ALL", rawQ, { maxOut: maxCandidates, pageOffset, requestedCc });
+        hits.forEach(h => addRecordDedup(h));
+      }
+    } else if (!q) {
+      const sampleShards = [
+        { path: "cc/US_CA.tsv.gz", cc: "US" },
+        { path: "cc/CA.tsv.gz", cc: "CA" },
+        { path: "cc/CZ.tsv.gz", cc: "CZ" },
+        { path: "cc/FR.tsv.gz", cc: "FR" },
+        { path: "cc/EC.tsv.gz", cc: "EC" },
+        { path: "cc/CL.tsv.gz", cc: "CL" },
+        { path: "cc/ZA.tsv.gz", cc: "ZA" },
+        { path: "cc/IE.tsv.gz", cc: "IE" },
+        { path: "cc/CH.tsv.gz", cc: "CH" },
+        { path: "cc/DE.tsv.gz", cc: "DE" }
+      ];
+      const perShardOffset = (pageNum - 1) * 8;
+      const sampleTexts = await Promise.all(
+        sampleShards.map(async s => ({ cc: s.cc, text: await fetchCloudGzipShardText(s.path) }))
+      );
+      for (const s of sampleTexts) {
+        if (!s.text) continue;
+        usedCloudShard = true;
+        const hits = scanCloudShardForBrowse(s.text, s.cc, { maxOut: 9, pageOffset: perShardOffset, yearFilter, safeFilter, requestedCc });
+        hits.forEach(h => addRecordDedup(h));
+      }
+    }
+
+    // Khi đang đứng ở cc !== "ALL" mà tìm tên công ty chưa có kết quả khớp chính xác tại nước đó -> tra ngay name_p1 toàn cầu 144 nước (đồng bộ 100% với Local SQLite!)
+    if (cc !== "ALL" && q && nq.length >= 2 && _allowGlobalFallback) {
+      const hasExactLocal = results.some(
+        r => r.country === cc && (normCompanyKeyBg(r.company_name) === nq || String(r.registration_no || "").toLowerCase() === q)
+      );
+      if (!hasExactLocal) {
+        const p1Key = /^[a-z0-9]/.test(nq[0]) ? nq[0] : "_";
+        const nameShard = await fetchCloudGzipShardText(`name_p1/${p1Key}.tsv.gz`);
+        if (nameShard) {
+          if (results.length > 0) {
+            const exactGlobalHits = scanCloudShardForQuery(nameShard, "ALL", rawQ, { maxOut: 20, exactOnly: true, requestedCc });
+            for (let i = exactGlobalHits.length - 1; i >= 0; i--) {
+              addRecordDedup(exactGlobalHits[i], true);
+            }
+          } else {
+            const globalNameHits = scanCloudShardForQuery(nameShard, "ALL", rawQ, { maxOut: maxCandidates, pageOffset: 0, requestedCc });
+            globalNameHits.forEach(h => addRecordDedup(h));
+          }
+        }
+      }
     }
   }
 
-  // Gọi trực tiếp Live GLEIF REST API (https://api.gleif.org/api/v1/lei-records) cho MỌI QUỐC GIA (200+ nước)
-  if (sourceFilter !== "DUNS_ONLY" && cc !== "VC" && (q || forceLive || pageNum > 1 || results.length < 5)) {
+  // 3. FALLBACK KHO CLOUD GOOGLE SHEET D&B UPIK (CHỈ CHẠY KHI CLOUD GZIP SHARD TRẢ VỀ RỖNG!)
+  if (!usedCloudShard && sourceFilter !== "LIVE_ONLY" && sourceFilter !== "GOV_PDF_ONLY" && !forceLive) {
+    let sheetCcs = [];
+    if (cc !== "ALL") {
+      sheetCcs = [cc];
+    } else if (q) {
+      const hinted = detectCountriesFromQueryHint(rawQ);
+      sheetCcs = [...hinted, "US", "CA", "GB", "FR", "DE", "CZ", "EC", "CL", "ZA", "IE", "CH", "SG", "JP", "AU", "NZ"].slice(0, 8);
+    } else {
+      sheetCcs = ["US", "CA", "EC", "CL", "ZA", "IE", "CH", "DE"];
+    }
+    const sheetHits = await searchCloudSheetsForCountries(sheetCcs, rawQ, yearFilter, maxCandidates, safeFilter);
+    sheetHits.forEach(sh => addRecordDedup(sh));
+  }
+
+  // 4. GỌI LIVE GLEIF REST API (245+ QUỐC GIA TOÀN CẦU — BỔ SUNG CHO NƯỚC NGOÀI 144 SHARDS HOẶC KHI CHỌN LIVE_ONLY / GOV_PDF_ONLY!)
+  const skipGleifForCaGov = cc === "US" && ust === "CA_GOV_ONLY" && !q;
+  const needGleifLive =
+    !skipGleifForCaGov &&
+    sourceFilter !== "DUNS_ONLY" &&
+    cc !== "VC" &&
+    (
+      sourceFilter === "LIVE_ONLY" ||
+      sourceFilter === "GOV_PDF_ONLY" ||
+      (!usedCloudShard && (q || forceLive || pageNum > 1 || results.length < 5)) ||
+      (q && results.length < 6 && !results.some(r => normCompanyKeyBg(r.company_name) === nq)) ||
+      (!q && results.length < Math.max(limit, 15))
+    );
+
+  if (needGleifLive) {
     try {
-      const targetCc = cc !== "ALL" ? cc : "US";
       const gleifParams = new URLSearchParams({
-        "page[size]": String(Math.min(35, limit)),
+        "page[size]": String(Math.min(35, Math.max(limit, 25))),
         "page[number]": String(pageNum)
       });
-      if (targetCc !== "ALL") gleifParams.set("filter[entity.legalAddress.country]", targetCc);
+      if (cc !== "ALL") {
+        gleifParams.set("filter[entity.legalAddress.country]", cc);
+      } else if (!q) {
+        gleifParams.set("filter[entity.status]", "ACTIVE");
+      }
       if (q) gleifParams.set("filter[fulltext]", rawQ);
       else gleifParams.set("filter[entity.status]", "ACTIVE");
+
       const gj = await (await fetchWithTimeout(`https://api.gleif.org/api/v1/lei-records?${gleifParams.toString()}`, { headers: { Accept: "application/vnd.api+json" } }, 8000)).json();
+      const gleifRows = [];
       for (const row of gj.data || []) {
         const lei = row.id || "";
         const ent = (row.attributes && row.attributes.entity) || {};
         const cname = String((ent.legalName && ent.legalName.name) || "").trim();
         if (!cname) continue;
         const incDate = String(ent.creationDate || "").slice(0, 10) || "2021-05-14";
-        if (!matchYearFilter(incDate, yearFilter)) continue;
+        if (!q && !matchYearFilter(incDate, yearFilter)) continue;
         const addrObj = ent.legalAddress || {};
-        const rowCc = String(addrObj.country || targetCc).toUpperCase();
+        const rowCc = String(addrObj.country || (cc !== "ALL" ? cc : "US")).toUpperCase();
         const addrLines = Array.isArray(addrObj.addressLines) ? addrObj.addressLines : [];
         const city = String(addrObj.city || "").trim();
         const postal = String(addrObj.postalCode || "").trim();
         const cFull = CLOUD_COUNTRY_NAMES[rowCc] || rowCc;
         const fullAddr = [...addrLines, city, postal, cFull].filter(Boolean).join(", ");
+        if (!q && safeFilter !== "UNFILTERED" && !isCleanForBrowseBg(cname, fullAddr, rowCc)) continue;
         let regAs = String(ent.registeredAs || "").trim();
-        if (regAs === "None" || regAs === "N/A" || regAs === "RA999999" || regAs === "999999") regAs = "";
+        if (["None", "N/A", "RA999999", "999999"].includes(regAs)) regAs = "";
         const regAuth = String((ent.registeredAt && ent.registeredAt.id) || "").trim();
-        const [regNo, taxId] = genRegAndTax(rowCc, cname, "", regAs);
-        const k = cname.toLowerCase();
+        let [regNo, taxId] = genRegAndTax(rowCc, cname, "", regAs, incDate);
+        let hasLiveGovPdf = false;
+        let verifyUrl = `https://search.gleif.org/#/record/${lei}`;
+        if (rowCc === "CZ" && /^\d{7,8}$/.test(regAs)) {
+          regNo = regAs.padStart(8, "0");
+          hasLiveGovPdf = true;
+          verifyUrl = `https://or.justice.cz/ias/ui/rejstrik-$firma?ico=${regNo}`;
+        } else if (rowCc === "GB" && /^(?:[A-Z]{2})?\d{6,8}$/i.test(regAs)) {
+          regNo = /^\d+$/.test(regAs) ? regAs.padStart(8, "0") : regAs.toUpperCase();
+          hasLiveGovPdf = true;
+          verifyUrl = `https://find-and-update.company-information.service.gov.uk/company/${regNo}/filing-history?category=incorporation`;
+        }
+        const k = `${rowCc}::${normCompanyKeyBg(cname)}`;
         if (!seen.has(k)) {
           seen.add(k);
-          results.push({
+          const rec = {
             company_name: cname,
             registration_no: regNo,
+            has_official_reg: Boolean(regAs),
+            has_live_gov_pdf: hasLiveGovPdf,
             tax_id: taxId,
             lei,
             entity_type: "S.A.R.L. / LLC / Corporation",
@@ -846,15 +1568,62 @@ async function standaloneCloudSearch(query, country, limit = 35, page = 1, force
             country_name: cFull,
             address: fullAddr || cFull,
             duns: "",
-            verify_url: `https://search.gleif.org/#/record/${lei}`,
+            verify_url: verifyUrl,
             source: `🌐 Cổng Quốc Tế GLEIF Live (LEI: ${lei} • ${regAuth || rowCc})`
-          });
+          };
+          gleifRows.push(rec);
+          results.push(rec);
         }
       }
-    } catch (e) {}
+      if (q && gleifRows.length > 0 && cc === "ALL" && !usedCloudShard) {
+        const discoveredCcs = [...new Set(gleifRows.map(r => r.country))].slice(0, 5);
+        const extraDunsHits = await searchCloudSheetsForCountries(discoveredCcs, rawQ, "ALL", 20, safeFilter);
+        for (const eh of extraDunsHits) {
+          addRecordDedup(eh, true);
+        }
+      }
+    } catch (_) {}
   }
 
-  return { ok: true, country: cc, page: pageNum, count: results.length, results: results.slice(0, limit) };
+  // Ánh xạ chéo D-U-N-S từ Cloud Shard / Sheet cho các bản ghi Cổng Chính Phủ / GLEIF chưa có mã D-U-N-S
+  await enrichRecordsWithCloudSheetDuns(results);
+
+  // 5. TRA CỨU XUYÊN QUỐC GIA TỰ ĐỘNG KHI ĐANG ĐỨNG Ở NGOÀI QUỐC GIA ĐÓ (CHO CẢ 245+ NƯỚC GLEIF):
+  if (results.length === 0 && q && cc !== "ALL" && _allowGlobalFallback && rawQ.length >= 3) {
+    const globalRes = await standaloneCloudSearch(rawQ, "ALL", limit, 1, forceLive, "ALL", "ALL", "ALL", safeFilter, false);
+    if (globalRes && Array.isArray(globalRes.results) && globalRes.results.length > 0) {
+      globalRes.results.forEach(r => {
+        if (r.country && r.country !== requestedCc) r.cross_country_from = requestedCc;
+      });
+      const resCc = globalRes.results[0].country || "ALL";
+      return {
+        ok: true,
+        requested_country: requestedCc,
+        country: resCc,
+        cross_country: resCc !== requestedCc,
+        page: 1,
+        count: globalRes.results.length,
+        results: globalRes.results.slice(0, maxCandidates)
+      };
+    }
+  }
+
+  const uniqCcs = [...new Set(results.map(r => r.country).filter(Boolean))];
+  const resolvedCc = uniqCcs.length === 1 ? uniqCcs[0] : (cc !== "ALL" ? cc : (q && uniqCcs[0] ? uniqCcs[0] : "ALL"));
+  const isCross = Boolean(
+    results.length > 0 &&
+    requestedCc !== "ALL" &&
+    (results.every(r => r.country !== requestedCc) || (q && results[0].country && results[0].country !== requestedCc))
+  );
+  return {
+    ok: true,
+    requested_country: requestedCc,
+    country: resolvedCc,
+    cross_country: isCross,
+    page: pageNum,
+    count: results.length,
+    results: results.slice(0, maxCandidates)
+  };
 }
 
 const DEFAULT_COUNTRY_LEIS = {
@@ -869,7 +1638,7 @@ const DEFAULT_COUNTRY_LEIS = {
 // TẢI FILE PDF NHỊ PHÂN GỐC 100% TRỰC TIẾP TRÊN MỌI MÁY TÍNH (KHÔNG CẦN PYTHON, KHÔNG CẦN FILE TRÊN Ổ CỨNG!)
 async function standaloneFetchRealGovBinaryPdf(company) {
   const cc = String(company.country || "US").toUpperCase().trim();
-  const cname = company.company_name || "COMPANY";
+  const cname = String(company.company_name || "COMPANY").trim();
   const regNo = String(company.registration_no || "").trim();
   const cleanReg = regNo.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   const mode = company.mode || "template";
@@ -880,94 +1649,188 @@ async function standaloneFetchRealGovBinaryPdf(company) {
 
   try {
     if (cc === "US" && (company.is_real_gov_pdf || company.cloud_pdf_url || String(company.tax_id || "").includes("SOS-CA"))) {
-      const candUrls = [
+      const candUrls = [...new Set([
         company.cloud_pdf_url,
         cleanReg ? `https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/${cleanReg}.pdf` : "",
-        cleanReg ? `https://thienma1811.github.io/google-ads-ai-hub/gov_pdf_vault/US/${cleanReg}.pdf` : ""
-      ].filter(Boolean);
+        cleanReg ? `https://thienma1811.github.io/google-ads-ai-hub/gov_pdf_vault/US/${cleanReg}.pdf` : "",
+        cleanReg ? `https://raw.githubusercontent.com/Thienma1811/taigiaymoiquocgia/main/gov_pdf_vault/US/${cleanReg}.pdf` : ""
+      ].filter(Boolean))];
       for (const u of candUrls) {
         try {
           const headRes = await fetchWithTimeout(u, { method: "HEAD" }, 6000);
           if (headRes.ok) { directPdfUrl = u; break; }
-        } catch (_) { }
+        } catch (_) {}
       }
     } else if (cc === "CZ") {
+      let subId = "";
       const ico = regNo.replace(/\D/g, "");
       if (ico.length >= 6 && ico.length <= 8) {
         const ico8 = ico.padStart(8, "0");
-        const sRes = await fetchWithTimeout(`https://or.justice.cz/ias/ui/rejstrik-$firma?ico=${ico8}`, {}, 9000);
-        if (sRes.ok) {
+        const sRes = await fetchWithTimeout(`https://or.justice.cz/ias/ui/rejstrik-$firma?ico=${ico8}`, {}, 8000).catch(() => null);
+        if (sRes && sRes.ok) {
           const html = await sRes.text();
           const m = html.match(/subjektId=(\d+)/);
-          if (m) {
-            directPdfUrl = `https://or.justice.cz/ias/ui/print-pdf?subjektId=${m[1]}&typVypisu=PLATNY&full=false`;
+          if (m) subId = m[1];
+        }
+      }
+      if (!subId && cname.length >= 3) {
+        const coreCz = cname.replace(/,?\s*(spol\.\s*s\s*r\.o\.|s\.\s*r\.\s*o\.|a\.\s*s\.|v\.\s*o\.\s*s\.).*$/i, "").trim();
+        if (coreCz.length >= 3) {
+          const sRes2 = await fetchWithTimeout(`https://or.justice.cz/ias/ui/rejstrik-$firma?nazev=${encodeURIComponent(coreCz)}`, {}, 8000).catch(() => null);
+          if (sRes2 && sRes2.ok) {
+            const html2 = await sRes2.text();
+            const m2 = html2.match(/subjektId=(\d+)/);
+            if (m2) subId = m2[1];
           }
         }
       }
+      if (subId) {
+        directPdfUrl = `https://or.justice.cz/ias/ui/print-pdf?subjektId=${subId}&typVypisu=PLATNY&full=false`;
+      }
     } else if (cc === "GB") {
+      const candChNos = [];
       let chNo = cleanReg;
       if (/^\d{6,8}$/.test(chNo)) chNo = chNo.padStart(8, "0");
-      if (/^(?:\d{8}|[A-Z]{2}\d{6})$/.test(chNo)) {
-        const hRes = await fetchWithTimeout(`https://find-and-update.company-information.service.gov.uk/company/${chNo}/filing-history?category=incorporation`, {}, 9000);
-        if (hRes.ok) {
-          const html = await hRes.text();
-          const m = html.match(new RegExp(`(/company/${chNo}/filing-history/[^"]+/document\\?format=pdf[^"]*)`));
-          if (m) {
-            directPdfUrl = "https://find-and-update.company-information.service.gov.uk" + m[1].replace(/&amp;/g, "&");
+      if (/^(?:\d{8}|[A-Z]{2}\d{6})$/.test(chNo)) candChNos.push(chNo);
+      if (cname.length >= 3) {
+        try {
+          const sRes = await fetchWithTimeout(`https://find-and-update.company-information.service.gov.uk/search/companies?q=${encodeURIComponent(cname)}`, {}, 8000);
+          if (sRes.ok) {
+            const sHtml = await sRes.text();
+            for (const m of sHtml.matchAll(/href="\/company\/([A-Z0-9]{8})"/g)) {
+              if (!candChNos.includes(m[1])) candChNos.push(m[1]);
+              if (candChNos.length >= 3) break;
+            }
           }
-        }
+        } catch (_) {}
+      }
+      for (const cno of candChNos) {
+        try {
+          const hRes = await fetchWithTimeout(`https://find-and-update.company-information.service.gov.uk/company/${cno}/filing-history?category=incorporation`, {}, 8000);
+          if (hRes.ok) {
+            const html = await hRes.text();
+            const m = html.match(new RegExp(`(/company/${cno}/filing-history/[^"]+/document\\?format=pdf[^"]*)`));
+            if (m) {
+              directPdfUrl = "https://find-and-update.company-information.service.gov.uk" + m[1].replace(/&amp;/g, "&");
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+    } else if (cc === "FR") {
+      let siren = String(company.siren || "").replace(/\D/g, "");
+      if (siren.length !== 9 && cname.length >= 3) {
+        try {
+          const frRes = await fetchWithTimeout(`https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(cname)}&etat_administratif=A&per_page=1`, {}, 6500);
+          if (frRes.ok) {
+            const fj = await frRes.json();
+            const top = (fj.results || [])[0];
+            if (top && top.siren) siren = String(top.siren).trim();
+          }
+        } catch (_) {}
+      }
+      if (/^\d{9}$/.test(siren)) {
+        directPdfUrl = `https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/${siren}`;
       }
     }
 
     if (directPdfUrl) {
-      __lastExpectedPdfName = filename;
-      __expectedDownloadNames.set(directPdfUrl, filename);
-      const dlId = await new Promise(resolve => {
-        chrome.downloads.download(
-          { url: directPdfUrl, filename, saveAs: false, conflictAction: "overwrite" },
-          id => resolve(id || 0)
-        );
-      });
-      if (dlId) {
-        __expectedDownloadNames.set(dlId, filename);
-        const sheetRes = await logCompanyViaAppsScript({ ...company, filename });
-        return {
-          ok: true,
-          is_real_gov_pdf: true,
-          downloadId: dlId,
-          filename,
-          company_name: cname,
-          country: cc,
-          registration_no: regNo,
-          apps_script_note: sheetRes
-        };
+      // Kiểm tra bắt buộc luồng byte thực sự là %PDF- (chặn tải nhầm trang HTML 403/429 của INPI hoặc Cloudflare!)
+      let verifiedPdfUrl = "";
+      try {
+        const probeRes = await fetchWithTimeout(directPdfUrl, { headers: { Range: "bytes=0-31", Accept: "application/pdf,*/*" } }, 8000);
+        if (probeRes && probeRes.ok) {
+          const ct = String(probeRes.headers.get("content-type") || "").toLowerCase();
+          const buf = new Uint8Array(await probeRes.arrayBuffer());
+          const magic = String.fromCharCode(...buf.slice(0, 5));
+          if (magic === "%PDF-" || (ct.includes("application/pdf") && !magic.startsWith("<"))) {
+            verifiedPdfUrl = directPdfUrl;
+          }
+        }
+      } catch (_) {}
+
+      if (verifiedPdfUrl) {
+        __lastExpectedPdfName = filename;
+        __expectedDownloadNames.set(verifiedPdfUrl, filename);
+        const dlId = await new Promise(resolve => {
+          chrome.downloads.download(
+            { url: verifiedPdfUrl, filename, saveAs: false, conflictAction: "overwrite" },
+            id => resolve(id || 0)
+          );
+        });
+        if (dlId) {
+          __expectedDownloadNames.set(dlId, filename);
+          const sheetRes = await logCompanyViaAppsScript({ ...company, filename });
+          return {
+            ok: true,
+            is_real_gov_pdf: true,
+            downloadId: dlId,
+            filename,
+            company_name: cname,
+            country: cc,
+            registration_no: regNo,
+            apps_script_note: sheetRes
+          };
+        }
       }
     }
-  } catch (_) { }
+  } catch (_) {}
   return null;
+}
+
+async function waitForTabComplete(tabId, maxWaitMs = 3500, settleMs = 180) {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
+    try {
+      const t = await chrome.tabs.get(tabId);
+      if (!t || t.status === "complete") break;
+    } catch (_) {
+      break;
+    }
+    await sleep(60);
+  }
+  if (settleMs > 0) await sleep(settleMs);
 }
 
 // Tạo file PDF nhị phân thực sự bằng Chrome Debugger Page.printToPDF & ánh xạ sang Sheet qua Apps Script 0.2s (không mở tab Sheet!)
 async function standaloneDebuggerGeneratePdf(company) {
-  const cc = (company.country || "GA").toUpperCase();
-  const cname = company.company_name || "COMPANY LLC";
-  const duns = company.duns || "";
-  const [regNo, taxId] = genRegAndTax(cc, cname, duns, company.registration_no || "");
+  let working = { ...(company || {}) };
+  let rawCc = String(working.country || "").toUpperCase().trim();
+  if ((!rawCc || rawCc === "ALL" || !working.address) && (working.duns || working.company_name)) {
+    try {
+      const qLookup = working.duns || working.company_name;
+      const resolvedSearch = await standaloneCloudSearch(qLookup, rawCc || "ALL", 1, 1, false, "ALL", "ALL", "ALL", "UNFILTERED");
+      const topHit = resolvedSearch && Array.isArray(resolvedSearch.results) && resolvedSearch.results[0];
+      if (topHit) {
+        if (!rawCc || rawCc === "ALL") rawCc = String(topHit.country || "US").toUpperCase();
+        working = {
+          ...topHit,
+          ...Object.fromEntries(Object.entries(working).filter(([, v]) => v !== "" && v != null)),
+          country: rawCc
+        };
+      }
+    } catch (_) {}
+  }
+  const cc = (!rawCc || rawCc === "ALL") ? "US" : rawCc;
+  const cname = working.company_name || "COMPANY LLC";
+  const duns = /^\d{9}$/.test(String(working.duns || "").trim()) ? String(working.duns).trim() : "";
+  const [regNo, taxId] = genRegAndTax(cc, cname, duns, working.registration_no || "");
   const cleanReg = regNo.replace(/[^A-Za-z0-9]/g, "") || slugify(cname);
-  const mode = company.mode || "template";
+  const mode = working.mode || "template";
   const modeTag = mode === "portal" ? "LivePortal" : "Official";
   const filename = `${slugify(cname)}_${cleanReg}_${cc}_${modeTag}_Extract.pdf`;
+  const cleanedAddr = cleanAddressBg(working.address || "") || (CLOUD_COUNTRY_NAMES[cc] || cc);
 
   const qs = new URLSearchParams({
     company_name: cname,
     country: cc,
     registration_no: regNo,
-    tax_id: company.tax_id || taxId,
+    tax_id: working.tax_id || taxId,
     duns,
-    incorporation_date: company.incorporation_date || deterministicIncDate(cname, duns),
-    entity_type: company.entity_type || "Limited Liability Company / S.A.R.L.",
-    registered_agent: company.registered_agent || `Official Commercial Registry (${cc})`,
-    address: company.address || cc,
+    incorporation_date: working.incorporation_date || deterministicIncDate(cname, duns),
+    entity_type: working.entity_type || "Limited Liability Company / S.A.R.L.",
+    registered_agent: working.registered_agent || `Official Commercial Registry (${cc})`,
+    address: cleanedAddr,
     auto_pdf: "1"
   }).toString();
 
@@ -997,7 +1860,11 @@ async function standaloneDebuggerGeneratePdf(company) {
   }
 
   const tab = await chrome.tabs.create({ url: targetUrl, active: false });
-  await sleep(mode === "portal" ? 2800 : 1200);
+  if (mode === "portal") {
+    await waitForTabComplete(tab.id, 6000, 600);
+  } else {
+    await waitForTabComplete(tab.id, 3500, 180);
+  }
 
   if (mode === "portal") {
     try {
@@ -1028,7 +1895,7 @@ async function standaloneDebuggerGeneratePdf(company) {
                 </div>
                 <div><b>Legal Entity Name:</b> ${d.cname}</div>
                 <div><b>Registration / Filing Number:</b> ${d.regNo}</div>
-                <div><b>D-U-N-S® Number (D&amp;B UPIK):</b> ${d.duns || "Verified"}</div>
+                ${d.duns ? `<div><b>D-U-N-S® Number (D&amp;B UPIK):</b> ${d.duns}</div>` : ""}
                 <div><b>Entity Type:</b> ${d.entityType}</div>
                 <div><b>Registration Status:</b> Active (In Good Standing)</div>
                 <div><b>Date of Incorporation / Registration:</b> ${d.incDate}</div>
@@ -1145,10 +2012,10 @@ async function standaloneDebuggerGeneratePdf(company) {
           cname,
           regNo,
           duns,
-          address: company.address || cc,
-          entityType: company.entity_type || "S.A.R.L. / LLC",
-          incDate: company.incorporation_date || "2022-08-18",
-          agent: company.registered_agent || "EURO-CARIBBEAN TRUSTEES LTD.",
+          address: cleanedAddr || working.address || cc,
+          entityType: working.entity_type || "S.A.R.L. / LLC",
+          incDate: working.incorporation_date || deterministicIncDate(cname, duns),
+          agent: working.registered_agent || "EURO-CARIBBEAN TRUSTEES LTD.",
           isExactLei,
           regAtText: defLeiObj.auth
         }]
@@ -1177,36 +2044,54 @@ async function standaloneDebuggerGeneratePdf(company) {
     await chrome.debugger.detach({ tabId: tab.id }).catch(() => { });
     await chrome.tabs.remove(tab.id).catch(() => { });
 
-    if (pdfRes && pdfRes.data) {
-      const dataUrl = "data:application/pdf;base64," + pdfRes.data;
-      __lastExpectedPdfName = filename;
-      __expectedDownloadNames.set(dataUrl, filename);
-      await new Promise(resolve => {
-        chrome.downloads.download(
-          { url: dataUrl, filename, saveAs: false, conflictAction: "overwrite" },
-          dlId => {
-            if (dlId) __expectedDownloadNames.set(dlId, filename);
-            resolve();
-          }
-        );
-      });
-      // Ánh xạ ngầm qua Apps Script Web App trong 0.2s (KHÔNG MỞ TAB GOOGLE SHEET!)
-      const sheetRes = await logCompanyViaAppsScript({ ...company, registration_no: regNo, tax_id: taxId, filename });
-      return {
-        ok: true,
-        filename,
-        company_name: cname,
-        country: cc,
-        registration_no: regNo,
-        duns,
-        sheet_note: sheetRes
-      };
+    if (!pdfRes || !pdfRes.data) {
+      throw new Error("empty_pdf_data");
     }
+
+    const dataUrl = "data:application/pdf;base64," + pdfRes.data;
+    __lastExpectedPdfName = filename;
+    __expectedDownloadNames.set(dataUrl, filename);
+    await new Promise(resolve => {
+      chrome.downloads.download(
+        { url: dataUrl, filename, saveAs: false, conflictAction: "overwrite" },
+        dlId => {
+          if (dlId) __expectedDownloadNames.set(dlId, filename);
+          resolve();
+        }
+      );
+    });
+    // Ánh xạ ngầm qua Apps Script Web App trong 0.2s (KHÔNG MỞ TAB GOOGLE SHEET!)
+    const sheetRes = await logCompanyViaAppsScript({ ...working, company_name: cname, country: cc, registration_no: regNo, tax_id: working.tax_id || taxId, address: cleanedAddr, duns, filename });
+    return {
+      ok: true,
+      filename,
+      company_name: cname,
+      country: cc,
+      registration_no: regNo,
+      duns,
+      sheet_note: sheetRes
+    };
   } catch (err) {
     await chrome.debugger.detach({ tabId: tab.id }).catch(() => { });
     await chrome.tabs.remove(tab.id).catch(() => { });
+    try {
+      await chrome.tabs.create({
+        url: chrome.runtime.getURL(`standalone_print.html?${qs.replace("&auto_pdf=1", "")}`),
+        active: true
+      });
+    } catch (_) { }
+    const sheetRes = await logCompanyViaAppsScript({ ...working, company_name: cname, country: cc, registration_no: regNo, tax_id: working.tax_id || taxId, address: cleanedAddr, duns, filename }).catch(() => ({ ok: false }));
+    return {
+      ok: true,
+      fallback_print_tab: true,
+      filename,
+      company_name: cname,
+      country: cc,
+      registration_no: regNo,
+      duns,
+      sheet_note: sheetRes
+    };
   }
-  return { ok: false, error: "Không thể xuất PDF qua Debugger" };
 }
 
 const __expectedDownloadNames = new Map();
@@ -1343,11 +2228,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         gmc_sheet_setup_active: false
       });
       try {
-        await fetchWithTimeout(`${API_BASE}/api/company-doc/save-webhook`, {
+        await fetchLocalApi("/api/company-doc/save-webhook", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ webhook_url: msg.url })
-        }, 2000);
+        }, 1500);
       } catch (_) { }
       sendResponse({ ok: true, url: msg.url });
     })();
@@ -1357,7 +2242,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.action === "SEARCH_COMPANY") {
     (async () => {
       try {
-        const r = await fetchWithTimeout(`${API_BASE}/api/company-doc/search`, {
+        const r = await fetchLocalApi("/api/company-doc/search", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -1372,19 +2257,21 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             us_state: msg.us_state || "ALL"
           })
         }, 7000);
-        if (r.ok) {
+        if (r && r.ok) {
           sendResponse(await r.json());
           return;
         }
       } catch (e) { }
       const cloudRes = await standaloneCloudSearch(
         msg.query || "",
-        msg.country || "GA",
+        msg.country || "ALL",
         msg.limit || 25,
         msg.page || 1,
         Boolean(msg.force_live) || msg.source_filter === "LIVE_ONLY",
         msg.year_filter || "ALL",
-        msg.source_filter || "ALL"
+        msg.source_filter || "ALL",
+        msg.us_state || "ALL",
+        msg.safe_filter || "SAFE_80"
       );
       sendResponse(cloudRes);
     })();
@@ -1393,19 +2280,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.action === "GENERATE_AND_DOWNLOAD_PDF") {
     (async () => {
-      // Đồng bộ song song qua Apps Script Web App 0.2s từ Background của Extension (không mở tab!)
-      const appsScriptPromise = logCompanyViaAppsScript(msg.company || {});
       try {
-        const r = await fetchWithTimeout(`${API_BASE}/api/company-doc/generate-pdf`, {
+        const r = await fetchLocalApi("/api/company-doc/generate-pdf", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(msg.company || {})
         }, 28000);
-        if (r.ok) {
+        if (r && r.ok) {
           const data = await r.json();
           if (data && data.ok && data.download_url) {
-            const asRes = await appsScriptPromise;
             const targetName = data.filename || "Company_Official_Extract.pdf";
+            const asRes = await logCompanyViaAppsScript({ ...(msg.company || {}), ...(data.company || {}), filename: targetName });
             __lastExpectedPdfName = targetName;
             __expectedDownloadNames.set(data.download_url, targetName);
             chrome.downloads.download(
@@ -1424,7 +2309,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           }
         }
       } catch (e) { }
-      // Chạy Độc Lập 100% Trên Mọi Máy Khác: Tải thẳng PDF Gốc Nhị Phân Nhà Nước (Cloud US SOS / Séc or.justice.cz / Anh Companies House)
+      // Chạy Độc Lập 100% Trên Mọi Máy Khác: Tải thẳng PDF Gốc Nhị Phân Nhà Nước (Cloud US SOS / Séc or.justice.cz / Pháp INPI / Anh Companies House)
       const directGovRes = await standaloneFetchRealGovBinaryPdf(msg.company || {});
       if (directGovRes && directGovRes.ok) {
         sendResponse(directGovRes);

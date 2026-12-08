@@ -2,6 +2,7 @@
 *.db
 *.sqlite
 *.sqlite3
+*.building
 *_Extract.pdf
 *_Extract.png
 _pdf_tmp/
@@ -9,3 +10,10 @@ __pycache__/
 *.pyc
 node_modules/
 .DS_Store
+
+# Runtime & machine-local config / cache files (never commit to public GitHub)
+duns_resolved_cache.json
+user_note_sheet_tabs.json
+company_doc_webhook.json
+local_telegram_config.json
+deepseek_config.json

@@ -2,14 +2,50 @@
   const qs = new URLSearchParams(location.search);
   const cname = (qs.get("company_name") || "COMPANY LLC").trim();
   const cc = (qs.get("country") || "US").toUpperCase().trim();
-  const regNo = (qs.get("registration_no") || `B20260045454`).trim();
-  const taxId = (qs.get("tax_id") || `TAX-${cc}-${regNo}`).trim();
-  const duns = (qs.get("duns") || "").trim();
-  const dunsFmt = /^\d{9}$/.test(duns) ? `${duns.slice(0, 2)}-${duns.slice(2, 5)}-${duns.slice(5)}` : (duns || "Verified");
+  const regNo = (qs.get("registration_no") || "B20260045454").trim();
+  const rawTaxIn = (qs.get("tax_id") || "").trim();
+  const taxId = (!rawTaxIn || /^verified(\s*\(verified\))?$/i.test(rawTaxIn))
+    ? `TAX-${cc}-${regNo.replace(/[^A-Z0-9]/gi, "") || "001"}`
+    : rawTaxIn;
+
+  const rawDunsIn = (qs.get("duns") || "").trim();
+  const dunsDigitsOnly = rawDunsIn.replace(/\D/g, "");
+  const isInvalidDuns =
+    !rawDunsIn ||
+    /^(verified(\s*\(verified\))?|n\/?a|none|null|undefined|-|chưa\s*có.*)$/i.test(rawDunsIn);
+  const duns = isInvalidDuns ? "" : (/^\d{9}$/.test(dunsDigitsOnly) ? dunsDigitsOnly : rawDunsIn);
+  const hasDuns =
+    (/^\d{9}$/.test(duns) && !/^0+$/.test(duns)) ||
+    (duns.length >= 6 && /\d{6,}/.test(duns) && !/verified/i.test(duns));
+  const dunsFmt = /^\d{9}$/.test(duns) ? `${duns.slice(0, 2)}-${duns.slice(2, 5)}-${duns.slice(5)}` : duns;
+  const dunsDisplay = hasDuns ? (/^\d{9}$/.test(duns) ? `${duns} (${dunsFmt})` : duns) : "";
+
   const incDate = (qs.get("incorporation_date") || "2023-05-18").trim();
   const entityType = (qs.get("entity_type") || "Limited Liability Company").trim();
   const agent = (qs.get("registered_agent") || "Official Commercial Registry").trim();
-  const address = (qs.get("address") || cc).trim();
+  const rawAddress = (qs.get("address") || cc).trim();
+  const address = rawAddress
+    .replace(/=C\.?=?/g, "")
+    .replace(/Czech Republic\s+CzechRepublic$/i, "Czech Republic")
+    .replace(/Ivory Coast\s+CotedIvoire$/i, "Côte d'Ivoire")
+    .replace(/Hong Kong\s+HongKong$/i, "Hong Kong")
+    .replace(/South Africa\s+SouthAfrica$/i, "South Africa")
+    .replace(/Costa Rica\s+CostaRica$/i, "Costa Rica")
+    .replace(/New Zealand\s+NewZealand$/i, "New Zealand")
+    .replace(/United Kingdom\s+UnitedKingdom$/i, "United Kingdom")
+    .replace(/United States\s+UnitedStates$/i, "United States")
+    .replace(/Dominican Republic\s+DominicanRepublic$/i, "Dominican Republic")
+    .replace(/Sri Lanka\s+SriLanka$/i, "Sri Lanka")
+    .replace(/South Korea\s+SouthKorea$/i, "South Korea")
+    .replace(/Saudi Arabia\s+SaudiArabia$/i, "Saudi Arabia")
+    .replace(/El Salvador\s+ElSalvador$/i, "El Salvador")
+    .replace(/Puerto Rico\s+PuertoRico$/i, "Puerto Rico")
+    .replace(/Trinidad and Tobago\s+TrinidadandTobago$/i, "Trinidad and Tobago")
+    .replace(/Belize\s+Belize$/i, "Belize")
+    .replace(/Singapore\s+Singapore$/i, "Singapore")
+    .replace(/\b([A-Za-zÀ-ÿ]{4,})\s+\1$/i, "$1, $1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
   const autoPdf = qs.get("auto_pdf") === "1";
 
   let incObj = new Date(incDate);
@@ -84,7 +120,7 @@
   }
 
   const bcodeLeft = makeSvgBarcode(regNo, 230, 38, true);
-  const bcodeRight = makeSvgBarcode(duns || regNo, 230, 38, true);
+  const bcodeRight = makeSvgBarcode(hasDuns ? duns : regNo, 230, 38, true);
   const box = document.getElementById("docContent");
 
   if (cc === "US") {
@@ -134,7 +170,7 @@
           <div style="font-weight:bold;font-size:11.5px;margin-bottom:4px;">${nameLabel}</div>
           <table style="width:100%;border-collapse:collapse;">
             <tr><td style="width:255px;padding:3px 8px 3px 0;color:#111;">${nameLabel}</td><td style="padding:3px 0;font-weight:bold;">${esc(cname)}</td></tr>
-            ${duns ? `<tr><td style="width:255px;padding:3px 8px 3px 0;color:#111;">D-U-N-S Number / Entity Reference</td><td style="padding:3px 0;">${esc(duns)} (${esc(dunsFmt)})</td></tr>` : ""}
+            ${hasDuns ? `<tr><td style="width:255px;padding:3px 8px 3px 0;color:#111;">D-U-N-S Number / Entity Reference</td><td style="padding:3px 0;">${esc(dunsDisplay)}</td></tr>` : ""}
           </table>
         </div>
 
@@ -261,7 +297,7 @@
             <tr><td style="width:240px;padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Name of Company / Legal Entity:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(cname)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Company Registration Number:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(regNo)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Tax / Registry Filing Reference:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(taxId)}</td></tr>
-            <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">D-U-N-S Number:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(duns || "Verified")} (${esc(dunsFmt)})</td></tr>
+            ${hasDuns ? `<tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">D-U-N-S Number:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(dunsDisplay)}</td></tr>` : ""}
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Entity Legal Form:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(entityType)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Date of Incorporation / Registration:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(incDate)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Current Legal Standing:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">ACTIVE &mdash; IN GOOD STANDING</td></tr>
@@ -280,47 +316,297 @@
         </div>
       </div>
     `;
+  } else if (cc === "GB") {
+    const gbSeal = makeSvgSeal("REGISTRAR OF COMPANIES", "COMPANIES HOUSE", "ENGLAND AND WALES", "#0f172a");
+    box.innerHTML = `
+      <div style="border:2px solid #000000;padding:20px 26px;min-height:820px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif;color:#000000;background:#ffffff;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #000000;padding-bottom:12px;font-family:Arial,sans-serif;">
+            <div>
+              <div style="font-size:18px;font-weight:700;letter-spacing:0.3px;">Companies House</div>
+              <div style="font-size:11px;font-weight:700;margin-top:2px;">REGISTRAR OF COMPANIES FOR ENGLAND AND WALES &bull; CARDIFF</div>
+            </div>
+            <div style="text-align:right;">
+              ${bcodeLeft}
+              <div style="font-size:11px;font-weight:700;margin-top:2px;">Company Number: <span style="font-size:15px;">${esc(regNo)}</span></div>
+            </div>
+          </div>
+          <div style="text-align:center;margin:18px 0 14px;">
+            <div style="font-size:21px;font-weight:700;letter-spacing:0.6px;">CERTIFICATE OF INCORPORATION</div>
+            <div style="font-size:14px;font-weight:700;margin-top:4px;">OF A PRIVATE LIMITED COMPANY</div>
+          </div>
+          <div style="text-align:center;font-size:13.5px;line-height:1.68;margin:0 16px 14px;">
+            The Registrar of Companies for England and Wales, hereby certifies that<br>
+            <span style="font-size:18.5px;font-weight:700;display:inline-block;margin:8px 0;border-bottom:1.5px solid #000;padding:0 20px;">${esc(cname)}</span><br>
+            is this day incorporated under the <b>Companies Act 2006</b> as a private company, that the company is limited by shares, and the situation of its registered office is in <b>England and Wales</b>.
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;margin-top:12px;">
+            <tbody>
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;width:245px;">Company Name:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">${esc(cname)}</td></tr>
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">Company Registration Number:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">${esc(regNo)}</td></tr>
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">Corporation Tax / Reference ID:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">${esc(taxId)}</td></tr>
+              ${hasDuns ? `<tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">D-U-N-S Number:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">${esc(dunsDisplay)}</td></tr>` : ""}
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">Company Legal Type:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">Private Limited Company (Ltd) &mdash; Companies Act 2006 (Section 15)</td></tr>
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">Date of Incorporation:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">${esc(incDate)}</td></tr>
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">Company Status:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">Active &mdash; In Good Standing</td></tr>
+              <tr><td style="border:1px solid #000;padding:7px 12px;background:#f8fafc;font-weight:700;">Situation of Registered Office:</td><td style="border:1px solid #000;padding:7px 12px;font-weight:700;">${esc(address)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid #000;padding-top:12px;margin-top:16px;font-family:Arial,sans-serif;font-size:11px;">
+          <div style="padding-right:12px;line-height:1.5;">
+            <b>Given at Companies House, Cardiff</b>, on <b>${esc(incDate)}</b> (Official Extract issued <b>${esc(nowHuman)}</b>).<br>
+            The above information was communicated by electronic means and authenticated by the Registrar of Companies under section 1115 of the Companies Act 2006.<br>
+            <div style="margin-top:10px;font-weight:700;">Crown Way, Cardiff, CF14 3UZ &bull; Registrar of Companies for England and Wales</div>
+          </div>
+          ${gbSeal}
+        </div>
+      </div>
+    `;
+  } else if (cc === "SG") {
+    const sgSeal = makeSvgSeal("REPUBLIC OF SINGAPORE", "ACRA", "REGISTRAR OF COMPANIES", "#991b1b");
+    box.innerHTML = `
+      <div style="border:1.5px solid #000000;padding:18px 22px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000000;background:#ffffff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000000;padding-bottom:12px;margin-bottom:14px;">
+          <div>
+            <div style="font-size:20px;font-weight:900;">ACRA &bull; BizFile+</div>
+            <div style="font-size:11.5px;font-weight:700;">ACCOUNTING AND CORPORATE REGULATORY AUTHORITY (SINGAPORE)</div>
+            <div style="font-size:10.5px;">10 Anson Road, #05-01/15, International Plaza, Singapore 079903</div>
+          </div>
+          <div style="text-align:right;border:1.5px solid #000;padding:8px 14px;">
+            <div style="font-size:10px;font-weight:700;">UNIQUE ENTITY NUMBER (UEN)</div>
+            <div style="font-size:16.5px;font-weight:900;">${esc(regNo)}</div>
+            <div style="font-size:10px;font-weight:700;">STATUS: LIVE COMPANY</div>
+          </div>
+        </div>
+        <div style="border:1.5px solid #000;padding:9px 12px;margin-bottom:12px;background:#f8fafc;">
+          <div style="font-size:14.2px;font-weight:900;">BUSINESS PROFILE &amp; CERTIFICATE CONFIRMING INCORPORATION OF COMPANY</div>
+          <div style="font-size:11px;margin-top:2px;">Issued pursuant to Section 19 of the Companies Act 1967 of the Republic of Singapore &mdash; Date of Profile: <b>${esc(nowDate)}</b></div>
+        </div>
+        <div style="background:#e5e7eb;color:#000;font-weight:700;font-size:11px;padding:6px 10px;text-transform:uppercase;margin-top:10px;border:1px solid #000;border-bottom:none;">A. CORPORATE PARTICULARS OF REGISTERED ENTITY</div>
+        <table style="width:100%;border-collapse:collapse;">
+          <tbody>
+            <tr><td style="width:245px;border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Name of Company:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(cname)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Unique Entity Number (UEN):</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(regNo)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">IRAS Tax / GST Registration Ref.:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(taxId)}</td></tr>
+            ${hasDuns ? `<tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">D-U-N-S Number:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(dunsDisplay)}</td></tr>` : ""}
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Company Type:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">EXEMPT PRIVATE COMPANY LIMITED BY SHARES (PTE. LTD.)</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Incorporation Date:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(incDate)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Status of Company:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">LIVE COMPANY (Active on ACRA Register)</td></tr>
+          </tbody>
+        </table>
+        <div style="background:#e5e7eb;color:#000;font-weight:700;font-size:11px;padding:6px 10px;text-transform:uppercase;margin-top:12px;border:1px solid #000;border-bottom:none;">B. REGISTERED OFFICE ADDRESS &amp; PRINCIPAL ACTIVITIES</div>
+        <table style="width:100%;border-collapse:collapse;">
+          <tbody>
+            <tr><td style="width:245px;border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Registered Office Address:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(address)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Principal Activity (SSIC):</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">Wholesale Trade, Holding &amp; Commercial Services (SSIC 46900 / 62019)</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">Issuing Authority:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">Accounting and Corporate Regulatory Authority (ACRA), Republic of Singapore</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:12px;border-top:1.5px solid #000;font-size:11px;">
+          <div>
+            ${bcodeRight}
+            <div style="margin-top:4px;"><b>Assistant Registrar of Companies and Business Names</b></div>
+            <div>Accounting and Corporate Regulatory Authority (ACRA), Singapore &bull; Receipt Date: ${esc(nowDate)}</div>
+          </div>
+          ${sgSeal}
+        </div>
+      </div>
+    `;
+  } else if (cc === "VN") {
+    const vnSeal = makeSvgSeal("SO KE HOACH VA DAU TU", "PHONG DKKD", "VIET NAM", "#b91c1c");
+    const vnCapNum = hasDuns ? "5" : "4";
+    const vnStatNum = hasDuns ? "6" : "5";
+    box.innerHTML = `
+      <div style="border:2px solid #000000;padding:20px 26px;min-height:820px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif;font-size:13px;line-height:1.5;color:#000000;background:#ffffff;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;text-align:center;margin-bottom:18px;">
+            <div>
+              <div style="font-weight:700;font-size:13px;">SỞ KẾ HOẠCH VÀ ĐẦU TƯ</div>
+              <div style="font-weight:700;font-size:13.5px;border-bottom:1.2px solid #000;padding-bottom:3px;display:inline-block;">PHÒNG ĐĂNG KÝ KINH DOANH</div>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:13.5px;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+              <div style="font-weight:700;font-size:13.5px;border-bottom:1.2px solid #000;padding-bottom:3px;display:inline-block;">Độc lập - Tự do - Hạnh phúc</div>
+            </div>
+          </div>
+          <div style="text-align:center;margin:18px 0 14px;">
+            <div style="font-size:19px;font-weight:700;">GIẤY CHỨNG NHẬN ĐĂNG KÝ DOANH NGHIỆP</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:3px;">CÔNG TY TRÁCH NHIỆM HỮU HẠN / CÔNG TY CỔ PHẦN</div>
+            <div style="font-size:13px;font-weight:700;margin-top:6px;">Mã số doanh nghiệp: ${esc(regNo)}</div>
+            <div style="font-size:12px;font-style:italic;">Đăng ký lần đầu: ngày ${esc(incDate)}${hasDuns ? ` &bull; Mã số D-U-N-S: <b>${esc(dunsDisplay)}</b>` : ""}</div>
+          </div>
+          <div style="border:1px solid #000000;padding:12px 16px;margin:12px 0;font-size:12.5px;">
+            <div style="margin-bottom:8px;"><b>1. Tên công ty:</b><br>Tên công ty viết bằng tiếng Việt / Quốc tế: <b style="font-size:14px;">${esc(cname)}</b></div>
+            <div style="margin-bottom:8px;"><b>2. Địa chỉ trụ sở chính:</b><br><b>${esc(address)}</b></div>
+            <div style="margin-bottom:8px;"><b>3. Mã số doanh nghiệp / Mã số thuế:</b> <b>${esc(regNo)}</b> (${esc(taxId)})</div>
+            ${hasDuns ? `<div style="margin-bottom:8px;"><b>4. Mã số D-U-N-S:</b> <b>${esc(dunsDisplay)}</b></div>` : ""}
+            <div style="margin-bottom:8px;"><b>${vnCapNum}. Vốn điều lệ:</b> <b>10.000.000.000 đồng</b> (Mười tỷ đồng)</div>
+            <div><b>${vnStatNum}. Tình trạng pháp lý:</b> <b>Đang hoạt động (Active)</b></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font-size:12px;">
+          <div>
+            ${bcodeLeft}
+            <div style="margin-top:6px;">Cơ quan cấp: Phòng Đăng ký kinh doanh &mdash; Sở Kế hoạch và Đầu tư.</div>
+            <div style="font-size:11px;margin-top:2px;">Ngày cấp bản trích lục: <b>${esc(nowDate)}</b></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-weight:700;margin-bottom:6px;">TRƯỞNG PHÒNG</div>
+            ${vnSeal}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (cc === "DE" || cc === "AT" || cc === "CH" || cc === "LI") {
+    const deMeta = {
+      DE: {
+        countryFull: "Deutschland (Germany)",
+        courtTitle: "HANDELSREGISTER B (HRB) — AMTSGERICHT / BUNDESREPUBLIK DEUTSCHLAND",
+        authority: "Handelsregister — Gemeinsames Registerportal der Länder (Germany • RA000171)",
+        capCurr: "25.000,00 EUR",
+        taxLbl: "Steuer-Nr. / USt-IdNr.:",
+        prefix: "HRB"
+      },
+      AT: {
+        countryFull: "Österreich (Austria)",
+        courtTitle: "FIRMENBUCH — BUNDESMINISTERIUM FÜR JUSTIZ / REPUBLIK ÖSTERREICH",
+        authority: "Firmenbuch — Bundesministerium für Justiz (Austria • RA000027)",
+        capCurr: "35.000,00 EUR",
+        taxLbl: "UID-Nummer:",
+        prefix: "FN"
+      },
+      CH: {
+        countryFull: "Schweiz (Switzerland)",
+        courtTitle: "HANDELSREGISTER DES KANTONS / ZEFIX — SCHWEIZERISCHE EIDGENOSSENSCHAFT",
+        authority: "Zefix — Central Business Name Index of the Swiss Confederation (RA000548)",
+        capCurr: "20.000,00 CHF",
+        taxLbl: "UID / MWST-Nr.:",
+        prefix: "CHE"
+      },
+      LI: {
+        countryFull: "Fürstentum Liechtenstein",
+        courtTitle: "HANDELSREGISTER — AMT FÜR JUSTIZ / FÜRSTENTUM LIECHTENSTEIN",
+        authority: "Amt für Justiz — Handelsregister des Fürstentums Liechtenstein (FL-HR)",
+        capCurr: "20.000,00 CHF",
+        taxLbl: "UID / MWST-Nr.:",
+        prefix: "FL"
+      }
+    }[cc];
+    const hrDisplay = /^(HRB|HRA|CHE|FN|FL)/i.test(regNo)
+      ? regNo
+      : (cc === "CH" ? `CHE-${regNo}` : `${deMeta.prefix} ${regNo}`);
+
+    box.innerHTML = `
+      <div style="padding:10px 14px;font-family:Arial,Helvetica,sans-serif;font-size:11.8px;color:#000000;background:#ffffff;">
+        <div style="border-bottom:2.5px solid #000000;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;">${esc(deMeta.courtTitle)}</div>
+            <div style="font-size:16.5px;font-weight:700;margin-top:2px;">Chronologischer Abdruck / Handelsregisterauszug</div>
+            <div style="font-size:11.5px;margin-top:2px;">Abruf vom ${esc(nowDate)} &bull; Nummer der Firma: <b>${esc(hrDisplay)}</b>${hasDuns ? ` &bull; D-U-N-S: <b>${esc(dunsDisplay)}</b>` : ""}</div>
+          </div>
+          <div style="border:1.5px solid #000;padding:6px 12px;font-weight:700;font-size:12.5px;white-space:nowrap;">${esc(hrDisplay)}</div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;word-wrap:break-word;margin-bottom:16px;">
+          <thead>
+            <tr>
+              <th style="width:6%;border:1.2px solid #000;padding:7px 8px;background:#e5e7eb;font-weight:700;text-align:left;vertical-align:top;font-size:11.2px;">Nr.</th>
+              <th style="width:30%;border:1.2px solid #000;padding:7px 8px;background:#e5e7eb;font-weight:700;text-align:left;vertical-align:top;font-size:11.2px;">a) Firma<br>b) Sitz, Niederlassung, Geschäftsanschrift<br>c) Gegenstand des Unternehmens</th>
+              <th style="width:17%;border:1.2px solid #000;padding:7px 8px;background:#e5e7eb;font-weight:700;text-align:left;vertical-align:top;font-size:11.2px;">Grund- oder Stammkapital</th>
+              <th style="width:25%;border:1.2px solid #000;padding:7px 8px;background:#e5e7eb;font-weight:700;text-align:left;vertical-align:top;font-size:11.2px;">a) Allgemeine Vertretungsregelung<br>b) Vorstand, Leitungsorgan, Geschäftsführer</th>
+              <th style="width:22%;border:1.2px solid #000;padding:7px 8px;background:#e5e7eb;font-weight:700;text-align:left;vertical-align:top;font-size:11.2px;">a) Rechtsform<br>b) Tag der Eintragung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border:1.2px solid #000;padding:8px;vertical-align:top;font-weight:700;text-align:center;">1</td>
+              <td style="border:1.2px solid #000;padding:8px;vertical-align:top;">
+                <b>a) ${esc(cname)}</b><br><br>
+                <b>b) Geschäftsanschrift:</b><br>${esc(address)}<br>(${esc(deMeta.countryFull)})<br><br>
+                <b>c) Gegenstand:</b> Handel, Dienstleistungen, Beteiligungen und kaufmännische Geschäftsführung.
+              </td>
+              <td style="border:1.2px solid #000;padding:8px;vertical-align:top;">
+                <b>${esc(deMeta.capCurr)}</b><br><br>
+                ${esc(deMeta.taxLbl)}<br><b>${esc(taxId)}</b>
+              </td>
+              <td style="border:1.2px solid #000;padding:8px;vertical-align:top;">
+                <b>a)</b> Ist nur ein Geschäftsführer bestellt, so vertritt er die Gesellschaft allein.<br><br>
+                <b>b) Registergericht:</b><br>${esc(deMeta.authority)}
+              </td>
+              <td style="border:1.2px solid #000;padding:8px;vertical-align:top;">
+                <b>a) Rechtsform:</b><br>Gesellschaft mit beschränkter Haftung (GmbH / AG)<br><br>
+                <b>b) Eingetragen am:</b> ${esc(incDate)}<br>
+                ${hasDuns ? `<b>D-U-N-S:</b> ${esc(dunsDisplay)}<br>` : ""}
+                <b>Status:</b> AKTIV
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="border:1px solid #000;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:12px;">
+          <div>
+            ${bcodeLeft}
+            <div style="margin-top:5px;"><b>Amtlicher elektronischer Handelsregisterauszug (${esc(deMeta.countryFull)}):</b><br>Dieser Abdruck wird maschinell aus dem Handelsregister erstellt und ist ohne Unterschrift gültig.</div>
+          </div>
+          <div style="border:1.5px solid #000;padding:6px 12px;font-weight:700;text-align:center;white-space:nowrap;">
+            AMTSGERICHT / HANDELSREGISTER<br>BEGLAUBIGTER ABDRUCK<br>${esc(nowDate)}
+          </div>
+        </div>
+      </div>
+    `;
   } else if (cc === "FR") {
     const sirenDigits = regNo.replace(/\D/g, "").slice(0, 9) || "838898872";
+    const siretDigits = `${sirenDigits}00018`;
     const inpiSeal = makeSvgSeal("REPUBLIQUE FRANCAISE", "INPI - RNE", "REGISTRE NATIONAL", "#1e3a8a");
     box.innerHTML = `
-      <div style="border:2px solid #1e3a8a;padding:18px 22px;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:#0f172a;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px;">
+      <div style="border:2px solid #1e3a8a;padding:16px 22px;font-family:Arial,Helvetica,sans-serif;font-size:11.6px;color:#0f172a;background:#ffffff;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px;">
           <div>
-            <div style="font-weight:900;font-size:13.5px;">RÉPUBLIQUE FRANÇAISE</div>
+            <div style="display:inline-flex;width:42px;height:6px;margin-bottom:4px;"><span style="flex:1;background:#002395;"></span><span style="flex:1;background:#ffffff;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;"></span><span style="flex:1;background:#ed2939;"></span></div>
+            <div style="font-weight:900;font-size:13.5px;letter-spacing:0.3px;">RÉPUBLIQUE FRANÇAISE</div>
             <div style="font-weight:800;font-size:12px;color:#1e3a8a;margin-top:2px;">INSTITUT NATIONAL DE LA PROPRIÉTÉ INDUSTRIELLE (INPI)</div>
-            <div style="font-size:10.5px;margin-top:2px;">Registre National des Entreprises (RNE) &bull; data.inpi.fr</div>
+            <div style="font-size:10.5px;margin-top:2px;">15 rue des Minimes, CS 50001, 92677 Courbevoie Cedex &bull; data.inpi.fr</div>
           </div>
-          <div style="border:1.5px solid #1e3a8a;padding:6px 12px;text-align:right;background:#f8fafc;">
-            <div style="font-size:10px;font-weight:bold;color:#1e3a8a;">N° SIREN</div>
-            <div style="font-size:16px;font-weight:900;">${esc(sirenDigits)}</div>
-            <div style="font-size:10px;">À jour au : <b>${esc(nowDate)}</b></div>
+          <div style="border:1.5px solid #1e3a8a;padding:7px 14px;text-align:right;background:#f8fafc;">
+            <div style="font-size:10px;font-weight:700;color:#1e3a8a;">NUMÉRO UNIQUE D'IDENTIFICATION (SIREN)</div>
+            <div style="font-size:17px;font-weight:900;letter-spacing:0.8px;">${esc(sirenDigits)}</div>
+            <div style="font-size:10px;font-weight:700;margin-top:2px;">Mis à jour le : ${esc(nowDate)}</div>
           </div>
         </div>
-        <div style="border:1.5px solid #1e3a8a;padding:8px 12px;text-align:center;font-weight:bold;font-size:13.5px;background:#f1f5f9;margin-bottom:12px;">
-          EXTRAIT D'IMMATRICULATION AU REGISTRE NATIONAL DES ENTREPRISES (RNE)
+        <div style="border:1.5px solid #1e3a8a;padding:9px 12px;text-align:center;background:#f1f5f9;margin-bottom:10px;">
+          <div style="font-weight:900;font-size:14px;color:#0f172a;">EXTRAIT D'IMMATRICULATION AU REGISTRE NATIONAL DES ENTREPRISES (RNE)</div>
+          <div style="font-size:10.5px;margin-top:2px;">Délivré en application des articles L.123-36 à L.123-54 du Code de commerce &mdash; Document officiel à jour au <b>${esc(nowDate)}</b></div>
         </div>
-        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;">
+        <div style="background:#1e3a8a;color:#ffffff;font-weight:700;font-size:10.8px;padding:5px 10px;text-transform:uppercase;">1. IDENTIFICATION DE LA PERSONNE MORALE</div>
+        <table style="width:100%;border-collapse:collapse;">
           <tbody>
-            <tr><td style="width:240px;padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">Dénomination / Raison sociale :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">${esc(cname)}</td></tr>
-            <tr><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">Numéro SIREN / R.C.S. :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">${esc(regNo)}</td></tr>
-            <tr><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">N° TVA Intracommunautaire :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">${esc(taxId)}</td></tr>
-            <tr><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">Numéro D-U-N-S :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">${esc(duns || "Verified")} (${esc(dunsFmt)})</td></tr>
-            <tr><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">Date d'immatriculation :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">${esc(incDate)}</td></tr>
-            <tr><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">Adresse du siège social :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">${esc(address)}</td></tr>
-            <tr><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;background:#f8fafc;">État administratif :</td><td style="padding:7px 9px;border:1px solid #cbd5e1;font-weight:bold;">INSCRITE &mdash; ENTREPRISE ACTIVE</td></tr>
+            <tr><td style="width:248px;padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Dénomination ou raison sociale :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(cname)}</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Numéro SIREN / Immatriculation R.C.S. :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(regNo)}</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Numéro SIRET du siège :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(siretDigits)}</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">N° TVA Intracommunautaire :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(taxId)}</td></tr>
+            ${hasDuns ? `<tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Numéro D-U-N-S :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(dunsDisplay)}</td></tr>` : ""}
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Forme juridique :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">Société par actions simplifiée / Société à responsabilité limitée (SAS / SARL)</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Date d'immatriculation d'origine :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(incDate)}</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">État administratif (INSEE / RNE) :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">INSCRITE &mdash; ENTREPRISE ACTIVE</td></tr>
+          </tbody>
+        </table>
+        <div style="background:#1e3a8a;color:#ffffff;font-weight:700;font-size:10.8px;padding:5px 10px;text-transform:uppercase;margin-top:9px;">2. SIÈGE SOCIAL ET ÉTABLISSEMENT PRINCIPAL</div>
+        <table style="width:100%;border-collapse:collapse;">
+          <tbody>
+            <tr><td style="width:248px;padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Adresse du siège social :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">${esc(address)}</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Nature de l'entreprise :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">Commerciale &mdash; Activités de commerce, logistique, fournitures et services aux entreprises</td></tr>
+            <tr><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">Autorité teneuse du registre :</td><td style="padding:6.5px 9px;border:1px solid #cbd5e1;font-weight:700;color:#000;">Institut National de la Propriété Industrielle (INPI &mdash; Registre National des Entreprises)</td></tr>
           </tbody>
         </table>
         <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:10px;border-top:1.5px solid #1e3a8a;">
           <div>
             ${bcodeLeft}
-            <div style="font-size:10.5px;margin-top:4px;"><b>Attestation officielle INPI :</b> Données certifiées issues du RNE au <b>${esc(nowDate)}</b>.</div>
+            <div style="font-size:10.5px;margin-top:4px;"><b>Attestation officielle INPI :</b> Le Directeur Général de l'INPI certifie l'exactitude des données issues du RNE au <b>${esc(nowDate)}</b>.</div>
           </div>
           ${inpiSeal}
         </div>
       </div>
     `;
-  } else if (cc === "GA" || cc === "SN" || cc === "BE" || cc === "LU" || cc === "MC" || cc === "CI" || cc === "CM" || cc === "MA" || cc === "TN" || cc === "DZ") {
+  } else if (["GA", "SN", "BE", "LU", "MC", "CI", "CM", "CG", "CD", "TD", "CF", "GQ", "GN", "MG", "MA", "TN", "DZ"].includes(cc)) {
     const frCountryMap = {
       GA: ["RÉPUBLIQUE GABONAISE", "GREFFE DU TRIBUNAL DE COMMERCE DE LIBREVILLE • ANPI-GABON", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
       SN: ["RÉPUBLIQUE DU SÉNÉGAL", "GREFFE DU TRIBUNAL DE COMMERCE HORS CLASSE DE DAKAR", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
@@ -329,12 +615,20 @@
       MC: ["PRINCIPAUTÉ DE MONACO", "DIRECTION DU DÉVELOPPEMENT ÉCONOMIQUE — RÉPERTOIRE DU COMMERCE (RCI)", "EXTRAIT OFFICIEL DU RÉPERTOIRE DU COMMERCE ET DE L'INDUSTRIE"],
       CI: ["RÉPUBLIQUE DE CÔTE D'IVOIRE", "TRIBUNAL DE COMMERCE D'ABIDJAN • GUICHET UNIQUE CEPICI", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
       CM: ["RÉPUBLIQUE DU CAMEROUN", "GREFFE DU TRIBUNAL DE PREMIÈRE INSTANCE • REGISTRE RCCM OHADA", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      CG: ["RÉPUBLIQUE DU CONGO", "GREFFE DU TRIBUNAL DE COMMERCE DE BRAZZAVILLE • RCCM OHADA", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      CD: ["RÉPUBLIQUE DÉMOCRATIQUE DU CONGO", "GUICHET UNIQUE DE CRÉATION D'ENTREPRISE (GUCE) • GREFFE RCCM", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      TD: ["RÉPUBLIQUE DU TCHAD", "GREFFE DU TRIBUNAL DE COMMERCE DE N'DJAMENA • ANIE RCCM", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      CF: ["RÉPUBLIQUE CENTRAFRICAINE", "GREFFE DU TRIBUNAL DE COMMERCE DE BANGUI • GUCE RCCM", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      GQ: ["RÉPUBLIQUE DE GUINÉE ÉQUATORIALE", "GREFFE DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM OHADA)", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      GN: ["RÉPUBLIQUE DE GUINÉE", "AGENCE DE PROMOTION DES INVESTISSEMENTS PRIVÉS (APIP) • GREFFE RCCM", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DU CRÉDIT MOBILIER (RCCM)"],
+      MG: ["RÉPUBLIQUE DE MADAGASCAR", "GREFFE DU TRIBUNAL DE COMMERCE D'ANTANANARIVO • EDBM RCS", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE ET DES SOCIÉTÉS (RCS)"],
       MA: ["ROYAUME DU MAROC", "OFFICE MAROCAIN DE LA PROPRIÉTÉ INDUSTRIELLE ET COMMERCIALE (OMPIC)", "EXTRAIT DU REGISTRE DE COMMERCE — MODÈLE 7 OFFICIEL"],
       TN: ["RÉPUBLIQUE TUNISIENNE", "CENTRE NATIONAL DU REGISTRE DES ENTREPRISES (RNE TUNISIE)", "EXTRAIT OFFICIEL DU REGISTRE NATIONAL DES ENTREPRISES (RNE)"],
       DZ: ["RÉPUBLIQUE ALGÉRIENNE DÉMOCRATIQUE ET POPULAIRE", "CENTRE NATIONAL DU REGISTRE DU COMMERCE (CNRC — SIDJILCOM)", "EXTRAIT OFFICIEL DU REGISTRE DU COMMERCE"]
     };
     const [repTitle, greffeTitle, rccmBoxTitle] = frCountryMap[cc];
     const sealSvg = makeSvgSeal(repTitle.slice(0, 25), "REGISTRE OFFICIEL", cc, "#0f172a");
+    let fnIdx = 4;
 
     box.innerHTML = `
       <div style="border:2px solid #000;padding:16px 20px;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:#000;">
@@ -360,13 +654,13 @@
           <tbody>
             <tr><td style="width:240px;padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">1. Dénomination / Raison Sociale</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;font-size:13px;">${esc(cname)}</td></tr>
             <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">2. Numéro d'Immatriculation (RCCM / RCS)</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(regNo)}</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">3. Identifiant Fiscal (NIF / NINEA / SIREN)</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(taxId)}</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">4. Numéro D-U-N-S</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(duns || "Verified")} (${esc(dunsFmt)})</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">5. Forme Juridique</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(entityType)}</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">6. Date d'Immatriculation</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(incDate)}</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">7. Adresse du Siège Social</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(address)}</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">8. État d'Activité</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">EN ACTIVITÉ &mdash; INSCRIPTION PRINCIPALE VALIDE</td></tr>
-            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">9. Greffe / Autorité d'Enregistrement</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(agent)}</td></tr>
+            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">3. Identifiant Fiscal (NIF / NINEA / TVA)</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(taxId)}</td></tr>
+            ${hasDuns ? `<tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">${fnIdx++}. Numéro D-U-N-S</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(dunsDisplay)}</td></tr>` : ""}
+            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">${fnIdx++}. Forme Juridique</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(entityType)}</td></tr>
+            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">${fnIdx++}. Date d'Immatriculation</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(incDate)}</td></tr>
+            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">${fnIdx++}. Adresse du Siège Social</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(address)}</td></tr>
+            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">${fnIdx++}. État d'Activité</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">EN ACTIVITÉ &mdash; INSCRIPTION PRINCIPALE VALIDE</td></tr>
+            <tr><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;background:#f9fafb;">${fnIdx++}. Greffe / Autorité d'Enregistrement</td><td style="padding:6px 8px;border:1px solid #000;font-weight:bold;">${esc(agent)}</td></tr>
           </tbody>
         </table>
 
@@ -408,7 +702,7 @@
             <tr><td style="width:240px;padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Denominación Social / Razón Social:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;font-size:13px;">${esc(cname)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Número de RUT (DGI Uruguay):</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(regNo)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Inscripción DGR / BPS:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(taxId)}</td></tr>
-            <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Número D-U-N-S:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(duns || "Verified")} (${esc(dunsFmt)})</td></tr>
+            ${hasDuns ? `<tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Número D-U-N-S:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(dunsDisplay)}</td></tr>` : ""}
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Tipo Social / Naturaleza Jurídica:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(entityType)} (Ley N° 16.060 / Ley N° 19.820)</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Fecha de Inicio de Actividades:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(incDate)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Domicilio Fiscal y Constituido:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(address)}</td></tr>
@@ -425,6 +719,181 @@
         </div>
       </div>
     `;
+  } else if (["ES", "MX", "AR", "CL", "CO", "PE", "PA", "CR", "DO", "EC", "PY", "BO", "VE", "GT", "HN", "NI"].includes(cc)) {
+    const esMetaMap = {
+      ES: ["España", "Registro Mercantil Central & Agencia Estatal de Administración Tributaria (AEAT)", "NIF / CIF (Registro Mercantil)", "CERTIFICACIÓN OFICIAL DE INSCRIPCIÓN MERCANTIL Y VIGENCIA SOCIETARIA"],
+      MX: ["México (Estados Unidos Mexicanos)", "Secretaría de Economía — Registro Público de Comercio (SIGER) & SAT", "RFC (SAT)", "CONSTANCIA DE INSCRIPCIÓN MERCANTIL Y SITUACIÓN FISCAL (RFC)"],
+      AR: ["República Argentina", "Inspección General de Justicia (IGJ) & ARCA / AFIP", "CUIT (ARCA / IGJ)", "CONSTANCIA OFICIAL DE INSCRIPCIÓN SOCIETARIA Y VIGENCIA CUIT"],
+      CL: ["República de Chile", "Ministerio de Economía — Registro de Empresas y Sociedades & SII Chile", "RUT (SII / Registro de Empresas)", "CERTIFICADO DE VIGENCIA — REGISTRO DE EMPRESAS Y SOCIEDADES (MINISTERIO DE ECONOMÍA)"],
+      CO: ["República de Colombia", "Cámara de Comercio — Registro Único Empresarial y Social (RUES) & DIAN", "NIT (DIAN / RUES)", "CERTIFICADO DE EXISTENCIA Y REPRESENTACIÓN LEGAL E INSCRIPCIÓN MERCANTIL"],
+      PE: ["República del Perú", "Superintendencia Nacional de los Registros Públicos (SUNARP) & SUNAT", "RUC (SUNAT / SUNARP)", "CERTIFICADO DE VIGENCIA DE PERSONA JURÍDICA E INSCRIPCIÓN RUC"],
+      PA: ["República de Panamá", "Registro Público de Panamá & Dirección General de Ingresos (DGI)", "Folio Mercantil (Registro Público de Panamá)", "CERTIFICADO DE REGISTRO PÚBLICO DE PERSONA JURÍDICA Y VIGENCIA"],
+      CR: ["República de Costa Rica", "Registro Nacional de la República de Costa Rica — Personas Jurídicas", "Cédula Jurídica (Registro Nacional)", "CERTIFICACIÓN DE PERSONERÍA JURÍDICA DIGITAL — REGISTRO NACIONAL DE COSTA RICA"],
+      DO: ["República Dominicana", "Cámara de Comercio y Producción — Registro Mercantil & DGII", "RNC / Registro Mercantil", "CERTIFICADO DE REGISTRO MERCANTIL Y CONSTANCIA RNC VIGENTE"],
+      EC: ["República del Ecuador", "Superintendencia de Compañías, Valores y Seguros & SRI Ecuador", "RUC (SRI / Superintendencia de Compañías)", "CERTIFICADO DE EXISTENCIA LEGAL Y CUMPLIMIENTO DE OBLIGACIONES (SUPERINTENDENCIA DE COMPAÑÍAS)"],
+      PY: ["República del Paraguay", "Dirección Nacional de Ingresos Tributarios (DNIT) & Registro Público de Comercio", "RUC (DNIT Paraguay)", "CONSTANCIA DE INSCRIPCIÓN EN EL REGISTRO ÚNICO DE CONTRIBUYENTES (RUC — DNIT)"],
+      BO: ["Estado Plurinacional de Bolivia", "Servicio Plurinacional de Registro de Comercio (SEPREC) & SIN", "Matrícula SEPREC / NIT", "CERTIFICADO DE MATRÍCULA DE COMERCIO Y VIGENCIA LEGAL (SEPREC)"],
+      VE: ["República Bolivariana de Venezuela", "Servicio Autónomo de Registros y Notarías (SAREN) & SENIAT", "RIF / Registro Mercantil", "CERTIFICACIÓN DE INSCRIPCIÓN EN EL REGISTRO MERCANTIL Y RIF"],
+      GT: ["República de Guatemala", "Registro Mercantil General de la República de Guatemala & SAT", "NIT (SAT / Registro Mercantil)", "PATENTE DE COMERCIO DE SOCIEDAD — REGISTRO MERCANTIL GENERAL DE LA REPÚBLICA"],
+      HN: ["República de Honduras", "Registro Mercantil — Cámara de Comercio e Industrias & SAR", "RTN / Matrícula Mercantil", "CERTIFICADO DE INSCRIPCIÓN MERCANTIL Y VIGENCIA SOCIETARIA"],
+      NI: ["República de Nicaragua", "Registro Público Mercantil & Dirección General de Ingresos (DGI)", "RUC / Matrícula Mercantil", "CERTIFICADO OFICIAL DE INSCRIPCIÓN MERCANTIL Y RUC VIGENTE"]
+    };
+    const [esCountryFull, esAuthority, taxName, esDocTitle] = esMetaMap[cc];
+    const esSeal = makeSvgSeal("REGISTRO OFICIAL", cc, esCountryFull.slice(0, 24), "#0f172a");
+
+    box.innerHTML = `
+      <div style="border:2px solid #000000;padding:16px 20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000000;background:#ffffff;">
+        <div style="display:flex;justify-content:space-between;align-items:stretch;border:1.5px solid #000000;margin-bottom:12px;">
+          <div style="padding:10px 14px;flex:1;border-right:1.5px solid #000;">
+            <div style="font-size:10.5px;font-weight:700;">REPÚBLICA / JURISDICCIÓN DE ${esc(esCountryFull.toUpperCase())}</div>
+            <div style="font-size:15px;font-weight:900;margin-top:2px;">${esc(esAuthority)}</div>
+            <div style="font-size:11px;font-weight:700;margin-top:2px;">REGISTRO PÚBLICO DE COMERCIO Y REGISTRO TRIBUTARIO (${esc(taxName)})</div>
+          </div>
+          <div style="width:235px;padding:10px 14px;text-align:right;background:#f8fafc;">
+            <div style="font-size:10px;font-weight:700;">N° DE MATRÍCULA / ${esc(taxName)}:</div>
+            <div style="font-size:15.5px;font-weight:900;margin:3px 0;">${esc(regNo)}</div>
+            <div style="font-size:10px;font-weight:700;">ESTADO: ACTIVO / VIGENTE</div>
+          </div>
+        </div>
+        <div style="border:1.5px solid #000;padding:8px 12px;font-weight:700;font-size:12.8px;text-align:center;margin-bottom:12px;background:#f8fafc;">
+          ${esc(esDocTitle)}
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;">
+          <thead>
+            <tr><th colspan="2" style="background:#e5e7eb;border:1.2px solid #000000;padding:6px 10px;text-align:left;font-size:11px;text-transform:uppercase;">DATOS DE INSCRIPCIÓN SOCIETARIA Y DOMICILIO LEGAL</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="width:250px;border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Razón / Denominación Social:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(cname)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Número de Matrícula / ${esc(taxName)}:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(regNo)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Identificación Tributaria:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(taxId)}</td></tr>
+            ${hasDuns ? `<tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Número D-U-N-S:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(dunsDisplay)}</td></tr>` : ""}
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Tipo Societario / Naturaleza Jurídica:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">Sociedad Anónima / Sociedad por Acciones Simplificada (S.A. / S.A.S. / S.R.L.)</td></tr>
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Fecha de Constitución / Inscripción:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(incDate)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Estado Registral y Fiscal:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">ACTIVO Y VIGENTE (En Buen Estado Legal)</td></tr>
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Domicilio Legal y Fiscal (Dirección):</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(address)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;background:#f8fafc;">Autoridad Registral Certificadora:</td><td style="border:1px solid #000;padding:6.5px 10px;font-weight:700;">${esc(esAuthority)} &mdash; ${esc(esCountryFull)}</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:11px;border:1px solid #000;padding:8px 12px;margin-bottom:12px;line-height:1.45;">
+          <b>CERTIFICACIÓN REGISTRAL:</b> El presente certificado acredita la existencia legal y vigencia de la sociedad en el Registro Público / Mercantil de <b>${esc(esCountryFull)}</b> a la fecha de <b>${esc(nowDate)}</b>, conforme a los asientos registrales vigentes.
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;">
+          <div>
+            ${bcodeRight}
+            <div style="margin-top:4px;">Expedición Electrónica Oficial &mdash; Fecha: <b>${esc(nowDate)}</b> &bull; Folio N° <b>${esc(regNo)}</b></div>
+          </div>
+          ${esSeal}
+        </div>
+      </div>
+    `;
+  } else if (cc === "BR" || cc === "PT" || cc === "AO") {
+    const ptMeta = {
+      BR: ["República Federativa do Brasil", "Brasil", "CNPJ"],
+      PT: ["República Portuguesa", "Portugal", "NIPC"],
+      AO: ["República de Angola", "Angola", "NIF / Matrícula"]
+    }[cc];
+    const [ptHeaderCountry, ptShortCountry, ptRegLbl] = ptMeta;
+
+    box.innerHTML = `
+      <div style="border:1.5px solid #000000;padding:16px 20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000000;background:#ffffff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000000;padding-bottom:10px;margin-bottom:12px;gap:12px;">
+          <div>
+            <div style="font-size:14.5px;font-weight:700;">${esc(ptHeaderCountry.toUpperCase())} &bull; MINISTÉRIO DA FAZENDA / JUSTIÇA</div>
+            <div style="font-size:12.5px;font-weight:700;margin-top:2px;">COMPROVANTE DE INSCRIÇÃO E DE SITUAÇÃO CADASTRAL (CNPJ / NIPC)</div>
+          </div>
+          <div style="border:1.5px solid #000;padding:7px 12px;text-align:right;font-weight:700;white-space:nowrap;">
+            ${esc(ptRegLbl)}: ${esc(regNo)}<br><span style="font-size:10px;">SITUAÇÃO: ATIVA</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div style="border:1px solid #000;padding:7px 10px;">
+            <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">NÚMERO DE INSCRIÇÃO (CNPJ / NIPC / MATRÍCULA)</div>
+            <div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">${esc(regNo)}</div>
+          </div>
+          <div style="border:1px solid #000;padding:7px 10px;">
+            <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">DATA DE ABERTURA / CONSTITUIÇÃO</div>
+            <div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">${esc(incDate)}</div>
+          </div>
+        </div>
+        <div style="border:1px solid #000;padding:7px 10px;margin-bottom:8px;">
+          <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">NOME EMPRESARIAL / FIRMA</div>
+          <div style="font-size:14px;font-weight:700;color:#000;margin-top:2px;">${esc(cname)}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:${hasDuns ? "1fr 1fr" : "1fr"};gap:8px;margin-bottom:8px;">
+          ${hasDuns ? `<div style="border:1px solid #000;padding:7px 10px;"><div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">NÚMERO D-U-N-S</div><div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">${esc(dunsDisplay)}</div></div>` : ""}
+          <div style="border:1px solid #000;padding:7px 10px;">
+            <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">CÓDIGO E DESCRIÇÃO DA NATUREZA JURÍDICA</div>
+            <div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">206-2 - Sociedade Empresária Limitada (LTDA / S.A.) &bull; ${esc(taxId)}</div>
+          </div>
+        </div>
+        <div style="border:1px solid #000;padding:7px 10px;margin-bottom:8px;">
+          <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">LOGRADOURO / ENDEREÇO DA SEDE</div>
+          <div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">${esc(address)} (${esc(ptShortCountry)})</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div style="border:1px solid #000;padding:7px 10px;">
+            <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">SITUAÇÃO CADASTRAL</div>
+            <div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">ATIVA</div>
+          </div>
+          <div style="border:1px solid #000;padding:7px 10px;">
+            <div style="font-size:9.8px;font-weight:700;color:#334155;text-transform:uppercase;">DATA DA SITUAÇÃO CADASTRAL / EMISSÃO</div>
+            <div style="font-size:12.8px;font-weight:700;color:#000;margin-top:2px;">${esc(nowDate)}</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:10px;border-top:1.2px solid #000;font-size:11px;gap:12px;">
+          <div>
+            ${bcodeLeft}
+            <div style="margin-top:4px;">Aprovado pela Instrução Normativa da Receita Federal / Conservatória do Registo Comercial (${esc(ptShortCountry)}).</div>
+          </div>
+          <div style="border:1.5px solid #000;padding:6px 14px;text-align:center;font-weight:700;white-space:nowrap;">
+            CERTIDÃO DE REGISTO<br>${esc(cc)} &bull; #${esc(regNo)}<br>${esc(nowDate)}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (cc === "PL") {
+    const plSeal = makeSvgSeal("RZECZPOSPOLITA POLSKA", "KRS", "MINISTERSTWO SPRAWIEDLIWOSCI", "#991b1b");
+    let plRowIdx = 4;
+    box.innerHTML = `
+      <div style="border:1.5px solid #000000;padding:18px 22px;font-family:Arial,Helvetica,sans-serif;font-size:11.8px;color:#000000;background:#ffffff;">
+        <div style="border-bottom:2px solid #991b1b;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+          <div>
+            <div style="font-size:13.5px;font-weight:900;">RZECZPOSPOLITA POLSKA &bull; MINISTERSTWO SPRAWIEDLIWOŚCI</div>
+            <div style="font-size:12px;font-weight:700;margin-top:2px;">CENTRALNA INFORMACJA KRAJOWEGO REJESTRU SĄDOWEGO (eKRS)</div>
+            <div style="font-size:10.5px;margin-top:2px;">Informacja odpowiadająca odpisowi aktualnemu z Rejestru Przedsiębiorców (Art. 4 ust. 4aa Ustawy o KRS)</div>
+          </div>
+          <div style="border:1.5px solid #000;padding:7px 12px;text-align:right;font-weight:700;white-space:nowrap;">
+            Numer KRS: <span style="font-size:14.5px;">${esc(regNo)}</span><br>
+            <span style="font-size:10px;">Stan na dzień: ${esc(nowDate)}</span>
+          </div>
+        </div>
+        <div style="border:1.5px solid #991b1b;background:#f8fafc;padding:8px 12px;text-align:center;font-weight:900;font-size:13.5px;margin-bottom:12px;">
+          ODPIS AKTUALNY Z REJESTRU PRZEDSIĘBIORCÓW (KRS)
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;">
+          <thead>
+            <tr><th colspan="2" style="background:#f1f5f9;border:1px solid #000;padding:6px 10px;text-align:left;font-size:11px;">DZIAŁ 1 &mdash; DANE PODMIOTU (REJESTR PRZEDSIĘBIORCÓW)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="width:250px;border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">1. Firma, pod którą spółka działa:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(cname)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">2. Numer w Krajowym Rejestrze Sądowym:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(regNo)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">3. Numer NIP / Identyfikator podatkowy:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(taxId)}</td></tr>
+            ${hasDuns ? `<tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">${plRowIdx++}. Numer D-U-N-S:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(dunsDisplay)}</td></tr>` : ""}
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">${plRowIdx++}. Forma prawna:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ (SP. Z O.O. / S.A.)</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">${plRowIdx++}. Data rejestracji w KRS:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(incDate)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">${plRowIdx++}. Siedziba i adres podmiotu:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">${esc(address)}</td></tr>
+            <tr><td style="border:1px solid #000;padding:7px 10px;font-weight:700;background:#f8fafc;">${plRowIdx++}. Status podmiotu:</td><td style="border:1px solid #000;padding:7px 10px;font-weight:700;">AKTYWNY (Brak wpisów o likwidacji lub upadłości)</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:10px;border-top:1.5px solid #000;font-size:11px;gap:12px;">
+          <div>
+            ${bcodeLeft}
+            <div style="margin-top:5px;line-height:1.45;">Dokument wygenerowany elektronicznie z systemu teleinformatycznego Ministerstwa Sprawiedliwości RP w dniu <b>${esc(nowDate)}</b> &mdash; posiada moc dokumentu urzędowego bez podpisu i pieczęci.</div>
+          </div>
+          ${plSeal}
+        </div>
+      </div>
+    `;
   } else {
     const specByCc = {
       ZA: ["REPUBLIC OF SOUTH AFRICA", "COMPANIES AND INTELLECTUAL PROPERTY COMMISSION (CIPC)", "FORM CoR 14.3 — REGISTRATION CERTIFICATE (COMPANIES ACT 71 OF 2008)", "CIPC Enterprise Number", "SARS Tax / VAT Ref"],
@@ -434,15 +903,8 @@
       NG: ["FEDERAL REPUBLIC OF NIGERIA", "CORPORATE AFFAIRS COMMISSION (CAC)", "CERTIFICATE OF INCORPORATION & STATUS EXTRACT (CAMA 2020)", "CAC RC Number", "FIRS Tax Identification No."],
       GH: ["REPUBLIC OF GHANA", "OFFICE OF THE REGISTRAR OF COMPANIES (ORC)", "CERTIFICATE OF INCORPORATION (COMPANIES ACT 2019, ACT 992)", "ORC Registration No.", "GRA TIN Reference"],
       CA: ["GOVERNMENT OF CANADA", "CORPORATIONS CANADA — INNOVATION, SCIENCE AND ECONOMIC DEVELOPMENT", "CERTIFICATE OF INCORPORATION & CORPORATE PROFILE", "Corporation Number", "CRA Business Number (BN)"],
-      GB: ["UNITED KINGDOM", "COMPANIES HOUSE — REGISTRAR OF COMPANIES FOR ENGLAND AND WALES", "CERTIFICATE OF INCORPORATION OF A PRIVATE LIMITED COMPANY", "Company Number", "HMRC Tax Reference"],
       NZ: ["NEW ZEALAND GOVERNMENT", "NEW ZEALAND COMPANIES OFFICE (MBIE)", "CERTIFICATE OF INCORPORATION & COMPANY EXTRACT", "Company Number", "New Zealand Business Number (NZBN)"],
       AU: ["COMMONWEALTH OF AUSTRALIA", "AUSTRALIAN SECURITIES AND INVESTMENTS COMMISSION (ASIC)", "CERTIFICATE OF REGISTRATION OF A COMPANY", "ACN Number", "ABN Reference"],
-      DE: ["BUNDESREPUBLIK DEUTSCHLAND", "HANDELSREGISTER B (HRB) — AMTSGERICHT", "AMTLICHER HANDELSREGISTERAUSZUG (HRB)", "Handelsregisternummer", "USt-IdNr. / Steuer-Nr."],
-      CH: ["SCHWEIZERISCHE EIDGENOSSENSCHAFT", "ZEFIX — CENTRAL BUSINESS NAME INDEX & HANDELSREGISTER", "OFFICIAL COMMERCIAL REGISTER EXTRACT (HANDELSREGISTERAUSZUG)", "UID / Company No.", "MWST / Tax Reference"],
-      PL: ["RZECZPOSPOLITA POLSKA", "MINISTERSTWO SPRAWIEDLIWOŚCI — KRAJOWY REJESTR SĄDOWY (eKRS)", "ODPIS AKTUALNY Z REJESTRU PRZEDSIĘBIORCÓW (KRS)", "Numer KRS", "NIP / REGON"],
-      CL: ["REPÚBLICA DE CHILE", "MINISTERIO DE ECONOMÍA — REGISTRO DE EMPRESAS Y SOCIEDADES (SII)", "CERTIFICADO DE VIGENCIA Y ESTATUTO ACTUALIZADO (CVE)", "RUT / Rol Único Tributario", "Inscripción SII"],
-      EC: ["REPÚBLICA DEL ECUADOR", "SUPERINTENDENCIA DE COMPAÑÍAS, VALORES Y SEGUROS (SRI)", "CERTIFICADO DE EXISTENCIA LEGAL Y RUC", "Expediente Mercantil", "Número de RUC (13 dígitos)"],
-      CR: ["REPÚBLICA DE COSTA RICA", "REGISTRO NACIONAL — REGISTRO DE PERSONAS JURÍDICAS", "CERTIFICACIÓN DE PERSONERÍA JURÍDICA DIGITAL", "Cédula Jurídica", "NITE / Referencia Tributaria"],
       GE: ["GEORGIA", "MINISTRY OF JUSTICE — NATIONAL AGENCY OF PUBLIC REGISTRY (NAPR)", "EXTRACT FROM THE REGISTRY OF ENTREPRENEURIAL LEGAL ENTITIES", "Identification Number", "Revenue Service Tax ID"],
       IE: ["GOVERNMENT OF IRELAND", "COMPANIES REGISTRATION OFFICE (CRO DUBLIN)", "CERTIFICATE OF INCORPORATION & OFFICIAL CRO PRINTOUT", "CRO Company Number", "Revenue Tax Reference"],
       CZ: ["CZECH REPUBLIC", "MINISTRY OF JUSTICE — PUBLIC COMMERCIAL REGISTER (OBCHODNÍ REJSTŘÍK)", "VÝPIS Z OBCHODNÍHO REJSTŘÍKU (COMMERCIAL EXTRACT)", "Identifikační číslo (IČO)", "DIČ Tax ID"],
@@ -456,20 +918,10 @@
       EG: ["ARAB REPUBLIC OF EGYPT", "GENERAL AUTHORITY FOR INVESTMENT & INTERNAL TRADE (GAFI / ITDA)", "COMMERCIAL REGISTER OFFICIAL EXTRACT", "Commercial Register No.", "Egyptian Tax Authority TRN"],
       JM: ["JAMAICA", "COMPANIES OFFICE OF JAMAICA (COJ)", "CERTIFICATE OF INCORPORATION", "COJ Company Number", "Tax Registration Number (TRN)"],
       GY: ["CO-OPERATIVE REPUBLIC OF GUYANA", "DEEDS AND COMMERCIAL REGISTRIES AUTHORITY (DCRA)", "CERTIFICATE OF INCORPORATION (CAP. 89:01)", "Company Registration No.", "GRA TIN"],
-      AT: ["REPUBLIK ÖSTERREICH", "BUNDESMINISTERIUM FÜR JUSTIZ — FIRMENBUCH", "AMTLICHER FIRMENBUCHAUSZUG (FN)", "Firmenbuchnummer (FN)", "UID-Nummer (ATU)"],
       NO: ["KINGDOM OF NORWAY", "THE BRØNNØYSUND REGISTER CENTRE (BRØNNØYSUNDREGISTRENE)", "CERTIFICATE OF REGISTRATION (FIRMAATTEST)", "Organisation Number (Org.nr)", "MVA Tax Reference"],
       SE: ["KINGDOM OF SWEDEN", "SWEDISH COMPANIES REGISTRATION OFFICE (BOLAGSVERKET)", "CERTIFICATE OF REGISTRATION (REGISTRERINGSBEVIS)", "Organisationsnummer", "SE VAT Reference"],
       NL: ["KINGDOM OF THE NETHERLANDS", "NETHERLANDS CHAMBER OF COMMERCE — KAMER VAN KOOPHANDEL (KVK)", "BUSINESS REGISTER EXTRACT (UITTREKSEL HANDELSREGISTER)", "KVK Number", "BTW / RSIN Number"],
       AL: ["REPUBLIC OF ALBANIA", "NATIONAL BUSINESS CENTER — QENDRA KOMBËTARE E BIZNESIT (QKB)", "REGISTRATION CERTIFICATE & HISTORICAL EXTRACT", "NUIS / NIPT Code", "Tax Administration NIPT"],
-      GT: ["REPÚBLICA DE GUATEMALA", "REGISTRO MERCANTIL GENERAL DE LA REPÚBLICA", "PATENTE DE COMERCIO DE SOCIEDAD", "Registro Mercantil Expediente", "SAT Número de NIT"],
-      PY: ["REPÚBLICA DEL PARAGUAY", "DIRECCIÓN NACIONAL DE INGRESOS TRIBUTARIOS (DNIT / DGRP)", "CONSTANCIA DE INSCRIPCIÓN EN EL RUC Y PERSONERÍA JURÍDICA", "Identificador RUC", "Registro Público Ref"],
-      PE: ["REPÚBLICA DEL PERÚ", "SUPERINTENDENCIA NACIONAL DE LOS REGISTROS PÚBLICOS (SUNARP / SUNAT)", "CERTIFICADO DE VIGENCIA DE PERSONA JURÍDICA & FICHA RUC", "Número de RUC / Partida", "SUNAT Tributario"],
-      AR: ["REPÚBLICA ARGENTINA", "INSPECCIÓN GENERAL DE JUSTICIA (IGJ) & ARCA", "CONSTANCIA DE INSCRIPCIÓN SOCIETARIA Y CUIT", "Clave Única (CUIT)", "Inscripción IGJ"],
-      CO: ["REPÚBLICA DE COLOMBIA", "CÁMARA DE COMERCIO — REGISTRO ÚNICO EMPRESARIAL Y SOCIAL (RUES)", "CERTIFICADO DE EXISTENCIA Y REPRESENTACIÓN LEGAL", "Matrícula / NIT", "DIAN NIT"],
-      MX: ["ESTADOS UNIDOS MEXICANOS", "SECRETARÍA DE ECONOMÍA — REGISTRO PÚBLICO DE COMERCIO (SIGER)", "BOLETA DE INSCRIPCIÓN MERCANTIL Y CONSTANCIA RFC", "Folio Mercantil Electrónico", "SAT RFC"],
-      BR: ["REPÚBLICA FEDERATIVA DO BRASIL", "RECEITA FEDERAL DO BRASIL & JUNTA COMERCIAL", "COMPROVANTE DE INSCRIÇÃO E DE SITUAÇÃO CADASTRAL (CNPJ)", "Número de CNPJ", "Inscrição Estadual / NIRE"],
-      ES: ["REINO DE ESPAÑA", "REGISTRO MERCANTIL CENTRAL & AGENCIA TRIBUTARIA", "CERTIFICACIÓN DEL REGISTRO MERCANTIL Y NIF", "Código de Identificación (CIF)", "NIF / IVA"],
-      PT: ["REPÚBLICA PORTUGUESA", "INSTITUTO DOS REGISTOS E DO NOTARIADO — REGISTO COMERCIAL", "CERTIDÃO PERMANENTE DE REGISTO COMERCIAL", "Número de Matrícula / NIPC", "NIF / IVA"],
       IT: ["REPUBBLICA ITALIANA", "CAMERE DI COMMERCIO D'ITALIA — REGISTRO DELLE IMPRESE", "VISURA CAMERALE ORDINARIA & CERTIFICATO DI ISCRIZIONE", "Numero REA / Codice Fiscale", "Partita IVA"],
       HU: ["HUNGARY • MAGYARORSZÁG", "MINISTRY OF JUSTICE — COMPANY INFORMATION SERVICE (e-CÉGJEGYZÉK)", "OFFICIAL ELECTRONIC COMPANY EXTRACT (CÉGKIVONAT)", "Cégjegyzékszám", "Adószám / HU VAT"],
       GR: ["HELLENIC REPUBLIC", "GENERAL COMMERCIAL REGISTRY (G.E.MI.)", "CERTIFICATE OF REGISTRATION & COMMERCIAL EXTRACT", "G.E.MI. Number", "AFM / EL VAT"],
@@ -479,8 +931,6 @@
       BG: ["REPUBLIC OF BULGARIA", "REGISTRY AGENCY — COMMERCIAL REGISTER", "OFFICIAL CURRENT STATUS CERTIFICATE", "Unified ID Code (UIC / ЕИК)", "BG VAT Number"],
       SK: ["SLOVAK REPUBLIC", "MINISTRY OF JUSTICE — COMMERCIAL REGISTER (ORSR)", "VÝPIS Z OBCHODNÉHO REGISTRA", "Identification No. (IČO)", "DIČ / IČ DPH"],
       JP: ["JAPAN • MINISTRY OF JUSTICE", "LEGAL AFFAIRS BUREAU & NATIONAL TAX AGENCY", "CERTIFICATE OF CORPORATE REGISTRATION & CORPORATE NUMBER", "Corporate Number (13 digits)", "Invoice Issuer No."],
-      SG: ["REPUBLIC OF SINGAPORE", "ACCOUNTING AND CORPORATE REGULATORY AUTHORITY (ACRA)", "BUSINESS PROFILE & CERTIFICATE CONFIRMING INCORPORATION", "Unique Entity Number (UEN)", "IRAS GST / Tax Ref"],
-      VN: ["SOCIALIST REPUBLIC OF VIETNAM", "DEPARTMENT OF PLANNING AND INVESTMENT — BUSINESS REGISTRATION OFFICE", "ENTERPRISE REGISTRATION CERTIFICATE", "Enterprise Code (MSDN)", "Tax Identification No."],
       HK: ["HONG KONG SAR", "COMPANIES REGISTRY (ICRIS)", "CERTIFICATE OF INCORPORATION & BUSINESS REGISTRATION", "Company Reg. No. (CR)", "Business Reg. No. (BRN)"],
       TH: ["KINGDOM OF THAILAND", "DEPARTMENT OF BUSINESS DEVELOPMENT (DBD — MINISTRY OF COMMERCE)", "CERTIFICATE OF JURISTIC PERSON REGISTRATION", "Juristic Person Reg. No.", "Revenue Dept Tax ID"],
       MY: ["MALAYSIA", "COMPANIES COMMISSION OF MALAYSIA (SSM)", "CERTIFICATE OF INCORPORATION (COMPANIES ACT 2016)", "SSM Registration No.", "LHDN Income Tax No."],
@@ -524,7 +974,7 @@
             <tr><td style="width:240px;padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Name of Company / Legal Entity:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(cname)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">${esc(regFieldLbl)}:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(regNo)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">${esc(taxFieldLbl)}:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(taxId)}</td></tr>
-            <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">D-U-N-S Number:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(duns || "Verified")} (${esc(dunsFmt)})</td></tr>
+            ${hasDuns ? `<tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">D-U-N-S Number:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(dunsDisplay)}</td></tr>` : ""}
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Entity Legal Classification:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(entityType)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Date of Incorporation / Registration:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">${esc(incDate)}</td></tr>
             <tr><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;background:#f8fafc;">Current Legal Standing:</td><td style="padding:6px 10px;border:1px solid #000;font-weight:bold;">ACTIVE &mdash; IN GOOD STANDING</td></tr>

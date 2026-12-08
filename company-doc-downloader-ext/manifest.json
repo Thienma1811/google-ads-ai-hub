@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Company Doc Pro v4.7 Cloud — 4 Nhóm Quốc Gia 0 Cọc & Tải PDF Gốc Mọi Máy",
-  "version": "4.7.0",
-  "description": "Phân 4 Nhóm Quốc Gia chuẩn 0 Cọc & Né Live XMDT, Cloud 230 PDF Gốc Mỹ + Tự tải PDF Nhà Nước (US, CZ, FR, GB) & 76+ nước trên mọi máy.",
+  "name": "Company Doc Pro v4.9 Cloud — 245+ Quốc Gia, 1.18M D-U-N-S Mọi Máy & PDF Gốc",
+  "version": "4.9.0",
+  "description": "Tra cứu xuyên 245+ quốc gia với kho 1.18M+ Mã D-U-N-S 9 số nén Gzip trên Cloud CDN mọi máy (0ms lag, không cần Python), Cloud PDF Gốc Mỹ + Tự tải PDF Nhà Nước (US, CZ, FR, GB).",
   "permissions": [
     "storage",
     "downloads",
@@ -44,7 +44,7 @@
     "128": "icon128.png"
   },
   "action": {
-    "default_title": "Company Doc Pro v4.7 Cloud — 4 Nhóm Quốc Gia & Tải PDF Gốc Mọi Máy",
+    "default_title": "Company Doc Pro v4.9 Cloud — 245+ Quốc Gia, 1.18M D-U-N-S Mọi Máy & PDF Gốc",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icon16.png",

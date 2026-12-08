@@ -5,6 +5,7 @@ import re
 import socket
 import socketserver
 import ssl
+import subprocess
 import sys
 import threading
 import time
@@ -43,6 +44,230 @@ STUDY_PROGRESS_FILE = os.path.join(BASE_DIR, "study_progress.json")
 DIGEST_CACHE_FILE = os.path.join(BASE_DIR, "daily_deepseek_digest.json")
 HTML_FILE = os.path.join(BASE_DIR, "SO_TAY_VA_SO_DO_TU_DUY_GOOGLE_ADS.html")
 AUTO_REFRESH_INTERVAL_SEC = 1800
+
+_AUTO_CREATOR_LOCK = threading.Lock()
+_AUTO_CREATOR_JOB = {
+    "running": False,
+    "mode": "",
+    "cmd": "",
+    "started_at": "",
+    "finished_at": "",
+    "exit_code": None,
+    "logs": [],
+    "proc": None,
+}
+_AUTO_CREATOR_WORKSPACE = r"E:\antigravity\Dự Án\2. Hỏi"
+_AUTO_CREATOR_ALLOWED_MODES = {
+    "self-check",
+    "audit-clean-gpm",
+    "hubspot-partner",
+    "hubspot-mint-slot",
+    "hubspot-shadow-hidden",
+    "claim-shadow-vault",
+    "hubspot-connect-crm",
+    "local-lsa",
+    "local-barebones",
+    "gmc-us-create",
+    "hide-account-vault",
+    "mcc-manager",
+    "scale-multi",
+    "batch",
+    "partner-woo-conversios",
+    "partner-kliken",
+    "partner-shown",
+    "partner-bigcommerce-trial",
+    "generate-bulk-mcc-csv",
+    "mcc-bulk-link-cids",
+    "lsa-manager-bulk-upload",
+    "wp-gla-rest-mint-loop",
+    "mcc-tree-submanager",
+    "partner-adcore-connect",
+    "partner-prestashop-psx",
+    "wp-sitekit-pax-setup",
+    "api-24mcc-status",
+    "check-10k-readiness",
+    "factory-10k-orchestrator",
+    "local-multi-same-mail",
+    "create-for-restricted-mail",
+    "dual-mcc-shield",
+    "mcc-ghost-stealth",
+    "bm-superadmin-shield",
+    "pax-multi-platform-probe",
+    "partner-cafe24-shopline",
+    "verify-premier-partner-shield",
+    "wp-monsterinsights-pax",
+    "firebase-gcp-dev-shield",
+    "mcc-zero-slot-owner-detach",
+    "upstream-agency-portal-launcher",
+}
+
+
+def _get_auto_creator_summary():
+    pool_f = os.path.join(_AUTO_CREATOR_WORKSPACE, "verified_us_entities_pool.json")
+    used_f = os.path.join(_AUTO_CREATOR_WORKSPACE, "used_entities_registry.json")
+    shd_f = os.path.join(_AUTO_CREATOR_WORKSPACE, "shadow_hidden_accounts_vault.json")
+    vault_d = os.path.join(_AUTO_CREATOR_WORKSPACE, "gov_pdf_vault", "US")
+    pool_cnt, used_cnt, ready_cnt, shd_cnt, pdf_cnt = 0, 0, 0, 0, 0
+    locked_records = []
+    try:
+        if os.path.isdir(vault_d):
+            pdf_cnt = len([x for x in os.listdir(vault_d) if x.lower().endswith(".pdf")])
+        pool = json.load(open(pool_f, "r", encoding="utf-8")).get("entities", []) if os.path.isfile(pool_f) else []
+        locked_records = json.load(open(used_f, "r", encoding="utf-8")).get("locked_records", []) if os.path.isfile(used_f) else []
+        shd = json.load(open(shd_f, "r", encoding="utf-8")) if os.path.isfile(shd_f) else []
+        pool_cnt = len(pool)
+        used_cnt = len(locked_records)
+        locked_pdfs = {str(r.get("gov_pdf_file") or "").split(" ")[0].strip() for r in locked_records}
+        ready_cnt = len([e for e in pool if e.get("pdf_filename") not in locked_pdfs])
+        shd_cnt = len([x for x in shd if not x.get("claimedAt")]) if isinstance(shd, list) else 0
+    except Exception:
+        pass
+    with _AUTO_CREATOR_LOCK:
+        job_snap = {
+            "running": _AUTO_CREATOR_JOB["running"],
+            "mode": _AUTO_CREATOR_JOB["mode"],
+            "cmd": _AUTO_CREATOR_JOB["cmd"],
+            "started_at": _AUTO_CREATOR_JOB["started_at"],
+            "finished_at": _AUTO_CREATOR_JOB["finished_at"],
+            "exit_code": _AUTO_CREATOR_JOB["exit_code"],
+            "logs": list(_AUTO_CREATOR_JOB["logs"][-160:]),
+        }
+    return {
+        "ok": True,
+        "engine_version": "5.0",
+        "total_modes": 40,
+        "live_google_sheet_url": "https://docs.google.com/spreadsheets/d/1fRsRpSCe3P9hoDtirLYFgJbI8CJB7fnSewJ_5AUkWhg/edit#gid=1322839724",
+        "ca_sos_pdfs_total": pdf_cnt,
+        "pool_extracted_total": pool_cnt,
+        "locked_used_total": used_cnt,
+        "unused_ready_total": ready_cnt,
+        "shadow_unclaimed_total": shd_cnt,
+        "job": job_snap,
+    }
+
+
+def _launch_auto_creator_job(payload):
+    mode = str(payload.get("mode") or "self-check").strip()
+    if mode not in _AUTO_CREATOR_ALLOWED_MODES:
+        return {"ok": False, "error": f"Chế độ không hợp lệ: {mode}"}
+    script_path = os.path.join(_AUTO_CREATOR_WORKSPACE, "auto_create_local_and_hubspot_partner.mjs")
+    if not os.path.isfile(script_path):
+        script_path = os.path.join(BASE_DIR, "auto_create_local_and_hubspot_partner.mjs")
+    if not os.path.isfile(script_path):
+        return {"ok": False, "error": "Không tìm thấy auto_create_local_and_hubspot_partner.mjs"}
+
+    with _AUTO_CREATOR_LOCK:
+        if _AUTO_CREATOR_JOB["running"]:
+            return {"ok": False, "error": f"Đang có tiến trình '{_AUTO_CREATOR_JOB['mode']}' chạy — vui lòng chờ hoặc bấm Dừng."}
+
+        cmd = ["node", script_path, "--mode", mode]
+        for key, flag in [
+            ("email", "--email"),
+            ("portal_email", "--portal-email"),
+            ("target_email", "--target-email"),
+            ("target_emails", "--target-emails"),
+            ("per_email", "--per-email"),
+            ("oauth_strategy", "--oauth-strategy"),
+            ("file", "--file"),
+            ("sub_mode", "--sub-mode"),
+            ("shadow", "--shadow"),
+            ("hub_id", "--hub-id"),
+            ("cid", "--cid"),
+            ("ocid", "--ocid"),
+            ("action", "--action"),
+            ("totp", "--totp"),
+            ("portal_totp", "--portal-totp"),
+            ("cids", "--cids"),
+            ("accept_emails", "--accept-emails"),
+            ("wp_url", "--wp-url"),
+            ("wp_user", "--wp-user"),
+            ("wp_pass", "--wp-pass"),
+            ("count", "--count"),
+            ("target_count", "--target-count"),
+            ("batch_size", "--batch-size"),
+            ("strategy", "--strategy"),
+            ("dry_run", "--dry-run"),
+            ("mcc_cid", "--mcc-cid"),
+            ("master_mcc_ocid", "--master-mcc-ocid"),
+            ("master_mcc_email", "--master-mcc-email"),
+            ("master_mcc_totp", "--master-mcc-totp"),
+            ("blank_names", "--blank-names"),
+            ("reset", "--reset"),
+            ("name", "--name"),
+            ("alias", "--alias"),
+            ("domain", "--domain"),
+            ("state", "--state"),
+            ("zip", "--zip"),
+            ("category", "--category"),
+            ("mcc_email", "--mcc-email"),
+            ("mcc_totp", "--mcc-totp"),
+            ("mcc_ocid", "--mcc-ocid"),
+            ("bm_id", "--bm-id"),
+            ("platform", "--platform"),
+            ("plugin", "--plugin"),
+            ("portal", "--portal"),
+            ("detach", "--detach"),
+            ("open", "--open"),
+            ("open_gbp", "--open-gbp"),
+            ("partner_id", "--partner-id"),
+            ("allowed_domain", "--allowed-domain"),
+            ("via", "--via"),
+            ("country", "--country"),
+            ("currency", "--currency"),
+        ]:
+            val = str(payload.get(key) or "").strip()
+            if val:
+                cmd.extend([flag, val])
+
+        _AUTO_CREATOR_JOB["running"] = True
+        _AUTO_CREATOR_JOB["mode"] = mode
+        _AUTO_CREATOR_JOB["cmd"] = " ".join(f'"{c}"' if " " in c else c for c in cmd)
+        _AUTO_CREATOR_JOB["started_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        _AUTO_CREATOR_JOB["finished_at"] = ""
+        _AUTO_CREATOR_JOB["exit_code"] = None
+        _AUTO_CREATOR_JOB["logs"] = [f"[{_AUTO_CREATOR_JOB['started_at']}] 🚀 Bắt đầu chạy: {_AUTO_CREATOR_JOB['cmd']}"]
+
+    def _runner():
+        try:
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            proc = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                cwd=_AUTO_CREATOR_WORKSPACE if os.path.isdir(_AUTO_CREATOR_WORKSPACE) else BASE_DIR,
+                creationflags=creationflags,
+            )
+            with _AUTO_CREATOR_LOCK:
+                _AUTO_CREATOR_JOB["proc"] = proc
+            for line in iter(proc.stdout.readline, ""):
+                if not line:
+                    break
+                with _AUTO_CREATOR_LOCK:
+                    _AUTO_CREATOR_JOB["logs"].append(line.rstrip("\r\n"))
+                    if len(_AUTO_CREATOR_JOB["logs"]) > 400:
+                        _AUTO_CREATOR_JOB["logs"] = _AUTO_CREATOR_JOB["logs"][-300:]
+            rc = proc.wait()
+            with _AUTO_CREATOR_LOCK:
+                _AUTO_CREATOR_JOB["exit_code"] = rc
+                _AUTO_CREATOR_JOB["finished_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                _AUTO_CREATOR_JOB["logs"].append(
+                    f"[{_AUTO_CREATOR_JOB['finished_at']}] {'✅ Hoàn tất (Exit 0)' if rc == 0 else f'⚠️ Kết thúc (Mã {rc})'}"
+                )
+        except Exception as exc:
+            with _AUTO_CREATOR_LOCK:
+                _AUTO_CREATOR_JOB["exit_code"] = -1
+                _AUTO_CREATOR_JOB["finished_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                _AUTO_CREATOR_JOB["logs"].append(f"[ERR] {exc}")
+        finally:
+            with _AUTO_CREATOR_LOCK:
+                _AUTO_CREATOR_JOB["running"] = False
+                _AUTO_CREATOR_JOB["proc"] = None
+
+    threading.Thread(target=_runner, daemon=True).start()
+    return {"ok": True, "started": True, "mode": mode, "cmd": _AUTO_CREATOR_JOB["cmd"]}
 
 
 def load_telegram_config():
@@ -1531,11 +1756,20 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
             force_live = (qs.get("force_live", ["0"])[0] in ("1", "true", "True"))
             safe_filter = (qs.get("safe_filter", ["SAFE_80"])[0] or "SAFE_80").strip().upper()
             results = search_local_duns_and_sheets(q, cc, limit=35, page=page, force_live=force_live, safe_filter=safe_filter)
-            resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "US")
+            uniq_ccs = list(dict.fromkeys(r.get("country") for r in results if r.get("country")))
+            is_top_cross = bool(results and cc != "ALL" and (results[0].get("cross_country_from") or all(r.get("country") != cc for r in results)))
+            if len(uniq_ccs) == 1:
+                resolved_cc = uniq_ccs[0]
+            elif is_top_cross:
+                resolved_cc = results[0].get("country", cc)
+            else:
+                resolved_cc = cc if cc != "ALL" else (uniq_ccs[0] if q and uniq_ccs else "US")
             self._send_json({
                 "ok": True,
                 "query": q,
+                "requested_country": cc,
                 "country": resolved_cc,
+                "cross_country": is_top_cross,
                 "page": page,
                 "guide": get_country_guide(resolved_cc),
                 "count": len(results),
@@ -1584,6 +1818,79 @@ class AdsHubHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(pdf_bytes)
             except Exception as e:
                 self._send_json({"ok": False, "error": str(e)}, 500)
+            return
+
+        if self.path.startswith("/api/auto-creator/status"):
+            self._send_json(_get_auto_creator_summary())
+            return
+
+        if self.path.startswith("/api/auto-creator/download-bulk/"):
+            kind = self.path.split("/api/auto-creator/download-bulk/", 1)[1].split("?", 1)[0].strip().lower()
+            fmap = {
+                "mcc": ("TEMPLATE_BULK_UPLOAD_TAO_TAI_KHOAN_MCC_GOOGLE_ADS.csv", "text/csv; charset=utf-8"),
+                "lsa": ("TEMPLATE_BULK_UPLOAD_100_TK_LSA_MANAGER.csv", "text/csv; charset=utf-8"),
+                "manifest": ("BULK_UPLOAD_CA_SOS_MANIFEST.json", "application/json; charset=utf-8"),
+                "docx": ("BAO_CAO_MINH_CHUNG_VA_QUY_TRINH_TAO_TK_GOOGLE_ADS_LOCAL_VA_MCC_PARTNER.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+            }
+            if kind not in fmap:
+                self._send_json({"ok": False, "error": f"Loại file không hợp lệ: {kind}"}, 404)
+                return
+            fname, ctype = fmap[kind]
+            fpath = os.path.join(_AUTO_CREATOR_WORKSPACE, fname)
+            if not os.path.isfile(fpath):
+                fpath = os.path.join(BASE_DIR, fname)
+            if not os.path.isfile(fpath):
+                self._send_json({"ok": False, "error": f"Không tìm thấy file: {fname}"}, 404)
+                return
+            with open(fpath, "rb") as f:
+                raw_bytes = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Disposition", f'attachment; filename="{fname}"')
+            self.send_header("Content-Length", str(len(raw_bytes)))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(raw_bytes)
+            return
+
+        if self.path.startswith("/api/auto-creator/ca-pdf/"):
+            raw_name = urllib.parse.unquote(self.path.split("/api/auto-creator/ca-pdf/", 1)[1].split("?", 1)[0])
+            safe_bn = os.path.basename(raw_name)
+            fpath = os.path.join(_AUTO_CREATOR_WORKSPACE, "gov_pdf_vault", "US", safe_bn)
+            if not safe_bn.lower().endswith(".pdf") or not os.path.isfile(fpath):
+                self._send_json({"ok": False, "error": f"Không tìm thấy PDF gốc Bang CA: {safe_bn}"}, 404)
+                return
+            with open(fpath, "rb") as f:
+                pdf_bytes = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/pdf")
+            self.send_header("Content-Disposition", f'attachment; filename="CA_SOS_Official_{safe_bn}"')
+            self.send_header("Content-Length", str(len(pdf_bytes)))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(pdf_bytes)
+            return
+
+        if self.path.startswith("/proof_images/"):
+            raw_img = urllib.parse.unquote(self.path.split("/proof_images/", 1)[1].split("?", 1)[0])
+            safe_img = os.path.basename(raw_img)
+            img_path = os.path.join(_AUTO_CREATOR_WORKSPACE, "proof_images", safe_img)
+            if not os.path.isfile(img_path):
+                img_path = os.path.join(BASE_DIR, "proof_images", safe_img)
+            if not safe_img or not os.path.isfile(img_path):
+                self._send_json({"ok": False, "error": f"Không tìm thấy ảnh minh chứng: {safe_img}"}, 404)
+                return
+            ext = os.path.splitext(safe_img)[1].lower()
+            ctype = "image/jpeg" if ext in (".jpg", ".jpeg") else ("image/webp" if ext == ".webp" else "image/png")
+            with open(img_path, "rb") as f:
+                img_bytes = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(img_bytes)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(img_bytes)
             return
 
         return super().do_GET()
@@ -2329,11 +2636,20 @@ Hãy thiết kế bộ chiến dịch Search Ads chuẩn Điểm Chất Lượng
                 q, cc, limit=limit, page=page, force_live=force_live,
                 year_filter=year_filter, source_filter=source_filter, safe_filter=safe_filter, us_state=us_state
             )
-            resolved_cc = results[0].get("country", cc) if len(results) == 1 else (cc if cc != "ALL" else "US")
+            uniq_ccs = list(dict.fromkeys(r.get("country") for r in results if r.get("country")))
+            is_top_cross = bool(results and cc != "ALL" and (results[0].get("cross_country_from") or all(r.get("country") != cc for r in results)))
+            if len(uniq_ccs) == 1:
+                resolved_cc = uniq_ccs[0]
+            elif is_top_cross:
+                resolved_cc = results[0].get("country", cc)
+            else:
+                resolved_cc = cc if cc != "ALL" else (uniq_ccs[0] if q and uniq_ccs else "US")
             self._send_json({
                 "ok": True,
                 "query": q,
+                "requested_country": cc,
                 "country": resolved_cc,
+                "cross_country": is_top_cross,
                 "page": page,
                 "year_filter": year_filter,
                 "source_filter": source_filter,
@@ -2403,10 +2719,30 @@ Hãy thiết kế bộ chiến dịch Search Ads chuẩn Điểm Chất Lượng
                 fname = res.get("filename") or os.path.basename(pdf_path) or "Company_Extract.pdf"
                 enc_path = urllib.parse.quote(pdf_path)
                 enc_fname = urllib.parse.quote(fname)
-                res["download_url"] = f"http://localhost:{PORT}/api/company-doc/download/{enc_fname}?path={enc_path}"
+                req_host = (self.headers.get("Host") or f"127.0.0.1:{PORT}").strip()
+                res["download_url"] = f"http://{req_host}/api/company-doc/download/{enc_fname}?path={enc_path}"
                 self._send_json(res)
             except Exception as e:
                 self._send_json({"ok": False, "error": f"Lỗi tạo PDF: {str(e)}"}, 500)
+            return
+
+        if self.path.startswith("/api/auto-creator/run"):
+            self._send_json(_launch_auto_creator_job(data))
+            return
+
+        if self.path.startswith("/api/auto-creator/stop"):
+            stopped = False
+            with _AUTO_CREATOR_LOCK:
+                proc = _AUTO_CREATOR_JOB.get("proc")
+                if proc is not None:
+                    try:
+                        proc.terminate()
+                        stopped = True
+                    except Exception:
+                        pass
+                _AUTO_CREATOR_JOB["running"] = False
+                _AUTO_CREATOR_JOB["logs"].append("[STOP] Đã dừng tiến trình theo yêu cầu từ giao diện Web.")
+            self._send_json({"ok": True, "stopped": stopped})
             return
 
         self._send_json({"ok": False, "error": f"Endpoint không tồn tại: {self.path}"}, 404)

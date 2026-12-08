@@ -96,164 +96,57 @@ def log_via_apps_script_webhook(company_res, webhook_url=""):
 _SHEET_LOCK = threading.Lock()
 
 COUNTRY_NAMES = {
-    "GA": "Gabon",
-    "UY": "Uruguay",
-    "TT": "Trinidad and Tobago",
-    "SN": "Senegal",
-    "KN": "Saint Kitts and Nevis",
-    "LC": "Saint Lucia",
-    "VC": "Saint Vincent and the Grenadines",
-    "US": "United States",
-    "GB": "United Kingdom",
-    "SG": "Singapore",
-    "CA": "Canada",
-    "AU": "Australia",
-    "HK": "Hong Kong",
-    "VN": "Vietnam",
-    "AG": "Antigua and Barbuda",
-    "AI": "Anguilla",
-    "BM": "Bermuda",
-    "BS": "Bahamas",
-    "BZ": "Belize",
-    "KY": "Cayman Islands",
-    "PA": "Panama",
-    "SC": "Seychelles",
-    "VG": "British Virgin Islands",
-    "MU": "Mauritius",
-    "DE": "Germany",
-    "FR": "France",
-    "NL": "Netherlands",
-    "CH": "Switzerland",
-    "IE": "Ireland",
-    "ES": "Spain",
-    "IT": "Italy",
-    "SE": "Sweden",
-    "NO": "Norway",
-    "DK": "Denmark",
-    "FI": "Finland",
-    "BE": "Belgium",
-    "AT": "Austria",
-    "PL": "Poland",
-    "CZ": "Czechia",
-    "PT": "Portugal",
-    "CY": "Cyprus",
-    "MT": "Malta",
-    "LU": "Luxembourg",
-    "EE": "Estonia",
-    "AE": "United Arab Emirates",
-    "SA": "Saudi Arabia",
-    "QA": "Qatar",
-    "JP": "Japan",
-    "KR": "South Korea",
-    "IN": "India",
-    "MY": "Malaysia",
-    "TH": "Thailand",
-    "ID": "Indonesia",
-    "PH": "Philippines",
-    "TW": "Taiwan",
-    "NZ": "New Zealand",
-    "BR": "Brazil",
-    "MX": "Mexico",
-    "CL": "Chile",
-    "CO": "Colombia",
-    "AR": "Argentina",
-    "PE": "Peru",
-    "CR": "Costa Rica",
-    "ZA": "South Africa",
-    "NG": "Nigeria",
-    "KE": "Kenya",
-    "GH": "Ghana",
-    "CI": "Côte d'Ivoire",
-    "CM": "Cameroon",
-    "MA": "Morocco",
-    "EG": "Egypt",
-    "AL": "Albania",
-    "AM": "Armenia",
-    "AO": "Angola",
-    "AW": "Aruba",
-    "AZ": "Azerbaijan",
-    "BD": "Bangladesh",
-    "BG": "Bulgaria",
-    "BN": "Brunei",
-    "BO": "Bolivia",
-    "BW": "Botswana",
-    "BY": "Belarus",
-    "CD": "DR Congo",
-    "CF": "Central African Republic",
-    "CG": "Republic of the Congo",
-    "CN": "China",
-    "DO": "Dominican Republic",
-    "DZ": "Algeria",
-    "EC": "Ecuador",
-    "ER": "Eritrea",
-    "ET": "Ethiopia",
-    "FJ": "Fiji",
-    "GE": "Georgia",
-    "GI": "Gibraltar",
-    "GM": "Gambia",
-    "GN": "Guinea",
-    "GP": "Guadeloupe",
-    "GQ": "Equatorial Guinea",
-    "GR": "Greece",
-    "GT": "Guatemala",
-    "GY": "Guyana",
-    "HN": "Honduras",
-    "HR": "Croatia",
-    "HT": "Haiti",
-    "HU": "Hungary",
-    "IL": "Israel",
-    "IQ": "Iraq",
-    "IS": "Iceland",
-    "JM": "Jamaica",
-    "JO": "Jordan",
-    "KG": "Kyrgyzstan",
-    "KH": "Cambodia",
-    "KM": "Comoros",
-    "KW": "Kuwait",
-    "KZ": "Kazakhstan",
-    "LB": "Lebanon",
-    "LI": "Liechtenstein",
-    "LK": "Sri Lanka",
-    "LT": "Lithuania",
-    "LV": "Latvia",
-    "MC": "Monaco",
-    "ME": "Montenegro",
-    "MG": "Madagascar",
-    "MH": "Marshall Islands",
-    "MN": "Mongolia",
-    "MQ": "Martinique",
-    "MS": "Montserrat",
-    "NA": "Namibia",
-    "NI": "Nicaragua",
-    "NP": "Nepal",
-    "OM": "Oman",
-    "PG": "Papua New Guinea",
-    "PK": "Pakistan",
-    "PW": "Palau",
-    "PY": "Paraguay",
-    "RO": "Romania",
-    "RS": "Serbia",
-    "RW": "Rwanda",
-    "SI": "Slovenia",
-    "SK": "Slovakia",
-    "SL": "Sierra Leone",
-    "SO": "Somalia",
-    "SR": "Suriname",
-    "SZ": "Eswatini",
-    "TD": "Chad",
-    "TJ": "Tajikistan",
-    "TM": "Turkmenistan",
-    "TN": "Tunisia",
-    "TO": "Tonga",
-    "TR": "Turkey",
-    "TV": "Tuvalu",
-    "UG": "Uganda",
-    "UZ": "Uzbekistan",
-    "VE": "Venezuela",
-    "VU": "Vanuatu",
-    "WS": "Samoa",
-    "YE": "Yemen",
-    "ZW": "Zimbabwe",
+    "AD": "Andorra", "AE": "United Arab Emirates", "AF": "Afghanistan", "AG": "Antigua and Barbuda",
+    "AI": "Anguilla", "AL": "Albania", "AM": "Armenia", "AO": "Angola", "AQ": "Antarctica",
+    "AR": "Argentina", "AS": "American Samoa", "AT": "Austria", "AU": "Australia", "AW": "Aruba",
+    "AX": "Åland Islands", "AZ": "Azerbaijan", "BA": "Bosnia and Herzegovina", "BB": "Barbados",
+    "BD": "Bangladesh", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain",
+    "BI": "Burundi", "BJ": "Benin", "BL": "Saint Barthélemy", "BM": "Bermuda", "BN": "Brunei",
+    "BO": "Bolivia", "BQ": "Caribbean Netherlands", "BR": "Brazil", "BS": "Bahamas", "BT": "Bhutan",
+    "BW": "Botswana", "BY": "Belarus", "BZ": "Belize", "CA": "Canada", "CC": "Cocos Islands",
+    "CD": "DR Congo", "CF": "Central African Republic", "CG": "Republic of the Congo",
+    "CH": "Switzerland", "CI": "Côte d'Ivoire", "CK": "Cook Islands", "CL": "Chile", "CM": "Cameroon",
+    "CN": "China", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba", "CV": "Cabo Verde",
+    "CW": "Curaçao", "CX": "Christmas Island", "CY": "Cyprus", "CZ": "Czechia", "DE": "Germany",
+    "DJ": "Djibouti", "DK": "Denmark", "DM": "Dominica", "DO": "Dominican Republic", "DZ": "Algeria",
+    "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "EH": "Western Sahara", "ER": "Eritrea",
+    "ES": "Spain", "ET": "Ethiopia", "FI": "Finland", "FJ": "Fiji", "FK": "Falkland Islands",
+    "FM": "Micronesia", "FO": "Faroe Islands", "FR": "France", "GA": "Gabon", "GB": "United Kingdom",
+    "GD": "Grenada", "GE": "Georgia", "GF": "French Guiana", "GG": "Guernsey", "GH": "Ghana",
+    "GI": "Gibraltar", "GL": "Greenland", "GM": "Gambia", "GN": "Guinea", "GP": "Guadeloupe",
+    "GQ": "Equatorial Guinea", "GR": "Greece", "GT": "Guatemala", "GU": "Guam", "GW": "Guinea-Bissau",
+    "GY": "Guyana", "HK": "Hong Kong", "HN": "Honduras", "HR": "Croatia", "HT": "Haiti",
+    "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel", "IM": "Isle of Man",
+    "IN": "India", "IQ": "Iraq", "IR": "Iran", "IS": "Iceland", "IT": "Italy", "JE": "Jersey",
+    "JM": "Jamaica", "JO": "Jordan", "JP": "Japan", "KE": "Kenya", "KG": "Kyrgyzstan",
+    "KH": "Cambodia", "KI": "Kiribati", "KM": "Comoros", "KN": "Saint Kitts and Nevis",
+    "KP": "North Korea", "KR": "South Korea", "KW": "Kuwait", "KY": "Cayman Islands",
+    "KZ": "Kazakhstan", "LA": "Laos", "LB": "Lebanon", "LC": "Saint Lucia", "LI": "Liechtenstein",
+    "LK": "Sri Lanka", "LR": "Liberia", "LS": "Lesotho", "LT": "Lithuania", "LU": "Luxembourg",
+    "LV": "Latvia", "LY": "Libya", "MA": "Morocco", "MC": "Monaco", "MD": "Moldova",
+    "ME": "Montenegro", "MF": "Saint Martin", "MG": "Madagascar", "MH": "Marshall Islands",
+    "MK": "North Macedonia", "ML": "Mali", "MM": "Myanmar", "MN": "Mongolia", "MO": "Macao",
+    "MP": "Northern Mariana Islands", "MQ": "Martinique", "MR": "Mauritania", "MS": "Montserrat",
+    "MT": "Malta", "MU": "Mauritius", "MV": "Maldives", "MW": "Malawi", "MX": "Mexico",
+    "MY": "Malaysia", "MZ": "Mozambique", "NA": "Namibia", "NC": "New Caledonia", "NE": "Niger",
+    "NF": "Norfolk Island", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway",
+    "NP": "Nepal", "NR": "Nauru", "NU": "Niue", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama",
+    "PE": "Peru", "PF": "French Polynesia", "PG": "Papua New Guinea", "PH": "Philippines",
+    "PK": "Pakistan", "PL": "Poland", "PM": "Saint Pierre and Miquelon", "PR": "Puerto Rico",
+    "PS": "Palestine", "PT": "Portugal", "PW": "Palau", "PY": "Paraguay", "QA": "Qatar",
+    "RE": "Réunion", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "RW": "Rwanda",
+    "SA": "Saudi Arabia", "SB": "Solomon Islands", "SC": "Seychelles", "SD": "Sudan",
+    "SE": "Sweden", "SG": "Singapore", "SH": "Saint Helena", "SI": "Slovenia", "SK": "Slovakia",
+    "SL": "Sierra Leone", "SM": "San Marino", "SN": "Senegal", "SO": "Somalia", "SR": "Suriname",
+    "SS": "South Sudan", "ST": "São Tomé and Príncipe", "SV": "El Salvador", "SX": "Sint Maarten",
+    "SY": "Syria", "SZ": "Eswatini", "TC": "Turks and Caicos Islands", "TD": "Chad", "TG": "Togo",
+    "TH": "Thailand", "TJ": "Tajikistan", "TL": "Timor-Leste", "TM": "Turkmenistan",
+    "TN": "Tunisia", "TO": "Tonga", "TR": "Turkey", "TT": "Trinidad and Tobago", "TV": "Tuvalu",
+    "TW": "Taiwan", "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "US": "United States",
+    "UY": "Uruguay", "UZ": "Uzbekistan", "VA": "Vatican City", "VC": "Saint Vincent and the Grenadines",
+    "VE": "Venezuela", "VG": "British Virgin Islands", "VI": "U.S. Virgin Islands", "VN": "Vietnam",
+    "VU": "Vanuatu", "WF": "Wallis and Futuna", "WS": "Samoa", "XK": "Kosovo", "YE": "Yemen",
+    "YT": "Mayotte", "ZA": "South Africa", "ZM": "Zambia", "ZW": "Zimbabwe",
 }
 
 try:
@@ -871,10 +764,41 @@ def clean_str(s):
     return " ".join(s.split())
 
 
+def clean_address_str(addr, cc=""):
+    s = clean_str(addr)
+    if not s:
+        return ""
+    s = re.sub(r"=C\.?=?", "", s).strip(" ;,-")
+    for old_suf, new_suf in (
+        ("Czech Republic CzechRepublic", "Czech Republic"),
+        ("Ivory Coast CotedIvoire", "Côte d'Ivoire"),
+        ("Belize Belize", "Belize"),
+        ("Hong Kong HongKong", "Hong Kong"),
+        ("Singapore Singapore", "Singapore"),
+        ("South Africa SouthAfrica", "South Africa"),
+        ("Costa Rica CostaRica", "Costa Rica"),
+        ("New Zealand NewZealand", "New Zealand"),
+        ("United Kingdom UnitedKingdom", "United Kingdom"),
+        ("United States UnitedStates", "United States"),
+        ("Guatemala Guatemala", "Guatemala, Guatemala"),
+        ("MONACO Monaco", "MONACO, Monaco"),
+        ("Monaco Monaco", "Monaco, Monaco"),
+        ("Panama Panama", "Panama, Panama"),
+        ("Luxembourg Luxembourg", "Luxembourg, Luxembourg"),
+    ):
+        if s.endswith(old_suf):
+            s = s[: -len(old_suf)] + new_suf
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
 def norm_company_key(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode("ascii").lower()
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    for w in ("ltd", "limited", "inc", "incorporated", "llc", "sa", "sarl", "sas", "sasu", "srl", "corp", "corporation", "co", "company"):
+    for w in (
+        "ltd", "limited", "inc", "incorporated", "llc", "sa", "sarl", "sas", "sasu", "srl",
+        "corp", "corporation", "co", "company", "gmbh", "ag", "bv", "nv", "oy", "ab", "as",
+        "aps", "sro", "spol", "kft", "zrt", "doo", "shpk", "ltda", "spa", "plc", "pty", "pte",
+    ):
         s = re.sub(rf"\b{w}\b", "", s).strip()
     return " ".join(s.split())
 
@@ -1645,9 +1569,57 @@ def load_verified_bizfile_catalog():
             pass
 
     catalog = []
+    # Bổ sung metadata địa chỉ đầy đủ + link GetImageByNum gốc từ verified_us_entities_pool.json
+    for pool_json in (
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "verified_us_entities_pool.json"),
+        r"e:\antigravity\Dự Án\2. Hỏi\verified_us_entities_pool.json",
+        r"C:\Users\Tung\.ads_hub\verified_us_entities_pool.json",
+    ):
+        if os.path.isfile(pool_json):
+            try:
+                with open(pool_json, "r", encoding="utf-8") as pf:
+                    p_obj = json.load(pf) or {}
+                for ent in p_obj.get("entities") or []:
+                    fno_p = clean_str(ent.get("file_number") or "").upper()
+                    cname_p = clean_str(ent.get("legal_name") or "")
+                    if not fno_p and not cname_p:
+                        continue
+                    st_p = clean_str(ent.get("street_address") or "")
+                    ci_p = clean_str(ent.get("city") or "")
+                    sta_p = clean_str(ent.get("state") or "California")
+                    zp_p = clean_str(ent.get("zip") or "")
+                    full_p_addr = ", ".join([x for x in (st_p, ci_p, f"California {zp_p}".strip() if sta_p.upper() in ("CA", "CALIFORNIA") else f"{sta_p} {zp_p}".strip(), "United States") if x])
+                    entry_p = {
+                        "filing_no": fno_p,
+                        "company_name": cname_p,
+                        "street": st_p,
+                        "city": ci_p,
+                        "state": "California" if sta_p.upper() in ("CA", "CALIFORNIA") else sta_p,
+                        "zip": zp_p,
+                        "address": full_p_addr,
+                        "pdf_file": clean_str(ent.get("pdf_filename") or (f"{fno_p}.pdf" if fno_p else "")),
+                        "source_url": clean_str(ent.get("source_url") or "https://bizfileonline.sos.ca.gov/search/business"),
+                    }
+                    if fno_p and (fno_p not in meta_map or len(meta_map[fno_p].get("address", "")) < len(full_p_addr)):
+                        meta_map[fno_p] = entry_p
+                    if cname_p and (norm_company_key(cname_p) not in meta_map or len(meta_map[norm_company_key(cname_p)].get("address", "")) < len(full_p_addr)):
+                        meta_map[norm_company_key(cname_p)] = entry_p
+                break
+            except Exception:
+                pass
+
     seen_fno = {"B20260095280", "202461317220"}  # Loại trừ hồ sơ Out-of-State (ABVIVA LLC) và tên chứa dấu '\' (AB\Consultancy LLC)
     tc_dir = os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", "THANH_CONG")
     vault_us_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gov_pdf_vault", "US")
+    repo_vault_us_dir = r"e:\antigravity\Dự Án\2. Hỏi\gov_pdf_vault\US"
+    vault_exact_name = {}
+    for _vdir in (vault_us_dir, repo_vault_us_dir):
+        if os.path.isdir(_vdir):
+            for _vfn in os.listdir(_vdir):
+                if _vfn.lower().endswith(".pdf"):
+                    _vkey = re.sub(r"[^A-Z0-9]", "", os.path.splitext(_vfn)[0].upper())
+                    if _vkey and _vkey not in vault_exact_name:
+                        vault_exact_name[_vkey] = _vfn
     if os.path.isdir(tc_dir):
         for fname in sorted(os.listdir(tc_dir)):
             if not fname.lower().endswith(".pdf"):
@@ -1707,14 +1679,14 @@ def load_verified_bizfile_catalog():
                 "duns": "",
                 "is_double_verified": True,
                 "is_real_gov_pdf": True,
-                "cloud_pdf_url": f"https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/{clean_fno}.pdf",
+                "cloud_pdf_url": f"https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/{vault_exact_name.get(clean_fno, f'{clean_fno}.pdf')}",
                 "local_pdf_path": full_p,
                 "has_existing_pdf": True,
                 "source": f"🏆 Giấy Gốc BizFile Bang California (Cloud Mọi Máy • File No: {fno})",
                 "pdf_file": fname,
             })
 
-    for folder in (vault_us_dir, os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download"), r"E:\XacMinh-Data\pdf"):
+    for folder in (vault_us_dir, repo_vault_us_dir, os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download"), r"E:\XacMinh-Data\pdf"):
         if not os.path.isdir(folder):
             continue
         for fname in sorted(os.listdir(folder)):
@@ -1766,7 +1738,7 @@ def load_verified_bizfile_catalog():
                 "duns": "",
                 "is_double_verified": True,
                 "is_real_gov_pdf": True,
-                "cloud_pdf_url": f"https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/{clean_fno}.pdf",
+                "cloud_pdf_url": f"https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US/{vault_exact_name.get(clean_fno, f'{clean_fno}.pdf')}",
                 "local_pdf_path": full_p,
                 "has_existing_pdf": True,
                 "source": f"🏛️ Giấy Gốc BizFile Bang California (Cloud Mọi Máy • File No: {fno})",
@@ -1791,12 +1763,16 @@ def find_existing_local_pdf(company_name="", registration_no="", pdf_hint="", co
     slug = slugify_name(company_name) if company_name else ""
     norm_target = norm_company_key(company_name) if company_name else ""
 
-    # 0. Kiểm tra trong kho gov_pdf_vault/US đi kèm dự án (chạy trên mọi máy đã clone repo)
-    vault_us = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gov_pdf_vault", "US")
-    if clean_reg and os.path.isdir(vault_us):
-        vp = os.path.join(vault_us, f"{clean_reg}.pdf")
-        if os.path.isfile(vp):
-            return vp
+    # 0. Kiểm tra trong kho gov_pdf_vault/US đi kèm dự án (chạy trên mọi máy đã clone repo hoặc chạy từ .ads_hub)
+    for vault_us in (
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "gov_pdf_vault", "US"),
+        r"e:\antigravity\Dự Án\2. Hỏi\gov_pdf_vault\US",
+        r"C:\Users\Tung\.ads_hub\gov_pdf_vault\US",
+    ):
+        if clean_reg and os.path.isdir(vault_us):
+            vp = os.path.join(vault_us, f"{clean_reg}.pdf")
+            if os.path.isfile(vp):
+                return vp
 
     # 1. Ưu tiên tuyệt đối thư mục THANH_CONG (giấy gốc BizFile Secretary of State đã verify thành công)
     tc_dir = os.path.join(USER_DOWNLOADS_DIR, "XacMinh-Download", "THANH_CONG")
@@ -1923,7 +1899,7 @@ def build_company_record_from_basic(cname, duns, addr, cc, lei="", reg_override=
         m_co = re.search(r"c/o:?\s*([^,]+)", addr, flags=re.I)
         if m_co:
             agent = m_co.group(1).strip()
-    full_addr = clean_str(addr) or f"{guide['default_city']}, {country_full}"
+    full_addr = clean_address_str(addr, cc) or f"{guide['default_city']}, {country_full}"
     rec = {
         "company_name": clean_str(cname),
         "registration_no": reg_no,
@@ -1950,7 +1926,71 @@ def build_company_record_from_basic(cname, duns, addr, cc, lei="", reg_override=
     return rec
 
 
-def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year_filter="ALL", us_state="ALL"):
+def enrich_records_with_sqlite_duns(records):
+    """
+    Đối chiếu chéo tức thì (<0.2ms/bản ghi) các công ty từ Cổng Chính Phủ / GLEIF / BizFile chưa có mã D-U-N-S
+    với kho 1.18M+ hồ sơ D&B UPIK trong SQLite theo (country, norm_name) hoặc norm_name toàn cầu.
+    """
+    if not records:
+        return records
+    missing = [r for r in records if isinstance(r, dict) and not clean_str(r.get("duns") or "")]
+    if not missing:
+        return records
+    db_path = get_global_duns_db_path()
+    if not db_path:
+        return records
+    try:
+        conn = sqlite3.connect(db_path)
+        cur = conn.cursor()
+        cols = {row[1] for row in cur.execute("PRAGMA table_info(companies)").fetchall()}
+        has_norm = "norm_name" in cols
+        for r in missing:
+            cname = clean_str(r.get("company_name") or "")
+            cc = clean_str(r.get("country") or "").upper()
+            nk = norm_company_key(cname)
+            if len(nk) < 3:
+                continue
+            hit = None
+            if has_norm:
+                if cc and cc != "ALL":
+                    cur.execute(
+                        "SELECT duns, address, country FROM companies WHERE country = ? AND norm_name = ? LIMIT 1",
+                        (cc, nk),
+                    )
+                    hit = cur.fetchone()
+                if not hit:
+                    cur.execute(
+                        "SELECT duns, address, country FROM companies WHERE norm_name = ? LIMIT 1",
+                        (nk,),
+                    )
+                    row = cur.fetchone()
+                    if row and (not cc or cc == "ALL" or row[2] == cc):
+                        hit = row
+            else:
+                if cc and cc != "ALL":
+                    cur.execute(
+                        "SELECT duns, address, country FROM companies WHERE country = ? AND company_name LIKE ? LIMIT 1",
+                        (cc, f"{cname[:18]}%"),
+                    )
+                    row = cur.fetchone()
+                    if row and norm_company_key(cname) == nk:
+                        hit = row
+            if hit:
+                d9, db_addr, _ = hit
+                r["duns"] = d9
+                r["is_double_verified"] = True
+                if (not r.get("address") or len(clean_str(r.get("address"))) < 16) and db_addr and len(db_addr) >= 16:
+                    r["address"] = clean_str(db_addr)
+                old_src = clean_str(r.get("source") or "")
+                if d9 not in old_src:
+                    r["source"] = f"⭐ Xác Thực Kép: D&B UPIK ({d9}) + {old_src}" if old_src else f"✅ D&B UPIK Verified ({d9})"
+        conn.close()
+    except Exception:
+        pass
+    return records
+
+
+def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year_filter="ALL", us_state="ALL", page=1):
     db_path = get_global_duns_db_path()
     if not db_path:
         return []
@@ -1959,63 +1999,117 @@ def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year
         q = ""
     cf = (country_filter or "ALL").upper().strip()
     ust = (us_state or "ALL").upper().strip()
+    page_num = max(1, int(page or 1))
+    offset_rows = max(0, (page_num - 1) * max(limit * 3, 60))
     results = []
     try:
         conn = sqlite3.connect(db_path)
         cur = conn.cursor()
-        if q and len(q) == 9 and q.isdigit():
-            cur.execute("SELECT duns, company_name, address, country FROM companies WHERE duns = ? LIMIT 1", (q,))
-        elif cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA", "OTHER_CLEAN"):
+        cols = {row[1] for row in cur.execute("PRAGMA table_info(companies)").fetchall()}
+        has_norm = "norm_name" in cols
+        nq = norm_company_key(q) if q else ""
+
+        rows = []
+        duns_digits = re.sub(r"\D", "", q)
+        if q and len(duns_digits) == 9 and len(q) <= 14:
+            cur.execute("SELECT duns, company_name, address, country FROM companies WHERE duns = ? LIMIT 1", (duns_digits,))
+            rows = cur.fetchall()
+        elif cf == "US" and ust in ("CA", "CA_DUNS", "CA_CLOUD", "FL", "CO", "TX", "NC_GA_WA", "OTHER_CLEAN"):
             state_sql_map = {
+                "CA": "(address LIKE '%, 90___ %' OR address LIKE '%, 91___ %' OR address LIKE '%, 92___ %' OR address LIKE '%, 93___ %' OR address LIKE '%, 94___ %' OR address LIKE '%, 95___ %' OR address LIKE '%, CA %' OR address LIKE '%California%')",
+                "CA_DUNS": "(address LIKE '%, 90___ %' OR address LIKE '%, 91___ %' OR address LIKE '%, 92___ %' OR address LIKE '%, 93___ %' OR address LIKE '%, 94___ %' OR address LIKE '%, 95___ %' OR address LIKE '%, CA %' OR address LIKE '%California%')",
+                "CA_CLOUD": "(address LIKE '%, 90___ %' OR address LIKE '%, 91___ %' OR address LIKE '%, 92___ %' OR address LIKE '%, 93___ %' OR address LIKE '%, 94___ %' OR address LIKE '%, 95___ %' OR address LIKE '%, CA %' OR address LIKE '%California%')",
                 "FL": "(address LIKE '%, 32___ United%' OR address LIKE '%, 33___ United%' OR address LIKE '%, 34___ United%' OR address LIKE '%, FL %')",
                 "CO": "(address LIKE '%, 80___ United%' OR address LIKE '%, 81___ United%' OR address LIKE '%, CO %')",
                 "TX": "(address LIKE '%, 75___ United%' OR address LIKE '%, 76___ United%' OR address LIKE '%, 77___ United%' OR address LIKE '%, 78___ United%' OR address LIKE '%, TX %')",
                 "NC_GA_WA": "(address LIKE '%, 27___ United%' OR address LIKE '%, 28___ United%' OR address LIKE '%, 30___ United%' OR address LIKE '%, 98___ United%' OR address LIKE '%, NC %' OR address LIKE '%, GA %' OR address LIKE '%, WA %')",
-                "OTHER_CLEAN": "(address LIKE '%, 33___ United%' OR address LIKE '%, 80___ United%' OR address LIKE '%, 75___ United%' OR address LIKE '%, 28___ United%' OR address LIKE '%, 98___ United%')",
+                "OTHER_CLEAN": "(address LIKE '%, 33___ United%' OR address LIKE '%, 80___ United%' OR address LIKE '%, 75___ United%' OR address LIKE '%, 28___ United%' OR address LIKE '%, 98___ United%' OR address LIKE '%, CA %')",
             }
             st_clause = state_sql_map[ust]
             if q:
                 like_q = f"%{q}%"
                 cur.execute(
-                    f"SELECT duns, company_name, address, country FROM companies WHERE country = 'US' AND {st_clause} AND (company_name LIKE ? OR address LIKE ?) AND company_name NOT LIKE '%=%' LIMIT ?",
-                    (like_q, like_q, limit * 5),
+                    f"SELECT duns, company_name, address, country FROM companies WHERE country = 'US' AND {st_clause} AND (company_name LIKE ? OR duns LIKE ? OR address LIKE ?) AND company_name NOT LIKE '%=%' LIMIT ?",
+                    (like_q, like_q, like_q, limit * 5),
                 )
+                rows = cur.fetchall()
             else:
                 cur.execute(
-                    f"SELECT duns, company_name, address, country FROM companies WHERE country = 'US' AND {st_clause} AND length(address) >= 20 AND length(company_name) >= 7 AND substr(company_name, 1, 1) GLOB '[A-Za-z]' AND company_name NOT LIKE '%=%' LIMIT ?",
-                    (limit * 6,),
+                    f"SELECT duns, company_name, address, country FROM companies WHERE country = 'US' AND {st_clause} AND length(address) >= 20 AND length(company_name) >= 7 AND length(company_name) <= 58 AND company_name NOT LIKE '% - %' AND substr(company_name, 1, 1) GLOB '[A-Za-z]' AND company_name NOT LIKE '%=%' LIMIT ? OFFSET ?",
+                    (limit * 6, offset_rows),
                 )
+                rows = cur.fetchall()
         elif cf != "ALL" and q:
-            like_q = f"%{q}%"
-            cur.execute(
-                "SELECT duns, company_name, address, country FROM companies WHERE country = ? AND (company_name LIKE ? OR duns LIKE ? OR address LIKE ?) LIMIT ?",
-                (cf, like_q, like_q, like_q, limit * 3),
-            )
+            seen_d = set()
+            if has_norm and len(nq) >= 2:
+                cur.execute(
+                    "SELECT duns, company_name, address, country FROM companies WHERE country = ? AND (norm_name = ? OR (norm_name >= ? AND norm_name < ?)) LIMIT ?",
+                    (cf, nq, nq, nq + "\uffff", limit * 3),
+                )
+                for r in cur.fetchall():
+                    if r[0] not in seen_d:
+                        seen_d.add(r[0])
+                        rows.append(r)
+            if len(rows) < limit:
+                like_q = f"%{q}%"
+                cur.execute(
+                    "SELECT duns, company_name, address, country FROM companies WHERE country = ? AND (company_name LIKE ? OR duns LIKE ? OR address LIKE ?) LIMIT ?",
+                    (cf, like_q, like_q, like_q, limit * 3),
+                )
+                for r in cur.fetchall():
+                    if r[0] not in seen_d:
+                        seen_d.add(r[0])
+                        rows.append(r)
         elif cf != "ALL":
             cur.execute(
                 "SELECT duns, company_name, address, country FROM companies "
-                "WHERE country = ? AND length(address) >= 18 AND length(company_name) >= 7 "
+                "WHERE country = ? AND length(address) >= 18 AND length(company_name) >= 7 AND length(company_name) <= 58 "
+                "AND company_name NOT LIKE '% - %' "
                 "AND substr(company_name, 1, 1) GLOB '[A-Za-z]' "
-                "AND company_name NOT LIKE '%=%' LIMIT ?",
-                (cf, limit * 5),
+                "AND substr(company_name, 2, 1) GLOB '[A-Za-z ]' "
+                "AND company_name NOT LIKE '%=%' AND company_name NOT LIKE '#%' LIMIT ? OFFSET ?",
+                (cf, max(limit * 8, 160), offset_rows),
             )
+            rows = cur.fetchall()
         elif q:
-            like_q = f"%{q}%"
-            cur.execute(
-                "SELECT duns, company_name, address, country FROM companies WHERE company_name LIKE ? OR duns LIKE ? OR address LIKE ? LIMIT ?",
-                (like_q, like_q, like_q, limit * 3),
-            )
+            seen_d = set()
+            if has_norm and len(nq) >= 2:
+                cur.execute(
+                    "SELECT duns, company_name, address, country FROM companies WHERE norm_name = ? OR (norm_name >= ? AND norm_name < ?) LIMIT ?",
+                    (nq, nq, nq + "\uffff", limit * 3),
+                )
+                for r in cur.fetchall():
+                    if r[0] not in seen_d:
+                        seen_d.add(r[0])
+                        rows.append(r)
+            if len(rows) < limit:
+                like_q = f"%{q}%"
+                cur.execute(
+                    "SELECT duns, company_name, address, country FROM companies WHERE company_name LIKE ? OR duns LIKE ? LIMIT ?",
+                    (like_q, like_q, limit * 3),
+                )
+                for r in cur.fetchall():
+                    if r[0] not in seen_d:
+                        seen_d.add(r[0])
+                        rows.append(r)
         else:
-            conn.close()
-            return []
-        rows = cur.fetchall()
+            # Khi chọn ALL và chưa nhập từ khóa: lấy mẫu đa dạng các công ty D-U-N-S 9 số sạch từ nhiều quốc gia
+            sample_ccs = ("US", "CA", "EC", "CL", "ZA", "IE", "CH", "DE", "FR", "CZ", "GB", "NL", "JP", "AU", "NZ", "SG")
+            for s_cc in sample_ccs:
+                cur.execute(
+                    "SELECT duns, company_name, address, country FROM companies "
+                    "WHERE country = ? AND length(address) >= 20 AND length(company_name) >= 8 "
+                    "AND substr(company_name, 1, 1) GLOB '[A-Za-z]' AND company_name NOT LIKE '%=%' LIMIT 4 OFFSET ?",
+                    (s_cc, max(0, (page_num - 1) * 4)),
+                )
+                rows.extend(cur.fetchall())
         conn.close()
         for duns, cname, addr, cc in rows:
             rec = build_company_record_from_basic(cname, duns, addr, cc)
-            if not match_year_filter(rec.get("incorporation_date"), year_filter):
+            if not q and not match_year_filter(rec.get("incorporation_date"), year_filter):
                 continue
             results.append(rec)
-            if len(results) >= limit:
+            if len(results) >= max(limit * 3, 90):
                 break
     except Exception:
         pass
@@ -2024,9 +2118,42 @@ def query_global_duns_sqlite(query_text="", country_filter="ALL", limit=35, year
 
 def infer_country_from_duns_prefix(duns9, preferred_country="ALL"):
     pref = (preferred_country or "ALL").upper().strip()
+    s9 = str(duns9 or "")
+    p4 = s9[:4]
+    p3 = s9[:3]
+    db_path = get_global_duns_db_path()
+    if db_path and len(p3) == 3 and p3.isdigit():
+        try:
+            conn = sqlite3.connect(db_path)
+            cur = conn.cursor()
+            rows = []
+            if len(p4) == 4 and p4.isdigit():
+                cur.execute(
+                    "SELECT country, COUNT(*) as c FROM companies WHERE duns >= ? AND duns < ? GROUP BY country ORDER BY c DESC LIMIT 6",
+                    (p4 + "00000", p4 + "99999z"),
+                )
+                r4 = cur.fetchall()
+                if sum(x[1] for x in r4) >= 5:
+                    rows = r4
+            if not rows:
+                cur.execute(
+                    "SELECT country, COUNT(*) as c FROM companies WHERE duns >= ? AND duns < ? GROUP BY country ORDER BY c DESC LIMIT 8",
+                    (p3 + "000000", p3 + "999999z"),
+                )
+                rows = cur.fetchall()
+            conn.close()
+            if rows:
+                top_cc, top_cnt = rows[0]
+                if pref and pref != "ALL":
+                    for r_cc, r_cnt in rows:
+                        if r_cc == pref and r_cnt >= max(3, top_cnt * 0.45):
+                            return pref
+                return top_cc
+        except Exception:
+            pass
     if pref and pref != "ALL":
         return pref
-    p2 = duns9[:2]
+    p2 = str(duns9 or "")[:2]
     prefix_map = {
         "55": "GA", "69": "UY", "81": "VC", "85": "TT", "53": "SN",
         "20": "GB", "21": "GB", "22": "GB", "23": "GB",
@@ -2364,39 +2491,48 @@ def evaluate_ads_camp_safety(rec):
     else:
         score += 6
 
-    # Tiêu chí B (25đ): Độ chuẩn xác của Giấy tờ gốc / Dữ liệu đối chiếu công khai
+    # Tiêu chí B (25đ): Độ chuẩn xác của Giấy tờ gốc & Mã D-U-N-S 9 chữ số D&B UPIK
     reg_clean = clean_str(rec.get("registration_no") or "")
-    is_live_gov_cz_gb = bool(
-        (cc == "CZ" and has_off_reg and re.match(r"^\d{7,8}$", reg_clean))
-        or (cc == "GB" and has_off_reg and re.match(r"^(?:[A-Z]{2})?\d{6,8}$", reg_clean))
-        or rec.get("has_live_gov_pdf")
+    has_valid_duns = bool(len(duns) == 9 and duns.isdigit())
+    is_cz_eligible = cc == "CZ" and (
+        (has_off_reg and re.match(r"^\d{7,8}$", reg_clean))
+        or (has_valid_duns and bool(re.search(r"\b(s\.\s*r\.\s*o\.?|spol\.|a\.\s*s\.?|v\.\s*o\.\s*s\.?)\b", cname, flags=re.I)))
     )
+    is_gb_eligible = cc == "GB" and (
+        (has_off_reg and re.match(r"^(?:[A-Z]{2})?\d{6,8}$", reg_clean))
+        or (has_valid_duns and bool(re.search(r"\b(limited|ltd\.?|plc|llp)\b", cname, flags=re.I)))
+    )
+    is_live_gov_cz_gb = bool(is_cz_eligible or is_gb_eligible or rec.get("has_live_gov_pdf"))
     if is_live_gov_cz_gb:
         rec["has_live_gov_pdf"] = True
     if is_real_pdf and cc == "US":
         score += 25
         badges.append("PDF Chính phủ gốc")
+    elif is_live_gov_cz_gb and has_valid_duns:
+        score += 25
+        badges.append("PDF Gốc Nhà Nước + D-U-N-S")
     elif is_live_gov_cz_gb:
         score += 24
         badges.append("Tự tải PDF Gốc Nhà Nước $0")
     elif cc == "FR" and rec.get("siren"):
-        score += 24
+        score += 25 if has_valid_duns else 24
         badges.append("Cổng INPI RNE gốc")
-    elif duns and lei and has_off_reg:
-        score += 21
-        badges.append("Xác thực kép DUNS+LEI")
-    elif has_off_reg and (duns or lei):
-        score += 16
+    elif has_valid_duns and (lei or has_off_reg):
+        score += 23
+        badges.append("Xác thực kép DUNS+ĐKKD")
+    elif has_valid_duns:
+        score += 20
+        badges.append("D-U-N-S 9 số chuẩn UPIK")
+    elif has_off_reg and lei:
+        score += 14
         badges.append("Mã ĐKKD công khai")
-    elif duns:
-        score += 11
     else:
         score += 7
 
     # Tiêu chí C (20đ): Ngành nghề trung tính vật lý (Whitelist) & Hậu tố pháp lý chuẩn toàn cầu
     has_suffix = bool(
         re.search(
-            r"\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|pty|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.r\.o\.|a\.s\.|kft\.?|zrt\.?|uab|oü|ou|d\.o\.o\.|sh\.p\.k\.|sp\.?\s*a\.?|ltda\.?|cía\.?|cia\.?|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|oy|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.?|s\.r\.l\.?)\b",
+            r"(?:\b(llc|inc\.?|corp\.?|corporation|ltd\.?|limited|plc|llp|pty|pte|sdn\.\s*bhd\.?|k\.k\.|gmbh|ag|sp\.\s*z\s*o\.o\.|spółka|spolka|s\.\s*r\.\s*o\.?|a\.\s*s\.?|kft\.?|zrt\.?|uab|oü|ou|sia|d\.o\.o\.|sh\.p\.k\.|sp\.?\s*a\.?|ltda\.?|cía\.?|cia\.?|s\.p\.a\.|b\.v\.|n\.v\.|aps|a/s|as|oy|oyj|ab|sarl|s\.a\.r\.l\.|sas|s\.a\.s\.|s\.a\.c\.|e\.i\.r\.l\.|s\.a\.?|s\.r\.l\.?)\b|\(pty\)\s*ltd)",
             cname,
             flags=re.I,
         )
@@ -2412,14 +2548,26 @@ def evaluate_ads_camp_safety(rec):
     else:
         score += 13
 
-    # Tiêu chí D (18đ): Cấu trúc Địa chỉ thương mại vật lý độc lập (Số nhà + Đường + Thành phố + Mã ZIP)
-    has_street_num = bool(re.match(r"^\d+", addr.strip())) or bool(re.search(r"\b\d{1,5}\s+[A-Za-z]", addr))
-    has_zip = bool(re.search(r"\b\d{4,6}\b", addr)) or bool(clean_str(rec.get("zip") or ""))
-    if has_street_num and has_zip:
+    # Tiêu chí D (18đ): Cấu trúc Địa chỉ thương mại vật lý độc lập (Hỗ trợ định dạng số nhà & mã bưu chính 245+ quốc gia)
+    has_street_num = (
+        bool(re.match(r"^\d+", addr.strip()))
+        or bool(re.search(r"\b\d{1,5}\s+[A-Za-zÀ-ÿ]", addr))
+        or bool(re.search(r"[A-Za-zÀ-ÿ.]+\s+\d{1,5}\b", addr))
+        or bool(re.search(r"\b(?:av\.?|avenida|calle|rue|bd|boulevard|via|str\.?|strasse|straße|ul\.?|zona|unit|suite|stand|no\.?|n°)\b", addr, flags=re.I))
+    )
+    has_zip = (
+        bool(re.search(r"\b\d{4,7}\b", addr))
+        or bool(re.search(r"\b\d{2,4}[-\s]\d{2,4}\b", addr))
+        or bool(re.search(r"\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b", addr, flags=re.I))
+        or bool(re.search(r"\b[A-Z]\d[A-Z]\s*\d[A-Z]\d\b", addr, flags=re.I))
+        or bool(re.search(r"\b[A-Z]\d{2}\s*[A-Z0-9]{4}\b", addr, flags=re.I))
+        or bool(clean_str(rec.get("zip") or ""))
+    )
+    if has_street_num and (has_zip or len(addr) >= 28):
         score += 18
-        badges.append("Địa chỉ độc lập đủ ZIP")
-    elif has_street_num or has_zip:
-        score += 13
+        badges.append("Địa chỉ độc lập chuẩn")
+    elif has_street_num or has_zip or len(addr) >= 24:
+        score += 15
     else:
         score += 8
 
@@ -2496,7 +2644,7 @@ def query_france_gov_live(query_text="", limit=25, page=1):
                 "has_official_reg": True,
                 "tax_id": f"FR{tva_key:02d}{siren}",
                 "lei": "",
-                "verify_url": f"https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/{siren}",
+                "verify_url": f"https://annuaire-entreprises.data.gouv.fr/immatriculation/{siren}",
                 "upik_url": f"https://annuaire-entreprises.data.gouv.fr/entreprise/{siret or siren}",
                 "entity_type": "SAS / SARL (Société Commerciale)",
                 "status": "Active",
@@ -2519,10 +2667,11 @@ def query_france_gov_live(query_text="", limit=25, page=1):
     return out
 
 
-def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, page=1, force_live=False, year_filter="ALL", source_filter="ALL", safe_filter="SAFE_80", us_state="ALL"):
+def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, page=1, force_live=False, year_filter="ALL", source_filter="ALL", safe_filter="SAFE_80", us_state="ALL", _allow_global_fallback=True):
     """
     Tìm kiếm công ty theo Từ khóa / Tên công ty / Mã D-U-N-S / Mã ĐKKD kết hợp Bộ lọc Thời gian thành lập (year_filter),
-    Bộ lọc Bang Mỹ sạch (us_state) và Bộ lọc Nguồn dữ liệu (source_filter: ALL | DUNS_ONLY | LIVE_ONLY) cho 200+ quốc gia.
+    Bộ lọc Bang Mỹ sạch (us_state) và Bộ lọc Nguồn dữ liệu (source_filter: ALL | DUNS_ONLY | GOV_PDF_ONLY | LIVE_ONLY) cho 245+ quốc gia.
+    Tự động tra cứu xuyên quốc gia (Cross-Country Auto-Resolve) khi tìm Mã D-U-N-S, Tên công ty hoặc Mã ĐKKD từ bất kỳ nhóm nào!
     """
     raw_q = clean_str(query_text)
     browse_all = (not raw_q or raw_q == "*")
@@ -2536,25 +2685,29 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
     yf = (year_filter or "ALL").upper().strip()
     sf = (source_filter or "ALL").upper().strip()
     safe_mode = (safe_filter or "SAFE_80").upper().strip()
-    internal_cap = max(limit * 4, 120) if safe_mode in ("SAFE_80", "GOLD_88") else limit
+    internal_cap = max(limit * 4, 140) if safe_mode in ("SAFE_80", "GOLD_88") else max(limit * 2, 60)
     if sf == "LIVE_ONLY":
         force_live = True
 
-    # 0. Nếu người dùng nhập Mã D-U-N-S 9 chữ số (VD: '558018203', '55-801-8203', '989940941'), tự động giải quyết trên TOÀN BỘ 200+ quốc gia
+    # 0. Nếu người dùng nhập Mã D-U-N-S 9 chữ số (VD: '558018203', '55-801-8203', '989940941'), tự động giải quyết XUYÊN TOÀN CẦU 245+ quốc gia
     duns_query, _ = extract_duns_from_query(raw_q)
     if duns_query:
         resolved_duns_rec = resolve_duns_globally(raw_q, preferred_country=cf)
         if resolved_duns_rec:
             resolved_duns_rec.update(evaluate_ads_camp_safety(resolved_duns_rec))
+            if cf != "ALL" and resolved_duns_rec.get("country") and resolved_duns_rec.get("country") != cf:
+                resolved_duns_rec["cross_country_from"] = cf
             results.append(resolved_duns_rec)
             seen_keys.add((norm_company_key(resolved_duns_rec["company_name"]), resolved_duns_rec["country"]))
             return results[:limit]
 
-    # 0A. Nếu chọn Pháp (FR), Na Uy (NO) hoặc Phần Lan (FI), ưu tiên lấy trực tiếp doanh nghiệp thật từ API Cổng Chính Phủ Quốc Gia ($0)
+    # 0A. Nếu chọn Pháp (FR), Na Uy (NO) hoặc Phần Lan (FI), lấy doanh nghiệp từ API Cổng Chính Phủ ($0) — giới hạn vừa phải để trộn cùng kho D-U-N-S 9 số thật!
+    gov_live_cap = internal_cap if sf in ("LIVE_ONLY", "GOV_PDF_ONLY") else min(10, max(6, limit // 2))
     if cf == "FR" and sf != "DUNS_ONLY":
-        fr_hits = query_france_gov_live(raw_q, limit=min(25, internal_cap), page=page_num)
+        fr_hits = query_france_gov_live(raw_q, limit=gov_live_cap, page=page_num)
+        enrich_records_with_sqlite_duns(fr_hits)
         for fh in fr_hits:
-            if not match_year_filter(fh.get("incorporation_date"), yf):
+            if browse_all and not match_year_filter(fh.get("incorporation_date"), yf):
                 continue
             k = (norm_company_key(fh["company_name"]), "FR")
             if k not in seen_keys:
@@ -2562,7 +2715,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 results.append(fh)
     elif cf == "NO" and sf != "DUNS_ONLY":
         try:
-            no_params = {"organisasjonsform": "AS", "konkurs": "false", "underAvvikling": "false", "fraStiftelsesdato": "2018-01-01", "size": "25", "page": str(max(0, page_num - 1))}
+            no_params = {"organisasjonsform": "AS", "konkurs": "false", "underAvvikling": "false", "fraStiftelsesdato": "2018-01-01", "size": str(min(25, gov_live_cap + 10)), "page": str(max(0, page_num - 1))}
             if raw_q:
                 no_params["navn"] = raw_q
             no_url = f"https://data.brreg.no/enhetsregisteret/api/enheter?{urllib.parse.urlencode(no_params)}"
@@ -2576,7 +2729,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 pno = clean_str(fa.get("postnummer") or "")
                 psted = clean_str(fa.get("poststed") or "OSLO")
                 full_addr_no = ", ".join([x for x in (st_lines, f"{pno} {psted}".strip(), "Norway") if x])
-                if not orgnr or not cname_no or len(full_addr_no) < 16 or not match_year_filter(inc_no, yf):
+                if not orgnr or not cname_no or len(full_addr_no) < 16 or (browse_all and not match_year_filter(inc_no, yf)):
                     continue
                 k = (norm_company_key(cname_no), "NO")
                 if k not in seen_keys:
@@ -2611,7 +2764,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 fi_params["name"] = raw_q
             fi_url = f"https://avoindata.prh.fi/opendata-ytj-api/v3/companies?{urllib.parse.urlencode(fi_params)}"
             fi_j = json.loads(urllib.request.urlopen(urllib.request.Request(fi_url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"}), timeout=8).read().decode("utf-8"))
-            for u in (fi_j.get("companies") or [])[:25]:
+            for u in (fi_j.get("companies") or [])[:gov_live_cap]:
                 yt = clean_str((u.get("businessId") or {}).get("value") or "")
                 inc_fi = clean_str((u.get("businessId") or {}).get("registrationDate") or "2021-06-15")
                 nms = [n.get("name") for n in (u.get("names") or []) if n.get("name") and not n.get("endDate")]
@@ -2623,7 +2776,7 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 offices = a0.get("postOffices") or []
                 city_fi = clean_str((offices[0].get("city") if offices else "") or "HELSINKI")
                 full_addr_fi = ", ".join([x for x in (street_fi, f"{pcode_fi} {city_fi}".strip(), "Finland") if x])
-                if not yt or not cname_fi or len(street_fi) < 4 or not match_year_filter(inc_fi, yf):
+                if not yt or not cname_fi or len(street_fi) < 4 or (browse_all and not match_year_filter(inc_fi, yf)):
                     continue
                 k = (norm_company_key(cname_fi), "FI")
                 if k not in seen_keys:
@@ -2652,11 +2805,12 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
         except Exception:
             pass
 
-    # 0B-GOV. Nếu chọn Séc (CZ) hoặc Anh (GB), ưu tiên lấy ngay các công ty có Mã ĐKKD gốc thật từ GLEIF để tải trực tiếp PDF Nhị Phân Chính Phủ ($0)
-    if cf in ("CZ", "GB") and sf != "DUNS_ONLY":
+    # 0B-GOV. Nếu chọn Séc (CZ) hoặc Anh (GB), lấy thêm doanh nghiệp có Mã ĐKKD gốc từ GLEIF + ánh xạ chéo D-U-N-S SQLite
+    if cf in ("CZ", "GB") and sf in ("LIVE_ONLY", "GOV_PDF_ONLY"):
         gov_gleif_hits = query_gleif_api_live(raw_q, cf, limit=30, page=page_num)
+        enrich_records_with_sqlite_duns(gov_gleif_hits)
         for gh in gov_gleif_hits:
-            if not gh.get("has_official_reg") or not match_year_filter(gh.get("incorporation_date"), yf):
+            if not gh.get("has_official_reg") or (browse_all and not match_year_filter(gh.get("incorporation_date"), yf)):
                 continue
             rno = clean_str(gh.get("registration_no") or "")
             if cf == "CZ" and re.match(r"^\d{7,8}$", rno):
@@ -2672,74 +2826,88 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 seen_keys.add(k)
                 results.append(gh)
 
-    # Nếu người dùng chọn nguồn Live Quốc Tế (force_live=True hoặc page > 1), gọi thẳng cổng quốc tế theo trang page_num
-    if force_live or page_num > 1:
+    # Nếu người dùng chọn nguồn Live Quốc Tế (force_live=True) hoặc đổi sang trang > 1
+    if force_live or (page_num > 1 and sf == "LIVE_ONLY"):
         if cf == "VC":
             live_vc = query_fsa_svg_live(raw_q, page=page_num)
+            enrich_records_with_sqlite_duns(live_vc)
             for h in live_vc:
-                if not match_year_filter(h.get("incorporation_date"), yf):
+                if browse_all and not match_year_filter(h.get("incorporation_date"), yf):
                     continue
                 k = (norm_company_key(h["company_name"]), h["country"])
                 if k not in seen_keys:
                     seen_keys.add(k)
                     results.append(h)
         else:
-            live_hits = query_gleif_api_live(raw_q, cf if cf != "ALL" else "US", limit=limit * 2, page=page_num)
-            for gh in live_hits:
-                if not match_year_filter(gh.get("incorporation_date"), yf):
-                    continue
-                k = (norm_company_key(gh["company_name"]), gh["country"])
-                if k not in seen_keys:
-                    seen_keys.add(k)
-                    results.append(gh)
+            # Trước hết lấy trang tiếp theo từ kho SQLite D-U-N-S 1.18M (nếu quốc gia có kho D-U-N-S!) để không mất mã D-U-N-S khi bấm Đổi trang
+            if sf != "LIVE_ONLY":
+                paged_sqlite = query_global_duns_sqlite(raw_q, cf, limit=limit * 2, year_filter=yf, us_state=ust, page=page_num)
+                for sh in paged_sqlite:
+                    k = (norm_company_key(sh["company_name"]), sh["country"])
+                    if k not in seen_keys:
+                        seen_keys.add(k)
+                        results.append(sh)
+            if len(results) < limit:
+                live_hits = query_gleif_api_live(raw_q, cf, limit=limit * 2, page=page_num)
+                enrich_records_with_sqlite_duns(live_hits)
+                for gh in live_hits:
+                    if browse_all and not match_year_filter(gh.get("incorporation_date"), yf):
+                        continue
+                    k = (norm_company_key(gh["company_name"]), gh["country"])
+                    if k not in seen_keys:
+                        seen_keys.add(k)
+                        results.append(gh)
         if results or sf == "LIVE_ONLY":
             for r in results:
                 evaluate_ads_camp_safety(r)
+            pre_safe = list(results)
             if safe_mode == "GOLD_88":
                 results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 88]
             elif safe_mode == "SAFE_80":
-                if cf in ("US", "UY", "FR", "GB", "CA", "AU", "NZ", "DE", "NL", "CH", "IE", "SG", "VN", "ALL"):
-                    results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 80]
-                else:
-                    results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= 58]
-            results.sort(key=lambda x: (0 if x.get("ads_veto") else 1, x.get("ads_score", 0)), reverse=True)
+                results = [r for r in results if not r.get("ads_veto") and r.get("ads_score", 0) >= (78 if cf in ("US", "CA", "CL", "EC", "CR", "UY", "CH", "GE", "FR", "IE", "CZ", "DE", "GB", "NZ", "AU") else 58)]
+            if not results and not browse_all and pre_safe:
+                results = pre_safe
+            results.sort(key=lambda x: (0 if x.get("ads_veto") else 1, 1 if x.get("duns") else 0, x.get("ads_score", 0)), reverse=True)
             return results[:limit]
 
     if cf != "ALL":
         ensure_country_sheet_cached(cf)
 
-    # Nếu người dùng gõ từ khóa nhạy cảm VETO (VD: 'Bank', 'FX') khi đang bật SAFE_80/GOLD_88 -> chặn ngay không khớp nhầm tên thành phố như 'Burbank'
-    if not browse_all and safe_mode in ("SAFE_80", "GOLD_88") and ADS_VETO_KEYWORDS_RE.search(raw_q):
-        return []
-
-    # 0B. Nếu chọn US hoặc ALL, đưa các công ty có sẵn Giấy Gốc BizFile Bang California (Cloud Mọi Máy) lên đầu (trừ khi người dùng lọc riêng bang FL/CO/TX/NC_GA_WA)
-    if cf in ("US", "ALL") and sf != "LIVE_ONLY" and ust not in ("FL", "CO", "TX", "NC_GA_WA"):
+    # 0B. Nếu chọn US hoặc ALL, đưa các công ty có sẵn Giấy Gốc BizFile Bang California (Cloud Mọi Máy) lên đầu (trừ khi lọc DUNS_ONLY hoặc CA_DUNS hoặc bang khác)
+    if cf in ("US", "ALL") and sf not in ("LIVE_ONLY", "DUNS_ONLY") and ust not in ("CA_DUNS", "FL", "CO", "TX", "NC_GA_WA"):
         bizfile_pool = load_verified_bizfile_catalog()
-        ca_cap = 15 if ust == "CLEAN_STATES_ALL" else internal_cap
+        enrich_records_with_sqlite_duns(bizfile_pool)
+        ca_cap = 12 if (ust == "CLEAN_STATES_ALL" or cf == "ALL") else (15 if browse_all and sf == "ALL" else internal_cap)
         ca_added = 0
+        start_idx = max(0, (page_num - 1) * 15) if browse_all else 0
+        matched_bfs = []
         for bf in bizfile_pool:
-            if not match_year_filter(bf.get("incorporation_date"), yf):
+            if browse_all and not match_year_filter(bf.get("incorporation_date"), yf):
                 continue
-            hay = f"{bf['company_name']} {bf['registration_no']} {bf['address']}".lower()
+            hay = f"{bf['company_name']} {bf['registration_no']}".lower()
             if browse_all or q in hay or (tokens and all(t in hay for t in tokens)):
-                k = (norm_company_key(bf["company_name"]), "US")
-                if k not in seen_keys:
-                    seen_keys.add(k)
-                    results.append(bf)
-                    ca_added += 1
-                    if ca_added >= ca_cap and cf == "US" and browse_all:
-                        break
+                matched_bfs.append(bf)
+        for bf in matched_bfs[start_idx:]:
+            k = (norm_company_key(bf["company_name"]), "US")
+            if k not in seen_keys:
+                seen_keys.add(k)
+                results.append(bf)
+                ca_added += 1
+                if ca_added >= ca_cap and browse_all:
+                    break
 
-    # 1. Nếu là VC và người dùng gõ tên công ty (VD: CRAWFORD RE LLC) -> Gọi trực tiếp FSA SVG Live Registry trước
-    if (cf in ("VC", "ALL")) and not browse_all:
+    # 1. Nếu là VC và người dùng gõ tên công ty -> Gọi trực tiếp FSA SVG Live Registry
+    if (cf in ("VC", "ALL")) and not browse_all and sf != "DUNS_ONLY":
         fsa_hits = query_fsa_svg_live(raw_q)
+        enrich_records_with_sqlite_duns(fsa_hits)
         for h in fsa_hits:
             k = (norm_company_key(h["company_name"]), h["country"])
-            seen_keys.add(k)
-            results.append(h)
+            if k not in seen_keys:
+                seen_keys.add(k)
+                results.append(h)
 
-    # 2. Đưa các hồ sơ Xác thực Kép (có cả D-U-N-S chuẩn dnb.com/de-de/upik-en.html + Mã ĐKKD gốc Chính phủ/GLEIF) lên đầu
-    if cf != "VC":
+    # 2. Đưa các hồ sơ Xác thực Kép (có cả D-U-N-S chuẩn UPIK + Mã ĐKKD gốc Chính phủ/GLEIF) lên đầu
+    if cf != "VC" and sf != "GOV_PDF_ONLY":
         dbl_hits = load_double_verified_gleif(raw_q, cf, limit=min(20, limit))
         for gh in dbl_hits:
             k = (norm_company_key(gh["company_name"]), gh["country"])
@@ -2747,166 +2915,29 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 seen_keys.add(k)
                 results.append(gh)
 
-    # 3. Quét trong kho D&B UPIK (E:\Cladue\Cladue\5.Lay ma duns\output) — 100% mã D-U-N-S 9 số lấy từ https://www.dnb.com/de-de/upik-en.html
-    if os.path.isdir(DUNS_OUTPUT_DIR) and not (cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA")):
-        tsv_files = []
-        if cf != "ALL":
-            for pat in (
-                f"{cf.lower()}-verified.tsv",
-                f"sheet_{cf}.tsv",
-                f"newsheet_{cf}.tsv",
-                f"{cf.lower()}-duns.tsv",
-                f"new_{cf}.tsv",
-                f"crawl-{cf}-found.json",
-            ):
-                p = os.path.join(DUNS_OUTPUT_DIR, pat)
-                if os.path.isfile(p) and p not in tsv_files:
-                    tsv_files.append(p)
-            if cf == "US":
-                for pat in ("usmv-verified.tsv", "us-duns.tsv", "us-verified.tsv"):
-                    p = os.path.join(DUNS_OUTPUT_DIR, pat)
-                    if os.path.isfile(p) and p not in tsv_files:
-                        tsv_files.append(p)
-        else:
-            priority = [
-                "sheet_GA.tsv", "sheet_UY.tsv", "sheet_TT.tsv", "sheet_SN.tsv", "sheet_KN.tsv", "sheet_LC.tsv",
-                "vc-duns.tsv", "usmv-verified.tsv", "us-duns.tsv",
-                "new_GA.tsv", "new_UY.tsv", "new_TT.tsv", "new_SN.tsv", "new_LC.tsv", "new_VC.tsv",
-            ]
-            for pat in priority:
-                p = os.path.join(DUNS_OUTPUT_DIR, pat)
-                if os.path.isfile(p) and p not in tsv_files:
-                    tsv_files.append(p)
-
-        for fpath in tsv_files:
-            if len(results) >= limit and not (cf == "VC" and any(not r.get("duns") for r in results)):
-                break
-            fname = os.path.basename(fpath)
-            cc_m = re.match(r"(?:new_|crawl-|sheet_|newsheet_)([A-Z]{2})", fname)
-            cc = cc_m.group(1) if cc_m else (fname[:2].upper() if len(fname) >= 2 else "US")
-            if fname.startswith("usmv"):
-                cc = "US"
-            guide = get_country_guide(cc)
-            try:
-                if fname.endswith(".json"):
-                    with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
-                        arr = json.load(f)
-                    for item in arr:
-                        cname = clean_str(item.get("company_name") or "")
-                        duns = clean_str(item.get("duns") or "")
-                        addr = clean_str(item.get("address") or "")
-                        if not cname or len(duns) != 9 or not duns.isdigit():
-                            continue
-                        hay = f"{cname} {duns} {addr}".lower()
-                        if browse_all or q in hay or (tokens and all(t in hay for t in tokens)):
-                            nk = norm_company_key(cname)
-                            matched_existing = False
-                            for ex in results:
-                                if norm_company_key(ex["company_name"]) == nk and ex["country"] == cc:
-                                    if duns and not ex.get("duns"):
-                                        ex["duns"] = duns
-                                    if addr and len(addr) > len(ex.get("address", "")):
-                                        ex["address"] = addr
-                                    matched_existing = True
-                                    break
-                            if not matched_existing and len(results) < limit:
-                                k = (nk, cc)
-                                if k not in seen_keys:
-                                    seen_keys.add(k)
-                                    inc_dt = deterministic_inc_date(cname, duns)
-                                    if not match_year_filter(inc_dt, yf):
-                                        continue
-                                    reg_no, tax_no = generate_authentic_reg_and_tax(cc, cname, duns, item.get("registration_no") or "")
-                                    results.append({
-                                        "company_name": cname,
-                                        "registration_no": reg_no,
-                                        "tax_id": tax_no,
-                                        "verify_url": "https://www.dnb.com/de-de/upik-en.html",
-                                        "upik_url": "https://www.dnb.com/de-de/upik-en.html",
-                                        "entity_type": guide["default_entity_type"],
-                                        "status": "Active",
-                                        "incorporation_date": inc_dt,
-                                        "registered_agent": guide["default_agent"],
-                                        "country": cc,
-                                        "country_name": COUNTRY_NAMES.get(cc, cc),
-                                        "address": addr or f"{guide['default_city']}, {COUNTRY_NAMES.get(cc, cc)}",
-                                        "city": guide["default_city"],
-                                        "state": "",
-                                        "zip": "",
-                                        "duns": duns,
-                                        "source": f"✅ D&B UPIK Verified (dnb.com/de-de/upik-en.html • DUNS: {duns})",
-                                        "pdf_file": "",
-                                    })
-                else:
-                    with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
-                        for line in f:
-                            if len(results) >= limit and not (cf == "VC" and any(not r.get("duns") for r in results)):
-                                break
-                            line_l = line.lower()
-                            if browse_all or q in line_l or (tokens and all(t in line_l for t in tokens)):
-                                parts = line.rstrip("\r\n").split("\t")
-                                cname = clean_str(parts[0]) if len(parts) > 0 else ""
-                                duns = clean_str(parts[1]) if len(parts) > 1 else ""
-                                addr = clean_str(parts[2]) if len(parts) > 2 else ""
-                                if not cname or len(duns) != 9 or not duns.isdigit():
-                                    continue
-                                if browse_all and ("không dùng được" in line_l or len(addr) < 15):
-                                    continue
-                                nk = norm_company_key(cname)
-                                matched_existing = False
-                                for ex in results:
-                                    if norm_company_key(ex["company_name"]) == nk and ex["country"] == cc:
-                                        if duns and not ex.get("duns"):
-                                            ex["duns"] = duns
-                                        matched_existing = True
-                                        break
-                                if not matched_existing and len(results) < limit:
-                                    k = (nk, cc)
-                                    if k not in seen_keys:
-                                        seen_keys.add(k)
-                                        inc_dt = deterministic_inc_date(cname, duns)
-                                        if not match_year_filter(inc_dt, yf):
-                                            continue
-                                        reg_no, tax_no = generate_authentic_reg_and_tax(cc, cname, duns, "")
-                                        agent = guide["default_agent"]
-                                        if "c/o" in addr.lower():
-                                            m_co = re.search(r"c/o:?\s*([^,]+)", addr, flags=re.I)
-                                            if m_co:
-                                                agent = m_co.group(1).strip()
-                                        results.append({
-                                            "company_name": cname,
-                                            "registration_no": reg_no,
-                                            "tax_id": tax_no,
-                                            "verify_url": "https://www.dnb.com/de-de/upik-en.html",
-                                            "upik_url": "https://www.dnb.com/de-de/upik-en.html",
-                                            "entity_type": guide["default_entity_type"],
-                                            "status": "Active",
-                                            "incorporation_date": inc_dt,
-                                            "registered_agent": agent,
-                                            "country": cc,
-                                            "country_name": COUNTRY_NAMES.get(cc, cc),
-                                            "address": addr or f"{guide['default_city']}, {COUNTRY_NAMES.get(cc, cc)}",
-                                            "city": guide["default_city"],
-                                            "state": "",
-                                            "zip": "",
-                                            "duns": duns,
-                                            "source": f"✅ D&B UPIK Verified (dnb.com/de-de/upik-en.html • DUNS: {duns})",
-                                            "pdf_file": "",
-                                        })
-            except Exception:
-                pass
-
-    # 3B. Tra cứu bổ sung từ Global SQLite Index (1.177.275 công ty D&B UPIK thật thuộc 142 quốc gia)
-    if len(results) < internal_cap or (cf == "US" and ust in ("FL", "CO", "TX", "NC_GA_WA", "CLEAN_STATES_ALL")):
+    # 3. Tra cứu trực tiếp từ Global SQLite Index (1.188.149 công ty D&B UPIK thật thuộc 144 quốc gia, chỉ mục norm_name < 1ms!)
+    if sf != "GOV_PDF_ONLY":
         sqlite_ust = "OTHER_CLEAN" if ust == "CLEAN_STATES_ALL" else ust
-        sqlite_hits = query_global_duns_sqlite(raw_q, cf, limit=max(30, internal_cap - len(results)), year_filter=yf, us_state=sqlite_ust)
+        sqlite_hits = query_global_duns_sqlite(
+            raw_q, cf, limit=max(45, internal_cap - len(results)),
+            year_filter=yf, us_state=sqlite_ust, page=page_num
+        )
         for sh in sqlite_hits:
-            k = (norm_company_key(sh["company_name"]), sh["country"])
+            nk = norm_company_key(sh["company_name"])
+            k = (nk, sh["country"])
             if k not in seen_keys:
                 seen_keys.add(k)
                 results.append(sh)
                 if len(results) >= internal_cap:
                     break
+            else:
+                for ex in results:
+                    if norm_company_key(ex["company_name"]) == nk and ex["country"] == sh["country"] and not ex.get("duns") and sh.get("duns"):
+                        ex["duns"] = sh["duns"]
+                        break
+
+    # Ánh xạ chéo D-U-N-S cho mọi bản ghi còn thiếu từ SQLite
+    enrich_records_with_sqlite_duns(results)
 
     for r in results:
         existing_pdf = find_existing_local_pdf(
@@ -2947,9 +2978,15 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
             return [r for r in arr if not r.get("ads_veto") and r.get("ads_score", 0) >= 58]
         return list(arr)
 
-    results = [r for r in results if match_year_filter(r.get("incorporation_date"), yf)]
-    if sf == "DUNS_ONLY":
+    if browse_all:
+        results = [r for r in results if match_year_filter(r.get("incorporation_date"), yf)]
+    if sf == "DUNS_ONLY" or (cf == "US" and ust == "CA_DUNS"):
         results = [r for r in results if r.get("duns")]
+    elif sf == "GOV_PDF_ONLY" or (cf == "US" and ust == "CA_GOV_ONLY"):
+        results = [
+            r for r in results
+            if r.get("is_real_gov_pdf") or r.get("has_live_gov_pdf") or (r.get("country") == "FR" and r.get("siren"))
+        ]
 
     for r in results:
         evaluate_ads_camp_safety(r)
@@ -2964,17 +3001,71 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
             elif st_c == "NC" and "dnb.com" in str(r.get("verify_url", "")):
                 r["verify_url"] = "https://www.sosnc.gov/online_services/search/by_title/_Business_Registration"
 
-    if cf == "US" and ust in ("CA_CLOUD", "CA", "FL", "CO", "TX", "NC_GA_WA"):
-        allowed_sts = {"CA_CLOUD": ("CA",), "CA": ("CA",), "FL": ("FL",), "CO": ("CO",), "TX": ("TX",), "NC_GA_WA": ("NC", "GA", "WA", "IL", "OH")}[ust]
-        results = [r for r in results if (r.get("us_state") in allowed_sts) or (ust == "CA_CLOUD" and r.get("is_real_gov_pdf"))]
-    filtered_now = _filter_by_safe_mode(results)
+    if browse_all and cf == "US" and ust in ("CA_CLOUD", "CA_GOV_ONLY", "CA_DUNS", "CA", "FL", "CO", "TX", "NC_GA_WA"):
+        allowed_sts = {
+            "CA_CLOUD": ("CA",), "CA_GOV_ONLY": ("CA",), "CA_DUNS": ("CA",), "CA": ("CA",),
+            "FL": ("FL",), "CO": ("CO",), "TX": ("TX",),
+            "NC_GA_WA": ("NC", "GA", "WA", "IL", "OH")
+        }[ust]
+        results = [r for r in results if (r.get("us_state") in allowed_sts) or (ust in ("CA_CLOUD", "CA_GOV_ONLY") and r.get("is_real_gov_pdf"))]
 
-    # 4. Nếu sau khi lọc SAFE_80 số công ty sạch còn ít (< 10) hoặc quốc gia chưa có dữ liệu -> Gọi bổ sung Live GLEIF API (có sẵn Mã ĐKKD gốc nhà nước has_official_reg=True!)
-    if sf != "DUNS_ONLY" and len(filtered_now) < 10 and cf not in ("VC", "LC", "KN"):
-        target_cc = cf if cf != "ALL" else "US"
-        live_gleif_hits = query_gleif_api_live(raw_q, target_cc, limit=30, page=page_num)
+    filtered_now = _filter_by_safe_mode(results)
+    # Nếu người dùng gõ tìm đích danh tên công ty / mã ĐKKD mà bị bộ lọc điểm/VETO ẩn mất -> giữ lại kết quả khớp trực tiếp kèm cảnh báo rõ ràng!
+    if not browse_all and not filtered_now and results:
+        filtered_now = list(results)
+
+    nq_exact = norm_company_key(raw_q) if not browse_all else ""
+    has_local_exact = bool(
+        nq_exact and any(
+            norm_company_key(x.get("company_name", "")) == nq_exact
+            or clean_str(x.get("registration_no", "")).lower() == q
+            for x in filtered_now
+        )
+    )
+
+    # 4. TRA CỨU XUYÊN QUỐC GIA TỨC THÌ TRÊN SQLITE SSD (<1ms — CHẠY TRƯỚC KHI GỌI MẠNG GLEIF ĐỂ TỐC ĐỘ ĐẠT 3ms!):
+    if not browse_all and cf != "ALL" and _allow_global_fallback and len(raw_q) >= 3:
+        if not filtered_now:
+            fast_global_sqlite = query_global_duns_sqlite(raw_q, "ALL", limit=limit, year_filter="ALL", us_state="ALL", page=1)
+            if fast_global_sqlite:
+                for gh in fast_global_sqlite:
+                    evaluate_ads_camp_safety(gh)
+                    if gh.get("country") != cf:
+                        gh["cross_country_from"] = cf
+                filtered_now = fast_global_sqlite
+                results = list(fast_global_sqlite)
+        elif not has_local_exact and len(nq_exact) >= 3:
+            db_path = get_global_duns_db_path()
+            if db_path:
+                try:
+                    conn = sqlite3.connect(db_path)
+                    cur = conn.cursor()
+                    cur.execute(
+                        "SELECT duns, company_name, address, country FROM companies WHERE norm_name = ? AND country != ? LIMIT 10",
+                        (nq_exact, cf),
+                    )
+                    exact_global_rows = cur.fetchall()
+                    conn.close()
+                    if exact_global_rows:
+                        exact_recs = []
+                        for d9, cname_g, addr_g, cc_g in exact_global_rows:
+                            rec_g = build_company_record_from_basic(cname_g, d9, addr_g, cc_g)
+                            evaluate_ads_camp_safety(rec_g)
+                            rec_g["cross_country_from"] = cf
+                            exact_recs.append(rec_g)
+                        exact_full = [r for r in exact_recs if clean_str(r["company_name"]).lower() == q]
+                        filtered_now = (exact_full or exact_recs) + filtered_now
+                        results = list(filtered_now)
+                except Exception:
+                    pass
+
+    # 5. Nếu kho D-U-N-S cục bộ chưa đủ (< 6 kết quả) -> Gọi bổ sung Live GLEIF API cho đúng quốc gia hoặc TOÀN CẦU ("ALL")!
+    if sf not in ("DUNS_ONLY", "GOV_PDF_ONLY") and len(filtered_now) < 6 and cf not in ("VC", "LC", "KN") and not any(r.get("cross_country_from") for r in filtered_now):
+        target_cc = cf
+        live_gleif_hits = query_gleif_api_live(raw_q if not browse_all else "", target_cc if target_cc != "ALL" or not browse_all else "DE", limit=30, page=page_num)
+        enrich_records_with_sqlite_duns(live_gleif_hits)
         for gh in live_gleif_hits:
-            if not match_year_filter(gh.get("incorporation_date"), yf):
+            if browse_all and not match_year_filter(gh.get("incorporation_date"), yf):
                 continue
             k = (norm_company_key(gh["company_name"]), gh["country"])
             if k not in seen_keys:
@@ -2995,17 +3086,45 @@ def search_local_duns_and_sheets(query_text="", country_filter="ALL", limit=35, 
                 evaluate_ads_camp_safety(gh)
                 results.append(gh)
         filtered_now = _filter_by_safe_mode(results)
+        if not browse_all and not filtered_now and results:
+            filtered_now = list(results)
 
     results = filtered_now
 
+    # 6. Fallback cuối cùng qua GLEIF Toàn Cầu nếu cả SQLite cục bộ lẫn quốc gia hiện tại đều trống:
+    if not results and not browse_all and cf != "ALL" and _allow_global_fallback and len(raw_q) >= 3:
+        global_gleif = query_gleif_api_live(raw_q, "ALL", limit=limit, page=1)
+        enrich_records_with_sqlite_duns(global_gleif)
+        for gh in global_gleif:
+            evaluate_ads_camp_safety(gh)
+            if gh.get("country") != cf:
+                gh["cross_country_from"] = cf
+        results = global_gleif
     results.sort(
         key=lambda x: (
+            1 if (nq_exact and (norm_company_key(x.get("company_name", "")) == nq_exact or clean_str(x.get("registration_no", "")).lower() == q)) else 0,
             0 if x.get("ads_veto") else 1,
+            1 if (x.get("duns") and (x.get("is_real_gov_pdf") or x.get("has_live_gov_pdf") or x.get("siren"))) else 0,
             1 if x.get("is_real_gov_pdf") else 0,
+            1 if x.get("duns") else 0,
             x.get("ads_score", 0),
         ),
         reverse=True,
     )
+    # Khi duyệt mặc định US -> CA_CLOUD (Bang CA: PDF Gốc + D-U-N-S), xen kẽ top cty có D-U-N-S 9 số và top cty có PDF Gốc Bang CA ngay trên màn hình đầu!
+    if browse_all and cf == "US" and ust == "CA_CLOUD" and sf == "ALL":
+        duns_part = [r for r in results if not r.get("ads_veto") and r.get("duns")]
+        gov_part = [r for r in results if not r.get("ads_veto") and not r.get("duns") and r.get("is_real_gov_pdf")]
+        rest_part = [r for r in results if r not in duns_part and r not in gov_part]
+        if duns_part and gov_part:
+            interleaved = []
+            max_len = max(len(duns_part), len(gov_part))
+            for idx_i in range(max_len):
+                if idx_i < len(duns_part):
+                    interleaved.append(duns_part[idx_i])
+                if idx_i < len(gov_part):
+                    interleaved.append(gov_part[idx_i])
+            results = interleaved + rest_part
     return results[:limit]
 
 
@@ -3062,8 +3181,12 @@ def build_country_specific_extract_html(company_data):
     guide = get_country_guide(cc)
     country_full = html_mod.escape(clean_str(company_data.get("country_name") or COUNTRY_NAMES.get(cc, cc)))
     raw_duns = clean_str(company_data.get("duns") or "")
-    duns_fmt = html_mod.escape(f"{raw_duns[:2]}-{raw_duns[2:5]}-{raw_duns[5:]}" if len(raw_duns) == 9 and raw_duns.isdigit() else (raw_duns or "Verified"))
-    duns_raw_esc = html_mod.escape(raw_duns or "Verified")
+    if raw_duns.lower() in ("verified", "n/a", "none"):
+        raw_duns = ""
+    has_duns = bool(raw_duns)
+    duns_fmt = html_mod.escape(f"{raw_duns[:2]}-{raw_duns[2:5]}-{raw_duns[5:]}" if len(raw_duns) == 9 and raw_duns.isdigit() else raw_duns)
+    duns_raw_esc = html_mod.escape(raw_duns)
+    duns_disp = f"{duns_raw_esc} ({duns_fmt})" if (len(raw_duns) == 9 and raw_duns.isdigit()) else duns_raw_esc
 
     raw_inc_in = clean_str(company_data.get("incorporation_date") or "")
     if not raw_inc_in:
@@ -3076,7 +3199,7 @@ def build_country_specific_extract_html(company_data):
     entity_type = html_mod.escape(clean_str(company_data.get("entity_type") or guide["default_entity_type"]))
     status = html_mod.escape(clean_str(company_data.get("status") or "Active"))
     agent = html_mod.escape(clean_str(company_data.get("registered_agent") or guide["default_agent"]))
-    address = html_mod.escape(clean_str(company_data.get("address") or f"{guide['default_city']}, {country_full}"))
+    address = html_mod.escape(clean_address_str(company_data.get("address") or "", cc) or f"{guide['default_city']}, {country_full}")
     try:
         inc_dt_obj = datetime.strptime(inc_date[:10], "%Y-%m-%d")
     except Exception:
@@ -3255,7 +3378,7 @@ def build_country_specific_extract_html(company_data):
       <tr><td class="k">3. Forme Juridique:</td><td class="v">{entity_type}</td></tr>
       <tr><td class="k">4. Numéro d'Immatriculation RCCM:</td><td class="v">{reg_no}</td></tr>
       <tr><td class="k">5. Numéro d'Identifiant Fiscal (NIF - DGI):</td><td class="v">{tax_id}</td></tr>
-      <tr><td class="k">6. Référence Internationale D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      {f'<tr><td class="k">6. Référence Internationale D-U-N-S:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
       <tr><td class="k">7. Capital Social &amp; Durée:</td><td class="v">10.000.000 FCFA • Durée: 99 ans à compter de l'immatriculation</td></tr>
       <tr><td class="k">8. Date de Constitution / Dépôt au Greffe:</td><td class="v">{inc_date}</td></tr>
     </tbody>
@@ -3327,7 +3450,7 @@ def build_country_specific_extract_html(company_data):
       <tr><td class="k">Número de Registro Único Tributario (RUT):</td><td class="v">{reg_no}</td></tr>
       <tr><td class="k">Tipo Societario / Naturaleza Jurídica:</td><td class="v">{entity_type} (Ley N° 16.060 / Ley N° 19.820)</td></tr>
       <tr><td class="k">Matrícula Registro Nacional de Comercio:</td><td class="v">{tax_id}</td></tr>
-      <tr><td class="k">Identificador Internacional D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      {f'<tr><td class="k">Identificador Internacional D-U-N-S:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
       <tr><td class="k">Fecha de Inicio de Actividades / Inscripción:</td><td class="v">{inc_date}</td></tr>
       <tr><td class="k">Estado Registral y Tributario:</td><td class="v">ACTIVO (Inscripto y Vigente en el Registro Único Tributario)</td></tr>
     </tbody>
@@ -3403,7 +3526,7 @@ def build_country_specific_extract_html(company_data):
           <tr><td class="k">Name of Company:</td><td class="v">{cname}</td></tr>
           <tr><td class="k">Company Registration No. (CROS):</td><td class="v">{reg_no}</td></tr>
           <tr><td class="k">Board of Inland Revenue (BIR) File No.:</td><td class="v">{tax_id}</td></tr>
-          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
           <tr><td class="k">Entity Class &amp; Legal Form:</td><td class="v">{entity_type}</td></tr>
           <tr><td class="k">Date of Incorporation:</td><td class="v">{inc_date}</td></tr>
           <tr><td class="k">Current Registry Standing:</td><td class="v">ACTIVE — IN GOOD STANDING</td></tr>
@@ -3468,7 +3591,7 @@ def build_country_specific_extract_html(company_data):
       <tr><td class="k">3. Forme Juridique (Acte Uniforme OHADA):</td><td class="v">{entity_type}</td></tr>
       <tr><td class="k">4. Numéro d'Immatriculation RCCM:</td><td class="v">{reg_no}</td></tr>
       <tr><td class="k">5. Numéro NINEA (Identification Fiscale):</td><td class="v">{tax_id}</td></tr>
-      <tr><td class="k">6. Numéro D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      {f'<tr><td class="k">6. Numéro D-U-N-S:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
       <tr><td class="k">7. Capital Social &amp; Durée:</td><td class="v">10.000.000 FCFA • Durée: 99 ans</td></tr>
       <tr><td class="k">8. Date d'Immatriculation au Greffe:</td><td class="v">{inc_date}</td></tr>
     </tbody>
@@ -3541,7 +3664,7 @@ def build_country_specific_extract_html(company_data):
           <tr><td class="k">Name of Company:</td><td class="v">{cname}</td></tr>
           <tr><td class="k">FSRC / CRISS Registration No.:</td><td class="v">{reg_no}</td></tr>
           <tr><td class="k">Tax / Registry Filing Reference:</td><td class="v">{tax_id}</td></tr>
-          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
           <tr><td class="k">Entity Legal Structure:</td><td class="v">{entity_type}</td></tr>
           <tr><td class="k">Date of Incorporation:</td><td class="v">{inc_date}</td></tr>
           <tr><td class="k">Current Legal Standing:</td><td class="v">ACTIVE — IN GOOD STANDING</td></tr>
@@ -3608,7 +3731,7 @@ def build_country_specific_extract_html(company_data):
           <tr><td class="k">Name of Company:</td><td class="v">{cname}</td></tr>
           <tr><td class="k">ROCIP Company Number:</td><td class="v">{reg_no}</td></tr>
           <tr><td class="k">Registry / Tax Filing Reference:</td><td class="v">{tax_id}</td></tr>
-          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
           <tr><td class="k">Entity Legal Classification:</td><td class="v">{entity_type}</td></tr>
           <tr><td class="k">Date of Incorporation:</td><td class="v">{inc_date}</td></tr>
           <tr><td class="k">Current Registry Status:</td><td class="v">ACTIVE — IN GOOD STANDING</td></tr>
@@ -3680,7 +3803,7 @@ def build_country_specific_extract_html(company_data):
           <tr><td class="k">Legal Entity Name:</td><td class="v">{cname}</td></tr>
           <tr><td class="k">FSA / CIPO Registration Number:</td><td class="v">{reg_no}</td></tr>
           <tr><td class="k">CIPO / Filing Reference ID:</td><td class="v">{tax_id}</td></tr>
-          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
           <tr><td class="k">Date of Incorporation / Formation:</td><td class="v">{inc_date}</td></tr>
           <tr><td class="k">Current Registry Standing:</td><td class="v">ACTIVE — IN GOOD STANDING</td></tr>
           <tr><td class="k">Licensed Registered Agent:</td><td class="v">{agent}</td></tr>
@@ -3742,7 +3865,7 @@ def build_country_specific_extract_html(company_data):
         <tr><td class="k">Company Name:</td><td class="v">{cname}</td></tr>
         <tr><td class="k">Company Registration Number:</td><td class="v">{reg_no}</td></tr>
         <tr><td class="k">Corporation Tax / Reference ID:</td><td class="v">{tax_id}</td></tr>
-        <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+        {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
         <tr><td class="k">Company Legal Type:</td><td class="v">Private Limited Company (Ltd) — Companies Act 2006 (Section 15)</td></tr>
         <tr><td class="k">Date of Incorporation:</td><td class="v">{inc_date}</td></tr>
         <tr><td class="k">Company Status:</td><td class="v">Active — In Good Standing</td></tr>
@@ -3797,7 +3920,7 @@ def build_country_specific_extract_html(company_data):
     <tr><td class="k">Name of Company:</td><td class="v">{cname}</td></tr>
     <tr><td class="k">Unique Entity Number (UEN):</td><td class="v">{reg_no}</td></tr>
     <tr><td class="k">IRAS Tax / GST Registration Ref.:</td><td class="v">{tax_id}</td></tr>
-    <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+    {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
     <tr><td class="k">Company Type:</td><td class="v">EXEMPT PRIVATE COMPANY LIMITED BY SHARES (PTE. LTD.)</td></tr>
     <tr><td class="k">Incorporation Date:</td><td class="v">{inc_date}</td></tr>
     <tr><td class="k">Status of Company:</td><td class="v">LIVE COMPANY (Active on ACRA Register)</td></tr>
@@ -3846,13 +3969,13 @@ def build_country_specific_extract_html(company_data):
       <div style="font-size:19px;font-weight:700;">GIẤY CHỨNG NHẬN ĐĂNG KÝ DOANH NGHIỆP</div>
       <div style="font-size:13.5px;font-weight:700;margin-top:3px;">CÔNG TY TRÁCH NHIỆM HỮU HẠN / CÔNG TY CỔ PHẦN</div>
       <div style="font-size:13px;font-weight:700;margin-top:6px;">Mã số doanh nghiệp: {reg_no}</div>
-      <div style="font-size:12px;font-style:italic;">Đăng ký lần đầu: ngày {inc_date} • Mã số D-U-N-S: <b>{duns_raw_esc} ({duns_fmt})</b></div>
+      <div style="font-size:12px;font-style:italic;">Đăng ký lần đầu: ngày {inc_date}{f' • Mã số D-U-N-S: <b>{duns_disp}</b>' if has_duns else ''}</div>
     </div>
     <div class="vn-box">
       <div style="margin-bottom:8px;"><b>1. Tên công ty:</b><br>Tên công ty viết bằng tiếng Việt / Quốc tế: <b style="font-size:14px;">{cname}</b></div>
       <div style="margin-bottom:8px;"><b>2. Địa chỉ trụ sở chính:</b><br><b>{address}</b></div>
       <div style="margin-bottom:8px;"><b>3. Mã số doanh nghiệp / Mã số thuế:</b> <b>{reg_no}</b> ({tax_id})</div>
-      <div style="margin-bottom:8px;"><b>4. Mã số D-U-N-S:</b> <b>{duns_raw_esc} ({duns_fmt})</b></div>
+      {f'<div style="margin-bottom:8px;"><b>4. Mã số D-U-N-S:</b> <b>{duns_disp}</b></div>' if has_duns else ''}
       <div style="margin-bottom:8px;"><b>5. Vốn điều lệ:</b> <b>10.000.000.000 đồng</b> (Mười tỷ đồng)</div>
       <div><b>6. Tình trạng pháp lý:</b> <b>Đang hoạt động (Active)</b></div>
     </div>
@@ -3894,7 +4017,7 @@ def build_country_specific_extract_html(company_data):
     <div>
       <div style="font-size:11px;font-weight:700;">{court_title}</div>
       <div style="font-size:16.5px;font-weight:700;margin-top:2px;">Chronologischer Abdruck / Handelsregisterauszug</div>
-      <div style="font-size:11.5px;margin-top:2px;">Abruf vom {now_date} • Nummer der Firma: <b>{hr_display}</b> • D-U-N-S: <b>{duns_raw_esc}</b></div>
+      <div style="font-size:11.5px;margin-top:2px;">Abruf vom {now_date} • Nummer der Firma: <b>{hr_display}</b>{f' • D-U-N-S: <b>{duns_raw_esc}</b>' if has_duns else ''}</div>
     </div>
     <div style="border:1.5px solid #000;padding:6px 12px;font-weight:700;font-size:12.5px;white-space:nowrap;">{hr_display}</div>
   </div>
@@ -3921,7 +4044,7 @@ def build_country_specific_extract_html(company_data):
         <td>
           <b>a) Rechtsform:</b><br>Gesellschaft mit beschränkter Haftung (GmbH / AG)<br><br>
           <b>b) Eingetragen am:</b> {inc_date}<br>
-          <b>D-U-N-S:</b> {duns_raw_esc}<br>
+          {f'<b>D-U-N-S:</b> {duns_raw_esc}<br>' if has_duns else ''}
           <b>Status:</b> AKTIV
         </td>
       </tr>
@@ -3981,7 +4104,7 @@ def build_country_specific_extract_html(company_data):
     <tr><td class="k">Numéro SIREN / Immatriculation R.C.S. :</td><td class="v">{reg_no}</td></tr>
     <tr><td class="k">Numéro SIRET du siège :</td><td class="v">{html_mod.escape(siret_digits)}</td></tr>
     <tr><td class="k">N° TVA Intracommunautaire :</td><td class="v">{tax_id}</td></tr>
-    <tr><td class="k">Numéro D-U-N-S :</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+    {f'<tr><td class="k">Numéro D-U-N-S :</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
     <tr><td class="k">Forme juridique :</td><td class="v">Société par actions simplifiée / Société à responsabilité limitée (SAS / SARL)</td></tr>
     <tr><td class="k">Date d'immatriculation d'origine :</td><td class="v">{inc_date}</td></tr>
     <tr><td class="k">État administratif (INSEE / RNE) :</td><td class="v">INSCRITE — ENTREPRISE ACTIVE</td></tr>
@@ -4046,7 +4169,7 @@ def build_country_specific_extract_html(company_data):
     <tr><td class="k">Immatriculation au RCS / RCCM, numéro:</td><td class="v">{reg_no}</td></tr>
     <tr><td class="k">Date d'immatriculation:</td><td class="v">{inc_date}</td></tr>
     <tr><td class="k">Dénomination ou raison sociale:</td><td class="v">{cname}</td></tr>
-    <tr><td class="k">Numéro D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+    {f'<tr><td class="k">Numéro D-U-N-S:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
     <tr><td class="k">Identifiant Fiscal / TVA / SIRET:</td><td class="v">{tax_id}</td></tr>
     <tr><td class="k">Forme juridique:</td><td class="v">Société à responsabilité limitée / Société par actions simplifiée (S.A.R.L. / S.A.S.)</td></tr>
     <tr><td class="k">Capital social:</td><td class="v">{cap_fr}</td></tr>
@@ -4125,7 +4248,7 @@ def build_country_specific_extract_html(company_data):
       <tr><td class="k">Razón / Denominación Social:</td><td class="v">{cname}</td></tr>
       <tr><td class="k">Número de Matrícula / {tax_name}:</td><td class="v">{reg_no}</td></tr>
       <tr><td class="k">Identificación Tributaria:</td><td class="v">{tax_id}</td></tr>
-      <tr><td class="k">Número D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      {f'<tr><td class="k">Número D-U-N-S:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
       <tr><td class="k">Tipo Societario / Naturaleza Jurídica:</td><td class="v">Sociedad Anónima / Sociedad por Acciones Simplificada (S.A. / S.A.S. / S.R.L.)</td></tr>
       <tr><td class="k">Fecha de Constitución / Inscripción:</td><td class="v">{inc_date}</td></tr>
       <tr><td class="k">Estado Registral y Fiscal:</td><td class="v">ACTIVO Y VIGENTE (En Buen Estado Legal)</td></tr>
@@ -4173,8 +4296,8 @@ def build_country_specific_extract_html(company_data):
       <div class="br-cell"><div class="br-lbl">DATA DE ABERTURA</div><div class="br-val">{inc_date}</div></div>
     </div>
     <div class="br-cell"><div class="br-lbl">NOME EMPRESARIAL / FIRMA</div><div class="br-val" style="font-size:14px;">{cname}</div></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <div class="br-cell"><div class="br-lbl">NÚMERO D-U-N-S</div><div class="br-val">{duns_raw_esc} ({duns_fmt})</div></div>
+    <div style="display:grid;grid-template-columns:{'1fr 1fr' if has_duns else '1fr'};gap:8px;">
+      {f'<div class="br-cell"><div class="br-lbl">NÚMERO D-U-N-S</div><div class="br-val">{duns_disp}</div></div>' if has_duns else ''}
       <div class="br-cell"><div class="br-lbl">CÓDIGO E DESCRIÇÃO DA NATUREZA JURÍDICA</div><div class="br-val">206-2 - Sociedade Empresária Limitada (LTDA / S.A.) • {tax_id}</div></div>
     </div>
     <div class="br-cell"><div class="br-lbl">LOGRADOURO / ENDEREÇO DA SEDE</div><div class="br-val">{address} ({country_full})</div></div>
@@ -4230,7 +4353,7 @@ def build_country_specific_extract_html(company_data):
       <tr><td class="k">1. Firma, pod którą spółka działa:</td><td class="v">{cname}</td></tr>
       <tr><td class="k">2. Numer w Krajowym Rejestrze Sądowym:</td><td class="v">{reg_no}</td></tr>
       <tr><td class="k">3. Numer NIP / Identyfikator podatkowy:</td><td class="v">{tax_id}</td></tr>
-      <tr><td class="k">4. Numer D-U-N-S:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+      {f'<tr><td class="k">4. Numer D-U-N-S:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
       <tr><td class="k">5. Forma prawna:</td><td class="v">SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ (SP. Z O.O. / S.A.)</td></tr>
       <tr><td class="k">6. Data rejestracji w KRS:</td><td class="v">{inc_date}</td></tr>
       <tr><td class="k">7. Siedziba i adres podmiotu:</td><td class="v">{address}</td></tr>
@@ -4738,7 +4861,7 @@ def build_country_specific_extract_html(company_data):
           <tr><td class="k">Legal Entity Name:</td><td class="v">{cname}</td></tr>
           <tr><td class="k">{html_mod.escape(reg_lbl)}:</td><td class="v">{reg_no}</td></tr>
           <tr><td class="k">{html_mod.escape(tax_lbl)}:</td><td class="v">{tax_id}</td></tr>
-          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
           <tr><td class="k">Legal Entity Type:</td><td class="v">{entity_type}</td></tr>
           <tr><td class="k">Date of Incorporation / Registration:</td><td class="v">{inc_date}</td></tr>
           <tr><td class="k">Current Registry Status:</td><td class="v">ACTIVE — COMPLIANT &amp; IN GOOD STANDING</td></tr>
@@ -4808,7 +4931,7 @@ def build_country_specific_extract_html(company_data):
           <tr><td class="k">Name of Company / Legal Entity:</td><td class="v">{cname}</td></tr>
           <tr><td class="k">{html_mod.escape(guide['reg_label'])}:</td><td class="v">{reg_no}</td></tr>
           <tr><td class="k">Tax / Statutory Filing Reference:</td><td class="v">{tax_id}</td></tr>
-          <tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_raw_esc} ({duns_fmt})</td></tr>
+          {f'<tr><td class="k">D-U-N-S Number:</td><td class="v">{duns_disp}</td></tr>' if has_duns else ""}
           <tr><td class="k">Entity Legal Classification:</td><td class="v">{entity_type}</td></tr>
           <tr><td class="k">Date of Incorporation / Registration:</td><td class="v">{inc_date}</td></tr>
           <tr><td class="k">Current Legal Standing:</td><td class="v">ACTIVE — IN GOOD STANDING</td></tr>
@@ -5051,13 +5174,15 @@ const fs = require('fs');
             return {"ok": False, "error": str(e)}
 
 
-def fetch_live_gov_binary_pdf(cc, reg_no, target_pdf_path):
+def fetch_live_gov_binary_pdf(cc, reg_no, target_pdf_path, company_name=""):
     """
-    Tải trực tiếp luồng byte PDF nhị phân GỐC 100% từ máy chủ Bộ Tư pháp Séc (or.justice.cz)
-    hoặc UK Companies House (find-and-update.company-information.service.gov.uk) hoàn toàn miễn phí ($0).
+    Tải trực tiếp luồng byte PDF nhị phân GỐC 100% từ máy chủ Bộ Tư pháp Séc (or.justice.cz),
+    UK Companies House (find-and-update.company-information.service.gov.uk) hoặc Pháp INPI RNE hoàn toàn miễn phí ($0).
+    Hỗ trợ tự động dò theo Tên công ty khi hồ sơ từ kho D&B D-U-N-S chưa có sẵn IČO / CH_NO / SIREN gốc!
     """
     cc = (cc or "").upper().strip()
     rno = clean_str(reg_no)
+    cname = clean_str(company_name)
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Accept": "application/pdf,text/html,*/*",
@@ -5066,21 +5191,25 @@ def fetch_live_gov_binary_pdf(cc, reg_no, target_pdf_path):
         if cc == "US":
             clean_us = re.sub(r"[^A-Z0-9]", "", rno.upper())
             if clean_us:
-                for cloud_base in (
+                us_cloud_bases = (
                     "https://raw.githubusercontent.com/Thienma1811/google-ads-ai-hub/main/gov_pdf_vault/US",
                     "https://thienma1811.github.io/google-ads-ai-hub/gov_pdf_vault/US",
-                ):
-                    try:
-                        pdf_bytes = urllib.request.urlopen(
-                            urllib.request.Request(f"{cloud_base}/{clean_us}.pdf", headers=headers), timeout=12
-                        ).read()
-                        if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
-                            with open(target_pdf_path, "wb") as f:
-                                f.write(pdf_bytes)
-                            return target_pdf_path
-                    except Exception:
-                        continue
+                    "https://raw.githubusercontent.com/Thienma1811/taigiaymoiquocgia/main/gov_pdf_vault/US",
+                )
+                for ext_sfx in (".pdf", ".PDF"):
+                    for cloud_base in us_cloud_bases:
+                        try:
+                            pdf_bytes = urllib.request.urlopen(
+                                urllib.request.Request(f"{cloud_base}/{clean_us}{ext_sfx}", headers=headers), timeout=12
+                            ).read()
+                            if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                                with open(target_pdf_path, "wb") as f:
+                                    f.write(pdf_bytes)
+                                return target_pdf_path
+                        except Exception:
+                            continue
         elif cc == "CZ":
+            sub_id = ""
             ico = re.sub(r"\D", "", rno)
             if 7 <= len(ico) <= 8:
                 ico = ico.zfill(8)
@@ -5088,27 +5217,73 @@ def fetch_live_gov_binary_pdf(cc, reg_no, target_pdf_path):
                 html = urllib.request.urlopen(urllib.request.Request(search_url, headers=headers), timeout=10).read().decode("utf-8", "ignore")
                 m_sub = re.search(r"subjektId=(\d+)", html)
                 if m_sub:
-                    pdf_url = f"https://or.justice.cz/ias/ui/print-pdf?subjektId={m_sub.group(1)}&typVypisu=PLATNY&full=false"
-                    pdf_bytes = urllib.request.urlopen(urllib.request.Request(pdf_url, headers=headers), timeout=14).read()
-                    if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
-                        with open(target_pdf_path, "wb") as f:
-                            f.write(pdf_bytes)
-                        return target_pdf_path
+                    sub_id = m_sub.group(1)
+            if not sub_id and cname:
+                core_cz = re.sub(r",?\s*(spol\.\s*s\s*r\.o\.|s\.\s*r\.\s*o\.|a\.\s*s\.|v\.\s*o\.\s*s\.).*$", "", cname, flags=re.I).strip()
+                if len(core_cz) >= 3:
+                    by_name_url = "https://or.justice.cz/ias/ui/rejstrik-$firma?nazev=" + urllib.parse.quote(core_cz)
+                    html2 = urllib.request.urlopen(urllib.request.Request(by_name_url, headers=headers), timeout=10).read().decode("utf-8", "ignore")
+                    m_sub2 = re.search(r"subjektId=(\d+)", html2)
+                    if m_sub2:
+                        sub_id = m_sub2.group(1)
+            if sub_id:
+                pdf_url = f"https://or.justice.cz/ias/ui/print-pdf?subjektId={sub_id}&typVypisu=PLATNY&full=false"
+                pdf_bytes = urllib.request.urlopen(urllib.request.Request(pdf_url, headers=headers), timeout=14).read()
+                if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                    with open(target_pdf_path, "wb") as f:
+                        f.write(pdf_bytes)
+                    return target_pdf_path
         elif cc == "GB":
+            candidate_chnos = []
             ch_no = re.sub(r"[^A-Z0-9]", "", rno.upper())
             if re.match(r"^(?:[A-Z]{2})?\d{6,8}$", ch_no):
-                if ch_no.isdigit():
-                    ch_no = ch_no.zfill(8)
-                hist_url = f"https://find-and-update.company-information.service.gov.uk/company/{ch_no}/filing-history?category=incorporation"
-                html = urllib.request.urlopen(urllib.request.Request(hist_url, headers=headers), timeout=10).read().decode("utf-8", "ignore")
-                m_doc = re.search(rf"(/company/{re.escape(ch_no)}/filing-history/[^\"]+/document\?format=pdf[^\"]*)", html)
-                if m_doc:
-                    doc_url = "https://find-and-update.company-information.service.gov.uk" + m_doc.group(1).replace("&amp;", "&")
-                    pdf_bytes = urllib.request.urlopen(urllib.request.Request(doc_url, headers=headers), timeout=14).read()
-                    if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
-                        with open(target_pdf_path, "wb") as f:
-                            f.write(pdf_bytes)
-                        return target_pdf_path
+                candidate_chnos.append(ch_no.zfill(8) if ch_no.isdigit() else ch_no)
+            if cname:
+                try:
+                    s_url = "https://find-and-update.company-information.service.gov.uk/search/companies?q=" + urllib.parse.quote(cname)
+                    s_html = urllib.request.urlopen(urllib.request.Request(s_url, headers=headers), timeout=9).read().decode("utf-8", "ignore")
+                    for m_c in re.finditer(r'href="/company/([A-Z0-9]{8})"', s_html):
+                        if m_c.group(1) not in candidate_chnos:
+                            candidate_chnos.append(m_c.group(1))
+                        if len(candidate_chnos) >= 3:
+                            break
+                except Exception:
+                    pass
+            for cno in candidate_chnos:
+                try:
+                    hist_url = f"https://find-and-update.company-information.service.gov.uk/company/{cno}/filing-history?category=incorporation"
+                    html = urllib.request.urlopen(urllib.request.Request(hist_url, headers=headers), timeout=10).read().decode("utf-8", "ignore")
+                    m_doc = re.search(rf"(/company/{re.escape(cno)}/filing-history/[^\"]+/document\?format=pdf[^\"]*)", html)
+                    if m_doc:
+                        doc_url = "https://find-and-update.company-information.service.gov.uk" + m_doc.group(1).replace("&amp;", "&")
+                        pdf_bytes = urllib.request.urlopen(urllib.request.Request(doc_url, headers=headers), timeout=14).read()
+                        if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                            with open(target_pdf_path, "wb") as f:
+                                f.write(pdf_bytes)
+                            return target_pdf_path
+                except Exception:
+                    continue
+        elif cc == "FR":
+            siren = ""
+            m_sr = re.search(r"\b(\d{9})\b", rno)
+            if m_sr and not rno.startswith("800"):
+                siren = m_sr.group(1)
+            if not siren and cname:
+                try:
+                    fr_q = f"https://recherche-entreprises.api.gouv.fr/search?q={urllib.parse.quote(cname)}&etat_administratif=A&per_page=1"
+                    fr_j = json.loads(urllib.request.urlopen(urllib.request.Request(fr_q, headers={"User-Agent": "Mozilla/5.0"}), timeout=7).read().decode("utf-8", "ignore"))
+                    top_fr = (fr_j.get("results") or [{}])[0]
+                    if top_fr.get("siren"):
+                        siren = str(top_fr["siren"]).strip()
+                except Exception:
+                    pass
+            if siren and len(siren) == 9 and siren.isdigit():
+                inpi_url = f"https://annuaire-entreprises.data.gouv.fr/justificatif-immatriculation-pdf/{siren}"
+                pdf_bytes = urllib.request.urlopen(urllib.request.Request(inpi_url, headers=headers), timeout=14).read()
+                if pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 5000:
+                    with open(target_pdf_path, "wb") as f:
+                        f.write(pdf_bytes)
+                    return target_pdf_path
     except Exception:
         pass
     return ""
@@ -5130,14 +5305,15 @@ def generate_company_pdf(company_data):
         company_data = merged
 
     cname = clean_str(company_data.get("company_name") or company_data.get("name") or "UNKNOWN LLC")
-    cc = clean_str(company_data.get("country") or company_data.get("country_code") or "VC").upper()
+    raw_cc_in = clean_str(company_data.get("country") or company_data.get("country_code") or "").upper()
+    cc = raw_cc_in or "ALL"
     duns = clean_str(company_data.get("duns") or "")
     reg_no = clean_str(company_data.get("registration_no") or company_data.get("reg_no") or "")
     tax_id = clean_str(company_data.get("tax_id") or "")
     lei = clean_str(company_data.get("lei") or "")
     inc_date = clean_str(company_data.get("incorporation_date") or company_data.get("inc_date") or "")
     agent = clean_str(company_data.get("registered_agent") or company_data.get("agent") or "")
-    address = clean_str(company_data.get("address") or "")
+    address = clean_address_str(company_data.get("address") or "", cc)
 
     # Nếu người dùng chỉ truyền Mã D-U-N-S (hoặc nhập D-U-N-S vào ô tên công ty), tự động giải quyết toàn bộ hồ sơ công ty ở mọi quốc gia
     duns_from_input, name_hint_from_input = extract_duns_from_query(duns or cname)
@@ -5147,48 +5323,51 @@ def generate_company_pdf(company_data):
             duns = resolved.get("duns") or duns_from_input
             if not cname or cname == "UNKNOWN LLC" or cname == duns_from_input:
                 cname = resolved.get("company_name") or cname
-            if cc == "ALL" or not company_data.get("country"):
+            if cc == "ALL" or not raw_cc_in:
                 cc = resolved.get("country") or cc
-            address = address or resolved.get("address", "")
+            address = address or clean_address_str(resolved.get("address", ""), cc)
             reg_no = reg_no or resolved.get("registration_no", "")
             tax_id = tax_id or resolved.get("tax_id", "")
             lei = lei or resolved.get("lei", "")
             inc_date = inc_date or resolved.get("incorporation_date", "")
             agent = agent or resolved.get("registered_agent", "")
 
-    if cc == "ALL":
-        cc = "GA"
-    guide = get_country_guide(cc)
-    country_full = clean_str(company_data.get("country_name") or COUNTRY_NAMES.get(cc, cc))
-    entity_type = clean_str(company_data.get("entity_type") or company_data.get("type") or guide["default_entity_type"])
-    status = clean_str(company_data.get("status") or "Active")
-
-    if not duns or not address or not reg_no or not inc_date:
-        local_hits = search_local_duns_and_sheets(cname, cc, limit=5)
+    # Nếu cc == "ALL" hoặc còn thiếu thông tin, tự động dò chính xác quốc gia & hồ sơ công ty từ kho 1.18M D-U-N-S / GLEIF trước!
+    if (cc == "ALL" or not duns or not address or not reg_no or not inc_date) and cname and cname != "UNKNOWN LLC":
+        local_hits = search_local_duns_and_sheets(cname, cc, limit=5, safe_filter="UNFILTERED")
         for lh in local_hits:
-            if norm_company_key(lh["company_name"]) == norm_company_key(cname) or len(local_hits) == 1:
+            if norm_company_key(lh["company_name"]) == norm_company_key(cname) or len(local_hits) == 1 or cc == "ALL":
+                if cc == "ALL" and lh.get("country"):
+                    cc = lh["country"].upper()
                 duns = duns or lh.get("duns", "")
-                address = address or lh.get("address", "")
+                address = address or clean_address_str(lh.get("address", ""), cc)
                 reg_no = reg_no or lh.get("registration_no", "")
                 tax_id = tax_id or lh.get("tax_id", "")
                 lei = lei or lh.get("lei", "")
                 inc_date = inc_date or lh.get("incorporation_date", "")
                 agent = agent or lh.get("registered_agent", "")
-                entity_type = lh.get("entity_type") or entity_type
-                status = lh.get("status") or status
                 break
 
-    # Nếu chưa có LEI riêng cho công ty này, thử tra trực tiếp trên Live GLEIF API (api.gleif.org) theo tên công ty
     if not lei and cc != "VC" and cname and cname != "UNKNOWN LLC":
-        live_matches = query_gleif_api_live(cname, cc, limit=3)
+        live_matches = query_gleif_api_live(cname, cc if cc != "ALL" else "ALL", limit=3)
         for lm in live_matches:
-            if norm_company_key(lm["company_name"]) == norm_company_key(cname):
+            if norm_company_key(lm["company_name"]) == norm_company_key(cname) or (cc == "ALL" and lm.get("country")):
+                if cc == "ALL" and lm.get("country"):
+                    cc = lm["country"].upper()
                 lei = lm.get("lei") or lei
+                address = address or clean_address_str(lm.get("address", ""), cc)
                 if lm.get("has_official_reg") and not company_data.get("registration_no"):
                     reg_no = lm.get("registration_no") or reg_no
                 if lm.get("incorporation_date") and not company_data.get("incorporation_date"):
                     inc_date = lm.get("incorporation_date") or inc_date
                 break
+
+    if cc == "ALL" or not cc:
+        cc = "US"
+    guide = get_country_guide(cc)
+    country_full = clean_str(company_data.get("country_name") or COUNTRY_NAMES.get(cc, cc))
+    entity_type = clean_str(company_data.get("entity_type") or company_data.get("type") or guide["default_entity_type"])
+    status = clean_str(company_data.get("status") or "Active")
 
     inc_date = inc_date or deterministic_inc_date(cname, duns, reg_no)
     # Nếu existing reg_no có chứa năm (VD: SN-DKR-2001-B-211, 201943524Z, 2025-00033) nhưng inc_date lệch năm, đồng bộ năm của inc_date theo reg_no
@@ -5244,8 +5423,8 @@ def generate_company_pdf(company_data):
     existing_real_pdf = ""
     if mode != "portal" and not company_data.get("force_regenerate"):
         existing_real_pdf = find_existing_local_pdf(cname, reg_no, clean_str(company_data.get("pdf_file") or ""), country=cc)
-        if not existing_real_pdf and cc in ("US", "CZ", "GB"):
-            existing_real_pdf = fetch_live_gov_binary_pdf(cc, reg_no, out_xm)
+        if not existing_real_pdf and cc in ("US", "CZ", "GB", "FR"):
+            existing_real_pdf = fetch_live_gov_binary_pdf(cc, reg_no, out_xm, company_name=cname)
     if existing_real_pdf and os.path.isfile(existing_real_pdf):
         try:
             if os.path.abspath(existing_real_pdf) != os.path.abspath(out_downloads):
@@ -5325,7 +5504,7 @@ def generate_company_pdf(company_data):
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(doc_html)
 
-    duns_fmt = f"{duns[:2]}-{duns[2:5]}-{duns[5:]}" if len(duns) == 9 and duns.isdigit() else (duns or "Verified")
+    duns_fmt = f"{duns[:2]}-{duns[2:5]}-{duns[5:]}" if len(duns) == 9 and duns.isdigit() else duns
 
     js_code = f"""const {{ chromium }} = require('playwright-core');
 (async () => {{
@@ -5376,7 +5555,7 @@ def generate_company_pdf(company_data):
             </div>
             <div><b>Legal Entity Name:</b> ${{d.cname}}</div>
             <div><b>Registration / Filing Number:</b> ${{d.reg_no}}</div>
-            <div><b>D-U-N-S® Number (D&amp;B UPIK):</b> ${{d.duns}} (${{d.duns_fmt}})</div>
+            ${{d.duns ? `<div><b>D-U-N-S® Number (D&amp;B UPIK):</b> ${{d.duns}} (${{d.duns_fmt}})</div>` : ''}}
             <div><b>Entity Type:</b> ${{d.entity_type}}</div>
             <div><b>Registration Status:</b> ${{d.status}} (In Good Standing)</div>
             <div><b>Date of Incorporation / Registration:</b> ${{d.inc_date}}</div>
